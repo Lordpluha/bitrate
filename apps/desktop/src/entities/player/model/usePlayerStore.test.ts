@@ -67,6 +67,15 @@ describe('usePlayerStore', () => {
     expect(selectCurrentTrack(state())?.id).toBe('b')
   })
 
+  it('clears what comes next without stopping the current track', () => {
+    state().playTracks({ tracks: [track('a'), track('b'), track('c')], startIndex: 1, context })
+    const keyBefore = selectCurrentKey(state())
+    state().clearUpNext()
+    expect(selectCurrentTrack(state())?.id).toBe('b')
+    expect(selectUpNext(state())).toEqual([])
+    expect(selectCurrentKey(state())).toBe(keyBefore)
+  })
+
   it('cycles repeat off → all → one → off', () => {
     state().cycleRepeat()
     expect(state().repeat).toBe('all')

@@ -12,7 +12,7 @@ export const NotFoundScreen = () => {
   return (
     <div className="flex h-full items-center justify-center p-6">
       <StateMessage
-        action={{ label: t('common.goHome'), onClick: () => void navigate({ to: ROUTES.home }) }}
+        action={{ label: t('common.goHome'), onClick: () => void navigate({ href: ROUTES.home }) }}
         description={t('common.states.notFoundDescription')}
         icon={SearchX}
         title={t('common.states.notFoundTitle')}

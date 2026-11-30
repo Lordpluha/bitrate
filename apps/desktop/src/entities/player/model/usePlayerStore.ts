@@ -34,6 +34,8 @@ export type PlayerState = {
   addToQueue: (track: PlayerTrack) => void
   playNext: (track: PlayerTrack) => void
   removeAt: (orderPosition: number) => void
+  /** Drops everything after the current track; what plays now keeps playing. */
+  clearUpNext: () => void
   setStatus: (status: PlayerStatus) => void
 }
 
@@ -100,6 +102,12 @@ export const usePlayerStore = create<PlayerState>()(
               order: order.filter((_, index) => index !== orderPosition),
               position: orderPosition < position ? position - 1 : position,
             }
+          }),
+        clearUpNext: () =>
+          set(({ tracks, order, position }) => {
+            const current = order[position]
+            const track = current === undefined ? undefined : tracks[current]
+            return track ? { tracks: [track], order: [0], position: 0 } : {}
           }),
         setStatus: (status) => set({ status }),
       }
