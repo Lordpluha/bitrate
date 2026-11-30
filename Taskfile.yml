@@ -290,6 +290,12 @@ tasks:
       # makes that a guarantee: without it compose silently falls back to building any service
       # whose image it cannot pull, and the deploy quietly becomes the slow path again.
       - cmd: '{{.DC_PROD}} pull'
+      # The database comes up on its pulled image before migrating. A migration can depend on the
+      # new image (`CREATE EXTENSION vector` needs the pgvector build, ADR-0080). Compose 2.39's
+      # `run` below already recreates an outdated dependency, but that is the Compose version's
+      # choice, not this file's; doing it here makes the order hold on whatever the server runs.
+      # Unchanged image means no restart; a changed one means one short database restart.
+      - cmd: '{{.DC_PROD}} up -d --no-build --wait postgres'
       # Migrations run between the pull and the restart, from the image just pulled. Running them
       # afterwards meant the new code served requests against the old schema for as long as the
       # migration took — the window in which it is most likely to fail, since new code is exactly

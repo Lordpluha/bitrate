@@ -82,7 +82,7 @@ export function useRequestPlan(artistId: string, releaseId: string) {
   })
 }
 
-export interface StepUpdate {
+interface StepUpdate {
   stepId: string
   input: ApiSchemas['UpdatePromotionStepDto']
 }
@@ -110,7 +110,7 @@ export function useUpdateStep(artistId: string, releaseId: string) {
   )
 }
 
-export interface StepRegeneration {
+interface StepRegeneration {
   stepId: string
   hint?: string
 }

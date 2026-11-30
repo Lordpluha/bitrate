@@ -1,17 +1,12 @@
 export { usePromotionCalendar } from './api/calendar'
 export {
-  type StepRegeneration,
-  type StepUpdate,
   usePromotionPlan,
   useRegenerateStep,
   useRequestPlan,
   useUpdateStep,
 } from './api/plan'
 export {
-  type PostEdit,
   reportPostAction,
-  type TranslationEdit,
-  type TranslationRequest,
   useRequestPosts,
   useRequestTranslation,
   useStepPosts,
@@ -33,8 +28,6 @@ export {
   type PromotionTranslation,
   promotionChannels,
   promotionGoals,
-  type StepPosts,
-  type StepState,
   translationLanguages,
 } from './model/promotion.schema'
 export {

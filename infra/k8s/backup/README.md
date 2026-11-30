@@ -85,5 +85,5 @@ for an in-cluster SeaweedFS, run rclone in a pod or `kubectl port-forward svc/se
 - Up to 6 hours of database writes can be lost (the dump interval).
 - A failed job only shows in `kubectl get jobs`; alerting on backup age comes with the
   observability move.
-- `backup-verify` restores into plain `postgres:16-alpine`; once the database uses
-  pgvector, its image must switch to the same image as the server.
+- The backup jobs run the database's own image (postgres:16-alpine plus pgvector, ADR-0080):
+  a dump creates the `vector` extension, so any restore target needs that image too.
