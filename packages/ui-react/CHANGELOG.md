@@ -1,5 +1,35 @@
 # @bitrate/ui-react
 
+## 1.4.0
+
+### Minor Changes
+
+- eda20f6: Brought the web surfaces to WCAG 2.2 AA in the dark, light and dim themes, with CI gates.
+
+  - **Tokens:** text and filled-control contrast holds in every theme, through the new
+    `text-brand`, `destructive-surface` and `text-contrast-subdued` roles. A forced-colours layer
+    keeps focus, selection and pressed states visible.
+  - **Player:** seek and volume speak human values through the new `seekValue` and `volumeValue`
+    labels.
+  - **ui-react:** list items, separators and lint suppressions are fixed. A `Button`
+    `loadingLabel` was added.
+  - **web-player:**
+    - Settings → Keyboard switches off single-key shortcuts and lists them all.
+    - Arrow keys no longer steal page scrolling.
+    - Every page has a title.
+    - Accessible names include their visible labels.
+  - **web-artists:** links in text are underlined, and the 404 page has its own surface.
+  - **admin:** `<html lang>` follows the language switch, and destructive buttons meet contrast.
+  - **Skip links:** added to the web-player and admin shells.
+  - **axe gates:** run over ui-react stories, player layouts and the main web routes.
+
+- 20b2efb: Added `SupportChat`: a floating support chat with a button that opens a panel holding the conversation, the sources of an answer, a status line and a composer. It covers the empty, streaming, waiting-for-operator, operator-replied, error, limited and offline states. The component is presentational: the app passes the messages, the status and the translated labels.
+
+### Patch Changes
+
+- Updated dependencies [eda20f6]
+  - @bitrate/tailwind@1.3.0
+
 ## 1.3.0
 
 ### Minor Changes

@@ -1,5 +1,38 @@
 # @bitrate/admin
 
+## 0.8.0
+
+### Minor Changes
+
+- bb4d764: Operators get a "Release changes" queue where they approve or reject each title or cover change
+  an artist proposed for a published release, with a required Markdown reason for a rejection.
+- cb0f4d7: Added the support inbox for operators. The admin API lists the conversations the assistant handed to a person (filtered by ticket status, channel and audience), opens one with its history, sends an operator reply and resolves the ticket, under the new `support:read` and `support:reply` permissions (also in the moderator template). The admin panel has a Support section with the inbox and a conversation page, in English and Ukrainian, with loading, empty, error and not-found states; operators without `support:reply` see the conversation read-only.
+
+### Patch Changes
+
+- eda20f6: Brought the web surfaces to WCAG 2.2 AA in the dark, light and dim themes, with CI gates.
+
+  - **Tokens:** text and filled-control contrast holds in every theme, through the new
+    `text-brand`, `destructive-surface` and `text-contrast-subdued` roles. A forced-colours layer
+    keeps focus, selection and pressed states visible.
+  - **Player:** seek and volume speak human values through the new `seekValue` and `volumeValue`
+    labels.
+  - **ui-react:** list items, separators and lint suppressions are fixed. A `Button`
+    `loadingLabel` was added.
+  - **web-player:**
+    - Settings → Keyboard switches off single-key shortcuts and lists them all.
+    - Arrow keys no longer steal page scrolling.
+    - Every page has a title.
+    - Accessible names include their visible labels.
+  - **web-artists:** links in text are underlined, and the 404 page has its own surface.
+  - **admin:** `<html lang>` follows the language switch, and destructive buttons meet contrast.
+  - **Skip links:** added to the web-player and admin shells.
+  - **axe gates:** run over ui-react stories, player layouts and the main web routes.
+
+- Updated dependencies [eda20f6]
+- Updated dependencies [118e57b]
+  - @bitrate/player@2.1.0
+
 ## 0.7.0
 
 ### Minor Changes
