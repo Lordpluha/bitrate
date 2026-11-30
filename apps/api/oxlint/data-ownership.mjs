@@ -22,6 +22,13 @@ export const DATA_OWNERS = {
   artistSession: ['artists-auth'],
   artistAccountLink: ['artists-auth'],
   artistWorkspaceLayout: ['artist-workspace'],
+  aiUsage: ['promotion'],
+  artistPromotionProfile: ['promotion'],
+  promotionPlan: ['promotion'],
+  promotionPlanStep: ['promotion'],
+  promotionPost: ['promotion'],
+  promotionPostTranslation: ['promotion'],
+  promotionEvent: ['promotion'],
 
   staff: ['admin-auth', 'admin/staff'],
   staffSession: ['admin-auth'],
@@ -29,6 +36,7 @@ export const DATA_OWNERS = {
 
   track: ['tracks'],
   trackFile: ['tracks'],
+  trackContentKey: ['tracks'],
   trackProcessingAttempt: ['tracks'],
   trackArtist: ['tracks'],
   trackGenre: ['tracks'],
@@ -51,6 +59,9 @@ export const DATA_OWNERS = {
   artistTrackDraftGenre: ['releases'],
   artistNotificationPreference: ['releases'],
   artistNotificationState: ['releases'],
+  /** Artists propose and withdraw; staff decisions go through the releases review service. */
+  releaseChangeRequest: ['releases'],
+  releaseChange: ['releases'],
   /** Review decisions are made by staff; the artist side only reads them. */
   releaseReview: ['admin/releases'],
 
@@ -71,6 +82,10 @@ export const DATA_OWNERS = {
 
   listeningHistory: ['history'],
   searchHistory: ['search'],
+  /** Recommendation signals: finished plays and the listener's explicit taste feedback. */
+  playbackEvent: ['recommendations'],
+  notInterested: ['recommendations'],
+  tasteExclusion: ['recommendations'],
   /** `notifications` creates rows from queued domain events; `me` marks them read. */
   notification: ['me', 'notifications'],
   playerDevice: ['me'],
@@ -80,6 +95,10 @@ export const DATA_OWNERS = {
   userSettings: ['me'],
 
   moderationReport: ['moderation'],
+  /** The support assistant's chat and its retention sweep (ADR-0074). */
+  supportConversation: ['support'],
+  supportMessage: ['support'],
+  supportTicket: ['support'],
   /** The request-level interceptor and the admin batch writer — see `SkipAudit`. */
   auditLog: ['infra/observability', 'admin/shared'],
 }

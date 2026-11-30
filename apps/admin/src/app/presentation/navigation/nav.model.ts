@@ -89,9 +89,23 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       },
       {
         kind: 'link',
+        path: '/support',
+        label: 'nav.support',
+        icon: 'lucideLifeBuoy',
+        permission: 'support:read',
+      },
+      {
+        kind: 'link',
         path: '/releases',
         label: 'nav.releases',
         icon: 'lucideClipboardCheck',
+        permission: 'releases:read',
+      },
+      {
+        kind: 'link',
+        path: '/release-changes',
+        label: 'nav.releaseChanges',
+        icon: 'lucideFilePen',
         permission: 'releases:read',
       },
       {

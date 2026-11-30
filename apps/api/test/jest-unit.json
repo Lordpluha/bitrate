@@ -3,10 +3,12 @@
   "rootDir": "../src",
   "testRegex": ".*\\.unit-spec\\.ts$",
   "transform": {
-    "node_modules/@nestjs/.+\\.js$": "<rootDir>/../test/esm-deps.transformer.cjs",
+    "node_modules/(@nestjs|ai|@ai-sdk|@standard-schema|@workflow|eventsource-parser|zod)/.+\\.js$": "<rootDir>/../test/esm-deps.transformer.cjs",
     "^.+\\.(t|j)s$": "ts-jest"
   },
-  "transformIgnorePatterns": ["node_modules/(?!(@noble|@scure|@otplib|@nestjs)/)"],
+  "transformIgnorePatterns": [
+    "node_modules/(?!(@noble|@scure|@otplib|@nestjs|ai|@ai-sdk|@standard-schema|@workflow|eventsource-parser|zod)/)"
+  ],
   "collectCoverageFrom": [
     "**/*.(t|j)s",
     "!**/index.ts",
@@ -21,6 +23,8 @@
   "coverageDirectory": "../coverage",
   "testEnvironment": "node",
   "moduleNameMapper": {
+    "^@bitrate/support-core$": "<rootDir>/../../../packages/support-core/src/index.ts",
+    "^(\\.{1,2}/.*)\\.js$": "$1",
     "^@sentry/nestjs$": "<rootDir>/../test/mocks/sentry-nestjs.ts",
     "^music-metadata$": "<rootDir>/../test/__mocks__/music-metadata.ts",
     "^src/(.*)$": "<rootDir>/$1",

@@ -52,6 +52,22 @@ export const routes: Routes = [
           import('@presentation/pages/moderation/report-detail').then((m) => m.ReportDetailPage),
       },
       {
+        path: 'support',
+        title: 'Support inbox',
+        canActivate: [requirePermission('support:read')],
+        loadComponent: () =>
+          import('@presentation/pages/support/support-inbox').then((m) => m.SupportInbox),
+      },
+      {
+        path: 'support/:id',
+        title: 'Support conversation',
+        canActivate: [requirePermission('support:read')],
+        loadComponent: () =>
+          import('@presentation/pages/support/support-conversation').then(
+            (m) => m.SupportConversationPage,
+          ),
+      },
+      {
         path: 'catalog',
         title: 'Catalog pipeline',
         canActivate: [requirePermission('tracks:read')],
@@ -94,6 +110,24 @@ export const routes: Routes = [
         loadComponent: () =>
           import('@presentation/pages/release-review/release-review-detail').then(
             (m) => m.ReleaseReviewDetailPage,
+          ),
+      },
+      {
+        path: 'release-changes',
+        title: 'Release changes',
+        canActivate: [requirePermission('releases:read')],
+        loadComponent: () =>
+          import('@presentation/pages/release-review/release-changes').then(
+            (m) => m.ReleaseChangesPage,
+          ),
+      },
+      {
+        path: 'release-changes/:id',
+        title: 'Release change',
+        canActivate: [requirePermission('releases:read')],
+        loadComponent: () =>
+          import('@presentation/pages/release-review/release-change-detail').then(
+            (m) => m.ReleaseChangeDetailPage,
           ),
       },
       {

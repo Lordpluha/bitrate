@@ -35,11 +35,11 @@
     "knip": "knip",
     "check:artifacts": "bash scripts/check-repository-artifacts.sh",
     "check:pr-scope": "node scripts/check-pr-scope.mjs",
-    "check:tokens": "node scripts/check-design-tokens.mjs",
+    "check:tokens": "node scripts/check-design-tokens.mjs && node scripts/check-token-contrast.mjs",
     "design:tokens": "node scripts/sync-pen-tokens.mjs",
     "design:bind-colors": "node scripts/bind-pen-colors.mjs",
     "check:pen-tokens": "node scripts/sync-pen-tokens.mjs --check",
-    "design:pages": "node scripts/pencil-pages/build-lib.mjs pencil/web-player-design/design-system/bitrate.lib.pen scripts/pencil-pages/registry.json && node scripts/pencil-pages/run.mjs pencil/web-player-design && node scripts/pencil-pages/run-artist.mjs pencil/web-artist-design && node scripts/pencil-pages/admin-lib.mjs pencil/web-admin-design/design-system/admin.lib.pen scripts/pencil-pages/registry-admin.json && node scripts/pencil-pages/run-admin.mjs pencil/web-admin-design",
+    "design:pages": "node scripts/pencil-pages/build-lib.mjs pencil/web-player-design/design-system/bitrate.lib.pen scripts/pencil-pages/registry.json && node scripts/pencil-pages/run.mjs pencil/web-player-design && node scripts/pencil-pages/artist-lib.mjs pencil/web-artist-design/design-system/artist.lib.pen scripts/pencil-pages/registry-artist.json && node scripts/pencil-pages/run-artist.mjs pencil/web-artist-design && node scripts/pencil-pages/admin-lib.mjs pencil/web-admin-design/design-system/admin.lib.pen scripts/pencil-pages/registry-admin.json && node scripts/pencil-pages/run-admin.mjs pencil/web-admin-design && node scripts/pencil-pages/run-mobile.mjs pencil/mobile-app-design",
     "clean:dist": "rimraf --glob \"apps/*/dist\" \"packages/*/dist\"",
     "clean:cache": "rimraf --glob \"apps/*/.next/dev/cache\" \"apps/*/.next/cache\" \".turbo/cache\""
   },
@@ -65,5 +65,5 @@
       "path": "cz-customizable"
     }
   },
-  "version": "2.3.0"
+  "version": "3.0.0"
 }

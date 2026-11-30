@@ -42,7 +42,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   {
     slug: 'terms',
     title: 'Terms of Use',
-    draft: true,
+    draft: false,
     sections: [
       {
         heading: null,
@@ -158,7 +158,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: '7.1 You may stop using Bitrate and delete your account at any time [[ACCOUNT_DELETION_NOTE]].',
+            text: '7.1 You may stop using Bitrate and delete your account at any time: artists under Settings in the artist portal, listeners by writing to tesluakevlad@gmail.com from the address on their account, as described in the [Privacy Policy](privacy).',
           },
           {
             kind: 'paragraph',
@@ -175,7 +175,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
           },
           {
             kind: 'paragraph',
-            text: '8.2 [[LIABILITY_CLAUSE — counsel to draft limits that are valid under EU consumer law]]',
+            text: '8.2 Nothing in these Terms limits or excludes our liability where the law does not allow it, including liability for damage caused intentionally or through gross negligence, for death or personal injury, or your statutory rights as a consumer. Within those limits, and because Bitrate is provided to listeners free of charge, we are not liable for indirect or unforeseeable loss, or for loss caused by events outside our reasonable control.',
           },
         ],
       },
@@ -193,7 +193,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: 'These Terms are governed by [[GOVERNING_LAW]]. Mandatory consumer-protection rules of your country of residence continue to apply.',
+            text: 'These Terms are governed by the law of Poland. Disputes are decided by the competent courts in Poland. If you are a consumer, the mandatory consumer-protection rules of your country of residence continue to apply and you may also bring a claim before the courts of that country.',
           },
         ],
       },
@@ -218,7 +218,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: '**Effective date:** 1 October 2026. **Last updated:** 19 November 2026.',
+            text: '**Effective date:** 25 November 2026. **Last updated:** 25 November 2026.',
           },
           {
             kind: 'paragraph',
@@ -301,6 +301,11 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
                 'Prove consent and contractual acceptance',
                 'Legal obligation; legitimate interest',
               ],
+              [
+                'Support conversations: the messages you send to the support assistant or our team on the website or in Telegram, the channel and your Telegram chat id, your language, and, if you are signed in on the website, the link to your account',
+                'Answer your support questions, and hand them to a person when the assistant cannot help (section 11)',
+                'Legitimate interest in helping users (6(1)(f)); contract (6(1)(b)) when the question is about your account',
+              ],
             ],
           },
           {
@@ -343,7 +348,11 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
           },
           {
             kind: 'paragraph',
-            text: 'In the listener web app, our error-monitoring tool (Sentry) records error details and, for about one in ten sessions and for every session in which an error occurs, a session replay of how the interface was used. Replays mask all text and everything you type, and block images and media, so they show the layout of the page, clicks and navigation, not what you read or enter. We use replays only to find and fix bugs, on the basis of our legitimate interest in a working service. You can object at any time by writing to us (section 9).',
+            text: 'In the listener web app and the artists portal, our error-monitoring tool (Sentry) records error details and, for about one in ten sessions and for every session in which an error occurs, a session replay of how the interface was used. Replays mask all text and everything you type, and block images and media, so they show the layout of the page, clicks and navigation, not what you read or enter. We use replays only to find and fix bugs, on the basis of our legitimate interest in a working service. You can object at any time by writing to us (section 9).',
+          },
+          {
+            kind: 'paragraph',
+            text: "While you use the support chat on the website, your browser keeps the conversation's id and a guest access token in session storage, so reloading the page finds the chat again. They are strictly necessary for the chat you opened and are deleted when you close the tab.",
           },
         ],
       },
@@ -392,7 +401,25 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
                 'Sign-in identity',
                 'Ireland (EU); Meta Platforms, Inc. under the EU–US Data Privacy Framework',
               ],
+              [
+                'Anthropic, PBC (support assistant)',
+                'The messages you send to the support assistant and the help-centre text found for them, to write an answer',
+                'USA, Standard Contractual Clauses',
+              ],
+              [
+                'OpenAI, L.L.C. (help-centre search)',
+                'Help-centre articles and the support message used to search them',
+                'USA, Standard Contractual Clauses',
+              ],
             ],
+          },
+          {
+            kind: 'paragraph',
+            text: 'Anthropic and OpenAI process support data only to provide their service to us and may not use it to train their models.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'If you write to Bitrate in Telegram, Telegram carries the messages between you and us under its own privacy policy: you chose that channel, and Telegram is not our processor. We receive your chat id, your language and the messages you send.',
           },
           {
             kind: 'paragraph',
@@ -420,6 +447,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
               '**Listening and search history:** while your account exists. You can clear your listening history at any time.',
               '**Audit logs, including IP addresses:** 12 months.',
               '**Moderation records and reports:** 3 years after the case is closed.',
+              '**Support conversations:** 90 days after the last message, or sooner when a conversation linked to your account is deleted with the account.',
               '**Records of the document versions you accepted:** while your account exists and for 3 years after, to prove acceptance.',
             ],
           },
@@ -435,6 +463,10 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
           {
             kind: 'paragraph',
             text: 'You can change your profile and clear your listening history in the app, and artists can delete their account in the artist portal. Other requests, including a copy of your data or deletion of a listener account, are handled by email: write to us from the address on your account so we can confirm it is you.',
+          },
+          {
+            kind: 'paragraph',
+            text: '**How to delete your data.** Artists can delete their account under Settings in the artist portal. Listeners can email tesluakevlad@gmail.com from the address on their Bitrate account with the subject "Delete my account". We then delete the account and the data linked to it, including the sign-in identity received from Google or Facebook, within 30 days, and confirm by email. To also remove Bitrate from your Facebook account, open Facebook Settings, then Apps and websites (https://www.facebook.com/settings?tab=applications), choose Bitrate and remove it; for Google, use https://myaccount.google.com/permissions.',
           },
           {
             kind: 'paragraph',
@@ -457,6 +489,10 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
           {
             kind: 'paragraph',
             text: 'We do not make decisions that produce legal effects on you based solely on automated processing.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'Answers from the support assistant are written automatically by an AI model. They are information only: they have no legal effect on you, can be wrong, and never change your account. You can ask for a person at any time, and the assistant hands the conversation to our team when it cannot help.',
           },
         ],
       },

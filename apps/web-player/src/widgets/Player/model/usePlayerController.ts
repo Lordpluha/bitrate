@@ -8,6 +8,7 @@ import {
   usePlayerStore,
   useStreamingPlayer,
 } from '@entities/Player'
+import { selectSingleKeyShortcuts, useSettingsStore } from '@entities/Settings'
 import { useTrackLike } from '@entities/Track'
 import { useI18n } from '@shared/i18n'
 import { ROUTES } from '@shared/routes'
@@ -20,6 +21,7 @@ import { usePlayerHotkeys } from './usePlayerHotkeys'
 import { usePlayerSessionPersistence } from './usePlayerSessionPersistence'
 import { usePlaylistShuffle } from './usePlaylistShuffle'
 import { useRecordListenedTrack } from './useRecordListenedTrack'
+import { useReportPlaybackEvents } from './useReportPlaybackEvents'
 import { useStreamQualityCap } from './useStreamQualityCap'
 
 type UsePlayerControllerInput = {
@@ -50,6 +52,7 @@ export const usePlayerController = ({
     playlist,
   })
   const isVisible = Boolean(currentTrack)
+  const isSingleKeyEnabled = useSettingsStore(selectSingleKeyShortcuts)
 
   const router = useRouter()
   const openQueue = useCallback(() => router.push(ROUTES.queue), [router])
@@ -63,10 +66,19 @@ export const usePlayerController = ({
     currentTime: player.currentTime,
     trackId: currentTrack?.id,
   })
+  useReportPlaybackEvents({
+    trackId: currentTrack?.id,
+    playbackSequence: player.playbackSequence,
+    currentPlaylistId: player.currentPlaylistId,
+    currentTime: player.currentTime,
+    duration: player.duration,
+    isPlaying: player.isPlaying,
+  })
   usePlayerHotkeys({
     currentTime: player.currentTime,
     duration: player.duration,
     isEnabled: isVisible,
+    isSingleKeyEnabled,
     onNext: playNext,
     onOpenQueue: openQueue,
     onPrevious: playPrevious,

@@ -28,8 +28,8 @@ sidebar_position: 4
 | Одно приложение нативно (`pnpm dev`) | Собственный `.env` приложения, из его же шаблона в `apps/<app>/` |
 | Docker-стеки (`task infra:up`, `task dev:up`) | Значения `:-default`, зашитые в `infra/docker-compose.*.yaml` |
 
-В `docker-compose.dev.yaml` и `docker-compose.preprod.yaml` **у каждой** переменной объявлен
-default, поэтому оба стека поднимаются на чистом клоне без единого env-файла. Чтобы
+В `docker-compose.dev.yaml` **у каждой** переменной объявлен default, поэтому стек
+поднимается на чистом клоне без единого env-файла. Чтобы
 переопределить значение, экспортируй его в шелле — переменная окружения выигрывает у default:
 
 ```bash
@@ -87,7 +87,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 
 | Приложение | Валидация | Что читает |
 |---|---|---|
-| `apps/api` | Zod, `apps/api/env.schema.ts` — падает на старте | 29 переменных схемы + 3 в обход неё |
+| `apps/api` | Zod, `apps/api/env.schema.ts` — падает на старте | 31 переменная схемы + 3 в обход неё |
 | `apps/web-player` | Zod, `apps/web-player/env.schema.ts` — падает на сборке | 6 переменных схемы + 5 сборочных |
 | `apps/web-artists` | Zod, `apps/web-artists/env.schema.ts` | 3 переменные схемы + 1 в обход неё |
 | `apps/desktop` | нет | только `TAURI_DEV_HOST`, и тот ставит Tauri |
@@ -107,7 +107,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `DATABASE_URL` | данные | URL | PostgreSQL connection string. `postgresql://user:pass@host:5432/bitrate` |
 | `REDIS_HOST` | данные | строка | Хост Redis |
 | `JWT_SECRET` | аутентификация | строка ≥10 символов | Секрет для подписи JWT |
-| `S3_ENDPOINT` | файлы | URL | S3-совместимое хранилище объектов (SeaweedFS, ADR-0050). Другого бэкенда хранения нет. Локально `http://localhost:8333` — его поднимает `task infra:up`; внутри контейнеров `task dev:up` — `http://seaweedfs:8333` |
+| `S3_ENDPOINT` | файлы | URL | S3-совместимое хранилище объектов (SeaweedFS, ADR-0050). Другого бэкенда хранения нет. Локально `http://localhost:8333` — его поднимает `task infra:up`; внутри контейнеров `task dev:up` — `http://seaweedfs:8333`. В проде — Cloudflare R2 (`https://<account>.r2.cloudflarestorage.com`, ADR-0072) вместе с `S3_REGION=auto` |
 | `S3_BUCKET` | файлы | строка | Бакет с аудио. Для dev-стека `bitrate-audio` |
 | `S3_ACCESS_KEY` · `S3_SECRET_KEY` | файлы | строка | Ключи прикладной идентичности, ограниченной одним бакетом. Dev-значения — в `apps/api/.env.example` |
 
@@ -127,6 +127,14 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `SMTP_PORT` | почта | `587` | SMTP-порт |
 | `HEALTH_CHECK_TIMEOUT_MS` | наблюдаемость | `2000` | Таймаут health-проверок (100–10000) |
 | `DEV_MAIL_LOG_TOKENS` | разработка | `false` | Логировать токены писем. В production обязан быть `false` |
+| `SUPPORT_EMBED_MODEL` | ассистент поддержки | `openai:text-embedding-3-small` | Модель эмбеддингов базы знаний в формате `provider:model` (ADR-0074). Смена модели строит новую коллекцию при следующем старте |
+| `SUPPORT_KNOWLEDGE_DIR` | ассистент поддержки | `../docs/docs` | Каталог с `help/` и `legal/`. Образ API кладёт их в `/app/apps/api/knowledge` и задаёт переменную сам |
+| `SUPPORT_CHAT_MODEL` | ассистент поддержки | `anthropic:claude-haiku-5-5` | Модель ответов ассистента в формате `provider:model`. Цены моделей для учёта бюджета заданы в `modules/support/chat/model-prices.ts`, неизвестная модель считается по ценам Sonnet 5.5 |
+| `SUPPORT_MONTHLY_BUDGET_USD` | ассистент поддержки | `10` | Месячный бюджет на модели в долларах. Когда он исчерпан, новые диалоги сразу уходят оператору |
+| `PROMOTION_AI_ENABLED` | AI | `false` | Включает AI-продвижение (ADR-0076). Пока выключено, генерация недоступна, а ключи не нужны |
+| `PROMOTION_MODEL_PLAN` · `_COPY` · `_TRANSLATE` · `_CHECK` | AI | см. `.env.example` | Модель задачи в формате `provider:model`; разрешены только `anthropic` и `mistral` |
+| `PROMOTION_MODEL_*_FALLBACK` | AI | см. `.env.example` | Резервная модель задачи; пустая строка — без резерва |
+| `PROMOTION_AI_MONTHLY_LIMIT_USD` | AI | `2` | Месячный лимит расходов на AI для одного артиста, в долларах |
 
 Имена кук сессии через окружение не настраиваются. Все куки живут на общем `COOKIE_DOMAIN`,
 поэтому у каждого типа аккаунта своя пара: `user_*` у плеера, `artist_*` у портала артистов,
@@ -150,6 +158,13 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `SMTP_HOST` | почта | SMTP-сервер. Без него письма сброса пароля пишутся в лог |
 | `METRICS_TOKEN` | наблюдаемость | Токен доступа к метрикам, минимум 32 символа |
 | `SENTRY_DSN` | наблюдаемость | DSN проекта API в Sentry. Без него SDK стартует отключённым |
+| `QDRANT_URL` | ассистент поддержки | Qdrant с индексом базы знаний (ADR-0075). Локально `http://localhost:6333` (`task infra:up`), в проде `http://qdrant:6333`. Без него индексация пропускается |
+| `QDRANT_API_KEY` | ассистент поддержки | Ключ Qdrant. Локально не нужен; в prod-compose обязателен, без него стек не поднимется |
+| `OPENAI_API_KEY` | ассистент поддержки | Ключ провайдера эмбеддингов по умолчанию. Без него индексация пропускается с записью в лог |
+| `ANTHROPIC_API_KEY` | ассистент поддержки | Ключ модели ответов по умолчанию. Без него, без `OPENAI_API_KEY` или без `QDRANT_URL` чат работает, но каждый диалог сразу передаётся оператору |
+| `TELEGRAM_BOT_TOKEN` | ассистент поддержки | Токен бота поддержки от @BotFather (#574). Без него или без `TELEGRAM_WEBHOOK_SECRET` вебхук `/api/v1/support/telegram/webhook` отвечает 404 |
+| `TELEGRAM_WEBHOOK_SECRET` | ассистент поддержки | 16–256 символов `A-Z a-z 0-9 _ -`. Telegram присылает его в `X-Telegram-Bot-Api-Secret-Token`, чужой запрос получает 401. Задаётся при регистрации вебхука: `curl -F url=https://<api>/api/v1/support/telegram/webhook -F secret_token=<секрет> https://api.telegram.org/bot<токен>/setWebhook` |
+| `MISTRAL_API_KEY` | AI | Ключ Mistral, резервного провайдера AI-продвижения. `ANTHROPIC_API_KEY` общий с ассистентом поддержки. Провайдер без ключа считается недоступным |
 
 ### Условно обязательные
 
@@ -161,6 +176,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `EMAIL_FROM` обязателен | задан `SMTP_HOST` |
 | `SMTP_USER` и `SMTP_PASS` только парой | задан любой из двух |
 | `DEV_MAIL_LOG_TOKENS` обязан быть `false` | `NODE_ENV=production` |
+| Ключ и цена есть у каждой модели из `PROMOTION_MODEL_*` (проверяет `PromotionModule` при старте, не `superRefine`) | `PROMOTION_AI_ENABLED=true` |
 
 ### Читаются в обход схемы
 
@@ -251,7 +267,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 - `EXPO_NO_DOTENV=1` отключает загрузку целиком.
 - Валидации нет.
 
-Контейнер Expo в `docker-compose.preprod.yaml` получает `NODE_ENV`,
+Контейнер Expo в `docker-compose.dev.yaml` получает `NODE_ENV`,
 `EXPO_DEVTOOLS_LISTEN_ADDRESS` и `REACT_NATIVE_PACKAGER_HOSTNAME` — это служебные настройки
 Metro, а не конфигурация приложения.
 
@@ -270,10 +286,10 @@ Metro, а не конфигурация приложения.
 | `DOMAIN` | prod | Домен для nginx и TLS |
 | `IMAGE_TAG` | prod | Тег образов, к которому привязан откат |
 | `POSTGRES_USER` · `POSTGRES_PASSWORD` · `POSTGRES_DB` · `POSTGRES_PORT` | все стеки | Параметры контейнера Postgres |
-| `SHADOW_DATABASE_URL` | preprod | Shadow-база для миграций Prisma |
-| `API_PORT` · `WEB_PORT` · `WEB_ARTISTS_PORT` · `DOCS_PORT` · `DESKTOP_PORT` | preprod | Проброс портов |
-| `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | preprod | Сервисы Expo за профилем |
-| `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | preprod | Порты reverse-proxy |
+| `SHADOW_DATABASE_URL` | dev (Docker) | Shadow-база для миграций Prisma |
+| `API_PORT` · `WEB_PORT` · `WEB_ARTISTS_PORT` · `DOCS_PORT` · `DESKTOP_PORT` | dev (Docker) | Проброс портов |
+| `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | dev (Docker) | Сервисы Expo за профилем |
+| `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | dev (Docker) | Порты reverse-proxy |
 
 ## Пустое значение — не то же самое, что отсутствие
 
@@ -327,6 +343,13 @@ S3_ENDPOINT=http://localhost:8333
 S3_BUCKET=bitrate-audio
 S3_ACCESS_KEY=bitrateDevAccessKey
 S3_SECRET_KEY=bitrateDevSecretKeyChangeMe0001
+# support assistant knowledge index (ADR-0075). Without OPENAI_API_KEY the ingest is skipped.
+QDRANT_URL=http://localhost:6333
+# OPENAI_API_KEY=sk-...
+# ANTHROPIC_API_KEY=sk-ant-...
+# support bot in Telegram (#574): both, or the webhook answers 404
+# TELEGRAM_BOT_TOKEN=123456:ABC...
+# TELEGRAM_WEBHOOK_SECRET=change-me-to-a-long-random-string
 
 # ══════════ 2. OPTIONAL, WITH A DEFAULT ══════════
 # The values below match the schema defaults: drop a line entirely if you like,
@@ -351,6 +374,18 @@ SMTP_PORT=587
 HEALTH_CHECK_TIMEOUT_MS=2000
 # development — must be false in production, or the process refuses to start
 DEV_MAIL_LOG_TOKENS=false
+# AI promotion (ADR-0076) — off until enabled; when on, every task's model must have a key
+PROMOTION_AI_ENABLED=false
+PROMOTION_MODEL_PLAN="anthropic:claude-sonnet-5-5"
+PROMOTION_MODEL_PLAN_FALLBACK="mistral:mistral-large-4"
+PROMOTION_MODEL_COPY="anthropic:claude-sonnet-5-5"
+PROMOTION_MODEL_COPY_FALLBACK="mistral:mistral-large-4"
+PROMOTION_MODEL_TRANSLATE="anthropic:claude-haiku-5-5"
+PROMOTION_MODEL_TRANSLATE_FALLBACK="mistral:mistral-small-4"
+PROMOTION_MODEL_CHECK="anthropic:claude-haiku-5-5"
+PROMOTION_MODEL_CHECK_FALLBACK="mistral:mistral-small-4"
+# monthly AI allowance per artist, in US dollars
+PROMOTION_AI_MONTHLY_LIMIT_USD=2
 
 # ══════════ 3. OPTIONAL, NO DEFAULT ══════════
 # Uncomment only together with a real value.
@@ -390,6 +425,9 @@ DEV_MAIL_LOG_TOKENS=false
 # mail — only as a pair: either one alone aborts startup
 #SMTP_USER=
 #SMTP_PASS=
+# AI promotion — a key for every provider a PROMOTION_MODEL_* names once PROMOTION_AI_ENABLED=true
+# (ANTHROPIC_API_KEY above is shared with the support assistant)
+#MISTRAL_API_KEY=
 ```
 
 ## Шаблон `.env` для `apps/web-player`

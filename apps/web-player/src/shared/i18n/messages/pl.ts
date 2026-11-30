@@ -52,6 +52,25 @@ export const pl = {
   'settings.display.nowPlaying': 'Pokazuj panel odtwarzanego utworu',
   'settings.language': 'Język',
   'settings.language.description': 'Wybierz język aplikacji',
+  'shell.skipToContent': 'Przejdź do treści',
+  'shell.resizeLibrary': 'Zmień szerokość biblioteki',
+  'shell.resizeNowPlaying': 'Zmień szerokość panelu „Teraz odtwarzane”',
+  'settings.keyboard': 'Klawiatura',
+  'settings.keyboard.singleKey': 'Skróty jednym klawiszem',
+  'settings.keyboard.singleKey.description':
+    'Klawisze liter i symboli sterują odtwarzaniem bez Ctrl ani ⌘. Wyłącz to, jeśli używasz sterowania głosem lub innego narzędzia, które wpisuje pojedyncze klawisze.',
+  'settings.keyboard.list': 'Skróty klawiszowe',
+  'settings.keyboard.column.action': 'Akcja',
+  'settings.keyboard.column.keys': 'Klawisze',
+  'settings.keyboard.action.playPause': 'Odtwórz lub wstrzymaj',
+  'settings.keyboard.action.seek': 'Do tyłu lub do przodu o 5 s (10 s z Shift)',
+  'settings.keyboard.action.skip': 'Poprzedni lub następny utwór',
+  'settings.keyboard.action.volume': 'Ciszej lub głośniej',
+  'settings.keyboard.action.mute': 'Wycisz lub przywróć dźwięk',
+  'settings.keyboard.action.shuffle': 'Losowo',
+  'settings.keyboard.action.repeat': 'Powtarzaj',
+  'settings.keyboard.action.like': 'Polub utwór',
+  'settings.keyboard.action.queue': 'Otwórz kolejkę',
   'settings.library': 'Twoja biblioteka',
   'settings.library.compact': 'Użyj kompaktowego widoku biblioteki',
   'settings.library.compact.description':
@@ -198,6 +217,12 @@ export const pl = {
   'artist.byUser': 'Autor: {name}',
   'artist.catalogueFailed': 'Nie udało się teraz wczytać katalogu.',
   'artist.copyLink': 'Kopiuj link do wykonawcy',
+  'artist.countdown.coming': 'Nowe wydanie · Premiera {date}',
+  'artist.countdown.days.few': 'za {count} dni',
+  'artist.countdown.days.many': 'za {count} dni',
+  'artist.countdown.days.one': 'za {count} dzień',
+  'artist.countdown.days.other': 'za {count} dnia',
+  'artist.countdown.today': 'Premiera dzisiaj',
   'artist.discography': 'Dyskografia',
   'artist.discographyFilters': 'Filtry dyskografii',
   'artist.fansAlsoLike': 'Fani lubią też',
@@ -266,6 +291,20 @@ export const pl = {
     'Logowanie przez serwis społecznościowy nie zakończyło się. Spróbuj ponownie.',
   'auth.login.failed.oauthExpired':
     'Sesja logowania wygasła. Spróbuj ponownie.',
+  'auth.login.failed.oauthAccountExists':
+    'Konto z tym adresem e-mail już istnieje. Najpierw zaloguj się hasłem i potwierdź adres e-mail.',
+  'auth.login.failed.oauthAccountUnavailable':
+    'To konto nie jest już dostępne.',
+  'auth.login.failed.oauthCancelled':
+    'Logowanie zostało anulowane. Wybierz sposób logowania, aby kontynuować.',
+  'auth.login.failed.oauthEmailMissing':
+    'To konto nie przekazało adresu e-mail. Zezwól na dostęp do adresu e-mail lub zaloguj się inaczej.',
+  'auth.login.failed.oauthEmailUnverified':
+    'To konto nie potwierdziło adresu e-mail. Potwierdź go u dostawcy lub zaloguj się inaczej.',
+  'auth.login.failed.oauthLegal':
+    'Aby utworzyć konto, najpierw zaakceptuj Warunki korzystania i Zasady społeczności.',
+  'auth.login.failed.oauthUnavailable':
+    'Ten sposób logowania nie jest jeszcze dostępny. Zaloguj się inaczej.',
   'auth.login.forgotPassword': 'Nie pamiętasz hasła?',
   'auth.login.noAccount': 'Nie masz jeszcze konta?',
   'auth.login.submitting': 'Logujemy...',
@@ -475,6 +514,7 @@ export const pl = {
   'main.loadingRecommendations': 'Wczytujemy rekomendacje',
   'main.recommendationsFailed': 'Nie udało się wczytać Twoich rekomendacji.',
   'main.recommendationsUnavailable': 'Rekomendacje są niedostępne',
+  'notifications.createdWithAi': 'Utworzone z AI',
   'notifications.filter.events': 'Wydarzenia',
   'notifications.filter.followers': 'Obserwujący',
   'notifications.filter.friends': 'Znajomi',
@@ -508,9 +548,11 @@ export const pl = {
   'player.repeatOne': 'Powtarzaj jeden utwór',
   'player.repeatPlaylist': 'Powtarzaj playlistę',
   'player.seek': 'Przewijanie',
+  'player.seekValue': '{elapsed} z {total}',
   'player.seekTrack': 'Przewiń utwór',
   'player.unmute': 'Wyłącz wyciszenie',
   'player.volume': 'Głośność',
+  'player.volumeValue': '{percent}%',
   'playlist.actions': 'Akcje playlisty',
   'playlist.addedTo': 'Dodano do „{title}”',
   'playlist.changeView': 'Zmień widok listy utworów',
@@ -608,7 +650,6 @@ export const pl = {
   'sidebar.credits': 'Twórcy',
   'sidebar.mainArtist': 'Główny wykonawca',
   'sidebar.nowPlayingFrom': 'Teraz odtwarzane · {name}',
-  'sidebar.openArtist': 'Otwórz stronę wykonawcy {name}',
   'sidebar.upNext': 'Następne',
   'stats.allTime': 'Cały czas',
   'stats.artists': 'Wykonawcy',
@@ -638,4 +679,20 @@ export const pl = {
   'connect.loading': 'Wczytujemy urządzenia…',
   'connect.open': 'Otwórz Bitrate Connect',
   'connect.unavailable': 'Urządzenia są teraz niedostępne.',
+  'support.open': 'Otwórz czat wsparcia',
+  'support.close': 'Zamknij czat wsparcia',
+  'support.title': 'Wsparcie Bitrate',
+  'support.placeholder': 'Zadaj pytanie',
+  'support.send': 'Wyślij',
+  'support.emptyTitle': 'W czym możemy pomóc?',
+  'support.emptyDescription':
+    'Pytaj o konto, logowanie, odtwarzanie lub prywatność. Asystent odpowiada na podstawie naszych artykułów pomocy, a w razie potrzeby przejmie człowiek.',
+  'support.sources': 'Źródła',
+  'support.operator': 'Zespół Bitrate',
+  'support.status.waitingOperator':
+    'Operator odpowie tutaj najszybciej, jak to możliwe.',
+  'support.status.error': 'Coś poszło nie tak. Spróbuj ponownie.',
+  'support.status.limited':
+    'Za dużo wiadomości. Odczekaj chwilę i spróbuj ponownie.',
+  'support.status.offline': 'Brak połączenia. Sprawdź internet.',
 } satisfies Messages
