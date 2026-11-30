@@ -98,11 +98,19 @@ x-api-env: &api-env
   # Support bot in Telegram (#574): without both the webhook answers 404.
   TELEGRAM_BOT_TOKEN:
   TELEGRAM_WEBHOOK_SECRET:
+  # AI promotion (ADR-0076). Off unless the deploy renders PROMOTION_AI_ENABLED=true; each
+  # artist also needs Artist.promotionEnabled. Mistral is the fallback provider.
+  PROMOTION_AI_ENABLED: ${PROMOTION_AI_ENABLED:-false}
+  PROMOTION_AI_MONTHLY_LIMIT_USD:
+  MISTRAL_API_KEY:
 
 services:
   postgres:
     logging: *default-logging
-    image: postgres:16-alpine
+    # Postgres + pgvector (infra/postgres), published by postgres_image.yml. Versioned on its own
+    # tag, not ${IMAGE_TAG}: a per-release rebuild would change the digest and restart the
+    # database on every deploy. Bump the tag together with the Dockerfile's PGVECTOR_VERSION.
+    image: ghcr.io/lordpluha/bitrate/postgres:16-pgvector0.8.7
     container_name: bitrate-postgres-prod
     restart: always
     environment:
