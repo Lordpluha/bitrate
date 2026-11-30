@@ -545,9 +545,19 @@ tasks:
       - k3d image import -m direct bitrate/postgres:dev bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev -c bitrate
 
   k8s:up:
-    desc: Apply the manifests to the local cluster
+    desc: Apply the local overlay to the local cluster
+    preconditions:
+      - sh: test -f infra/k8s/overlays/local/.env
+        msg: >-
+          infra/k8s/overlays/local/.env is missing. Copy .env.example next to it, or move an older
+          infra/k8s/.env there (the manifests moved into base/ and overlays/).
     cmds:
-      - kubectl apply -k infra/k8s
+      - kubectl apply -k infra/k8s/overlays/local
+
+  k8s:prod:render:
+    desc: Print the production manifests (nothing is applied)
+    cmds:
+      - kubectl kustomize infra/k8s/overlays/prod
 
   k8s:restart:
     desc: Restart app pods after a rebuild
