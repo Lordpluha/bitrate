@@ -1,4 +1,5 @@
 import { PrismaModule } from '@infra/prisma/prisma.module'
+import { RecommendationsModule } from '@modules/recommendations/recommendations.module'
 import { TokensModule } from '@modules/tokens/tokens.module'
 import { UsersAuthModule } from '@modules/users-auth/users-auth.module'
 import { BullModule } from '@nestjs/bullmq'
@@ -11,6 +12,7 @@ import { ListeningStatsService } from './listening-stats.service'
 @Module({
   imports: [
     PrismaModule,
+    RecommendationsModule,
     UsersAuthModule,
     TokensModule,
     BullModule.registerQueue({ name: LISTENING_STATS_QUEUE }),
