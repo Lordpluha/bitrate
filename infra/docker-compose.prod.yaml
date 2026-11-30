@@ -280,7 +280,11 @@ services:
   backup:
     profiles: [backup]
     logging: *default-logging
-    image: postgres:16-alpine
+    # The database's own image: the weekly restore check replays `CREATE EXTENSION vector`
+    # from the dump, which a stock postgres has no library for (ADR-0080). That image runs as
+    # postgres; this service starts as root for crond and drops to postgres for the restore.
+    image: ghcr.io/lordpluha/bitrate/postgres:16-pgvector0.8.7
+    user: "0:0"
     container_name: bitrate-backup-prod
     restart: always
     entrypoint: ["sh", "/scripts/compose-entrypoint.sh"]

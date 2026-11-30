@@ -424,6 +424,7 @@ jobs:
           AUDIO_PROCESSING_WORKER_ENABLED: ${{ vars.AUDIO_PROCESSING_WORKER_ENABLED }}
           PROMOTION_AI_ENABLED: ${{ vars.PROMOTION_AI_ENABLED }}
           PROMOTION_AI_MONTHLY_LIMIT_USD: ${{ vars.PROMOTION_AI_MONTHLY_LIMIT_USD }}
+          SUPPORT_MONTHLY_BUDGET_USD: ${{ vars.SUPPORT_MONTHLY_BUDGET_USD }}
           DEV_MAIL_LOG_TOKENS: ${{ vars.DEV_MAIL_LOG_TOKENS }}
           OAUTH_GOOGLE_CLIENT_ID: ${{ vars.OAUTH_GOOGLE_CLIENT_ID }}
           OAUTH_FACEBOOK_APP_ID: ${{ vars.OAUTH_FACEBOOK_APP_ID }}
@@ -435,6 +436,10 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
           OAUTH_FACEBOOK_APP_SECRET: ${{ secrets.OAUTH_FACEBOOK_APP_SECRET }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
@@ -472,6 +477,7 @@ jobs:
             REDIS_HOST REDIS_PASSWORD
             DATABASE_URL JWT_SECRET
             S3_ACCESS_KEY S3_SECRET_KEY
+            QDRANT_API_KEY
             JWT_ACCESS_EXPIRES_IN JWT_REFRESH_EXPIRES_IN
             CLOUDFLARE_TUNNEL_TOKEN
           "
@@ -487,6 +493,7 @@ jobs:
             TRUST_PROXY_HOPS HEALTH_CHECK_TIMEOUT_MS DEV_MAIL_LOG_TOKENS
             AUDIO_PROCESSING_WORKER_ENABLED
             PROMOTION_AI_ENABLED PROMOTION_AI_MONTHLY_LIMIT_USD ANTHROPIC_API_KEY MISTRAL_API_KEY
+            OPENAI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET SUPPORT_MONTHLY_BUDGET_USD
             OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_CLIENT_SECRET
             OAUTH_FACEBOOK_APP_ID OAUTH_FACEBOOK_APP_SECRET
             METRICS_TOKEN SENTRY_DSN SENTRY_RELEASE SENTRY_ENVIRONMENT
@@ -531,6 +538,17 @@ jobs:
             true|false) ;;
             *) bad+=("PROMOTION_AI_ENABLED (only true or false)") ;;
           esac
+          # The support assistant's Qdrant (ADR-0075) authenticates every call with this key, and
+          # the prod compose file refuses to start without it.
+          [ "${#QDRANT_API_KEY}" -ge 24 ] || bad+=("QDRANT_API_KEY (use at least 24 characters: openssl rand -base64 32)")
+          # The Telegram channel is all or nothing, and Telegram limits the webhook secret.
+          if { [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -z "${TELEGRAM_WEBHOOK_SECRET:-}" ]; } || \
+             { [ -z "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_WEBHOOK_SECRET:-}" ]; }; then
+            bad+=("TELEGRAM_BOT_TOKEN / TELEGRAM_WEBHOOK_SECRET (set both or neither)")
+          fi
+          if [ -n "${TELEGRAM_WEBHOOK_SECRET:-}" ] && ! printf '%s' "${TELEGRAM_WEBHOOK_SECRET}" | grep -Eq '^[A-Za-z0-9_-]{16,256}$'; then
+            bad+=("TELEGRAM_WEBHOOK_SECRET (16-256 characters of A-Z, a-z, 0-9, _ and -)")
+          fi
           # AI promotion needs its default provider's key once it is switched on (ADR-0076).
           if [ "${PROMOTION_AI_ENABLED:-false}" = "true" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
             bad+=("ANTHROPIC_API_KEY (required while PROMOTION_AI_ENABLED is true)")
@@ -751,6 +769,7 @@ jobs:
           AUDIO_PROCESSING_WORKER_ENABLED: ${{ vars.AUDIO_PROCESSING_WORKER_ENABLED }}
           PROMOTION_AI_ENABLED: ${{ vars.PROMOTION_AI_ENABLED }}
           PROMOTION_AI_MONTHLY_LIMIT_USD: ${{ vars.PROMOTION_AI_MONTHLY_LIMIT_USD }}
+          SUPPORT_MONTHLY_BUDGET_USD: ${{ vars.SUPPORT_MONTHLY_BUDGET_USD }}
           DEV_MAIL_LOG_TOKENS: ${{ vars.DEV_MAIL_LOG_TOKENS }}
           OAUTH_GOOGLE_CLIENT_ID: ${{ vars.OAUTH_GOOGLE_CLIENT_ID }}
           OAUTH_FACEBOOK_APP_ID: ${{ vars.OAUTH_FACEBOOK_APP_ID }}
@@ -762,6 +781,10 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
           OAUTH_FACEBOOK_APP_SECRET: ${{ secrets.OAUTH_FACEBOOK_APP_SECRET }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
@@ -873,6 +896,17 @@ jobs:
             opt PROMOTION_AI_MONTHLY_LIMIT_USD
             opt ANTHROPIC_API_KEY
             opt MISTRAL_API_KEY
+
+            printf '\n# --- Support assistant (ADR-0075) ---\n'
+            # Qdrant's API key: required by infra/docker-compose.prod.yaml for the qdrant
+            # service and the api. Without OPENAI_API_KEY the knowledge ingest is skipped,
+            # without ANTHROPIC_API_KEY (above) every chat goes to an operator, and the
+            # Telegram webhook answers 404 until both Telegram values are set.
+            req QDRANT_API_KEY
+            opt OPENAI_API_KEY
+            opt TELEGRAM_BOT_TOKEN
+            opt TELEGRAM_WEBHOOK_SECRET
+            opt SUPPORT_MONTHLY_BUDGET_USD
 
             printf '\n# --- Storage ---\n'
             # The object store: the bucket-scoped application token the api is handed

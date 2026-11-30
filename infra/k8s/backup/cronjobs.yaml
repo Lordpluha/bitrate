@@ -43,7 +43,8 @@ spec:
                 limits: { cpu: 100m, memory: 64Mi }
           containers:
             - name: backup
-              image: postgres:16-alpine
+              image: bitrate/postgres:dev
+              imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
@@ -159,7 +160,8 @@ spec:
                 limits: { cpu: 100m, memory: 64Mi }
           containers:
             - name: verify
-              image: postgres:16-alpine
+              image: bitrate/postgres:dev
+              imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
