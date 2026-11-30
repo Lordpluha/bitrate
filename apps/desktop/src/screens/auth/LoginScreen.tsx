@@ -19,7 +19,11 @@ export const LoginScreen = () => {
   const { errors } = form.formState
 
   return (
-    <AuthLayout subtitle={t('auth.login.subtitle')} title={t('auth.login.title')}>
+    <AuthLayout
+      headline={t('auth.brand.login')}
+      subtitle={t('auth.login.subtitle')}
+      title={t('auth.login.title')}
+    >
       {submit.isError && (
         <AuthFailure
           error={submit.error}

@@ -6,7 +6,6 @@ export const ROUTES = {
   forgotPassword: '/auth/forgot-password',
   resetPassword: '/auth/reset-password',
   verifyEmail: '/auth/verify-email',
-  legal: (slug: string) => `/legal/${encodeURIComponent(slug)}`,
 
   home: '/main',
   search: '/main/search',

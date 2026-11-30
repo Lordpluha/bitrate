@@ -2,8 +2,13 @@ import bitrateMark from '@/assets/brand/bitrate-mark.png'
 import nightSignal from '@/assets/brand/night-signal.webp'
 import { useT } from '@/shared/i18n/useT'
 
-/** The design's `Auth/Brand Panel`: the night-signal art, the lockup and the promise. */
-export const AuthBrandPanel = () => {
+export type AuthBrandPanelProps = {
+  /** The screen's line over the art (`Your music, ready when you are.`, `One more step.`). */
+  headline: string
+}
+
+/** The design's `Auth/Brand Panel`: the night-signal art, the lockup and the screen's line. */
+export const AuthBrandPanel = ({ headline }: AuthBrandPanelProps) => {
   const t = useT()
 
   return (
@@ -19,7 +24,7 @@ export const AuthBrandPanel = () => {
       </div>
       <div className="flex flex-col gap-3">
         <p className="max-w-[460px] font-display font-semibold text-[44px] text-white leading-[1.05] tracking-[-0.6px]">
-          {t('auth.brand.headline')}
+          {headline}
         </p>
         <p className="text-base text-neutral-200">{t('auth.brand.subline')}</p>
       </div>
