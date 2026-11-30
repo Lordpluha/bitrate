@@ -13,7 +13,7 @@ export const releasePipeline = ['draft', 'review', 'deliver', 'launch'] as const
 export const releaseStages = [...releasePipeline, 'promotion'] as const
 
 export type ReleaseStage = (typeof releaseStages)[number]
-export type PipelineStage = (typeof releasePipeline)[number]
+type PipelineStage = (typeof releasePipeline)[number]
 
 /** `optional`: open to the artist after approval, but never required to finish. */
 export type StageProgress = 'complete' | 'current' | 'optional' | 'upcoming'
