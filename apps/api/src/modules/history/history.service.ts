@@ -1,6 +1,7 @@
 import { normalizePagination } from '@common/pagination'
 import { readUserSettings } from '@common/user-settings'
 import { PrismaService } from '@infra/prisma/prisma.service'
+import { PlaybackEventsService } from '@modules/recommendations/playback-events/playback-events.service'
 import { PUBLIC_TRACK_SQL, PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import type { UserEntity } from '@modules/users'
 import { Injectable } from '@nestjs/common'
@@ -20,7 +21,11 @@ const TRACK_SELECT = {
 @Injectable()
 export class HistoryService {
   /** Creates a new instance. */
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    /** Owns the playback events that clearing the history also has to remove. */
+    private readonly playbackEvents: PlaybackEventsService,
+  ) {}
 
   /**
    * Records a listen. During a private session nothing is stored, so the listen never reaches
@@ -94,11 +99,14 @@ export class HistoryService {
 
   /** Runs the clear all operation. */
   async clearAll(userId: UserEntity['id']) {
+    /* Events first: if either step fails, the history is still visible and a retry finishes it. */
+    await this.playbackEvents.forget(userId)
     await this.prisma.listeningHistory.deleteMany({ where: { userId } })
   }
 
-  /** Runs the remove track operation. */
+  /** Removes one track from the history, together with its playback events. */
   async removeTrack(userId: UserEntity['id'], trackId: string) {
+    await this.playbackEvents.forget(userId, trackId)
     await this.prisma.listeningHistory.deleteMany({ where: { userId, trackId } })
   }
 }

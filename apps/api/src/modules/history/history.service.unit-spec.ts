@@ -1,15 +1,48 @@
-import { beforeEach, describe, expect, it, type jest } from '@jest/globals'
+import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import type { PlaybackEventsService } from '@modules/recommendations/playback-events/playback-events.service'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
 import { HistoryService } from './history.service'
 
 describe('HistoryService', () => {
   let prisma: PrismaMock
   let service: HistoryService
+  let order: string[]
+  const playbackEvents = {
+    forget: jest.fn<PlaybackEventsService['forget']>(),
+  }
 
   beforeEach(() => {
     resetPrismaMock()
     prisma = prismaMock
-    service = new HistoryService(prisma)
+    order = []
+    playbackEvents.forget.mockReset()
+    playbackEvents.forget.mockImplementation(() => {
+      order.push('events')
+      return Promise.resolve()
+    })
+    prisma.listeningHistory.deleteMany.mockImplementation((() => {
+      order.push('history')
+      return Promise.resolve({ count: 1 })
+    }) as never)
+    service = new HistoryService(prisma, playbackEvents as unknown as PlaybackEventsService)
+  })
+
+  it('clearing the history also forgets every playback event, before the history goes', async () => {
+    await service.clearAll('user-1')
+
+    expect(playbackEvents.forget).toHaveBeenCalledWith('user-1')
+    expect(prisma.listeningHistory.deleteMany).toHaveBeenCalledWith({ where: { userId: 'user-1' } })
+    expect(order).toEqual(['events', 'history'])
+  })
+
+  it('removing one track from the history also forgets that track’s playback events', async () => {
+    await service.removeTrack('user-1', 'track-1')
+
+    expect(playbackEvents.forget).toHaveBeenCalledWith('user-1', 'track-1')
+    expect(prisma.listeningHistory.deleteMany).toHaveBeenCalledWith({
+      where: { userId: 'user-1', trackId: 'track-1' },
+    })
+    expect(order).toEqual(['events', 'history'])
   })
 
   it('counts distinct playable tracks without loading every group', async () => {

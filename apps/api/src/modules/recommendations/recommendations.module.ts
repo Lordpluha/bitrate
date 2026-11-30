@@ -32,6 +32,6 @@ import { TasteExclusionsService } from './taste/taste-exclusions.service'
     NotInterestedService,
     TasteExclusionsService,
   ],
-  exports: [NotInterestedService],
+  exports: [NotInterestedService, PlaybackEventsService],
 })
 export class RecommendationsModule {}
