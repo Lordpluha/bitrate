@@ -1102,6 +1102,73 @@ docker exec <api-container> node -e '
 
 Use 2587 (STARTTLS) or 2465 (implicit TLS). `SMTP_PORT` drives which one the API negotiates.
 
+## Kubernetes (k3s) cutover
+
+Moves production from the compose stack to single-node k3s on the same server
+([ADR-0081](../architecture/0081-single-node-k3s-production.md)). The manifests are
+`infra/k8s/overlays/prod`; `infra/k8s/README.md` explains them. Downtime: the database dump,
+restore and first rollout, typically 10–20 minutes. Audio needs no move: it is already in R2.
+
+**Before the window**
+
+1. The release containing `infra/k8s/deploy.sh` is deployed, so the scripts are on the server.
+2. Install k3s, as root, any time before the window (it waits harmlessly for ports 80/443):
+   ```bash
+   sudo bash ~/bitrate/infra/k8s/install-k3s.sh bitrate
+   kubectl get nodes                                    # as the deploy user: Ready
+   ```
+3. Optionally pre-pull the release images so the window does not wait for downloads:
+   ```bash
+   TAG=$(grep '^IMAGE_TAG=' ~/bitrate/.env | cut -d= -f2)
+   for i in api web-player web-artists admin docs storybook; do sudo k3s crictl pull ghcr.io/lordpluha/bitrate/$i:$TAG; done
+   sudo k3s crictl pull ghcr.io/lordpluha/bitrate/postgres:16-pgvector0.8.7
+   ```
+
+**In the window**, from `~/bitrate`:
+
+```bash
+DC="docker compose --env-file .env -f infra/docker-compose.prod.yaml"
+$DC stop api worker admin-api                         # no more writes
+docker exec bitrate-postgres-prod sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/cutover.dump
+$DC down                                              # frees 80/443; volumes stay for the rollback
+bash infra/k8s/deploy.sh --data                       # Secrets, Postgres and the rest of the data layer
+kubectl -n bitrate exec -i postgres-0 -- sh -c \
+  'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --exit-on-error' < ~/cutover.dump
+bash infra/k8s/deploy.sh                              # migrations (none pending), then every app
+```
+
+The dump must be restored whole before the full deploy: the migration Job refuses a database that
+has tables but no `_prisma_migrations` (Prisma P3005), and stops before touching the apps.
+
+**Verify**
+
+- `kubectl -n bitrate get pods` — all Running (cloudflared included).
+- The public hosts load; an old track plays; an upload is processed; the operator panel opens
+  through the tunnel.
+- Client addresses survive: `kubectl -n bitrate logs deploy/nginx --tail=20` shows public IPs,
+  not `10.42.x.x`. If it shows cluster addresses, stop and roll back: the API's rate limits and
+  audit log depend on them.
+- Point the certbot renewal script's reload at the cluster: replace
+  `docker exec bitrate-nginx-prod nginx -s reload` with
+  `kubectl -n bitrate exec deploy/nginx -- nginx -s reload`, then run it with `--dry-run`.
+- `kubectl -n bitrate get cronjobs` — backups now run here; the compose `backup` service is down.
+
+**Switch the pipeline**: set the `production` variable `DEPLOY_RUNTIME=k8s`, then
+`gh workflow run deploy.yml --ref master -f mode=redeploy -f image-tag=<tag>` and check that it ends
+with "Deployed". From then on every release deploys to the cluster.
+
+**Rollback** (the compose stack and its volumes are untouched):
+
+```bash
+kubectl -n bitrate exec postgres-0 -- sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/rollback.dump   # only if k3s took writes
+sudo /usr/local/bin/k3s-killall.sh                    # stops every pod, frees 80/443
+docker compose --env-file .env -f infra/docker-compose.prod.yaml up -d
+# writes made on k3s: pg_restore --clean ~/rollback.dump into bitrate-postgres-prod
+```
+
+Set `DEPLOY_RUNTIME=compose` (or delete it) and restore the certbot reload line. After a stable
+week, `docker compose ... down -v` removes the compose volumes for good.
+
 ## Monitoring
 
 The API exposes Prometheus metrics at `/metrics` under the names `bitrate_api_http_requests_total`
