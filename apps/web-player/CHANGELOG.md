@@ -1,5 +1,64 @@
 # @bitrate/web-player
 
+## 1.9.0
+
+### Minor Changes
+
+- eda20f6: Brought the web surfaces to WCAG 2.2 AA in the dark, light and dim themes, with CI gates.
+
+  - **Tokens:** text and filled-control contrast holds in every theme, through the new
+    `text-brand`, `destructive-surface` and `text-contrast-subdued` roles. A forced-colours layer
+    keeps focus, selection and pressed states visible.
+  - **Player:** seek and volume speak human values through the new `seekValue` and `volumeValue`
+    labels.
+  - **ui-react:** list items, separators and lint suppressions are fixed. A `Button`
+    `loadingLabel` was added.
+  - **web-player:**
+    - Settings → Keyboard switches off single-key shortcuts and lists them all.
+    - Arrow keys no longer steal page scrolling.
+    - Every page has a title.
+    - Accessible names include their visible labels.
+  - **web-artists:** links in text are underlined, and the 404 page has its own surface.
+  - **admin:** `<html lang>` follows the language switch, and destructive buttons meet contrast.
+  - **Skip links:** added to the web-player and admin shells.
+  - **axe gates:** run over ui-react stories, player layouts and the main web routes.
+
+- e849b33: The player reported every finished play to the recommendation system: how much was actually heard (seeking and pauses did not count), whether the track completed, was skipped or was stopped by leaving the page, and the album, artist, playlist or library it came from. Plays heard for under a second were not reported.
+- 993e5fb: An artist's page now shows a countdown tile for an upcoming release when the artist approved a
+  countdown in their promotion plan: the cover, the title, the release date and the days left, with
+  Follow. It disappears when the release goes live and never shows the release's tracks.
+
+  A "New release" notification now quotes the artist's message when the artist approved one in
+  their promotion plan, marked "Created with AI" when AI wrote it.
+
+- ff65bc6: Published the Terms of Use. The page dropped the draft banner, the "(draft)" title and the noindex tag, and its last placeholders were filled in: how to delete an account, a liability clause that keeps every limit EU consumer law requires, and Polish governing law with the consumer's right to sue at home.
+- 72c1e2b: Added the support assistant chat to every page of the listener app and the artist portal, behind `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED` / `VITE_SUPPORT_CHAT_ENABLED`, which default to off. The chat keeps its conversation for the browser session (a reload restores it, closing the tab ends it, and another account never sees it), streams each answer with its sources, and shows when an operator has taken over and picks up their replies while they hold the conversation, when the limit is reached, or when the connection fails. The texts are in English, Ukrainian and Polish.
+- f575dcc: Web-player played encrypted tracks (ADR-0077): the manifest schema kept each rendition's
+  encryption and accepted a clear and an encrypted rendition of one bitrate, encrypted byte ranges
+  were requested with `?encrypted=1`, and ClearKey licence requests went to
+  `POST /tracks/:id/license` with the track's play session, reopening an expired session once.
+- 46ee2f8: Made the Google and Facebook sign-in buttons work end to end. A social sign-in now links the provider to an existing account with the same, already verified email instead of refusing it, and still asks for the 2FA code when the account has it on. Every failure — a cancelled consent screen, a provider that is not configured yet, a missing or unverified email, an unverified existing account — returns the browser to the login page with an error code that both web apps explain in English, Ukrainian and Polish, instead of leaving it on a raw JSON response from the API. The artist portal now keeps the error on its login page and opens the 2FA step there after a social sign-in, where it used to land on a missing `/login/2fa` page. The web-player landing no longer carries its own Google button and consent box in the hero; social sign-in lives on the sign-in and sign-up screens only.
+
+### Patch Changes
+
+- 15c4305: The Privacy Policy now spelled out how to delete account data, for listeners and artists, including the identity received from Google or Facebook sign-in and how to remove Bitrate from those accounts.
+- fb0ad2e: Updated the Privacy Policy (effective 25 November 2026) for the support assistant: what support conversations collect and why, the session storage the web chat uses, Anthropic and OpenAI as processors, Telegram as a channel the user chooses, the 90-day retention, and that the assistant's answers are automated and a person is available on request. `LEGAL_VERSION` is now `2026-11-25`, so every account accepts the revised documents again at its next sign-in.
+- 4c01c83: Track, album and playlist responses no longer required `audioUrl`, and the player stopped
+  rewriting it to the removed `/tracks/stream/:id` route; playback already went through play
+  sessions, so nothing changed for listeners.
+- 2c2dfbf: The artists portal reported its errors to Sentry: browser and SSR server errors, route-boundary errors, request and navigation traces, and session replays with all text and input masked, sent through the portal's own origin so ad-blockers did not drop them. In the player, errors caught by a page's error screen reached Sentry too instead of only the app-wide one. The Privacy Policy now named the artists portal alongside the listener app for error monitoring and session replays.
+- Updated dependencies [eda20f6]
+- Updated dependencies [118e57b]
+- Updated dependencies [365b735]
+- Updated dependencies [20b2efb]
+- Updated dependencies [67d6583]
+- Updated dependencies [1e8e5f3]
+- Updated dependencies [8ccab1b]
+- Updated dependencies [9535870]
+  - @bitrate/ui-react@1.4.0
+  - @bitrate/player@2.1.0
+  - @bitrate/support-core@0.2.0
+
 ## 1.8.0
 
 ### Minor Changes
