@@ -5,8 +5,3 @@ import { unwrap } from '@/shared/api/unwrap'
 export const verifyEmail = async (token: string) => {
   unwrap(await apiClient.POST('/api/v1/auth/verify-email', { body: { token } }))
 }
-
-/** Sends the verification email again. */
-export const resendVerificationEmail = async (email: string) => {
-  unwrap(await apiClient.POST('/api/v1/auth/verify-email/resend', { body: { email } }))
-}
