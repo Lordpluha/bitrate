@@ -11,9 +11,11 @@ import { MeModule } from '@modules/me/me.module'
 import { ModerationModule } from '@modules/moderation/moderation.module'
 import { NotificationsModule } from '@modules/notifications/notifications.module'
 import { PlaylistsModule } from '@modules/playlists/playlists.module'
+import { PromotionModule } from '@modules/promotion'
+import { RecommendationsModule } from '@modules/recommendations/recommendations.module'
 import { ReleasePublishingModule, ReleasesModule } from '@modules/releases'
 import { SearchModule } from '@modules/search/search.module'
-import { SupportChatModule, SupportKnowledgeModule } from '@modules/support'
+import { SupportChatModule, SupportKnowledgeModule, SupportTelegramModule } from '@modules/support'
 import { TracksModule } from '@modules/tracks/tracks.module'
 import { UsersModule } from '@modules/users/users.module'
 import { UsersAuthModule } from '@modules/users-auth/users-auth.module'
@@ -37,11 +39,14 @@ import { AppCoreModule } from './app-core.module'
     NotificationsModule,
     FriendsModule,
     DiscoveryModule,
+    RecommendationsModule,
     MeModule,
     ReleasesModule,
     ReleasePublishingModule,
     SupportKnowledgeModule,
     SupportChatModule,
+    SupportTelegramModule,
+    PromotionModule,
     ArtistProfileModule,
     ArtistWorkspaceModule,
     ModerationModule,

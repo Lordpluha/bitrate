@@ -22,6 +22,13 @@ export const DATA_OWNERS = {
   artistSession: ['artists-auth'],
   artistAccountLink: ['artists-auth'],
   artistWorkspaceLayout: ['artist-workspace'],
+  aiUsage: ['promotion'],
+  artistPromotionProfile: ['promotion'],
+  promotionPlan: ['promotion'],
+  promotionPlanStep: ['promotion'],
+  promotionPost: ['promotion'],
+  promotionPostTranslation: ['promotion'],
+  promotionEvent: ['promotion'],
 
   staff: ['admin-auth', 'admin/staff'],
   staffSession: ['admin-auth'],
@@ -75,6 +82,10 @@ export const DATA_OWNERS = {
 
   listeningHistory: ['history'],
   searchHistory: ['search'],
+  /** Recommendation signals: finished plays and the listener's explicit taste feedback. */
+  playbackEvent: ['recommendations'],
+  notInterested: ['recommendations'],
+  tasteExclusion: ['recommendations'],
   /** `notifications` creates rows from queued domain events; `me` marks them read. */
   notification: ['me', 'notifications'],
   playerDevice: ['me'],
