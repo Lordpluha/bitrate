@@ -1,9 +1,9 @@
+/// <reference types="vitest/config" />
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
-import { desktopAliases, webPlayerPublicDir } from './vite/aliases'
 import { createDevApiProxy } from './vite/apiProxy'
-import { defineProcessEnv } from './vite/processEnv'
 
 /** Set by `tauri dev` when serving to a device on the LAN. */
 const host = process.env.TAURI_DEV_HOST
@@ -14,10 +14,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [tailwindcss(), react()],
-    define: defineProcessEnv({ mode }),
-    publicDir: webPlayerPublicDir,
     resolve: {
-      alias: desktopAliases,
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
     build: {
       /** Tauri's webviews: WebView2 (Chromium), WKWebView and WebKitGTK are all ES2022-capable. */
@@ -36,6 +34,11 @@ export default defineConfig(({ mode }) => {
       watch: {
         ignored: ['**/src-tauri/**'],
       },
+    },
+    test: {
+      environment: 'jsdom',
+      include: ['src/**/*.test.{ts,tsx}'],
+      restoreMocks: true,
     },
   }
 })

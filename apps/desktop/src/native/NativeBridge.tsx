@@ -1,6 +1,6 @@
 import type { UnlistenFn } from '@tauri-apps/api/event'
 import { useEffect } from 'react'
-import { router } from '../app/router/router'
+import { router } from '@/app/router/router'
 import { onNavigateRequest, onPlaybackCommand } from './nativeEvents'
 import { runPlaybackCommand } from './runPlaybackCommand'
 

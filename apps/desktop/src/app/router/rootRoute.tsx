@@ -1,10 +1,10 @@
-import { NotFoundView } from '@views/NotFound'
 import { createRootRoute, Outlet } from '@tanstack/react-router'
-import { RootErrorComponent } from './errorComponents'
+import { NotFoundScreen } from '@/screens/not-found/NotFoundScreen'
+import { RouteError } from './RouteError'
 
-/** The window's root: every screen renders inside it; unknown paths get the 404 view. */
+/** The window's root: every screen renders inside it; unknown paths get the 404 screen. */
 export const rootRoute = createRootRoute({
   component: Outlet,
-  errorComponent: RootErrorComponent,
-  notFoundComponent: NotFoundView,
+  errorComponent: RouteError,
+  notFoundComponent: NotFoundScreen,
 })

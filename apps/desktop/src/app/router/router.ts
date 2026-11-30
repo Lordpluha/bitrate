@@ -1,25 +1,13 @@
 import { createRouter } from '@tanstack/react-router'
-import { authRouteTree } from './authRoutes'
-import { entityRoutes } from './entityRoutes'
-import { legalRoute } from './legalRoute'
+import { indexRoute } from './indexRoute'
 import { mainRoute } from './mainRoute'
-import { mainScreens } from './mainScreens'
-import { playlistRouteTree } from './playlistRoutes'
 import { rootRoute } from './rootRoute'
 
-const routeTree = rootRoute.addChildren([
-  ...authRouteTree,
-  legalRoute,
-  mainRoute.addChildren([...mainScreens, ...entityRoutes, playlistRouteTree]),
-])
+const routeTree = rootRoute.addChildren([indexRoute, mainRoute])
 
-/**
- * The renderer's router. URLs are web-player's (`ROUTES` from its shared layer), so a link a
- * reused view builds lands on the same screen here, and deep links map one-to-one.
- */
+/** The renderer's router; screens fetch their own data, so routes only guard and redirect. */
 export const router = createRouter({
   routeTree,
-  /** Views fetch their own data through React Query; loaders only guard and redirect. */
   defaultPreload: false,
   scrollRestoration: true,
 })

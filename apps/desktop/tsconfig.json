@@ -6,41 +6,26 @@
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "jsx": "react-jsx",
-    "types": ["node", "vite/client"],
+    "types": ["vite/client"],
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "esModuleInterop": true,
     "noEmit": true,
 
-    /* The reused web-player sources are type-checked as part of this program, so the
-       strictness matches web-player's own tsconfig rather than drifting from it. */
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
 
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
-    /* Mirrors vite/aliases.ts: web-player's layer aliases point at its source, and the
-       `next/*` modules it imports resolve to the desktop shims. */
+    /* Mirrors the `@` alias in vite.config.ts: the renderer's own source only. */
     "paths": {
-      "@desktop/*": ["./src/*"],
-      "@/*": ["../web-player/src/*"],
-      "@app/*": ["../web-player/src/app/*"],
-      "@entities/*": ["../web-player/src/entities/*"],
-      "@features/*": ["../web-player/src/features/*"],
-      "@shared/*": ["../web-player/src/shared/*"],
-      "@views/*": ["../web-player/src/views/*"],
-      "@widgets/*": ["../web-player/src/widgets/*"],
-      "next": ["./src/next-shims/next.ts"],
-      "next/link": ["./src/next-shims/link.tsx"],
-      "next/image": ["./src/next-shims/image.tsx"],
-      "next/navigation": ["./src/next-shims/navigation.ts"],
-      "@sentry/nextjs": ["../../node_modules/@sentry/react"]
+      "@/*": ["./src/*"]
     }
   },
-  /* web-player's global declarations (the <bitrate-player> elements, CSS custom properties)
-     come along with the views that rely on them. */
-  "include": ["src", "../web-player/src/shared/types/*.d.ts"],
+  "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

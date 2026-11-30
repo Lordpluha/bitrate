@@ -1,27 +1,19 @@
 import { Toaster } from '@bitrate/ui-react'
-import { useSettingsPersistence, useSettingsStore } from '@entities/Settings'
-import { ThemeProvider } from '@shared/contexts'
-import { I18nProvider } from '@shared/i18n'
 import { QueryClientProvider } from '@tanstack/react-query'
 import type { PropsWithChildren } from 'react'
-import { queryClient } from './queryClient'
+import { queryClient } from '@/shared/api/queryClient'
+import { useThemeStore } from '@/shared/theme/useThemeStore'
+import { useSessionExpiryRedirect } from '../session/useSessionExpiryRedirect'
 
-/**
- * web-player's provider stack without what a desktop window does not need: no service worker
- * (the shell owns offline handling) and no React Query devtools overlay.
- */
+/** Server state, toasts and the session watch around the whole window. */
 export const AppProviders = ({ children }: PropsWithChildren) => {
-  const locale = useSettingsStore((state) => state.language)
-  useSettingsPersistence()
+  const theme = useThemeStore((state) => state.theme)
+  useSessionExpiryRedirect()
 
   return (
     <QueryClientProvider client={queryClient}>
-      <I18nProvider locale={locale}>
-        <ThemeProvider>
-          <Toaster />
-          {children}
-        </ThemeProvider>
-      </I18nProvider>
+      <Toaster theme={theme === 'light' ? 'light' : 'dark'} />
+      {children}
     </QueryClientProvider>
   )
 }
