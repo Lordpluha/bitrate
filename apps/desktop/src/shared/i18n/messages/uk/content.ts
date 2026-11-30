@@ -1,0 +1,65 @@
+import type { Messages } from '../../types'
+import type { content as english } from '../en/content'
+
+export const content: Messages<typeof english> = {
+  play: 'Відтворити',
+  pause: 'Пауза',
+  shuffle: 'Перемішати',
+  save: 'Зберегти в бібліотеку',
+  unsave: 'Прибрати з бібліотеки',
+  showAll: 'Показати все',
+  songs: '{count} пісень',
+  oneSong: '1 пісня',
+  minutes: '{count} хв',
+  table: {
+    number: '#',
+    title: 'Назва',
+    album: 'Альбом',
+    duration: 'Тривалість',
+    playing: 'Зараз грає',
+  },
+  kinds: {
+    album: 'Альбом',
+    single: 'Сингл',
+    ep: 'EP',
+    compilation: 'Збірка',
+    playlist: 'Плейлист',
+    artist: 'Виконавець',
+  },
+  home: {
+    eyebrow: 'Для вас, {name}',
+    morning: 'Доброго ранку, {name}',
+    afternoon: 'Добрий день, {name}',
+    evening: 'Добрий вечір, {name}',
+    likedSongs: 'Улюблені пісні',
+    emptyTitle: 'Головна наповнюється, поки ви слухаєте',
+    emptyDescription: 'Знайдіть виконавця чи альбом, щоб почати.',
+    search: 'Шукати музику',
+  },
+  album: {
+    emptyTitle: 'Поки немає треків',
+    emptyDescription: 'У цьому релізі ще немає доступних треків.',
+  },
+  playlist: {
+    by: 'Від {name}',
+    emptyTitle: 'Плейлист порожній',
+    emptyDescription: 'Додайте треки з альбому, пошуку чи улюблених.',
+  },
+  liked: {
+    title: 'Улюблені пісні',
+    emptyTitle: 'Тут з’являться улюблені пісні',
+    emptyDescription: 'Натисніть сердечко біля будь-якого треку.',
+  },
+  artist: {
+    verified: 'Підтверджений виконавець',
+    listeners: '{count} слухачів за місяць',
+    follow: 'Стежити',
+    following: 'Ви стежите',
+    popular: 'Популярне',
+    discography: 'Дискографія',
+    featuring: 'За участю',
+    related: 'Слухачам також подобається',
+    emptyTitle: 'Поки нічого не вийшло',
+    emptyDescription: 'Стежте, щоб дізнатися про перший реліз.',
+  },
+}

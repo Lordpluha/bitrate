@@ -1,5 +1,6 @@
 import { createRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
 import { PendingScreen } from '@/screens/pending/PendingScreen'
 import { mainRoute } from './mainRoute'
 import { RouteError } from './RouteError'
@@ -13,7 +14,7 @@ export const shellScreens = [
   screen('/'),
   screen('search'),
   screen('library'),
-  screen('liked-songs'),
+  screen('liked-songs', LikedSongsScreen),
   screen('queue'),
   screen('recents'),
   screen('charts'),
@@ -26,8 +27,4 @@ export const shellScreens = [
   screen('friends'),
   screen('friends/requests'),
   screen('friends/find'),
-  screen('album/$id'),
-  screen('artist/$username'),
-  screen('playlist/$id'),
-  screen('user/$username'),
 ]

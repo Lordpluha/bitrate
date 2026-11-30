@@ -1,0 +1,65 @@
+import type { Messages } from '../../types'
+import type { content as english } from '../en/content'
+
+export const content: Messages<typeof english> = {
+  play: 'Odtwórz',
+  pause: 'Pauza',
+  shuffle: 'Odtwarzaj losowo',
+  save: 'Zapisz w bibliotece',
+  unsave: 'Usuń z biblioteki',
+  showAll: 'Pokaż wszystko',
+  songs: '{count} utworów',
+  oneSong: '1 utwór',
+  minutes: '{count} min',
+  table: {
+    number: '#',
+    title: 'Tytuł',
+    album: 'Album',
+    duration: 'Czas',
+    playing: 'Teraz gra',
+  },
+  kinds: {
+    album: 'Album',
+    single: 'Singiel',
+    ep: 'EP',
+    compilation: 'Kompilacja',
+    playlist: 'Playlista',
+    artist: 'Wykonawca',
+  },
+  home: {
+    eyebrow: 'Dla Ciebie, {name}',
+    morning: 'Dzień dobry, {name}',
+    afternoon: 'Dzień dobry, {name}',
+    evening: 'Dobry wieczór, {name}',
+    likedSongs: 'Polubione utwory',
+    emptyTitle: 'Strona główna wypełnia się, gdy słuchasz',
+    emptyDescription: 'Wyszukaj wykonawcę albo album, aby zacząć.',
+    search: 'Szukaj muzyki',
+  },
+  album: {
+    emptyTitle: 'Brak utworów',
+    emptyDescription: 'To wydanie nie ma jeszcze utworów do odtworzenia.',
+  },
+  playlist: {
+    by: 'Autor: {name}',
+    emptyTitle: 'Ta playlista jest pusta',
+    emptyDescription: 'Dodaj utwory z albumu, wyszukiwania lub polubionych.',
+  },
+  liked: {
+    title: 'Polubione utwory',
+    emptyTitle: 'Tu pojawią się polubione utwory',
+    emptyDescription: 'Kliknij serce przy dowolnym utworze.',
+  },
+  artist: {
+    verified: 'Zweryfikowany wykonawca',
+    listeners: '{count} słuchaczy miesięcznie',
+    follow: 'Obserwuj',
+    following: 'Obserwujesz',
+    popular: 'Popularne',
+    discography: 'Dyskografia',
+    featuring: 'Z udziałem',
+    related: 'Fani lubią też',
+    emptyTitle: 'Jeszcze nic nie wydano',
+    emptyDescription: 'Obserwuj, by dowiedzieć się o pierwszym wydaniu.',
+  },
+}
