@@ -16,6 +16,14 @@ export const social: Messages<typeof english> = {
     errorTitle: 'Сповіщення недоступні',
     errorDescription: 'Не вдалося завантажити ваші сповіщення.',
   },
+  activity: {
+    title: 'Активність',
+    listened: '{name} слухав(-ла)',
+    emptyTitle: 'Від людей, за якими ви стежите, поки нічого',
+    emptyDescription: 'Стежте за слухачами, щоб бачити, що вони слухають цього тижня.',
+    errorTitle: 'Активність недоступна',
+    errorDescription: 'Не вдалося завантажити активність людей, за якими ви стежите.',
+  },
   friends: {
     title: 'Друзі',
     find: 'Знайти друзів',

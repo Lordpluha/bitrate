@@ -16,6 +16,14 @@ export const social: Messages<typeof english> = {
     errorTitle: 'Powiadomienia są niedostępne',
     errorDescription: 'Nie udało się wczytać Twoich powiadomień.',
   },
+  activity: {
+    title: 'Aktywność',
+    listened: '{name} słuchał(a)',
+    emptyTitle: 'Na razie nic od obserwowanych osób',
+    emptyDescription: 'Obserwuj słuchaczy, aby widzieć, czego słuchają w tym tygodniu.',
+    errorTitle: 'Aktywność jest niedostępna',
+    errorDescription: 'Nie udało się wczytać aktywności obserwowanych osób.',
+  },
   friends: {
     title: 'Znajomi',
     find: 'Znajdź znajomych',

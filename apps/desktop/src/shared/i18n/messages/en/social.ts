@@ -13,6 +13,14 @@ export const social = {
     errorTitle: 'Notifications are unavailable',
     errorDescription: 'Your notifications could not be loaded.',
   },
+  activity: {
+    title: 'Activity',
+    listened: '{name} listened to',
+    emptyTitle: 'Nothing from people you follow yet',
+    emptyDescription: 'Follow listeners to see what they play this week.',
+    errorTitle: 'Activity is unavailable',
+    errorDescription: 'The activity of people you follow could not be loaded.',
+  },
   friends: {
     title: 'Friends',
     find: 'Find friends',
