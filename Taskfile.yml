@@ -554,6 +554,13 @@ tasks:
     cmds:
       - kubectl apply -k infra/k8s/overlays/local
 
+  prod:k8s:deploy:
+    desc: Deploy the release in .env to the production k3s cluster (DEPLOY_RUNTIME=k8s)
+    prompt: Deploy to the PRODUCTION Kubernetes cluster?
+    cmds:
+      # Data layer, then migrations, then apps; see the script's header.
+      - cmd: bash infra/k8s/deploy.sh
+
   k8s:prod:render:
     desc: Print the production manifests (nothing is applied)
     cmds:
