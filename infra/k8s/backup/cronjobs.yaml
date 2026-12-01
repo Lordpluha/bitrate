@@ -20,6 +20,8 @@ spec:
       backoffLimit: 2
       activeDeadlineSeconds: 3600
       template:
+        metadata:
+          labels: { app: backup }
         spec:
           restartPolicy: Never
           enableServiceLinks: false
@@ -87,6 +89,8 @@ spec:
       # The first run uploads the whole bucket; later runs only the difference.
       activeDeadlineSeconds: 21600
       template:
+        metadata:
+          labels: { app: backup }
         spec:
           restartPolicy: Never
           enableServiceLinks: false
@@ -135,6 +139,8 @@ spec:
       backoffLimit: 1
       activeDeadlineSeconds: 3600
       template:
+        metadata:
+          labels: { app: backup }
         spec:
           restartPolicy: Never
           enableServiceLinks: false

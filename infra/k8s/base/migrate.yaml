@@ -7,6 +7,8 @@ spec:
   backoffLimit: 5
   ttlSecondsAfterFinished: 600
   template:
+    metadata:
+      labels: { app: migrate }
     spec:
       enableServiceLinks: false
       restartPolicy: OnFailure

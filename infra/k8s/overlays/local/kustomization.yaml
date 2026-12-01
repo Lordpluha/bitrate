@@ -1,0 +1,49 @@
+# Local k3d cluster (task k8s:cluster / k8s:up). Adds the in-cluster SeaweedFS and Mailpit, the
+# Traefik ingress on *.bitrate.localhost, the localhost origins of the web apps, and the
+# `bitrate-env` Secret generated from .env (copy .env.example; dev-only values).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bitrate
+
+resources:
+  - ../../base
+  - seaweedfs.yaml
+  - mailpit.yaml
+  - ingress.yaml
+
+secretGenerator:
+  - name: bitrate-env
+    envs:
+      - .env
+
+patches:
+  # The web apps' public origins on the local cluster.
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: web-player
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: web-player
+                env:
+                  - { name: NEXT_PUBLIC_API_URL, value: http://api.bitrate.localhost }
+                  - { name: NEXT_PUBLIC_SITE_URL, value: http://bitrate.localhost }
+                  - { name: WEB_ARTISTS_URL, value: http://web-artists:3002 }
+      ---
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: web-artists
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: web-artists
+                env:
+                  - { name: VITE_API_URL, value: http://api.bitrate.localhost }
+                  - { name: VITE_PLAYER_URL, value: http://bitrate.localhost }

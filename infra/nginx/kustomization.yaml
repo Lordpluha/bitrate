@@ -1,0 +1,22 @@
+# The production nginx configuration as ConfigMaps for the Kubernetes edge
+# (infra/k8s/overlays/prod/nginx.yaml). The same files the compose stack bind-mounts; only
+# resolver.conf is swapped for the cluster DNS.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+configMapGenerator:
+  - name: nginx-main
+    files:
+      - nginx.conf
+  - name: nginx-templates
+    files:
+      - templates/prod.conf.template
+  - name: nginx-snippets
+    files:
+      - snippets/upstreams.conf
+      - snippets/app-routes.conf
+      - snippets/api-routes.conf
+      - snippets/artists-routes.conf
+      - snippets/admin-routes.conf
+      - snippets/static-site-routes.conf
+      - resolver.conf=k8s/resolver.conf

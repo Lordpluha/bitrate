@@ -1,28 +1,33 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: web-player
+  name: web-artists
   namespace: bitrate
 spec:
   selector:
-    app: web-player
+    app: web-artists
   ports:
-    - port: 3001
+    - port: 3002
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: web-player
+  name: web-artists
   namespace: bitrate
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
-      app: web-player
+      app: web-artists
   template:
     metadata:
       labels:
-        app: web-player
+        app: web-artists
     spec:
       securityContext:
         runAsNonRoot: true
@@ -30,34 +35,37 @@ spec:
         runAsGroup: 1001
         seccompProfile: { type: RuntimeDefault }
       containers:
-        - name: web-player
-          image: bitrate/web-player:dev
+        - name: web-artists
+          image: bitrate/web-artists:dev
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: { drop: [ALL] }
+          # Public origins come from the overlay (localhost names locally, the Secret in prod).
           env:
-            - name: NEXT_PUBLIC_API_URL
-              value: http://api.bitrate.localhost
-            - name: NEXT_PUBLIC_SITE_URL
-              value: http://bitrate.localhost
             - name: API_URL
               value: http://api:3000
-            - name: WEB_ARTISTS_URL
-              value: http://web-artists:3002
           ports:
-            - containerPort: 3001
+            - containerPort: 3002
           readinessProbe:
             tcpSocket:
-              port: 3001
+              port: 3002
             periodSeconds: 10
+          startupProbe:
+            tcpSocket:
+              port: 3002
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            tcpSocket:
+              port: 3002
+            periodSeconds: 20
+            failureThreshold: 3
           resources:
-            requests: { cpu: 100m, memory: 256Mi }
-            limits: { cpu: "1", memory: 512Mi }
+            requests: { cpu: 50m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
-            - { name: next-cache, mountPath: /app/apps/web-player/.next/cache }
       volumes:
         - { name: tmp, emptyDir: {} }
-        - { name: next-cache, emptyDir: {} }

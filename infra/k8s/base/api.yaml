@@ -1,28 +1,33 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: admin-api
+  name: api
   namespace: bitrate
 spec:
   selector:
-    app: admin-api
+    app: api
   ports:
-    - port: 3007
+    - port: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: admin-api
+  name: api
   namespace: bitrate
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
-      app: admin-api
+      app: api
   template:
     metadata:
       labels:
-        app: admin-api
+        app: api
     spec:
       enableServiceLinks: false
       securityContext:
@@ -31,33 +36,40 @@ spec:
         runAsGroup: 1001
         seccompProfile: { type: RuntimeDefault }
       containers:
-        - name: admin-api
+        - name: api
           image: bitrate/api:dev
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: { drop: [ALL] }
-          command: ["node", "apps/api/dist/src/main.admin.js"]
           envFrom:
             - secretRef:
                 name: bitrate-env
-          env:
-            - name: ADMIN_API_PORT
-              value: "3007"
-            - name: AUDIO_PROCESSING_WORKER_ENABLED
-              value: "false"
           ports:
-            - containerPort: 3007
+            - containerPort: 3000
           readinessProbe:
             httpGet:
               path: /api/v1/health/ready
-              port: 3007
+              port: 3000
             initialDelaySeconds: 15
             periodSeconds: 10
+          startupProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: 3000
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: 3000
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
           resources:
             requests: { cpu: 100m, memory: 256Mi }
-            limits: { cpu: 500m, memory: 512Mi }
+            limits: { cpu: "1", memory: 512Mi }
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
       volumes:

@@ -1,0 +1,22 @@
+# Every workload both environments run. Overlays add what differs: overlays/local (k3d, Traefik,
+# SeaweedFS, Mailpit, generated Secret) and overlays/prod (GHCR images, nginx edge, cloudflared,
+# Secret created by the deploy). Images here are the locally built `bitrate/*:dev` tags; the prod
+# overlay rewrites them.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bitrate
+
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - redis.yaml
+  - qdrant.yaml
+  - migrate.yaml
+  - api.yaml
+  - worker.yaml
+  - admin-api.yaml
+  - web-player.yaml
+  - web-artists.yaml
+  - admin.yaml
+  - network-policies.yaml
+  - ../backup
