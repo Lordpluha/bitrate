@@ -529,18 +529,18 @@ tasks:
       - docker build -f apps/api/Dockerfile --target production -t bitrate/api:dev .
       - >-
         docker build -f apps/web-player/Dockerfile --target production
-        --build-arg NEXT_PUBLIC_API_URL=http://api.bitrate.localhost
-        --build-arg NEXT_PUBLIC_SITE_URL=http://bitrate.localhost
+        --build-arg NEXT_PUBLIC_API_URL=https://api.bitrate.localhost
+        --build-arg NEXT_PUBLIC_SITE_URL=https://bitrate.localhost
         --build-arg API_URL=http://api:3000
         -t bitrate/web-player:dev .
       - >-
         docker build -f apps/web-artists/Dockerfile --target production
-        --build-arg VITE_API_URL=http://api.bitrate.localhost
-        --build-arg VITE_PLAYER_URL=http://bitrate.localhost
+        --build-arg VITE_API_URL=https://api.bitrate.localhost
+        --build-arg VITE_PLAYER_URL=https://bitrate.localhost
         -t bitrate/web-artists:dev .
       - >-
         docker build -f apps/admin/Dockerfile --target production
-        --build-arg NG_APP_API_URL=http://admin.bitrate.localhost
+        --build-arg NG_APP_API_URL=https://admin.bitrate.localhost
         -t bitrate/admin:dev .
       - k3d image import -m direct bitrate/postgres:dev bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev -c bitrate
 
