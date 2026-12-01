@@ -12,7 +12,7 @@ import { PlayButton } from '@/shared/ui/content/PlayButton'
 import { SaveButton } from '@/shared/ui/content/SaveButton'
 import { useCollectionSummary } from '@/shared/ui/content/useCollectionSummary'
 import { TrackTable } from '@/widgets/track-table/TrackTable'
-import { useAlbumKind } from './useAlbumKind'
+import { useAlbumKind } from '@/entities/album/model/useAlbumKind'
 
 export type AlbumContentProps = {
   album: Album

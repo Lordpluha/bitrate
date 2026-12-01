@@ -35,6 +35,9 @@ export const content: Messages<typeof english> = {
     emptyTitle: 'Strona główna wypełnia się, gdy słuchasz',
     emptyDescription: 'Wyszukaj wykonawcę albo album, aby zacząć.',
     search: 'Szukaj muzyki',
+    errorTitle: 'Rekomendacje są niedostępne',
+    errorDescription: 'Nie udało się wczytać Twoich rekomendacji.',
+    popularArtists: 'Popularni wykonawcy',
   },
   album: {
     emptyTitle: 'Brak utworów',

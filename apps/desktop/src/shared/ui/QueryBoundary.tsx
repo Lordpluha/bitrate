@@ -13,6 +13,8 @@ export type QueryBoundaryProps<TData> = {
   /** Drawn when the data is there but has nothing to show (an empty list). */
   empty?: ReactNode
   isEmpty?: (data: TData) => boolean
+  /** Replaces the generic error block, for screens whose design words the failure itself. */
+  error?: (retry: () => void) => ReactNode
   children: (data: TData) => ReactNode
 }
 
@@ -26,12 +28,14 @@ export const QueryBoundary = <TData,>({
   notFound,
   empty,
   isEmpty,
+  error,
   children,
 }: QueryBoundaryProps<TData>) => {
   if (query.isPending) return loading ?? <LoadingState />
   if (query.isError) {
     if (notFound && query.error instanceof ApiError && query.error.isNotFound) return notFound
-    return <ErrorState onRetry={() => void query.refetch()} />
+    const retry = () => void query.refetch()
+    return error ? error(retry) : <ErrorState onRetry={retry} />
   }
   if (empty && isEmpty?.(query.data)) return empty
   return children(query.data)

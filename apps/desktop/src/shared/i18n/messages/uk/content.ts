@@ -35,6 +35,9 @@ export const content: Messages<typeof english> = {
     emptyTitle: 'Головна наповнюється, поки ви слухаєте',
     emptyDescription: 'Знайдіть виконавця чи альбом, щоб почати.',
     search: 'Шукати музику',
+    errorTitle: 'Рекомендації недоступні',
+    errorDescription: 'Не вдалося завантажити ваші рекомендації.',
+    popularArtists: 'Популярні виконавці',
   },
   album: {
     emptyTitle: 'Поки немає треків',

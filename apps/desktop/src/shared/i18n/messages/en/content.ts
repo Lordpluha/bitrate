@@ -32,6 +32,9 @@ export const content = {
     emptyTitle: 'Your home fills up as you listen',
     emptyDescription: 'Search for an artist or an album to start.',
     search: 'Search music',
+    errorTitle: 'Recommendations are unavailable',
+    errorDescription: 'Your recommendations could not be loaded.',
+    popularArtists: 'Popular artists',
   },
   album: {
     emptyTitle: 'No tracks yet',
