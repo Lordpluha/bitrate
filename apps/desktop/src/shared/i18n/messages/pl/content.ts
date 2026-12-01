@@ -53,6 +53,14 @@ export const content: Messages<typeof english> = {
     emptyTitle: 'Tu pojawią się polubione utwory',
     emptyDescription: 'Kliknij serce przy dowolnym utworze.',
   },
+  lyrics: {
+    title: 'Tekst',
+    nothingTitle: 'Nic nie jest odtwarzane',
+    nothingDescription: 'Włącz utwór, aby śledzić tu jego tekst.',
+    noneTitle: 'Ten utwór nie ma tekstu',
+    noneDescription: 'Tekst pojawi się tu, gdy wykonawca go doda.',
+    seekTo: 'Odtwarzaj od tego wersu',
+  },
   charts: {
     title: 'Trendy i listy przebojów',
     tabs: 'Listy przebojów',

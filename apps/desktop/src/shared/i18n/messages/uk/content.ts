@@ -53,6 +53,14 @@ export const content: Messages<typeof english> = {
     emptyTitle: 'Тут з’являться улюблені пісні',
     emptyDescription: 'Натисніть сердечко біля будь-якого треку.',
   },
+  lyrics: {
+    title: 'Текст',
+    nothingTitle: 'Нічого не грає',
+    nothingDescription: 'Увімкніть пісню, щоб стежити тут за її текстом.',
+    noneTitle: 'Для цієї пісні немає тексту',
+    noneDescription: 'Текст з’явиться тут, коли виконавець його додасть.',
+    seekTo: 'Грати з цього рядка',
+  },
   charts: {
     title: 'Тренди й чарти',
     tabs: 'Чарти',

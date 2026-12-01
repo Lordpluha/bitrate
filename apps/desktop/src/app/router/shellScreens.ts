@@ -7,6 +7,7 @@ import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
 import { QueueScreen } from '@/screens/queue/QueueScreen'
 import { RecentsScreen } from '@/screens/recents/RecentsScreen'
 import { SearchScreen } from '@/screens/search/SearchScreen'
+import { LyricsScreen } from '@/screens/lyrics/LyricsScreen'
 import { PendingScreen } from '@/screens/pending/PendingScreen'
 import { mainRoute } from './mainRoute'
 import { RouteError } from './RouteError'
@@ -24,7 +25,7 @@ export const shellScreens = [
   screen('queue', QueueScreen),
   screen('recents', RecentsScreen),
   screen('charts', ChartsScreen),
-  screen('lyrics'),
+  screen('lyrics', LyricsScreen),
   screen('activity'),
   screen('notifications'),
   screen('stats'),

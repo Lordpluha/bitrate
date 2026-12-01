@@ -50,6 +50,14 @@ export const content = {
     emptyTitle: 'Songs you like appear here',
     emptyDescription: 'Tap the heart on any track to save it.',
   },
+  lyrics: {
+    title: 'Lyrics',
+    nothingTitle: 'Nothing is playing',
+    nothingDescription: 'Play a song to follow its lyrics here.',
+    noneTitle: 'No lyrics for this song',
+    noneDescription: 'Lyrics appear here when the artist adds them.',
+    seekTo: 'Play from this line',
+  },
   charts: {
     title: 'Trending & charts',
     tabs: 'Charts',
