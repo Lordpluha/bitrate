@@ -438,6 +438,7 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PLAYBACK_KEY_ENCRYPTION_KEY: ${{ secrets.PLAYBACK_KEY_ENCRYPTION_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
@@ -494,6 +495,7 @@ jobs:
             AUDIO_PROCESSING_WORKER_ENABLED
             PROMOTION_AI_ENABLED PROMOTION_AI_MONTHLY_LIMIT_USD ANTHROPIC_API_KEY MISTRAL_API_KEY
             OPENAI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET SUPPORT_MONTHLY_BUDGET_USD
+            PLAYBACK_KEY_ENCRYPTION_KEY
             OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_CLIENT_SECRET
             OAUTH_FACEBOOK_APP_ID OAUTH_FACEBOOK_APP_SECRET
             METRICS_TOKEN SENTRY_DSN SENTRY_RELEASE SENTRY_ENVIRONMENT
@@ -538,6 +540,11 @@ jobs:
             true|false) ;;
             *) bad+=("PROMOTION_AI_ENABLED (only true or false)") ;;
           esac
+          # Content encryption (ADR-0077): the key-encryption key that wraps every track's content
+          # keys. Unset publishes clear renditions; a malformed one fails the API at startup.
+          if [ -n "${PLAYBACK_KEY_ENCRYPTION_KEY:-}" ] && ! printf '%s' "${PLAYBACK_KEY_ENCRYPTION_KEY}" | grep -Eq '^[0-9a-f]{64}$'; then
+            bad+=("PLAYBACK_KEY_ENCRYPTION_KEY (64 lowercase hex characters: openssl rand -hex 32)")
+          fi
           # The support assistant's Qdrant (ADR-0075) authenticates every call with this key, and
           # the prod compose file refuses to start without it.
           [ "${#QDRANT_API_KEY}" -ge 24 ] || bad+=("QDRANT_API_KEY (use at least 24 characters: openssl rand -base64 32)")
@@ -783,6 +790,7 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PLAYBACK_KEY_ENCRYPTION_KEY: ${{ secrets.PLAYBACK_KEY_ENCRYPTION_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
@@ -904,6 +912,12 @@ jobs:
             # Telegram webhook answers 404 until both Telegram values are set.
             req QDRANT_API_KEY
             opt OPENAI_API_KEY
+
+            printf '\n# --- Content encryption (ADR-0077) ---\n'
+            # Wraps every track's content keys; the API and the worker read it. Unset keeps
+            # publishing clear renditions. Losing it makes every encrypted track unplayable,
+            # so it is kept with the database backups.
+            opt PLAYBACK_KEY_ENCRYPTION_KEY
             opt TELEGRAM_BOT_TOKEN
             opt TELEGRAM_WEBHOOK_SECRET
             opt SUPPORT_MONTHLY_BUDGET_USD

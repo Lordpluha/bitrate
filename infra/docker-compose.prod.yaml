@@ -103,6 +103,9 @@ x-api-env: &api-env
   PROMOTION_AI_ENABLED: ${PROMOTION_AI_ENABLED:-false}
   PROMOTION_AI_MONTHLY_LIMIT_USD:
   MISTRAL_API_KEY:
+  # Content encryption (ADR-0077): the key-encryption key for every track's content keys. Unset,
+  # the API and the worker keep publishing clear renditions.
+  PLAYBACK_KEY_ENCRYPTION_KEY:
 
 services:
   postgres:
