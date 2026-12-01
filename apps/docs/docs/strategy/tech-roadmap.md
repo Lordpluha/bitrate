@@ -82,8 +82,8 @@ exist. The decision is to move the audio to `STORAGE_DRIVER=s3`, which also remo
 single-host pin listed below.
 
 > Update: the `local` storage driver and `STORAGE_DRIVER` have since been removed (#279). The API
-> has one backend, S3-compatible object storage (SeaweedFS, ADR-0050), and the `S3_*` variables
-> are required. The mentions of the two drivers on this page describe the state when it was
+> has one backend, S3-compatible object storage (SeaweedFS, ADR-0050; production moved to
+> Cloudflare R2 in v3.0.0, ADR-0072), and the `S3_*` variables are required. The mentions of the two drivers on this page describe the state when it was
 > written.
 
 This is the one defect where the failure is not recoverable by fixing code afterwards. A
@@ -91,8 +91,8 @@ platform whose pitch is that artists entrust it with their masters cannot be the
 masters are gone — and the [artist agreement](./law-roadmap.md#gate-3--distribution-to-the-dsps)
 will eventually say so in writing.
 
-One documentation drift remains: `apps/web-artists` has no Sentry dependency, so one of the
-two web apps reports nothing. (`PRODUCT.md` and the delivery roadmap used to describe search as
+~~One documentation drift remains: `apps/web-artists` has no Sentry dependency.~~ Done:
+`apps/web-artists` now ships `@sentry/tanstackstart-react` (#130). (`PRODUCT.md` and the delivery roadmap used to describe search as
 "PostgreSQL FTS + GIN indexes"; both now say trigram, which is what the code does.)
 
 ## Stage 1 — make the foundation honest
@@ -110,7 +110,7 @@ and they currently are not.
 | Make the scanners gate | A control that cannot fail is not a control |
 | Extract the transcode worker from the API process | FFmpeg currently runs three encode passes inside the same 512 MB container that serves HTTP. This is the single most likely cause of a production outage today |
 | Move production to `STORAGE_DRIVER=s3` | It runs the `local` default, which pins the API to one host and kept the masters on one disk. The driver is implemented; see ADR-0033 for the migration |
-| Sentry in `web-artists` | One of two web apps currently reports nothing |
+| ~~Sentry in `web-artists`~~ | Done — `@sentry/tanstackstart-react` (#130) |
 | Run the ADR-0033 operator steps | The code ships a daily off-host backup and a restore rehearsal; the bucket, the secrets, and the one-time upload rescue are still to be done by hand |
 
 **Extracting the worker is the load-bearing item.** It is what turns "one container that does

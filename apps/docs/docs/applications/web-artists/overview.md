@@ -47,6 +47,11 @@ session lives in `shared/auth/` and the router context. There is no i18n runtime
 - **TanStack Start** (React Router + Start, Vite, Nitro) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** + **@bitrate/ui-react** — shared design tokens and components
 - **@bitrate/contracts** — generated OpenAPI types
+- **TanStack Query** + **openapi-fetch** — server state and typed API calls
+- **React Hook Form** + **Zod** — forms
+- **@bitrate/player** — the shared `<bitrate-player>` element
+- **Sentry** (`@sentry/tanstackstart-react`) — error monitoring
+- **Biome** — lint and format; **Vitest** + **Playwright** — tests
 
 ## 🧪 Testing
 

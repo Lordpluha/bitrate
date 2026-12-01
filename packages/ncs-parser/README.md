@@ -1,6 +1,6 @@
-# NoCopyrightSounds API
+# @bitrate/ncs-parser
 
-This is a webscraper designed to provide api like access to the NCS website.
+A web scraper that gives API-like access to the NoCopyrightSounds (NCS) website. It is a private workspace fork of `nocopyrightsounds-api`. Today `@bitrate/api` uses it only in its seeders (`src/infra/seeds/`), to import NCS tracks into a dev database.
 
 ## Features
 
@@ -12,11 +12,13 @@ This is a webscraper designed to provide api like access to the NCS website.
 
 ```js
 //module (recommended)
-import ncs from 'nocopyrightsounds-api'
+import ncs from '@bitrate/ncs-parser'
 
 //CommonJS
-const ncs = require('nocopyrightsounds-api')
+const ncs = require('@bitrate/ncs-parser')
 ```
+
+Add it to a workspace with `"@bitrate/ncs-parser": "workspace:*"` and build it first (`pnpm --filter @bitrate/ncs-parser build`). The API's `start:dev` runs that build for you. The package entry is `dist/`, not `src/`.
 
 ### Typescript
 
@@ -29,7 +31,7 @@ Don't forget to set `esModuleInterop` to `true`
 ### Get all songs from the first page in the music library
 
 ```js
-import ncs from 'nocopyrightsounds-api'
+import ncs from '@bitrate/ncs-parser'
 
 const songs = await ncs.getSongs(/* page here */)
 
@@ -40,7 +42,7 @@ console.log(songs)
 ### Get all songs from the first page of house songs
 
 ```js
-import ncs from 'nocopyrightsounds-api'
+import ncs from '@bitrate/ncs-parser'
 
 const results = await ncs.search(
     {
@@ -57,7 +59,7 @@ console.log(results)
 ### Get artist info
 
 ```js
-import ncs from 'nocopyrightsounds-api'
+import ncs from '@bitrate/ncs-parser'
 
 const artistInfo = await ncs.getArtistInfo(/* artist url here (/artist/760/srikar) */)
 
@@ -68,7 +70,7 @@ console.log(artistInfo)
 ### Download the newest song
 
 ```js
-import ncs from 'nocopyrightsounds-api'
+import ncs from '@bitrate/ncs-parser'
 import axios from 'axios'
 import fs from 'fs/promises'
 
@@ -86,4 +88,13 @@ const { data: audioFile } = await axios.get(audioUrl, {
 })
 
 await fs.writeFile(`${newestSong.name}.mp3`, audioFile)
+```
+
+## Scripts
+
+```bash
+pnpm --filter @bitrate/ncs-parser build        # dist/cjs + dist/esm
+pnpm --filter @bitrate/ncs-parser check-types
+pnpm --filter @bitrate/ncs-parser test         # smoke script: live requests to the NCS site, not an assertion suite
+pnpm --filter @bitrate/ncs-parser format       # Biome
 ```

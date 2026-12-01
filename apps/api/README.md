@@ -1,10 +1,14 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
-
-<h1 align="center">@bitrate/api</h1>
+# @bitrate/api
 
 ## Description
+
+The Bitrate backend: a NestJS 12 app on Prisma 7 / PostgreSQL and Redis, with BullMQ jobs.
+One codebase, three entry points: the public API (`src/main.ts`), the background worker
+(`src/main.worker.ts`) and the admin API (`src/main.admin.ts`). Swagger UI is served at
+`/swagger`. More in [the API docs](../docs/docs/applications/api/).
+
+Copy `.env.example` to `.env` before the first run; every variable is validated by
+[`env.schema.ts`](env.schema.ts).
 
 ## Project setup
 1. Install dependencies
@@ -41,12 +45,17 @@ $ pnpm run start:debug
 
 # production mode
 $ pnpm run start:prod
+
+# background worker / admin API
+$ pnpm run start:worker
+$ pnpm run start:admin:dev
 ```
 
-### Linting and formating
+### Linting and formatting
 ```bash
 $ pnpm run format
 
+# Biome lint + oxlint JS plugins from oxlint/ (lint:data-ownership); no ESLint here
 $ pnpm run lint
 ```
 
@@ -73,12 +82,17 @@ $ pnpm run db:gen:prod
 # unit tests
 $ pnpm run test
 
-# e2e tests
+# integration tests (mocked Prisma)
+$ pnpm run test:int
+
+# e2e tests (real PostgreSQL + Redis)
 $ pnpm run test:e2e
 
 # test coverage
 $ pnpm run test:cov
 ```
+
+Test layers and conventions: [TESTING.md](TESTING.md).
 
 ## Development email verification
 
@@ -99,4 +113,4 @@ validation rejects it when `NODE_ENV=production`. CI/E2E must use an SMTP transp
 depend on token logging.
 
 ## License
-Nest is [MIT licensed](https://github.com/Lordpluha/bitrate/LICENSE).
+Part of the [Bitrate monorepo](../../README.md); see the root [LICENSE](../../LICENSE).

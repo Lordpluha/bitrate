@@ -19,7 +19,7 @@ default `false` applies to `api`. The `worker` service always forces it to `true
 1. The one-off `api_storage` copy into the bucket is done
    ([copy the retired `api_storage` volume](./deployment.md#one-off-copy-the-retired-api_storage-volume-into-the-bucket)).
    Do not deploy the object-store release before it.
-2. SeaweedFS is healthy and the worker container is healthy:
+2. The object store is reachable and the worker container is healthy:
 
    ```bash
    docker compose --env-file .env -f infra/docker-compose.prod.yaml ps
@@ -28,8 +28,9 @@ default `false` applies to `api`. The `worker` service always forces it to `true
    task prod:worker:logs
    ```
 
-   `seaweedfs` and `worker` must show `healthy`, and `/health/ready` must print `200`
-   (readiness checks Redis, Postgres and SeaweedFS; the container healthcheck itself only probes
+   `worker` must show `healthy` (and `seaweedfs` too while it is the configured store; production
+   uses Cloudflare R2 since v3.0.0), and `/health/ready` must print `200` (readiness checks Redis,
+   Postgres and the configured object store — R2 in production, SeaweedFS locally; the container healthcheck itself only probes
    `/health/live`).
 
 ## 2. Both consumers run for a short window
@@ -91,8 +92,8 @@ Both must print `0` (`delayed` is a sorted set; check it with `zcard` the same w
    processing lines for it.
 3. `bitrate_worker_jobs_total{outcome="completed"}` rose by one (command from step 3).
 4. Play the track. Media is served through the API (`/static/...` and the stream endpoints); the
-   browser's network panel must show no request to the object store (SeaweedFS has no public
-   route, so any such URL is a bug).
+   browser's network panel must show no request to the object store (R2 in production, SeaweedFS
+   locally; neither has a public route, so any such URL is a bug).
 
 ## 6. Verify retry after a killed worker (AC-6)
 

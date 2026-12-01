@@ -4,9 +4,13 @@
 
 ### 1. Installation
 
-```bash
-pnpm add -D @bitrate/svgr
+`@bitrate/svgr` is a private workspace package. Add it to the consuming workspace:
+
+```json
+{ "devDependencies": { "@bitrate/svgr": "workspace:*" } }
 ```
+
+For a Vite project, [`@bitrate/vite-svgr`](../vite-svgr/README.md) runs the same conversion as a plugin instead of an npm script.
 
 ### 2. Configure package.json
 
@@ -33,7 +37,7 @@ pnpm icons:watch    # Watch mode
 ```json
 {
   "scripts": {
-    "icons": "react-svgr build -i @company/design-tokens/icons -o src/icons"
+    "icons": "react-svgr build -i @scope/design-tokens/icons -o src/icons"
   }
 }
 ```
@@ -124,8 +128,8 @@ export const Icon = ({ primaryColor, secondaryColor, ...props }: IconProps) => (
 The package supports path resolution through node_modules:
 
 ```bash
-# Will automatically find node_modules/@company/tokens/icons
-react-svgr build -i @company/tokens/icons -o ./src/icons
+# Will automatically find node_modules/@scope/tokens/icons
+react-svgr build -i @scope/tokens/icons -o ./src/icons
 ```
 
 ## Integration Examples
@@ -173,12 +177,9 @@ export const WithColors = () => (
 
 ## Troubleshooting
 
-### "Cannot find module @company/tokens"
+### "Cannot find module @scope/tokens"
 
-Make sure the package is installed:
-```bash
-pnpm add @company/tokens
-```
+Make sure the source package is a dependency of the consuming workspace (`"@scope/tokens": "workspace:*"`) and `pnpm install` has run. (`@scope/…` is a placeholder for your package.)
 
 ### Colors not being replaced by variables
 
@@ -209,7 +210,7 @@ And add to package.json:
 In dev mode, use watch for automatic regeneration:
 
 ```bash
-react-svgr dev -i @company/tokens/icons -o ./src/icons
+react-svgr dev -i @scope/tokens/icons -o ./src/icons
 ```
 
 When any SVG file changes, the components will be automatically recreated.

@@ -4,16 +4,18 @@ sidebar_position: 2
 
 # Deployment
 
-Deploying Bitrate to a single Linux server with Docker Compose.
+Deploying Bitrate to a single Linux server.
 
-This is the only deployment path the repository actually supports. Earlier revisions of this
-page also described Elastic Beanstalk, Cloud Run, Azure Container Instances, and Kubernetes;
-none of them had configuration in the repository, so the instructions could not work. They
-were removed rather than left as an untested promise.
+Production runs `infra/docker-compose.prod.yaml` over SSH. A single-node k3s path is prepared in
+`infra/k8s/` ([ADR-0081](../architecture/0081-single-node-k3s-production.md)) and switched on by the
+`DEPLOY_RUNTIME` variable (`compose` by default, `k8s` after the cutover described in
+[Kubernetes (k3s) cutover](#kubernetes-k3s-cutover)). Until that cutover, Compose is what serves
+production. Earlier revisions of this page also described Elastic Beanstalk, Cloud Run and Azure
+Container Instances; none of them had configuration in the repository, so they were removed.
 
 ## What you are deploying
 
-`infra/docker-compose.prod.yaml` runs eight containers behind one nginx, the only one that
+`infra/docker-compose.prod.yaml` runs the application containers behind one nginx, the only one that
 publishes ports:
 
 | Container | Role | Host it serves |
@@ -21,12 +23,18 @@ publishes ports:
 | `nginx` | TLS termination and routing | all of them — 80, 443 |
 | `web-player` | Next.js, port 3001 | the apex, and `www` by redirect |
 | `web-artists` | TanStack Start, port 3002 | `artists.` |
+| `admin` | Angular admin panel; calls `/api/v1/admin/` on its own origin, which nginx forwards to `admin-api` | `admin.` (through the Cloudflare tunnel only) |
 | `api` | NestJS, port 3000 | `api.` |
+| `admin-api` | The `api` image running `main.admin.js`, port 3007 | — (reached through `admin.`) |
 | `worker` | The `api` image running the audio-transcode consumer (`main.worker.js`); no HTTP port | — |
 | `docs` | Docusaurus build on nginx, port 8080 | `docs.` |
 | `storybook` | Storybook build on nginx, port 8080 | `ui.` |
-| `postgres` | PostgreSQL 16 | — |
+| `postgres` | PostgreSQL 16 with pgvector | — |
 | `redis` | Redis 7 | — |
+| `qdrant` | Vector database | — |
+| `seaweedfs` | Object store kept as the rollback copy; production audio lives in Cloudflare R2 since v3.0.0 ([ADR-0072](../architecture/0072-cloudflare-r2-production-storage-and-backups.md)) | — |
+| `backup` | Scheduled Postgres and audio backups, weekly restore check | — |
+| `cloudflared` | Cloudflare tunnel; the only way in to `admin.` | — |
 
 One host, one application; there are no path routes between them. Both frontends request their
 build output from `/_next/`, so serving them under paths on a single host made the portal's assets
@@ -398,11 +406,15 @@ environment; a partial set fails the deploy preflight, none at all deploys with 
 Restore procedures (database and audio): [infra/k8s/backup/README.md](https://github.com/Lordpluha/bitrate/blob/develop/infra/k8s/backup/README.md);
 on the compose stack run the same commands against `bitrate-postgres-prod` with `docker exec`.
 
-Before the R2 cutover the audio source is the in-stack SeaweedFS, which the service also backs
-up. A snapshot of a volume with a running Postgres is not a consistent backup, so volume
+Production audio lives in Cloudflare R2 since v3.0.0; the in-stack SeaweedFS is the rollback
+copy, which the service also backs up. A snapshot of a volume with a running Postgres is not a consistent backup, so volume
 snapshots are a second line of defence, not a substitute.
 
 ### Object storage cutover to R2
+
+> Done for production in v3.0.0 (2026-11-30). SeaweedFS stays in `docker-compose.prod.yaml` only as
+> the rollback target until a later release removes it. The steps below are kept as the record and
+> for rebuilding a server.
 
 Moves production audio from SeaweedFS to R2 (ADR-0072). Production keeps serving from SeaweedFS
 until the last step; the only downtime is between `final` and the redeploy (minutes).
@@ -431,7 +443,7 @@ switch back into SeaweedFS; then unset `S3_ENDPOINT` / `S3_REGION`, restore the 
 ### One-off: copy the retired `api_storage` volume into the bucket
 
 The API no longer writes to, or serves from, a local storage directory: every upload and every
-seeded file is an object in SeaweedFS, and public images are streamed back through the API at the
+seeded file is an object in the bucket (Cloudflare R2 in production, SeaweedFS locally; ADR-0050, ADR-0072), and public images are streamed back through the API at the
 same `/static/<folder>/<file>` URLs (ADR-0050). The `api_storage` volume is gone from
 `infra/docker-compose.prod.yaml`. Anything still inside it has to be copied into the bucket
 **before** the deploy that removes it, because the old container is the last place it is mounted.
