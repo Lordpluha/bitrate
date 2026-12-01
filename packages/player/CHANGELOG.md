@@ -1,5 +1,11 @@
 # @bitrate/player
 
+## 2.1.1
+
+### Patch Changes
+
+- ff9249c: Fixed the package builds on Windows: their own modules were treated as external because Windows paths do not start with `/`, so `dist` re-exported `.ts` source files that do not exist there.
+
 ## 2.1.0
 
 ### Minor Changes

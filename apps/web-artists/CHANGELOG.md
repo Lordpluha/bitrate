@@ -1,5 +1,13 @@
 # @bitrate/web-artists
 
+## 1.9.1
+
+### Patch Changes
+
+- Updated dependencies [ff9249c]
+  - @bitrate/ui-react@1.4.1
+  - @bitrate/player@2.1.1
+
 ## 1.9.0
 
 ### Minor Changes
