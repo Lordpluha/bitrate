@@ -4,6 +4,7 @@ import { common } from './common'
 import { content } from './content'
 import { library } from './library'
 import { search } from './search'
+import { settings } from './settings'
 import { shell } from './shell'
 import { social } from './social'
 
@@ -13,6 +14,7 @@ export const uk: Messages = {
   content,
   library,
   search,
+  settings,
   shell,
   social,
 }

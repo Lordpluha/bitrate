@@ -14,13 +14,13 @@ import { RecentsScreen } from '@/screens/recents/RecentsScreen'
 import { SearchScreen } from '@/screens/search/SearchScreen'
 import { LyricsScreen } from '@/screens/lyrics/LyricsScreen'
 import { NotificationsScreen } from '@/screens/notifications/NotificationsScreen'
-import { PendingScreen } from '@/screens/pending/PendingScreen'
+import { SettingsScreen } from '@/screens/settings/SettingsScreen'
 import { StatsScreen } from '@/screens/stats/StatsScreen'
 import { mainRoute } from './mainRoute'
 import { RouteError } from './RouteError'
 
 /** A screen inside the player shell, by its path below `/main`. */
-const screen = (path: string, component: () => ReactNode = PendingScreen) =>
+const screen = (path: string, component: () => ReactNode) =>
   createRoute({ getParentRoute: () => mainRoute, path, component, errorComponent: RouteError })
 
 /** Every screen of the player shell. Paths mirror `ROUTES`; params are read by each screen. */
@@ -37,7 +37,7 @@ export const shellScreens = [
   screen('notifications', NotificationsScreen),
   screen('stats', StatsScreen),
   screen('profile', ProfileScreen),
-  screen('settings'),
+  screen('settings', SettingsScreen),
   screen('friends', FriendsScreen),
   screen('friends/requests', FriendRequestsScreen),
   screen('friends/find', FindFriendsScreen),

@@ -1,0 +1,60 @@
+export const settings = {
+  title: 'Settings',
+  thisDevice: 'This device',
+  account: {
+    title: 'Account',
+    email: 'Email address',
+    verified: 'Verified',
+    unverified: 'Not verified',
+  },
+  audio: {
+    title: 'Audio quality',
+    quality: 'Streaming quality',
+    qualities: {
+      automatic: 'Automatic',
+      low: 'Low',
+      normal: 'Normal',
+      high: 'High',
+      'very-high': 'Very high',
+    },
+    normalize: 'Normalize volume',
+    normalizeDescription: 'Set the same volume level for all songs',
+  },
+  playback: {
+    title: 'Playback',
+    autoplay: 'Autoplay',
+    autoplayDescription: 'Keep playing similar songs when your music ends',
+  },
+  appearance: {
+    title: 'Appearance',
+    theme: 'Theme',
+    language: 'Language',
+    languageDescription: 'Choose the language used throughout the app',
+    languages: {
+      en: 'English',
+      uk: 'Українська',
+      pl: 'Polski',
+    },
+  },
+  activity: {
+    title: 'Listening activity',
+    share: 'Share what I listen to',
+    shareDescription: 'People can see the music you are playing and compare listening activity.',
+  },
+  visibility: {
+    title: 'What others can see on your profile',
+    followers: 'Followers and following',
+    followersDescription: 'People can see who is following you and who you are following.',
+    playlists: 'Playlists on your profile',
+    playlistsDescription: 'People can see the playlists you have added to your profile.',
+  },
+  privacy: {
+    title: 'Account privacy',
+    explicit: 'Explicit content',
+    explicitDescription: 'Allow tracks marked as explicit to appear in your account.',
+    privateSession: 'Private session',
+    privateSessionDescription: 'Keep your listening activity private for this account.',
+  },
+  errorTitle: 'Settings are unavailable',
+  errorDescription: 'Your settings could not be loaded.',
+} as const
