@@ -1,6 +1,9 @@
 import { createRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { ChartsScreen } from '@/screens/charts/ChartsScreen'
+import { FindFriendsScreen } from '@/screens/find-friends/FindFriendsScreen'
+import { FriendRequestsScreen } from '@/screens/friend-requests/FriendRequestsScreen'
+import { FriendsScreen } from '@/screens/friends/FriendsScreen'
 import { HomeScreen } from '@/screens/home/HomeScreen'
 import { LibraryScreen } from '@/screens/library/LibraryScreen'
 import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
@@ -32,7 +35,7 @@ export const shellScreens = [
   screen('stats'),
   screen('profile'),
   screen('settings'),
-  screen('friends'),
-  screen('friends/requests'),
-  screen('friends/find'),
+  screen('friends', FriendsScreen),
+  screen('friends/requests', FriendRequestsScreen),
+  screen('friends/find', FindFriendsScreen),
 ]
