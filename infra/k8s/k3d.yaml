@@ -4,7 +4,13 @@ metadata:
   name: bitrate
 servers: 1
 agents: 0
+# 443 too: the images run with NODE_ENV=production, so session cookies are Secure and the web
+# apps' build guards demand HTTPS origins. k3s's Traefik serves 443 with its own self-signed
+# certificate; accept it once per *.bitrate.localhost host in the browser.
 ports:
   - port: 80:80
+    nodeFilters:
+      - loadbalancer
+  - port: 443:443
     nodeFilters:
       - loadbalancer

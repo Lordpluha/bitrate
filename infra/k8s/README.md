@@ -17,7 +17,7 @@ infra/k8s/
 
 ```sh
 cp infra/k8s/overlays/local/.env.example infra/k8s/overlays/local/.env   # once; dev-only values
-task k8s:cluster                           # create the cluster (port 80 on the host)
+task k8s:cluster                           # create the cluster (ports 80 and 443 on the host)
 task k8s:build                             # build the app images and import them
 task k8s:up                                # kubectl apply -k infra/k8s/overlays/local
 ```
@@ -27,11 +27,15 @@ An `.env` from before the move to overlays still sits at `infra/k8s/.env`: move 
 
 | URL | Service |
 |---|---|
-| http://bitrate.localhost | web-player |
-| http://api.bitrate.localhost | api |
-| http://artists.bitrate.localhost | web-artists |
-| http://admin.bitrate.localhost | admin + admin-api |
-| http://mail.bitrate.localhost | Mailpit — every email the stack sends |
+| https://bitrate.localhost | web-player |
+| https://api.bitrate.localhost | api |
+| https://artists.bitrate.localhost | web-artists |
+| https://admin.bitrate.localhost | admin + admin-api |
+| https://mail.bitrate.localhost | Mailpit — every email the stack sends |
+
+Everything is served over HTTPS with Traefik's self-signed certificate: accept it once per host.
+It has to be HTTPS — the images run with `NODE_ENV=production`, so session cookies are `Secure`,
+and the web-player and web-artists builds refuse plain-HTTP origins in a deployable image.
 
 After a rebuild: `task k8s:build && task k8s:restart`. Remove everything: `task k8s:down`.
 Images vanished after the cluster sat stopped (kubelet's image GC on a nearly full disk):
