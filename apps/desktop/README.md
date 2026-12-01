@@ -78,9 +78,15 @@ pnpm turbo run build --filter=@bitrate/ui-react --filter=@bitrate/player
 pnpm --filter @bitrate/desktop tauri dev          # native window + Vite HMR
 pnpm --filter @bitrate/desktop dev                # renderer only, in a browser
 
-# release build against a deployed API
+# release build against a deployed API (CI builds use https://api.bitrate.me)
 BITRATE_API_URL=https://api.example.com pnpm --filter @bitrate/desktop tauri build
+
+# point an installed build at another API for one launch, e.g. the local k3s one
+BITRATE_API_URL=http://api.bitrate.localhost bitrate-desktop
 ```
+
+`Bitrate could not be reached` on the login screen means the API the build talks to did
+not answer: check `BITRATE_API_URL` (launch, then build time; `localhost:3000` otherwise).
 
 ## Checks
 
