@@ -1,5 +1,5 @@
 import { Input, PasswordInput } from '@bitrate/ui-react'
-import { useFieldError } from '@/features/auth/model/useFieldError'
+import { useFieldError } from '@/shared/i18n/useFieldError'
 import { AuthFailure } from '@/features/auth/ui/AuthFailure'
 import { useLoginForm } from '@/features/auth/model/useLoginForm'
 import { ROUTES } from '@/shared/config/routes'

@@ -1,6 +1,7 @@
 import { auth } from './auth'
 import { common } from './common'
 import { content } from './content'
+import { library } from './library'
 import { search } from './search'
 import { shell } from './shell'
 
@@ -9,6 +10,7 @@ export const en = {
   auth,
   common,
   content,
+  library,
   search,
   shell,
 } as const

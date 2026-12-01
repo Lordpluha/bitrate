@@ -1,6 +1,7 @@
 import { createRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { HomeScreen } from '@/screens/home/HomeScreen'
+import { LibraryScreen } from '@/screens/library/LibraryScreen'
 import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
 import { SearchScreen } from '@/screens/search/SearchScreen'
 import { PendingScreen } from '@/screens/pending/PendingScreen'
@@ -15,7 +16,7 @@ const screen = (path: string, component: () => ReactNode = PendingScreen) =>
 export const shellScreens = [
   screen('/', HomeScreen),
   screen('search', SearchScreen),
-  screen('library'),
+  screen('library', LibraryScreen),
   screen('liked-songs', LikedSongsScreen),
   screen('queue'),
   screen('recents'),

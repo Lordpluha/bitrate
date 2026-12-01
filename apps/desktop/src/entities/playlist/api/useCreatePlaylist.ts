@@ -7,21 +7,23 @@ import { invalidatePlaylists } from './invalidatePlaylists'
 export type CreatePlaylistInput = {
   title: string
   description?: string
+  /** Listed on the owner's profile and in search; private when omitted. */
+  isPublic?: boolean
 }
 
 /**
- * Creates a private playlist and resolves to it, so the caller can open it. The contract
+ * Creates a playlist and resolves to it, so the caller can open it. The contract
  * declares no request body for this endpoint, hence the raw request.
  */
 export const useCreatePlaylist = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async ({ title, description }: CreatePlaylistInput) => {
+    mutationFn: async ({ title, description, isPublic = false }: CreatePlaylistInput) => {
       const response = await rawRequest({
         method: 'POST',
         path: '/api/v1/playlists',
-        body: { title, description, isPublic: false },
+        body: { title, description, isPublic },
       })
       return readJson(response, playlistSchema)
     },

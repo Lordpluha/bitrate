@@ -1,6 +1,6 @@
 import { Input, PasswordInput } from '@bitrate/ui-react'
 import { Controller } from 'react-hook-form'
-import { useFieldError } from '@/features/auth/model/useFieldError'
+import { useFieldError } from '@/shared/i18n/useFieldError'
 import { useRegistrationForm } from '@/features/auth/model/useRegistrationForm'
 import { AuthFailure } from '@/features/auth/ui/AuthFailure'
 import { LegalConsent } from '@/features/auth/ui/LegalConsent'

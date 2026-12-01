@@ -57,7 +57,7 @@ export const StateMessage = ({
           <Button
             onClick={action.onClick}
             size="sm"
-            variant={secondaryAction ? 'default' : 'outline'}
+            variant={secondaryAction ? 'primary' : 'outline'}
           >
             {action.label}
           </Button>
