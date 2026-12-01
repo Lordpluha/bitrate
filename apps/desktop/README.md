@@ -1,21 +1,25 @@
 # @bitrate/desktop
 
-The Bitrate player as a native desktop app (Tauri 2). It renders web-player's own screens,
-shell and player, so the two surfaces look and behave the same, and adds what a desktop app
-needs: a tray, hide-to-tray, one running instance, a remembered window, external links in the
+The Bitrate player as a native desktop app (Tauri 2). Its renderer is its own React app,
+drawn from the web-player Pencil designs and sharing only the workspace packages
+(`@bitrate/ui-react`, `@bitrate/player`, `@bitrate/contracts`, `@bitrate/tailwind`) with the
+web player. It adds what a desktop app needs: a tray, hide-to-tray, one running instance, a remembered window, external links in the
 system browser, and `bitrate://` links.
 
 ## How it fits together
 
 ```
 apps/desktop/
-  index.html, src/        Vite + React renderer
+  index.html, src/        Vite + React renderer (TanStack Router, React Query, Zustand)
     main.tsx              entry: theme, providers, router, native bridge
-    app/router/           TanStack Router tree — one route per web-player page.tsx
-    app/providers/        web-player's provider stack minus service worker and devtools
-    next-shims/           next/link, next/navigation, next/image over TanStack Router
+    app/                  router tree, providers, global styles, session expiry
+    screens/              one folder per screen; `ui/` parts and `model/` logic beside it
+    widgets/              shell pieces shared by screens: top bar, library, player bar…
+    features/             user actions: play a collection, like, follow, create playlist…
+    entities/             API queries and mutations per domain, player store
+    shared/               API client, zod schemas, i18n (en/uk/pl), theme, UI primitives
     native/               typed listeners for the shell's tray and deep-link events
-  vite/                   aliases, process.env inlining, dev API proxy
+  vite/                   dev API proxy
   src-tauri/src/
     lib.rs                plugins, setup, run loop
     server/               loopback server: renderer assets + API proxy, Host guard
@@ -24,11 +28,13 @@ apps/desktop/
     deep_link/            bitrate:// allowlist and routing
 ```
 
-**Reuse.** The renderer imports web-player's `views`, `widgets`, `features`, `entities` and
-`shared` straight from `apps/web-player/src` (aliases in `vite/aliases.ts`, mirrored in
-`tsconfig.json`). The `next/*` modules that code imports resolve to `src/next-shims`. A fix
-or a new screen in web-player therefore reaches desktop on the next build; a new web-player
-*route* needs one line in `src/app/router/`.
+**Renderer.** Imports flow `app → screens → widgets → features → entities → shared`, all
+through the `@/` alias. API answers are validated with desktop-owned zod schemas
+(`shared/api/schemas`), because the generated contract leaves some bodies undocumented.
+Every data-backed block draws its loading, empty, error and not-found states through
+`shared/ui/QueryBoundary`. Strings live in `shared/i18n/messages/{en,uk,pl}`; UK and PL are
+typed against English, so a missing key fails `check-types`. Playback is one chrome-less
+`<bitrate-player>` that plays; the player bar and Now Playing are mirrors of it.
 
 **Auth and the API.** The API authenticates with HttpOnly `SameSite=Lax` cookies only, so the
 renderer never calls it cross-site. Every request goes to the renderer's own origin:
@@ -79,7 +85,8 @@ BITRATE_API_URL=https://api.example.com pnpm --filter @bitrate/desktop tauri bui
 ## Checks
 
 ```bash
-pnpm --filter @bitrate/desktop check-types        # renderer + reused web-player code
+pnpm --filter @bitrate/desktop check-types        # renderer types
+pnpm --filter @bitrate/desktop test               # vitest unit tests
 pnpm --filter @bitrate/desktop build              # vite build
 cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
 cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml

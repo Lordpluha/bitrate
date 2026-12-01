@@ -1,6 +1,6 @@
 ---
 name: desktop-rules
-description: Tauri 2 + React/Vite rules for apps/desktop — the renderer reuses web-player's source through aliases and next/* shims, the loopback origin that keeps cookie auth first-party, the Rust/renderer event and command boundary, the capabilities permission model and the CSP. Use whenever writing or reviewing a file under apps/desktop/, adding a native command or event, or changing tauri.conf.json or a capability file.
+description: Tauri 2 + React/Vite rules for apps/desktop — the standalone renderer (own screens, no web-player imports), the loopback origin that keeps cookie auth first-party, the Rust/renderer event and command boundary, the capabilities permission model and the CSP. Use whenever writing or reviewing a file under apps/desktop/, adding a native command or event, or changing tauri.conf.json or a capability file.
 paths:
   - "apps/desktop/**"
 license: MIT
@@ -14,30 +14,30 @@ metadata:
 Read before writing any file in `apps/desktop/`. Pair with the `tauri` skill, which covers
 framework mechanics; this file is project law. `apps/desktop/README.md` has the map.
 
-## The renderer is web-player
+## The renderer is its own app
 
-The renderer imports web-player's FSD layers from `apps/web-player/src` (aliases in
-`vite/aliases.ts`, mirrored in `tsconfig.json` `paths`). Consequences:
+`apps/desktop/src` is a standalone React renderer drawn from the web-player Pencil designs.
+It shares only workspace packages with web-player: `@bitrate/ui-react` (public exports
+only), `@bitrate/player`, `@bitrate/contracts` and `@bitrate/tailwind`.
 
-- **A screen change belongs in web-player**, not in a desktop copy. Never fork a view,
-  widget or entity into `apps/desktop`; if desktop needs different behaviour, add a prop or
-  a seam in web-player.
-- **A new web-player route needs a desktop route**: one `mainScreen(ROUTES.x, View)` line in
-  `src/app/router/`, or a `createRoute` with params. Paths come from web-player's `ROUTES`.
-- **`next/*` is shimmed** (`src/next-shims`): `Link`, `Image`, `useRouter`, `usePathname`,
-  `useSearchParams`. Code reachable from a desktop route must not use anything else from
-  Next (`next/headers`, `redirect`, `notFound`, `next/dynamic`, server components, `*.server`
-  APIs). `pnpm --filter @bitrate/desktop check-types` fails if it does — keep it that way
-  rather than widening the shims silently.
-- web-player's page adapters (`app/**/page.tsx`) are not reused; their server-side work
-  (metadata, id → username redirects, server data) is redone in the desktop route.
-- `@sentry/nextjs` is aliased to `@sentry/react`; only `captureException` may be relied on.
-- Desktop-only code (`src/`) uses `@desktop/*`; FSD layer rules do not apply to it.
+- **Never import from `apps/web-player`** and never add `next/*` shims: the two apps evolve
+  separately. Port an idea by rewriting it here.
+- Layers flow `app → screens → widgets → features → entities → shared` via `@/`; a lower
+  layer never imports a higher one, and screens never import each other (move shared parts
+  down a layer).
+- Validate API answers with the zod schemas in `shared/api/schemas`; the generated contract
+  leaves some bodies undocumented (`GET /albums/{id}`, `POST /playlists`) — those go
+  through `rawRequest` + `readJson`, not a cast.
+- Every data-backed block draws loading, empty, error and not-found via `QueryBoundary`;
+  screen-level failures use `FailureState`.
+- Strings go in `shared/i18n/messages/{en,uk,pl}`; UK and PL are typed against English.
+- Routes: screens without params in `app/router/shellScreens.ts`; routes with params are
+  declared with literal paths in `entityScreens.ts` and read via `getRouteApi`.
 
 ## Auth needs one origin — never call the API cross-site
 
 The API authenticates only with HttpOnly `SameSite=Lax` cookies. The renderer calls its own
-origin (`NEXT_PUBLIC_API_URL` is inlined as `''`); `/api` and `/api-media` are forwarded by
+origin (the API client's `baseUrl` is `''`); `/api` and `/api-media` are forwarded by
 the Vite proxy in dev and by the Rust loopback server (`src-tauri/src/server`) in release.
 Do not point the renderer at the API directly, use `tauri-plugin-http` for API calls, or
 load the window from `tauri://` — each breaks the session or audio streaming.
@@ -74,17 +74,17 @@ there for `<bitrate-player>`'s runtime shadow-root styles; never extend `'unsafe
 
 ## Renderer conventions
 
-React function components, named exports (framework-required default exports in the
-`next/*` shims are the exception), named React imports, named types in signature positions,
-no production `any`. Design values come from web-player's stylesheet, which the desktop
-stylesheet imports — do not add a second token source.
+React function components, named exports, named React imports, named types in signature
+positions, no production `any`. Design values come from `@bitrate/tailwind` tokens imported
+by `src/app/styles/global.css` — do not add a second token source.
 
 ## Commands
 
 ```bash
 pnpm --filter @bitrate/desktop dev                 # renderer only (Vite, :1420)
 pnpm --filter @bitrate/desktop tauri dev           # full app (API on :3000)
-pnpm --filter @bitrate/desktop check-types         # tsc -b, includes reused web-player code
+pnpm --filter @bitrate/desktop check-types         # tsc -b
+pnpm --filter @bitrate/desktop test                # vitest
 pnpm --filter @bitrate/desktop build               # vite build
 cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
 cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
@@ -97,5 +97,4 @@ builds and code signing are the user's to run.
 ## Related
 
 - `tauri` skill — invoke, capabilities, events, why Tauri 1 material misleads.
-- `.claude/rules/fsd-web-player.md`, `web-player-rules.md` — for the reused layers.
 - `.claude/rules/typescript.md`, `.claude/rules/code-principles.md`.
