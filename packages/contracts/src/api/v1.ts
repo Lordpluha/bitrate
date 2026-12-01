@@ -4732,9 +4732,13 @@ export interface components {
       publicPlaylistsOnProfile?: boolean
     }
     UpdatePlayerDto: {
+      /** Format: uuid */
       deviceId?: string | null
+      /** Format: uuid */
       currentTrackId?: string | null
-      contextType?: ('playlist' | 'album' | 'artist' | 'queue') | null
+      /** @enum {string|null} */
+      contextType?: 'playlist' | 'album' | 'artist' | 'queue' | null
+      /** Format: uuid */
       contextId?: string | null
       positionMs?: number
       isPlaying?: boolean
@@ -4958,7 +4962,10 @@ export interface components {
        * @enum {string}
        */
       type?: 'ALBUM' | 'SINGLE' | 'EP' | 'COMPILATION'
-      /** @description Planned instant, ISO 8601 with milliseconds and timezone; null clears the plan. Does not submit delivery. */
+      /**
+       * Format: date-time
+       * @description Planned instant, ISO 8601 with milliseconds and timezone; null clears the plan. Does not submit delivery.
+       */
       scheduledAt?: string | null
       /** @description Release barcode (UPC-A or EAN-13); null clears it. Optional for submission. */
       upc?: string | null
@@ -5011,11 +5018,11 @@ export interface components {
       masterOwner:
         | (
             | {
-                /** @constant */
+                /** @enum {string} */
                 type: 'ARTIST'
               }
             | {
-                /** @constant */
+                /** @enum {string} */
                 type: 'OTHER'
                 name: string
               }
@@ -5084,7 +5091,7 @@ export interface components {
     SubmitReleaseDto: {
       /**
        * @description The artist confirms the information in this draft is accurate
-       * @constant
+       * @enum {boolean}
        */
       reviewed: true
       /**
@@ -5269,9 +5276,15 @@ export interface components {
       title: string
       /** @description Details or links; empty clears them */
       notes?: string | null
-      /** @description Deadline instant, ISO 8601 with milliseconds and timezone; null clears it */
+      /**
+       * Format: date-time
+       * @description Deadline instant, ISO 8601 with milliseconds and timezone; null clears it
+       */
       dueAt?: string | null
-      /** @description A participant credited on this release; null leaves the task unassigned */
+      /**
+       * Format: uuid
+       * @description A participant credited on this release; null leaves the task unassigned
+       */
       assigneeContributorId?: string | null
     }
     UpdateReleaseTaskDto: {
@@ -5279,9 +5292,15 @@ export interface components {
       title?: string
       /** @description Details or links; empty clears them */
       notes?: string | null
-      /** @description Deadline instant, ISO 8601 with milliseconds and timezone; null clears it */
+      /**
+       * Format: date-time
+       * @description Deadline instant, ISO 8601 with milliseconds and timezone; null clears it
+       */
       dueAt?: string | null
-      /** @description A participant credited on this release; null leaves the task unassigned */
+      /**
+       * Format: uuid
+       * @description A participant credited on this release; null leaves the task unassigned
+       */
       assigneeContributorId?: string | null
       /** @enum {string} */
       status?: 'TODO' | 'IN_PROGRESS' | 'DONE'
@@ -5545,11 +5564,11 @@ export interface components {
       /** @description Worldwide, or only the selected countries */
       territories:
         | {
-            /** @constant */
+            /** @enum {string} */
             mode: 'WORLDWIDE'
           }
         | {
-            /** @constant */
+            /** @enum {string} */
             mode: 'SELECTED'
             countries: string[]
           }
@@ -6023,11 +6042,17 @@ export interface components {
       country?: string | null
       /** @description Links shown on the public profile */
       socials?: {
+        /** Format: uri */
         website?: string | null
+        /** Format: uri */
         instagram?: string | null
+        /** Format: uri */
         x?: string | null
+        /** Format: uri */
         youtube?: string | null
+        /** Format: uri */
         tiktok?: string | null
+        /** Format: uri */
         soundcloud?: string | null
       }
       /**
