@@ -1,6 +1,5 @@
 import { cn } from '@bitrate/ui-react'
 import { AudioLines, Play } from 'lucide-react'
-import type { KeyboardEvent } from 'react'
 import type { TrackAlbum } from '@/entities/album/api/albumsByTracksQuery'
 import { ArtistName } from '@/entities/artist/ui/ArtistName'
 import { LikeTrackButton } from '@/features/like-track/LikeTrackButton'
@@ -23,7 +22,13 @@ export type TrackRowProps = {
   onPlay: () => void
 }
 
-/** The design's `Track Row/Default` and `Track Row/Playing`. Double-click or Enter plays it. */
+/** Cells round at the row's ends, so the hover and playing fill reads as one rounded bar. */
+const rowFill = 'first:rounded-l-lg last:rounded-r-lg'
+
+/**
+ * The design's `Track Row/Default` and `Track Row/Playing`. The number becomes a play button
+ * on hover and keyboard focus; double-clicking the row plays it too.
+ */
 export const TrackRow = ({
   track,
   position,
@@ -35,33 +40,24 @@ export const TrackRow = ({
 }: TrackRowProps) => {
   const t = useT()
   const cover = mediaUrl(track.cover, 'tracks/covers') ?? mediaUrl(fallbackCover, 'albums/covers')
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Enter' && event.target === event.currentTarget) onPlay()
-  }
+  const cell = cn(rowFill, playing ? 'bg-muted' : 'group-hover:bg-surface-hover')
 
   return (
-    <div
-      aria-current={playing || undefined}
-      className={cn(
-        'group flex h-[68px] items-center rounded-lg py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-ring',
-        playing ? 'bg-muted' : 'hover:bg-surface-hover',
-      )}
-      onDoubleClick={onPlay}
-      onKeyDown={onKeyDown}
-      role="row"
-      tabIndex={0}
-    >
-      <span className="flex w-[42px] items-center justify-center" role="cell">
+    <tr aria-current={playing || undefined} className="group h-[68px]" onDoubleClick={onPlay}>
+      <td className={cn(cell, 'w-[42px] text-center')}>
         {playing ? (
-          <AudioLines aria-label={t('content.table.playing')} className="size-4 text-primary" />
+          <AudioLines
+            aria-label={t('content.table.playing')}
+            className="mx-auto size-4 text-primary"
+          />
         ) : (
           <>
-            <span className="font-semibold text-[13px] text-text-subdued group-hover:hidden">
+            <span className="font-semibold text-[13px] text-text-subdued group-focus-within:hidden group-hover:hidden">
               {position}
             </span>
             <button
               aria-label={`${t('content.play')} ${track.title}`}
-              className="hidden text-foreground group-hover:inline-flex"
+              className="sr-only text-foreground focus-visible:not-sr-only focus-visible:inline-flex group-hover:not-sr-only group-hover:inline-flex"
               onClick={onPlay}
               type="button"
             >
@@ -69,27 +65,29 @@ export const TrackRow = ({
             </button>
           </>
         )}
-      </span>
-      <span className="flex min-w-0 flex-1 items-center gap-3" role="cell">
-        <Cover className="size-[46px]" src={cover} />
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span
-            className={cn(
-              'truncate font-semibold text-sm',
-              playing ? 'text-primary' : 'text-foreground',
-            )}
-          >
-            {track.title}
-          </span>
-          <ArtistName
-            artist={track.artist}
-            artistId={track.artistId}
-            className="truncate text-muted-foreground text-xs"
-          />
-        </span>
-      </span>
+      </td>
+      <td className={cell}>
+        <div className="flex min-w-0 items-center gap-3">
+          <Cover className="size-[46px]" src={cover} />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <span
+              className={cn(
+                'truncate font-semibold text-sm',
+                playing ? 'text-primary' : 'text-foreground',
+              )}
+            >
+              {track.title}
+            </span>
+            <ArtistName
+              artist={track.artist}
+              artistId={track.artistId}
+              className="truncate text-muted-foreground text-xs"
+            />
+          </div>
+        </div>
+      </td>
       {showAlbum && (
-        <span className="w-[260px] truncate pr-4 text-[13px] text-muted-foreground" role="cell">
+        <td className={cn(cell, 'w-[260px] truncate pr-4 text-[13px] text-muted-foreground')}>
           {album && (
             <AppLink
               className="hover:text-foreground hover:underline"
@@ -98,18 +96,20 @@ export const TrackRow = ({
               {album.title}
             </AppLink>
           )}
-        </span>
+        </td>
       )}
-      <span className="flex w-[90px] items-center justify-end gap-3.5 pr-3" role="cell">
-        <LikeTrackButton
-          className="opacity-0 group-hover:opacity-100 aria-pressed:opacity-100"
-          size={16}
-          trackId={track.id}
-        />
-        <span className="text-muted-foreground text-xs tabular-nums">
-          {formatDuration(track.duration)}
-        </span>
-      </span>
-    </div>
+      <td className={cn(cell, 'w-[90px] pr-3')}>
+        <div className="flex items-center justify-end gap-3.5">
+          <LikeTrackButton
+            className="opacity-0 focus-visible:opacity-100 group-hover:opacity-100 aria-pressed:opacity-100"
+            size={16}
+            trackId={track.id}
+          />
+          <span className="text-muted-foreground text-xs tabular-nums">
+            {formatDuration(track.duration)}
+          </span>
+        </div>
+      </td>
+    </tr>
   )
 }
