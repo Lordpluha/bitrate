@@ -4,9 +4,9 @@ import { indexAfterEnd, nextIndex, previousIndex } from './queueNavigation'
 import { linearOrder, shuffleOrder } from './shuffleOrder'
 import type { PlaybackContext, PlayerTrack, RepeatMode } from './types'
 
-export type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error'
+type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error'
 
-export type PlayTracksInput = {
+type PlayTracksInput = {
   tracks: PlayerTrack[]
   startIndex: number
   context: PlaybackContext

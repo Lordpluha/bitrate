@@ -18,7 +18,7 @@ export const trackSchema = z.object({
 
 export type Track = z.infer<typeof trackSchema>
 
-export const ALBUM_TYPES = ['ALBUM', 'SINGLE', 'EP', 'COMPILATION'] as const
+const ALBUM_TYPES = ['ALBUM', 'SINGLE', 'EP', 'COMPILATION'] as const
 
 export const albumSchema = z.object({
   id: z.string(),

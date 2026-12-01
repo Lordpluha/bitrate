@@ -11,7 +11,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 
 /** A button under the message: retry, go home, start something. */
-export type StateAction = {
+type StateAction = {
   label: string
   onClick: () => void
 }

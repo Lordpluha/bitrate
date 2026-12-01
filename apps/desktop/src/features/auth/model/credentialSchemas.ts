@@ -2,12 +2,12 @@ import { z } from 'zod'
 import type { MessageKey } from '@/shared/i18n/types'
 
 /** The API's password rule: 6 to 32 characters. */
-export const PASSWORD_MIN = 6
-export const PASSWORD_MAX = 32
+const PASSWORD_MIN = 6
+const PASSWORD_MAX = 32
 
 /** The API's username rule: 3 to 20 characters. */
-export const USERNAME_MIN = 3
-export const USERNAME_MAX = 20
+const USERNAME_MIN = 3
+const USERNAME_MAX = 20
 
 /** A validation message as a translation key, checked by the compiler against the dictionary. */
 const message = (key: MessageKey) => key

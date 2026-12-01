@@ -2,7 +2,7 @@ import { cn } from '@bitrate/ui-react'
 import { useT } from '@/shared/i18n/useT'
 
 /** The library's sections, in the design's order. */
-export const LIBRARY_TABS = ['playlists', 'liked', 'albums', 'history'] as const
+const LIBRARY_TABS = ['playlists', 'liked', 'albums', 'history'] as const
 
 export type LibraryTab = (typeof LIBRARY_TABS)[number]
 

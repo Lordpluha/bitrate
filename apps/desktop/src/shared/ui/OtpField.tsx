@@ -2,7 +2,7 @@ import { cn } from '@bitrate/ui-react'
 import { type ChangeEvent, type Ref, useState } from 'react'
 
 /** Digits in a one-time code. */
-export const OTP_LENGTH = 6
+const OTP_LENGTH = 6
 
 export type OtpFieldProps = {
   id?: string

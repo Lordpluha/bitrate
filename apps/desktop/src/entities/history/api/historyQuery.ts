@@ -6,7 +6,7 @@ import { trackSchema } from '@/shared/api/schemas/catalog'
 import { pageOf } from '@/shared/api/schemas/common'
 
 /** How many recently played tracks one page of Recents shows. */
-export const HISTORY_PAGE_SIZE = 20
+const HISTORY_PAGE_SIZE = 20
 
 const historyEntrySchema = z.object({
   id: z.string(),

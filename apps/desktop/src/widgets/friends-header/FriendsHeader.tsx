@@ -8,7 +8,7 @@ import { useT } from '@/shared/i18n/useT'
 import { AppLink } from '@/shared/ui/AppLink'
 
 /** Which Friends screen is open. */
-export type FriendsSection = 'all' | 'online' | 'requests' | 'find'
+type FriendsSection = 'all' | 'online' | 'requests' | 'find'
 
 export type FriendsHeaderProps = {
   section: FriendsSection

@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { trackSchema } from './catalog'
 import { mediaField, publicUserSchema } from './common'
 
-export const PRESENCE_STATUSES = ['online', 'away', 'offline'] as const
+const PRESENCE_STATUSES = ['online', 'away', 'offline'] as const
 
 /** A friend, whether they are around, and what they are playing right now. */
 export const friendSchema = z.object({
@@ -30,8 +30,6 @@ export const friendRequestSchema = z.object({
   createdAt: z.string(),
   user: publicUserSchema,
 })
-
-export type FriendRequest = z.infer<typeof friendRequestSchema>
 
 /** What one followed listener played most recently. */
 export const activitySchema = z.object({

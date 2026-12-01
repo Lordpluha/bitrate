@@ -9,7 +9,7 @@ export type SearchType = (typeof SEARCH_TYPES)[number]
  * One hit. `subtitle` is the artist (tracks, albums), the bio (artists) or the owner
  * (playlists); `image` is the cover or avatar.
  */
-export const searchResultSchema = z.object({
+const searchResultSchema = z.object({
   id: z.string(),
   title: z.string(),
   subtitle: z.string().nullish(),

@@ -4,7 +4,7 @@ import { Toggle } from '@/shared/ui/Toggle'
 import { SettingRow } from './SettingRow'
 
 /** The account settings that are on/off switches. */
-export type SwitchSetting = {
+type SwitchSetting = {
   [K in keyof Settings]-?: Settings[K] extends boolean ? K : never
 }[keyof Settings]
 

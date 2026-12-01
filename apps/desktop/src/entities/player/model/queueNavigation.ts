@@ -29,6 +29,3 @@ export const previousIndex = ({ length, index, repeat }: QueueStep): number | nu
   if (index > 0) return index - 1
   return repeat === 'all' ? length - 1 : null
 }
-
-/** Seconds into a track after which Previous restarts it instead of going back. */
-export const RESTART_THRESHOLD_SECONDS = 3

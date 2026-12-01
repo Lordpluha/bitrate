@@ -3,7 +3,7 @@ import { trackSchema } from './catalog'
 import { mediaField } from './common'
 
 /** Who owns a playlist; the avatar is missing on some endpoints. */
-export const playlistOwnerSchema = z.object({
+const playlistOwnerSchema = z.object({
   id: z.string(),
   username: z.string(),
   avatar: mediaField,
