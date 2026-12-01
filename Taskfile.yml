@@ -290,6 +290,12 @@ tasks:
       # makes that a guarantee: without it compose silently falls back to building any service
       # whose image it cannot pull, and the deploy quietly becomes the slow path again.
       - cmd: '{{.DC_PROD}} pull'
+      # The database comes up on its pulled image before migrating. A migration can depend on the
+      # new image (`CREATE EXTENSION vector` needs the pgvector build, ADR-0080). Compose 2.39's
+      # `run` below already recreates an outdated dependency, but that is the Compose version's
+      # choice, not this file's; doing it here makes the order hold on whatever the server runs.
+      # Unchanged image means no restart; a changed one means one short database restart.
+      - cmd: '{{.DC_PROD}} up -d --no-build --wait postgres'
       # Migrations run between the pull and the restart, from the image just pulled. Running them
       # afterwards meant the new code served requests against the old schema for as long as the
       # migration took — the window in which it is most likely to fail, since new code is exactly
@@ -523,25 +529,42 @@ tasks:
       - docker build -f apps/api/Dockerfile --target production -t bitrate/api:dev .
       - >-
         docker build -f apps/web-player/Dockerfile --target production
-        --build-arg NEXT_PUBLIC_API_URL=http://api.bitrate.localhost
-        --build-arg NEXT_PUBLIC_SITE_URL=http://bitrate.localhost
+        --build-arg NEXT_PUBLIC_API_URL=https://api.bitrate.localhost
+        --build-arg NEXT_PUBLIC_SITE_URL=https://bitrate.localhost
         --build-arg API_URL=http://api:3000
         -t bitrate/web-player:dev .
       - >-
         docker build -f apps/web-artists/Dockerfile --target production
-        --build-arg VITE_API_URL=http://api.bitrate.localhost
-        --build-arg VITE_PLAYER_URL=http://bitrate.localhost
+        --build-arg VITE_API_URL=https://api.bitrate.localhost
+        --build-arg VITE_PLAYER_URL=https://bitrate.localhost
         -t bitrate/web-artists:dev .
       - >-
         docker build -f apps/admin/Dockerfile --target production
-        --build-arg NG_APP_API_URL=http://admin.bitrate.localhost
+        --build-arg NG_APP_API_URL=https://admin.bitrate.localhost
         -t bitrate/admin:dev .
       - k3d image import -m direct bitrate/postgres:dev bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev -c bitrate
 
   k8s:up:
-    desc: Apply the manifests to the local cluster
+    desc: Apply the local overlay to the local cluster
+    preconditions:
+      - sh: test -f infra/k8s/overlays/local/.env
+        msg: >-
+          infra/k8s/overlays/local/.env is missing. Copy .env.example next to it, or move an older
+          infra/k8s/.env there (the manifests moved into base/ and overlays/).
     cmds:
-      - kubectl apply -k infra/k8s
+      - kubectl apply -k infra/k8s/overlays/local
+
+  prod:k8s:deploy:
+    desc: Deploy the release in .env to the production k3s cluster (DEPLOY_RUNTIME=k8s)
+    prompt: Deploy to the PRODUCTION Kubernetes cluster?
+    cmds:
+      # Data layer, then migrations, then apps; see the script's header.
+      - cmd: bash infra/k8s/deploy.sh
+
+  k8s:prod:render:
+    desc: Print the production manifests (nothing is applied)
+    cmds:
+      - kubectl kustomize infra/k8s/overlays/prod
 
   k8s:restart:
     desc: Restart app pods after a rebuild

@@ -1,5 +1,43 @@
 # @bitrate/mobile
 
+## 2.1.0
+
+### Minor Changes
+
+- 649a551: The mobile app gained sign-in, including the two-factor code step, registration with the legal
+  consent, and password recovery (request a link, set a new password). The session rides on the
+  API's cookies in the platform cookie store, survives restarts, and a session that cannot be
+  refreshed returns the listener to the login screen instead of failing.
+- fe71f4e: The mobile app replaced the Expo starter screens with its own foundations: a typed API client
+  on `@bitrate/contracts` that refreshes the cookie session on a 401, TanStack Query and Zustand
+  for state, a generated bridge from the shared design tokens (Dark, Light and Neutral themes),
+  English, Ukrainian and Polish translations, and Jest unit tests that also run in CI. Its first
+  screen checks the connection to the Bitrate API.
+- 2354fa5: The mobile app became a player: Home with resume, a quick grid, recommendation rows and recently
+  played; search with type filters; Library and Liked Songs; Profile with theme (System, Dark,
+  Light, Neutral) and language (English, Українська, Polski) choices. Navigation and playback live
+  in the floating Mobile Island, and a full-screen Now Playing view seeks and skips. Tracks play
+  through react-native-track-player (an `<audio>` element on web) from the API's play sessions;
+  tracks with only encrypted renditions say they cannot play on mobile yet.
+
+### Patch Changes
+
+- e6a7f28: The mobile app now opens the login screen for a signed-out listener instead of "This screen
+  doesn't exist", returns to login right after logging out, opens Profile and Liked Songs (their
+  routes were unreachable), and records listened tracks after 15 seconds so Recently played, the
+  Resume tile and the Library history fill up.
+- Updated dependencies [0322580]
+- Updated dependencies [b66d7b4]
+- Updated dependencies [a7c1301]
+- Updated dependencies [7f7da3d]
+- Updated dependencies [3027772]
+- Updated dependencies [1010f0d]
+- Updated dependencies [25b185b]
+- Updated dependencies [c4b59b6]
+- Updated dependencies [9efe8de]
+- Updated dependencies [cb0f4d7]
+  - @bitrate/contracts@4.0.0
+
 ## 2.0.1
 
 ### Patch Changes

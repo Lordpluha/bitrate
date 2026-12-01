@@ -18,10 +18,6 @@ const artistCountdownSchema = z.object({
     .nullable(),
 })
 
-export type ArtistCountdown = NonNullable<
-  z.infer<typeof artistCountdownSchema>['countdown']
->
-
 /** The server caches it for a minute; the tile does not need to be fresher than that. */
 const COUNTDOWN_STALE_TIME = 60_000
 

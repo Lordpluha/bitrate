@@ -81,6 +81,7 @@ how to apply it day to day.
 | [0078](./0078-listener-wide-playback-pacing.md) | A listener-wide bucket of two real-time streams across tracks, per-user session throttling, and pacing in memory while Redis is down |
 | [0079](./0079-rendition-caching-and-abuse-signals.md) | Rendition bytes are `no-store`; distinct tracks per listener in 10 minutes are reported at 40 and refused at 120 |
 | [0080](./0080-pgvector-in-postgres.md) | Recommendation vectors live in the existing PostgreSQL through pgvector, on our own alpine image; no separate vector store |
+| [0081](./0081-single-node-k3s-production.md) | Production on single-node k3s: kustomize overlays, the compose nginx as edge, Secrets from the GitHub environment, SSH deploys switched by `DEPLOY_RUNTIME` |
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.

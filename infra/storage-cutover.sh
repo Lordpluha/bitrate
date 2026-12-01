@@ -13,6 +13,8 @@
 #   export R2_BUCKET=bitrate-audio R2_ACCESS_KEY=... R2_SECRET_KEY=...
 # SeaweedFS is read with the S3 keys of the deployed ~/bitrate/.env.
 set -euo pipefail
+# Name the failing line instead of exiting silently.
+trap 'echo "storage-cutover: failed at line $LINENO (exit $?)" >&2' ERR
 
 MODE="${1:-}"
 cd "$(dirname "$0")/.."
@@ -30,9 +32,12 @@ for name in R2_ENDPOINT R2_BUCKET R2_ACCESS_KEY R2_SECRET_KEY; do
 done
 
 # Only the SeaweedFS identity is needed from the deploy file; read just those two names.
-env_value() { grep -E "^$1=" "$ENV_FILE" | tail -1 | cut -d= -f2-; }
+# A name missing from the file is an empty value, not an error: S3_BUCKET is optional there.
+env_value() { { grep -E "^$1=" "$ENV_FILE" || true; } | tail -1 | cut -d= -f2-; }
+[ -f "$ENV_FILE" ] || { echo "$PWD/$ENV_FILE not found: run this from the deployed ~/bitrate" >&2; exit 1; }
 SW_ACCESS_KEY="$(env_value S3_ACCESS_KEY)"
 SW_SECRET_KEY="$(env_value S3_SECRET_KEY)"
+[ -n "$SW_ACCESS_KEY" ] && [ -n "$SW_SECRET_KEY" ] || { echo "S3_ACCESS_KEY / S3_SECRET_KEY missing from $ENV_FILE" >&2; exit 1; }
 SW_BUCKET="$(env_value S3_BUCKET)"
 SW_BUCKET="${SW_BUCKET:-bitrate-audio}"
 

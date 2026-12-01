@@ -85,6 +85,17 @@ export class PlaybackEventsService {
   }
 
   /**
+   * Deletes the listener's playback events, or only one track's, when they clear their listening
+   * history or remove a track from it: the Privacy Policy lets them clear what they listened to,
+   * and these events are part of it.
+   */
+  async forget(userId: string, trackId?: string) {
+    await this.prisma.playbackEvent.deleteMany({
+      where: trackId ? { userId, trackId } : { userId },
+    })
+  }
+
+  /**
    * Deletes events older than {@link PLAYBACK_EVENT_RETENTION_MONTHS}, in batches, and returns
    * how many were removed. Idempotent: a duplicated or retried run finds nothing left to do.
    */

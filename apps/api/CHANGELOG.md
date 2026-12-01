@@ -1,5 +1,104 @@
 # @bitrate/api
 
+## 4.0.0
+
+### Major Changes
+
+- 7f7da3d: Public track responses stopped returning `audioUrl`, the master file's storage key. The Prisma
+  client omitted the column from every query unless it was selected explicitly, so no listener or
+  artist route could leak it, and `TrackEntity` in the public contract no longer listed it.
+
+### Minor Changes
+
+- 0322580: Added the foundation for AI artist promotion (ADR-0076). It is off until `PROMOTION_AI_ENABLED`
+  is set.
+
+  - **Models:** each task (`plan`, `copy`, `translate`, `check`) calls a `provider:model` from
+    configuration through the Vercel AI SDK, with an optional fallback. Only Anthropic and
+    Mistral are allowed, and startup fails when a routed model has no key or no price.
+  - **Grounding:** generated text that states numbers, years, ranks, links, handles or
+    achievements absent from the context is regenerated once, then rejected. Artist input with
+    contact details can be detected before any model call.
+  - **Usage and quotas:** every model call, including failed ones, is recorded in the new
+    `AiUsage` table with its cost. Each artist has a monthly allowance
+    (`PROMOTION_AI_MONTHLY_LIMIT_USD`, default $2); past it, generation answers 402
+    `errors.promotion.ai_quota_exceeded`.
+  - **Promotion profile and plans:** `GET`/`PUT /artists/me/promotion-profile`,
+    `GET /artists/me/promotion/allowance`, and per release
+    `POST …/releases/:releaseId/promotion/plans` (202, generated in the background),
+    `GET …/plans/latest` and `PATCH …/promotion/steps/:stepId` (approve, edit, reject, done).
+    Steps are dated from the release date, so moving the release moves the plan, and a new
+    version keeps every step the artist approved, edited or finished.
+  - **Post drafts and translations:** under `…/promotion/steps/:stepId`, `POST posts` writes one
+    English master per channel in the background, `PATCH posts/:postId` edits it,
+    `POST posts/:postId/translations` translates it into Ukrainian or Polish (names, links and
+    hashtags kept), and `PATCH translations/:translationId` edits or rates a translation. A
+    changed master makes its translations STALE; an edited translation is never overwritten.
+  - **Import boundary:** `ai` and `@ai-sdk/*` may be imported only in
+    `src/modules/promotion/ai/`, enforced by Biome.
+
+- b66d7b4: With `PLAYBACK_KEY_ENCRYPTION_KEY` set, new track generations were encrypted with CENC `cbcs`
+  under a per-track content key stored only wrapped, beside one unencrypted rendition of the lowest
+  bitrate. The manifest marked each rendition's encryption, `?encrypted=1` selected the encrypted
+  bytes, and `POST /tracks/:id/license` released the key as a ClearKey licence only for a live play
+  session. Staff preview kept playing the clear rendition.
+- a7c1301: Added optional grid coordinates to saved workspace tiles, with bounds validation and support for existing layouts without coordinates.
+- 27e098a: Playback pacing now covered all of a listener's tracks together: they received no more than two
+  real-time streams plus a 150-second burst, so opening many sessions in parallel stopped speeding
+  up downloads. Opening play sessions was also throttled per user, and pacing continued in memory
+  while Redis was unreachable instead of stopping.
+- 2ffd983: Rendition responses stopped being cached (`Cache-Control: private, no-store`), so whole tracks no
+  longer sat in the browser's disk cache. Opening play sessions now reported listeners who started
+  more than 40 different tracks in ten minutes and refused new tracks with 429 at 120.
+- fb0ad2e: Updated the Privacy Policy (effective 25 November 2026) for the support assistant: what support conversations collect and why, the session storage the web chat uses, Anthropic and OpenAI as processors, Telegram as a channel the user chooses, the 90-day retention, and that the assistant's answers are automated and a person is available on request. `LEGAL_VERSION` is now `2026-11-25`, so every account accepts the revised documents again at its next sign-in.
+- 3027772: Closed the remaining API gaps of AI artist promotion.
+
+  - **Per-artist access:** promotion routes answer 403 `errors.promotion.disabled` unless the
+    deployment has `PROMOTION_AI_ENABLED` on and the artist's new `promotionEnabled` flag is set.
+    `GET /artists/me/promotion/allowance` now says whether promotion is `enabled`.
+  - **Regenerate one step:** `POST …/promotion/steps/:stepId/regenerate` with an optional hint
+    rewrites a suggested step in the background. The step shows `regenerating`, and keeps its
+    old text with a `regenerationFailure` when the job fails.
+  - **Calendar:** `GET /artists/me/promotion/calendar` lists the dated steps of every release's
+    latest plan, soonest first.
+  - **Input moderation:** voice examples, the audience note and hints pass the cheap `check` task
+    before a generation; refused text fails the plan or step with
+    `errors.promotion.input_rejected`.
+  - **Events:** plan generated, step approved, edited or rejected, post copied or exported, and
+    translation edited or rated are recorded in the new `PromotionEvent` table with a schema
+    version. `POST …/posts/:postId/actions` reports copy and download.
+
+- 1010f0d: Added `GET /artists/:id/countdown` for the player's artist page: while an artist with promotion
+  enabled has approved a countdown step of an unpublished release and its day has come, it returns
+  that release's id, title, cover and release time; otherwise `countdown` is null. It never exposes
+  tracks of the unpublished release.
+- b648b78: The "New release" notification of a whole release now carries the artist's follower message
+  from their promotion plan (`payload.artistMessage`, with `artistMessageAiGenerated` for the
+  "Created with AI" marker). It is included only when the artist approved or edited the message
+  before the release went live; otherwise the notification is unchanged.
+- 25b185b: Listeners' finished plays could be reported through `POST /me/playback-events` (how long they listened, how the play ended and where it started), stored once per play and never during a private session. Listeners could mark tracks and artists "Not interested", which removed them from "Made For You", and exclude playlists, albums and tracks from their taste profile under `/me/taste`. Playback events older than 13 months were removed daily.
+- c4b59b6: Artists can propose a new title, cover and recording titles for a published release. The release
+  stays live with its current data while Bitrate staff approve or reject each change, and an
+  approved change updates the release, its album and its catalogue tracks.
+- 9efe8de: Added the support assistant's web chat (#571). Guests and signed-in listeners start a conversation with `POST /v1/support/conversations`; a guest gets a token, stored only as a hash. `POST /v1/support/conversations/:id/messages` streams the reply as Server-Sent Events, and `GET /v1/support/conversations/:id` returns the history. Each turn answers from the knowledge base with Claude Haiku 5.5 at low effort, or hands the conversation to an operator and opens a ticket. The handoff also happens when the assistant is not configured, when the $10 monthly budget (`SUPPORT_MONTHLY_BUDGET_USD`) is spent, when a conversation has used its token allowance, or when the model fails. Conversations are deleted 90 days after their last message.
+- 1861547: Added the support assistant's knowledge index (#570). On start the API indexes the bundled help articles and the published legal texts into Qdrant, when `QDRANT_URL` and `OPENAI_API_KEY` are set. It rebuilds a collection only when the sources or the embedding model changed, and swaps the search alias without downtime.
+- cb0f4d7: Added the support inbox for operators. The admin API lists the conversations the assistant handed to a person (filtered by ticket status, channel and audience), opens one with its history, sends an operator reply and resolves the ticket, under the new `support:read` and `support:reply` permissions (also in the moderator template). The admin panel has a Support section with the inbox and a conversation page, in English and Ukrainian, with loading, empty, error and not-found states; operators without `support:reply` see the conversation read-only.
+- 9535870: Added the support assistant in Telegram. The webhook (`/api/v1/support/telegram/webhook`, off until `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` are set) checks Telegram's secret token, queues each private text message once by its update id and answers at once; the API process runs the same turn as the web chat and sends the answer as Telegram HTML with its sources, split within Telegram's limit. Each chat is one anonymous listener conversation in the user's language, limited to 20 messages a minute with a one-time notice, and `/start` gets a greeting. Operator replies from the support inbox reach Telegram users through the same queue. The support core gains the welcome and rate-limit notices in English, Ukrainian and Polish.
+- 46ee2f8: Made the Google and Facebook sign-in buttons work end to end. A social sign-in now links the provider to an existing account with the same, already verified email instead of refusing it, and still asks for the 2FA code when the account has it on. Every failure — a cancelled consent screen, a provider that is not configured yet, a missing or unverified email, an unverified existing account — returns the browser to the login page with an error code that both web apps explain in English, Ukrainian and Polish, instead of leaving it on a raw JSON response from the API. The artist portal now keeps the error on its login page and opens the 2FA step there after a social sign-in, where it used to land on a missing `/login/2fa` page. The web-player landing no longer carries its own Google button and consent box in the hero; social sign-in lives on the sign-in and sign-up screens only.
+
+### Patch Changes
+
+- 3b5055b: Pinned the `effect` package that Prisma's config loader brings in to a release with the fix for GHSA-7589-6fvf-x4pw (a ReDoS in `Schema.TemplateLiteral`), because no Prisma release ships it yet.
+- 6c00498: Clearing the listening history now also deleted the listener's playback events, and removing one track from the history deleted that track's events, as the Privacy Policy promises.
+- Updated dependencies [0e9e756]
+- Updated dependencies [365b735]
+- Updated dependencies [67d6583]
+- Updated dependencies [1e8e5f3]
+- Updated dependencies [8ccab1b]
+- Updated dependencies [9535870]
+  - @bitrate/converter@3.1.0
+  - @bitrate/support-core@0.2.0
+
 ## 3.2.0
 
 ### Minor Changes
