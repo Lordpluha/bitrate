@@ -1,0 +1,10 @@
+# Standalone transcode worker. Included by the root Taskfile.yml as `worker:`.
+# Part of the dev stack: `dev:up` starts it with the api, so there is no separate worker:up.
+# Tail it with `task dev:logs -- worker`, or `worker:logs` below.
+version: '3'
+
+tasks:
+  logs:
+    desc: Tail the dev worker's logs
+    cmds:
+      - cmd: '{{.DC_DEV}} logs -f worker'

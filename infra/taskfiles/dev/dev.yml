@@ -1,0 +1,63 @@
+# Full development stack (all apps in Docker). Included by the root Taskfile.yml as `dev:`.
+# Profile-gated services (mobile, desktop, docs, nginx) are NOT started here
+# — use mobile:up / desktop:up for those.
+version: '3'
+
+tasks:
+  up:
+    desc: Start development stack (api, web-player, web-artists, admin + infra)
+    cmds:
+      - cmd: '{{.DC_DEV}} up -d'
+      - task: _print-urls
+
+  build:
+    desc: Build images and start development stack
+    cmds:
+      - cmd: '{{.DC_DEV}} up -d --build'
+      - task: _print-urls
+
+  down:
+    desc: Stop all development services
+    cmds:
+      - cmd: '{{.DC_DEV}} down'
+
+  restart:
+    desc: Restart all development services
+    cmds:
+      - cmd: '{{.DC_DEV}} restart'
+
+  clean:
+    desc: Stop services and remove volumes
+    prompt: This will delete all container data. Continue?
+    cmds:
+      - cmd: '{{.DC_DEV}} down -v'
+
+  status:
+    desc: Show container status
+    cmds:
+      - cmd: '{{.DC_DEV}} ps'
+
+  logs:
+    desc: 'Tail logs. Optionally filter by service: task dev:logs -- api'
+    cmds:
+      - cmd: '{{.DC_DEV}} logs -f {{.CLI_ARGS}}'
+
+  # The host ports compose bound, so API_PORT, WEB_PORT, WEB_ARTISTS_PORT and ADMIN_PORT
+  # overrides show up. The second number is the container port from docker-compose.dev.yaml.
+  # Profile-gated services (docs, desktop, mobile) are not started by dev:up. There is no mail
+  # catcher in this stack: the api logs mail tokens instead (DEV_MAIL_LOG_TOKENS).
+  _print-urls:
+    internal: true
+    silent: true
+    cmds:
+      - cmd: echo "Services:"
+      - task: :_url
+        vars: { LABEL: 'API    ', SERVICE: api, PORT: '3000' }
+      - task: :_url
+        vars: { LABEL: 'Web    ', SERVICE: web-player, PORT: '3001' }
+      - task: :_url
+        vars: { LABEL: 'Artists', SERVICE: web-artists, PORT: '3002' }
+      - task: :_url
+        vars: { LABEL: 'Admin  ', SERVICE: admin, PORT: '3005' }
+      - task: :_url
+        vars: { LABEL: 'Swagger', SERVICE: api, PORT: '3000', URL_PATH: /swagger }

@@ -1,0 +1,123 @@
+# Production. Included by the root Taskfile.yml as `prod:`; DC_PROD is defined there.
+# This file runs on the production host: deploy_reusable.yml rsyncs infra/ (and with it this
+# directory) plus the root Taskfile.yml, then runs `task prod:deploy` there.
+version: '3'
+
+tasks:
+  up:
+    desc: Start production stack
+    prompt: Start PRODUCTION environment?
+    cmds:
+      - cmd: '{{.DC_PROD}} up -d'
+
+  build:
+    desc: Build images ON THE SERVER and start production — the slow fallback, prefer prod:deploy
+    prompt: Build images on this machine and start PRODUCTION? prod:deploy pulls instead.
+    cmds:
+      - cmd: '{{.DC_PROD}} up -d --build'
+
+  deploy:
+    desc: Pull the images CI published, migrate, then restart production — no build on the server
+    prompt: Deploy the latest published images to PRODUCTION?
+    cmds:
+      # CI builds every app image and pushes it to GHCR, so a deploy is a pull and a restart — a
+      # couple of minutes instead of the twenty-odd a build on this box takes. --no-build is what
+      # makes that a guarantee: without it compose silently falls back to building any service
+      # whose image it cannot pull, and the deploy quietly becomes the slow path again.
+      - cmd: '{{.DC_PROD}} pull'
+      # The database comes up on its pulled image before migrating. A migration can depend on the
+      # new image (`CREATE EXTENSION vector` needs the pgvector build, ADR-0080). Compose 2.39's
+      # `run` below already recreates an outdated dependency, but that is the Compose version's
+      # choice, not this file's; doing it here makes the order hold on whatever the server runs.
+      # Unchanged image means no restart; a changed one means one short database restart.
+      - cmd: '{{.DC_PROD}} up -d --no-build --wait postgres'
+      # Migrations run between the pull and the restart, from the image just pulled. Running them
+      # afterwards meant the new code served requests against the old schema for as long as the
+      # migration took — the window in which it is most likely to fail, since new code is exactly
+      # what needs the new columns. The old code meeting a migrated schema is the safe direction,
+      # provided migrations stay additive.
+      - task: migrate
+      - cmd: '{{.DC_PROD}} up -d --no-build'
+      # `up -d` can exit having created containers it never started: the v1.0.0 release left
+      # every app container in `Created`, nginx found no upstreams, and every host returned
+      # 502 while the deploy looked fine. A second `up -d` starts them (that is what fixed it
+      # by hand); if any are still `Created` after that, fail the deploy instead of leaving
+      # production down behind a green step.
+      - cmd: |
+          if [ -n "$({{.DC_PROD}} ps -a -q --status created)" ]; then
+            echo "Containers left in Created after up -d; starting them again."
+            {{.DC_PROD}} up -d --no-build
+          fi
+          stuck="$({{.DC_PROD}} ps -a -q --status created)"
+          if [ -n "$stuck" ]; then
+            echo "Containers still not started after a second up -d:"
+            {{.DC_PROD}} ps -a --status created
+            exit 1
+          fi
+      # The nginx config is bind-mounted, so compose sees no change when infra/nginx changes and
+      # never recreates the container: the image renders templates/ into conf.d/ only at start,
+      # and a synced template sat unapplied until someone restarted nginx by hand. Re-render in
+      # place, validate, then reload -- a graceful reload, no dropped connections. If `nginx -t`
+      # fails the deploy fails here and the running process keeps serving the previous config.
+      - cmd: >-
+          {{.DC_PROD}} exec -T nginx sh -c
+          '/docker-entrypoint.d/20-envsubst-on-templates.sh >/dev/null && nginx -t && nginx -s reload'
+      - cmd: '{{.DC_PROD}} ps'
+      # Retention. Last, so the generation this deploy just replaced is what becomes a
+      # candidate. Nothing removed these before and the host kept every release forever: four
+      # generations in thirteen days took Docker to 64 GiB of a 250 GiB disk.
+      #
+      # Scoped to the bitrate repositories by name. NOT `docker image prune -a`, which takes
+      # every image with no container attached — including certbot/certbot, which has none
+      # between certificate renewals.
+      #
+      # A generation is an image ID, not a tag: one release is published as :v1.2.0, :<sha> and
+      # :master at once, so counting tags would spend the whole budget on the current release
+      # and delete the one to roll back to. `docker images` lists newest first, so awk keeps
+      # every tag of the two newest IDs per repository and prints the rest. `docker rmi` refuses
+      # an image a container is still using, which is the second net under this.
+      - cmd: |
+          docker images 'ghcr.io/lordpluha/bitrate/*' \
+            | awk 'NR > 1 && $1 != "<none>" { if (!seen[$1 "@" $3]++) n[$1]++; if (n[$1] > 2) print $1 ":" $2 }' \
+            | xargs -r -n1 docker rmi || true
+          docker image prune -f
+          # -a, not a bare prune with an age filter. Plain `docker builder prune` only takes
+          # unshared dangling records and reclaimed 0 B of the 3.086 GB sitting on the
+          # production host. Keeping any of it would be pointless anyway: this host deploys by
+          # pulling CI images (ADR-0027) and never builds, so no local cache entry is ever reused.
+          docker builder prune -af
+          docker system df
+
+  migrate:
+    desc: Apply pending migrations to the production database
+    cmds:
+      # migrate deploy, never migrate dev: the dev command generates migrations, wants a shadow
+      # database, and can reset the data it is pointed at.
+      #
+      # `run --rm`, not `exec`: exec needs the api container already running, which forced
+      # migrations to happen after the restart and made every deploy race the container's boot.
+      # A throwaway container from the same image needs nothing running but the database.
+      - cmd: '{{.DC_PROD}} run --rm --no-TTY api {{.API_RUN}} db:migration:deploy'
+
+  down:
+    desc: Stop production stack
+    cmds:
+      - cmd: '{{.DC_PROD}} down'
+
+  logs:
+    desc: 'Tail production logs. Optionally filter: task prod:logs -- api (or -- worker)'
+    cmds:
+      - cmd: '{{.DC_PROD}} logs -f {{.CLI_ARGS}}'
+
+  # The transcode worker is its own container (ADR-0049); its activity is not in the api logs.
+  worker:logs:
+    desc: Tail the production transcode worker's logs
+    cmds:
+      - cmd: '{{.DC_PROD}} logs -f --tail=100 worker'
+
+  k8s:deploy:
+    desc: Deploy the release in .env to the production k3s cluster (DEPLOY_RUNTIME=k8s)
+    prompt: Deploy to the PRODUCTION Kubernetes cluster?
+    cmds:
+      # Data layer, then migrations, then apps; see the script's header.
+      - cmd: bash infra/k8s/deploy.sh

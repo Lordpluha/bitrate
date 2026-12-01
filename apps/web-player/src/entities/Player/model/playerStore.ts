@@ -1,8 +1,11 @@
 'use client'
 
+import { use } from 'react'
+import { useStore } from 'zustand'
 import { createPersistedStore, registerStoreReset } from '@/shared/store'
 import { createPlayerState } from './playerStore.actions'
 import type { PlayerState } from './playerStore.types'
+import { PlayerStoreScope } from './playerStoreScope'
 
 export type {
   PlayerSnapshot,
@@ -15,9 +18,25 @@ export {
   resolvePlaybackTransition,
 } from './playerStore.utils'
 
-export const usePlayerStore = createPersistedStore<PlayerState>({
+const globalPlayerStore = createPersistedStore<PlayerState>({
   initializer: createPlayerState,
   name: 'player',
+})
+
+/** Reads the nearest `PlayerStoreScope`'s store, or the listener's global player store. */
+function useScopedPlayerStore<T>(selector: (state: PlayerState) => T): T {
+  return useStore(use(PlayerStoreScope) ?? globalPlayerStore, selector)
+}
+
+/**
+ * The player store. As a hook it honours `PlayerStoreScope`; its static methods (`getState`,
+ * `setState`, `subscribe`) always address the global store the real player runs on.
+ */
+export const usePlayerStore = Object.assign(useScopedPlayerStore, {
+  getInitialState: globalPlayerStore.getInitialState,
+  getState: globalPlayerStore.getState,
+  setState: globalPlayerStore.setState,
+  subscribe: globalPlayerStore.subscribe,
 })
 
 registerStoreReset({ reset: () => usePlayerStore.getState().reset() })

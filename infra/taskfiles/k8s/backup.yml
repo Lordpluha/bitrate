@@ -1,0 +1,44 @@
+# Off-host backups on Kubernetes (ADR-0033). Included by k8s.yml as `k8s:backup:`.
+# K8S_NS is a root var read from infra/k8s/base/kustomization.yaml.
+version: '3'
+
+vars:
+  # The backup-env Secret's source; template: infra/k8s/backup/.env.example.
+  BACKUP_ENV_FILE: infra/k8s/backup/.env
+
+tasks:
+  secret:
+    desc: Create or update the backup-env Secret from infra/k8s/backup/.env
+    preconditions:
+      - sh: test -f {{.BACKUP_ENV_FILE}}
+        msg: '{{.BACKUP_ENV_FILE}} is missing. Copy .env.example next to it and fill it in.'
+    cmds:
+      - >-
+        kubectl -n {{.K8S_NS}} create secret generic backup-env
+        --from-env-file={{.BACKUP_ENV_FILE}} --dry-run=client -o yaml
+        | kubectl apply -f -
+
+  local:
+    desc: Point backups at a local S3 stand-in for R2 (k3d only)
+    cmds:
+      - kubectl apply -f infra/k8s/backup/local-r2.yaml
+      - >-
+        kubectl -n {{.K8S_NS}} create secret generic backup-env
+        --from-literal=BACKUP_S3_ENDPOINT=http://local-r2:8080
+        --from-literal=BACKUP_S3_BUCKET=bitrate-backups
+        --from-literal=BACKUP_S3_PROVIDER=Rclone
+        --from-literal=BACKUP_S3_ACCESS_KEY=local-backup
+        --from-literal=BACKUP_S3_SECRET_KEY=local-backup-secret
+        --from-literal=RESTIC_PASSWORD=local-only-not-a-secret
+        --dry-run=client -o yaml | kubectl apply -f -
+      - kubectl -n {{.K8S_NS}} rollout status deployment/local-r2 --timeout=120s
+
+  run:
+    desc: "Run a backup CronJob now (JOB=backup-postgres | backup-audio | backup-verify)"
+    requires:
+      vars: [JOB]
+    cmds:
+      - kubectl -n {{.K8S_NS}} delete job {{.JOB}}-manual --ignore-not-found
+      - kubectl -n {{.K8S_NS}} create job {{.JOB}}-manual --from=cronjob/{{.JOB}}
+      - kubectl -n {{.K8S_NS}} wait --for=condition=complete job/{{.JOB}}-manual --timeout=30m
+      - kubectl -n {{.K8S_NS}} logs job/{{.JOB}}-manual --all-containers

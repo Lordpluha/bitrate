@@ -1,4 +1,4 @@
-import { resolve } from 'node:path'
+import { isAbsolute, resolve } from 'node:path'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
@@ -38,7 +38,9 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
-      external: (id) => !id.startsWith('.') && !id.startsWith('/') && !id.startsWith('\0'),
+      /* Only bare package specifiers are external. `isAbsolute` keeps this package's own
+         resolved files in the bundle on Windows too, where they start with `D:\`, not `/`. */
+      external: (id) => !id.startsWith('.') && !isAbsolute(id) && !id.startsWith('\0'),
       output: {
         format: 'es',
         dir: 'dist/esm',

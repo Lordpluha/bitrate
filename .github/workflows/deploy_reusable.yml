@@ -438,6 +438,7 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PLAYBACK_KEY_ENCRYPTION_KEY: ${{ secrets.PLAYBACK_KEY_ENCRYPTION_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
@@ -494,6 +495,7 @@ jobs:
             AUDIO_PROCESSING_WORKER_ENABLED
             PROMOTION_AI_ENABLED PROMOTION_AI_MONTHLY_LIMIT_USD ANTHROPIC_API_KEY MISTRAL_API_KEY
             OPENAI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET SUPPORT_MONTHLY_BUDGET_USD
+            PLAYBACK_KEY_ENCRYPTION_KEY
             OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_CLIENT_SECRET
             OAUTH_FACEBOOK_APP_ID OAUTH_FACEBOOK_APP_SECRET
             METRICS_TOKEN SENTRY_DSN SENTRY_RELEASE SENTRY_ENVIRONMENT
@@ -538,6 +540,11 @@ jobs:
             true|false) ;;
             *) bad+=("PROMOTION_AI_ENABLED (only true or false)") ;;
           esac
+          # Content encryption (ADR-0077): the key-encryption key that wraps every track's content
+          # keys. Unset publishes clear renditions; a malformed one fails the API at startup.
+          if [ -n "${PLAYBACK_KEY_ENCRYPTION_KEY:-}" ] && ! printf '%s' "${PLAYBACK_KEY_ENCRYPTION_KEY}" | grep -Eq '^[0-9a-f]{64}$'; then
+            bad+=("PLAYBACK_KEY_ENCRYPTION_KEY (64 lowercase hex characters: openssl rand -hex 32)")
+          fi
           # The support assistant's Qdrant (ADR-0075) authenticates every call with this key, and
           # the prod compose file refuses to start without it.
           [ "${#QDRANT_API_KEY}" -ge 24 ] || bad+=("QDRANT_API_KEY (use at least 24 characters: openssl rand -base64 32)")
@@ -699,9 +706,17 @@ jobs:
 
       - name: Server preflight -- directory, docker, task
         if: ${{ inputs.run-deploy }}
+        env:
+          # compose (default) or k8s: which stack this deploy targets on the server. Switched
+          # once, at the k3s cutover (deployment.md); setting it back is the rollback.
+          DEPLOY_RUNTIME: ${{ vars.DEPLOY_RUNTIME || 'compose' }}
         run: |
           set -euo pipefail
-          ssh "${SSH_TARGET}" bash -euo pipefail -s <<'REMOTE'
+          case "${DEPLOY_RUNTIME}" in
+            compose|k8s) ;;
+            *) echo "::error::DEPLOY_RUNTIME must be compose or k8s, not '${DEPLOY_RUNTIME}'."; exit 1 ;;
+          esac
+          ssh "${SSH_TARGET}" "DEPLOY_RUNTIME=${DEPLOY_RUNTIME}" bash -euo pipefail -s <<'REMOTE'
           mkdir -p "$HOME/bitrate"
           cd "$HOME/bitrate"
 
@@ -722,6 +737,13 @@ jobs:
             echo "::error::task (go-task) is not on the deploy user's non-interactive PATH."
             echo "Install it, or symlink the binary into /usr/local/bin."
             exit 1
+          fi
+
+          if [ "${DEPLOY_RUNTIME}" = k8s ]; then
+            export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/config}"
+            command -v kubectl >/dev/null 2>&1 || { echo "::error::kubectl is not on the deploy user's PATH (infra/k8s/install-k3s.sh)."; exit 1; }
+            kubectl get --raw /readyz >/dev/null 2>&1 || { echo "::error::the k3s API is not reachable with $KUBECONFIG."; exit 1; }
+            echo "k3s is ready: $(kubectl get nodes --no-headers | awk '{print $1, $2, $5}')"
           fi
 
           if command -v rsync >/dev/null 2>&1; then
@@ -783,6 +805,7 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PLAYBACK_KEY_ENCRYPTION_KEY: ${{ secrets.PLAYBACK_KEY_ENCRYPTION_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
@@ -904,6 +927,12 @@ jobs:
             # Telegram webhook answers 404 until both Telegram values are set.
             req QDRANT_API_KEY
             opt OPENAI_API_KEY
+
+            printf '\n# --- Content encryption (ADR-0077) ---\n'
+            # Wraps every track's content keys; the API and the worker read it. Unset keeps
+            # publishing clear renditions. Losing it makes every encrypted track unplayable,
+            # so it is kept with the database backups.
+            opt PLAYBACK_KEY_ENCRYPTION_KEY
             opt TELEGRAM_BOT_TOKEN
             opt TELEGRAM_WEBHOOK_SECRET
             opt SUPPORT_MONTHLY_BUDGET_USD
@@ -959,6 +988,10 @@ jobs:
       # intermittently, and a failed fetch leaves the old compose file in place
       # while newer images get pulled -- precisely the mismatch this step prevents.
       # Pushing also guarantees the files come from the exact commit CI validated.
+      #
+      # Taskfile.yml is only the entry point: the tasks it includes (prod:deploy among them)
+      # live in infra/taskfiles/, which the infra/ rsync below carries. Task refuses to load
+      # the root file if any include is missing, so the two must always travel together.
       - name: Sync infra and Taskfile to the server
         if: ${{ inputs.run-deploy }}
         env:
@@ -1007,10 +1040,11 @@ jobs:
         env:
           DEPLOY_IMAGE_TAG: ${{ steps.image-tag.outputs.tag }}
           REF_NAME: ${{ github.ref_name }}
+          DEPLOY_RUNTIME: ${{ vars.DEPLOY_RUNTIME || 'compose' }}
         run: |
           set -euo pipefail
 
-          echo "Pulling every service at :${DEPLOY_IMAGE_TAG} (ref ${REF_NAME})."
+          echo "Deploying every service at :${DEPLOY_IMAGE_TAG} (ref ${REF_NAME}) to ${DEPLOY_RUNTIME}."
           {
             echo "### Deployed"
             echo
@@ -1018,10 +1052,11 @@ jobs:
             echo "|---|---|"
             echo "| Ref | \`${REF_NAME}\` |"
             echo "| IMAGE_TAG | \`${DEPLOY_IMAGE_TAG}\` |"
+            echo "| Runtime | \`${DEPLOY_RUNTIME}\` |"
             echo "| Commit | \`${GITHUB_SHA}\` |"
           } >> "${GITHUB_STEP_SUMMARY}"
 
-          ssh "${SSH_TARGET}" bash -euo pipefail -s <<'REMOTE'
+          ssh "${SSH_TARGET}" "DEPLOY_RUNTIME=${DEPLOY_RUNTIME}" bash -euo pipefail -s <<'REMOTE'
           cd "$HOME/bitrate"
 
           TASK_BIN=""
@@ -1042,7 +1077,11 @@ jobs:
           # exec, so task and compose finish the deploy even with nobody listening.
           trap '' HUP
 
-          "$TASK_BIN" $YES prod:deploy
+          if [ "${DEPLOY_RUNTIME}" = k8s ]; then
+            "$TASK_BIN" $YES prod:k8s:deploy
+          else
+            "$TASK_BIN" $YES prod:deploy
+          fi
           REMOTE
 
       # ---------------------------------------------------------------------
