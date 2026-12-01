@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@bitrate/tailwind/themes.css";
+@import "./fonts.css";
+
+/* The renderer's own sources and the shared component library both carry utility classes. */
+@source "../../";
+@source "../../../../../packages/ui-react/src";
+
+/*
+ * The design system's faces (Pencil `bitrate.lib.pen`): Inter for text, Unbounded for
+ * display and headings, JetBrains Mono for data. The palette, radii and spacing come from
+ * `@bitrate/tailwind` unchanged.
+ */
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --font-display: "Unbounded", var(--font-sans);
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+  --font-kanit: "Kanit", var(--font-sans);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    /* A desktop window is an app, not a document: no rubber-band overscroll, no text
+       selection on chrome by default (content opts back in where copying makes sense). */
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :is(h1, h2, h3, h4) {
+    font-family: var(--font-display);
+  }
+
+  * {
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+  }
+}
