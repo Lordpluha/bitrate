@@ -6,7 +6,7 @@ export const common = {
   cancel: 'Cancel',
   save: 'Save',
   loading: 'Loading…',
-  goHome: 'Go home',
+  goHome: 'Back to home',
   states: {
     errorTitle: 'Something went wrong',
     errorDescription: 'We could not load this. Check your connection and try again.',

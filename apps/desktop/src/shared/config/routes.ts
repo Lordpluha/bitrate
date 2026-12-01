@@ -9,6 +9,7 @@ export const ROUTES = {
 
   home: '/main',
   search: '/main/search',
+  searchCategory: (slug: string) => `/main/search?category=${encodeURIComponent(slug)}`,
   library: '/main/library',
   likedSongs: '/main/liked-songs',
   queue: '/main/queue',

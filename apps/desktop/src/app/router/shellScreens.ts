@@ -2,6 +2,7 @@ import { createRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { HomeScreen } from '@/screens/home/HomeScreen'
 import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
+import { SearchScreen } from '@/screens/search/SearchScreen'
 import { PendingScreen } from '@/screens/pending/PendingScreen'
 import { mainRoute } from './mainRoute'
 import { RouteError } from './RouteError'
@@ -13,7 +14,7 @@ const screen = (path: string, component: () => ReactNode = PendingScreen) =>
 /** Every screen of the player shell. Paths mirror `ROUTES`; params are read by each screen. */
 export const shellScreens = [
   screen('/', HomeScreen),
-  screen('search'),
+  screen('search', SearchScreen),
   screen('library'),
   screen('liked-songs', LikedSongsScreen),
   screen('queue'),
