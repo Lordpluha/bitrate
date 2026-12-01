@@ -1,3 +1,4 @@
+import { usePlayerStore } from '@entities/Player'
 import { clientFetchClient } from '@shared/api/client'
 import { I18nProvider } from '@shared/i18n'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
@@ -104,5 +105,21 @@ describe('landing demo blocks', () => {
     await settle()
 
     expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it("never loads the demo track into the listener's real player", async () => {
+    renderScenes()
+    await settle()
+    expect(usePlayerStore.getState().currentTrack).toBeNull()
+
+    const liked = within(screen.getByRole('region', { name: 'Liked Songs' }))
+    fireEvent.click(
+      /** A track row's play button: its visible number leads the name. */
+      liked.getAllByRole('button', { name: /^\d+\. Play / })[0] as Element,
+    )
+    await settle()
+
+    expect(usePlayerStore.getState().currentTrack).toBeNull()
+    expect(usePlayerStore.getState().playlist).toEqual([])
   })
 })

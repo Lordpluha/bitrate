@@ -1,12 +1,12 @@
 'use client'
 
-import { usePlayerStore } from '@entities/Player'
+import { createScopedPlayerStore, PlayerStoreScope } from '@entities/Player'
 import { QueryClientProvider } from '@tanstack/react-query'
 import {
   AppRouterContext,
   type AppRouterInstance,
 } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { DEMO_TRACK_LIST } from '../../model/demo/demoData'
 import { createDemoQueryClient } from '../../model/demo/demoQueryClient'
 import {
@@ -46,8 +46,11 @@ type LandingDemoProviderProps = {
 /**
  * Lets the landing render the web player's real blocks for a guest: an offline QueryClient
  * seeded with the demo library (no request ever leaves), a router that never navigates, and
- * a demo track in the player store. There is no playing element on the landing, so Play only
- * flips the store; the visitor's own player state comes back when the landing unmounts.
+ * a player store of its own with a demo track loaded. There is no playing element on the
+ * landing, so Play only flips that store. The demo never touches the listener's real player
+ * store: writing it there leaked "Night Signal" into the player whenever the landing led
+ * straight into the app, because the next route rendered — and saved its session — before
+ * the landing's cleanup could put the real state back.
  */
 export const LandingDemoProvider = ({ children }: LandingDemoProviderProps) => {
   const [client] = useState(() =>
@@ -58,17 +61,15 @@ export const LandingDemoProvider = ({ children }: LandingDemoProviderProps) => {
     }),
   )
 
-  useEffect(() => {
-    const before = usePlayerStore.getState()
-    usePlayerStore.setState(DEMO_PLAYBACK)
-    return () => {
-      usePlayerStore.setState(before, true)
-    }
-  }, [])
+  const [playerStore] = useState(() =>
+    createScopedPlayerStore({ initial: DEMO_PLAYBACK }),
+  )
 
   return (
     <AppRouterContext.Provider value={STAY_ON_LANDING}>
-      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      <QueryClientProvider client={client}>
+        <PlayerStoreScope value={playerStore}>{children}</PlayerStoreScope>
+      </QueryClientProvider>
     </AppRouterContext.Provider>
   )
 }

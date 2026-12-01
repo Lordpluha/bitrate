@@ -1,0 +1,56 @@
+# Monitoring. Included by the root Taskfile.yml as `monitor:`; `task monitor` runs `default`.
+# Thin wrappers over infra/docker-monitor.sh — the script owns the logic,
+# these only make it discoverable from `task --list`. It inspects the same
+# stack as DC_DEV, so it needs `task dev:up` first.
+version: '3'
+
+vars:
+  MONITOR: bash infra/docker-monitor.sh
+
+tasks:
+  default:
+    desc: Interactive monitoring menu
+    interactive: true
+    cmds:
+      - cmd: '{{.MONITOR}}'
+
+  health:
+    desc: Container status plus an HTTP reachability probe per app
+    cmds:
+      - cmd: '{{.MONITOR}} health'
+
+  resources:
+    desc: Per-container CPU, memory, network and block IO
+    cmds:
+      - cmd: '{{.MONITOR}} resources'
+
+  disk:
+    desc: Docker disk usage breakdown
+    cmds:
+      - cmd: '{{.MONITOR}} disk'
+
+  db:
+    desc: Database size, largest tables, connection count
+    cmds:
+      - cmd: '{{.MONITOR}} db'
+
+  network:
+    desc: Docker networks and container addresses on the project network
+    cmds:
+      - cmd: '{{.MONITOR}} network'
+
+  errors:
+    desc: Recent error lines from the api, worker, web-player, web-artists and admin logs
+    cmds:
+      - cmd: '{{.MONITOR}} errors'
+
+  report:
+    desc: Full report — health, resources, database, disk, recent errors
+    cmds:
+      - cmd: '{{.MONITOR}} report'
+
+  fix:
+    desc: Restart unhealthy containers, prune dangling networks and images
+    prompt: This restarts containers and prunes dangling resources. Continue?
+    cmds:
+      - cmd: '{{.MONITOR}} fix'

@@ -1,0 +1,25 @@
+# Monorepo dev (native, no Docker for apps). Included by the root Taskfile.yml as `app:`.
+# These mirror the root pnpm scripts one-to-one and exist so the whole
+# workflow is reachable from one runner; the pnpm scripts stay canonical.
+version: '3'
+
+tasks:
+  dev:
+    desc: Start all apps natively (requires infra:up first)
+    cmds:
+      - cmd: pnpm dev
+
+  build:
+    desc: Build all packages and apps
+    cmds:
+      - cmd: pnpm build
+
+  lint:
+    desc: Lint all packages and apps
+    cmds:
+      - cmd: pnpm lint
+
+  test:
+    desc: Run all tests across the monorepo
+    cmds:
+      - cmd: pnpm test
