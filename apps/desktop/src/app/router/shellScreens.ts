@@ -15,6 +15,7 @@ import { SearchScreen } from '@/screens/search/SearchScreen'
 import { LyricsScreen } from '@/screens/lyrics/LyricsScreen'
 import { NotificationsScreen } from '@/screens/notifications/NotificationsScreen'
 import { PendingScreen } from '@/screens/pending/PendingScreen'
+import { StatsScreen } from '@/screens/stats/StatsScreen'
 import { mainRoute } from './mainRoute'
 import { RouteError } from './RouteError'
 
@@ -34,7 +35,7 @@ export const shellScreens = [
   screen('lyrics', LyricsScreen),
   screen('activity', ActivityScreen),
   screen('notifications', NotificationsScreen),
-  screen('stats'),
+  screen('stats', StatsScreen),
   screen('profile', ProfileScreen),
   screen('settings'),
   screen('friends', FriendsScreen),
