@@ -39,6 +39,16 @@ export const library: Messages<typeof english> = {
     errorTitle: 'Ostatnie są niedostępne',
     errorDescription: 'Nie udało się wczytać historii słuchania.',
   },
+  queue: {
+    title: 'Kolejka',
+    nowPlaying: 'Teraz odtwarzane',
+    nextFrom: 'Dalej z: {name}',
+    next: 'Dalej',
+    clear: 'Wyczyść kolejkę',
+    remove: 'Usuń „{title}” z kolejki',
+    emptyTitle: 'Twoja kolejka jest pusta',
+    emptyDescription: 'Włącz album, playlistę lub utwór, a tu pojawi się, co gra dalej.',
+  },
   form: {
     heading: 'Nowa playlista',
     title: 'Tytuł playlisty',

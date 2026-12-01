@@ -36,6 +36,16 @@ export const library = {
     errorTitle: 'Recents are unavailable',
     errorDescription: 'Your listening history could not be loaded.',
   },
+  queue: {
+    title: 'Queue',
+    nowPlaying: 'Now playing',
+    nextFrom: 'Next from: {name}',
+    next: 'Next up',
+    clear: 'Clear queue',
+    remove: 'Remove {title} from the queue',
+    emptyTitle: 'Your queue is empty',
+    emptyDescription: 'Play an album, a playlist or a song and what comes next shows up here.',
+  },
   form: {
     heading: 'New playlist',
     title: 'Playlist title',

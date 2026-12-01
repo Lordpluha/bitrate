@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { HomeScreen } from '@/screens/home/HomeScreen'
 import { LibraryScreen } from '@/screens/library/LibraryScreen'
 import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
+import { QueueScreen } from '@/screens/queue/QueueScreen'
 import { RecentsScreen } from '@/screens/recents/RecentsScreen'
 import { SearchScreen } from '@/screens/search/SearchScreen'
 import { PendingScreen } from '@/screens/pending/PendingScreen'
@@ -19,7 +20,7 @@ export const shellScreens = [
   screen('search', SearchScreen),
   screen('library', LibraryScreen),
   screen('liked-songs', LikedSongsScreen),
-  screen('queue'),
+  screen('queue', QueueScreen),
   screen('recents', RecentsScreen),
   screen('charts'),
   screen('lyrics'),

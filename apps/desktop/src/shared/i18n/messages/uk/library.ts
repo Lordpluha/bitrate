@@ -39,6 +39,16 @@ export const library: Messages<typeof english> = {
     errorTitle: 'Нещодавні недоступні',
     errorDescription: 'Не вдалося завантажити історію прослуховування.',
   },
+  queue: {
+    title: 'Черга',
+    nowPlaying: 'Зараз грає',
+    nextFrom: 'Далі з: {name}',
+    next: 'Далі',
+    clear: 'Очистити чергу',
+    remove: 'Прибрати «{title}» з черги',
+    emptyTitle: 'Ваша черга порожня',
+    emptyDescription: 'Увімкніть альбом, плейлист чи пісню — і тут з’явиться, що грає далі.',
+  },
   form: {
     heading: 'Новий плейлист',
     title: 'Назва плейлиста',

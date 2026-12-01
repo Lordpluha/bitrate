@@ -76,6 +76,21 @@ describe('usePlayerStore', () => {
     expect(selectCurrentKey(state())).toBe(keyBefore)
   })
 
+  it('skips to an upcoming slot as a new play, keeping the rest of the queue', () => {
+    state().playTracks({ tracks: [track('a'), track('b'), track('c')], startIndex: 0, context })
+    const sequenceBefore = state().sequence
+    state().skipTo(2)
+    expect(selectCurrentTrack(state())?.id).toBe('c')
+    expect(state().sequence).toBe(sequenceBefore + 1)
+    expect(state().order).toEqual([0, 1, 2])
+  })
+
+  it('ignores a slot outside the queue', () => {
+    state().playTracks({ tracks: [track('a'), track('b')], startIndex: 0, context })
+    state().skipTo(5)
+    expect(selectCurrentTrack(state())?.id).toBe('a')
+  })
+
   it('cycles repeat off → all → one → off', () => {
     state().cycleRepeat()
     expect(state().repeat).toBe('all')
