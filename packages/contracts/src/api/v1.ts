@@ -956,7 +956,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** Runs the get by id operation. */
+    /** Playlists the signed-in user liked. Declared before `:id` so `liked` is not parsed as an id. */
     get: operations['PlaylistsController_getLiked_v1']
     put?: never
     post?: never
