@@ -1,5 +1,6 @@
 import { createRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { ChartsScreen } from '@/screens/charts/ChartsScreen'
 import { HomeScreen } from '@/screens/home/HomeScreen'
 import { LibraryScreen } from '@/screens/library/LibraryScreen'
 import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
@@ -22,7 +23,7 @@ export const shellScreens = [
   screen('liked-songs', LikedSongsScreen),
   screen('queue', QueueScreen),
   screen('recents', RecentsScreen),
-  screen('charts'),
+  screen('charts', ChartsScreen),
   screen('lyrics'),
   screen('activity'),
   screen('notifications'),
