@@ -292,6 +292,14 @@ If the domain sits behind a proxy such as Cloudflare, set these names to DNS-onl
 name terminates TLS at the edge under the proxy's own certificate, so the origin's never reaches
 the visitor and the HTTP-01 challenge is answered by whatever the proxy decides to forward.
 
+Once the certificate exists, a public host can be switched to Cloudflare's proxy (orange cloud).
+nginx restores the visitor's address from `CF-Connecting-IP`, trusted only from Cloudflare's own
+ranges (`infra/nginx/snippets/cloudflare-real-ip.conf`); without that the per-address rate
+limits would put every visitor behind one Cloudflare edge into a single bucket. With the proxy on,
+set SSL/TLS to **Full (strict)**, because Flexible sends plain HTTP, which nginx redirects back to
+HTTPS in a loop. Keep Bot Fight Mode off for `api.<domain>`: its JavaScript challenge breaks the
+mobile and desktop apps' API calls. If Cloudflare changes its ranges, update the snippet.
+
 The operator panel is not on that list on purpose. `admin.<domain>` is served only through the
 Cloudflare tunnel (the `cloudflared` service), so Cloudflare Access sits in front of the panel
 and of `admin-api`. In the Zero Trust dashboard the tunnel's public hostname `admin.<domain>`
