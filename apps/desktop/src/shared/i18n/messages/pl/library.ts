@@ -27,6 +27,18 @@ export const library: Messages<typeof english> = {
   historyEmptyDescription: 'Pojawią się tu utwory, których słuchasz.',
   errorTitle: 'Biblioteka jest niedostępna',
   errorDescription: 'Nie udało się wczytać Twojej biblioteki.',
+  recents: {
+    title: 'Ostatnie',
+    today: 'Dzisiaj',
+    yesterday: 'Wczoraj',
+    clear: 'Wyczyść historię słuchania',
+    clearConfirm: 'Wyczyścić całą historię słuchania?',
+    clearYes: 'Wyczyść',
+    cleared: 'Wyczyszczono historię słuchania',
+    loadingMore: 'Wczytywanie…',
+    errorTitle: 'Ostatnie są niedostępne',
+    errorDescription: 'Nie udało się wczytać historii słuchania.',
+  },
   form: {
     heading: 'Nowa playlista',
     title: 'Tytuł playlisty',

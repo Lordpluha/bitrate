@@ -16,14 +16,17 @@ const historyEntrySchema = z.object({
 
 export type HistoryEntry = z.infer<typeof historyEntrySchema>
 
-/** Recently played tracks, one entry per track at its latest listen, artists embedded. */
+/** One page of recently played tracks, one entry per track at its latest listen. */
+export const fetchHistoryPage = async (page: number) => {
+  const result = await apiClient.GET('/api/v1/history', {
+    params: { query: { page, limit: HISTORY_PAGE_SIZE } },
+  })
+  return parseResult(result, pageOf(historyEntrySchema))
+}
+
+/** Recently played tracks, artists embedded — the first page, for the library tab. */
 export const historyQuery = (page = 1) =>
   queryOptions({
     queryKey: ['history', page] as const,
-    queryFn: async () => {
-      const result = await apiClient.GET('/api/v1/history', {
-        params: { query: { page, limit: HISTORY_PAGE_SIZE } },
-      })
-      return parseResult(result, pageOf(historyEntrySchema))
-    },
+    queryFn: () => fetchHistoryPage(page),
   })

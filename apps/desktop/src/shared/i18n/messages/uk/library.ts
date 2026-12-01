@@ -27,6 +27,18 @@ export const library: Messages<typeof english> = {
   historyEmptyDescription: 'Тут з’являться треки, які ви слухаєте.',
   errorTitle: 'Бібліотека недоступна',
   errorDescription: 'Не вдалося завантажити вашу бібліотеку.',
+  recents: {
+    title: 'Нещодавні',
+    today: 'Сьогодні',
+    yesterday: 'Учора',
+    clear: 'Очистити історію прослуховування',
+    clearConfirm: 'Очистити всю історію прослуховування?',
+    clearYes: 'Очистити',
+    cleared: 'Історію прослуховування очищено',
+    loadingMore: 'Завантаження…',
+    errorTitle: 'Нещодавні недоступні',
+    errorDescription: 'Не вдалося завантажити історію прослуховування.',
+  },
   form: {
     heading: 'Новий плейлист',
     title: 'Назва плейлиста',

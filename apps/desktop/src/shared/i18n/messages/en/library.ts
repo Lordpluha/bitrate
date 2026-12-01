@@ -24,6 +24,18 @@ export const library = {
   historyEmptyDescription: 'Tracks you listen to show up here.',
   errorTitle: 'Library is unavailable',
   errorDescription: 'Your library could not be loaded.',
+  recents: {
+    title: 'Recents',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    clear: 'Clear listening history',
+    clearConfirm: 'Clear your whole listening history?',
+    clearYes: 'Clear',
+    cleared: 'Listening history cleared',
+    loadingMore: 'Loading more…',
+    errorTitle: 'Recents are unavailable',
+    errorDescription: 'Your listening history could not be loaded.',
+  },
   form: {
     heading: 'New playlist',
     title: 'Playlist title',
