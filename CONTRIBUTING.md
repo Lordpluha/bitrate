@@ -13,6 +13,8 @@ Thank you for your interest in the project! We welcome any contribution — whet
 - [Testing](#testing)
 - [Agent Workflow](#agent-workflow)
 - [Architecture and UX](#architecture-and-ux)
+- [Versioning (Changesets)](#versioning-changesets)
+- [Community Guidelines](#community-guidelines)
 
 ---
 
@@ -42,7 +44,7 @@ or open an issue before starting anything substantial.
 6. **Push** to your fork:
    ```bash
    git push  # runs pre-push hook (full build)
-   # or WEB_ONLY=true git push  (web-player only)
+   # or WEB_ONLY=true git push  (web stack only)
    ```
 7. **Create a Pull Request** to the main repository
 
@@ -64,7 +66,7 @@ Builds all applications in the monorepo before push. **Use before creating a PR.
 ```bash
 WEB_ONLY=true git push
 ```
-Builds only api + web-player + ui-react, saving time for web developers.
+Builds only api + web-player + web-artists + ui-react, saving time for web developers.
 
 #### ⚡ Skip all checks
 ```bash
@@ -75,7 +77,8 @@ Completely disables all lefthook hooks (build, linting, commit checks).
 **Recommendations:**
 - Web developers should use `WEB_ONLY=true git push` to save time
 - Run a full build **before important PRs or releases**
-- Use `LEFTHOOK=0` **only for hotfixes** or urgent documentation changes
+- Use `LEFTHOOK=0` **only for urgent documentation changes**; production fixes go through
+  `develop` and the Cut Release PR like any other change
 
 ---
 
@@ -128,15 +131,20 @@ refactor(mobile): optimize track list rendering
 
 ### Scopes (optional)
 
-Scope indicates the part of the project:
+Scope names the part of the project; the full mapping lives in
+[`.claude/rules/commit-style.md`](.claude/rules/commit-style.md). Common scopes:
 - `web-player` - Web application (Next.js)
+- `web-artists` - Artists portal (TanStack Start)
+- `admin` - Admin panel (Angular)
+- `player` - Embeddable player (`packages/player`)
+- `support-core` - Support-assistant core
 - `mobile` - Mobile application (React Native)
 - `api` - Backend API (NestJS)
 - `desktop` - Desktop application (Tauri)
 - `docs` - Documentation
 - `contracts` - API contracts
 - `ui-react` - Shared UI component library
-- `tokens` - Design tokens
+- `tokens` - Design tokens (`packages/tailwind`)
 - `ci` - CI/CD configuration
 
 ### Breaking Changes
@@ -176,7 +184,9 @@ chore/upgrade-dependencies
 - `refactor/` - refactoring
 - `chore/` - technical tasks
 - `test/` - adding tests
-- `hotfix/` - urgent production fix
+
+There is no `hotfix/` branch type: a production fix lands on `develop` and ships through the
+Cut Release PR into `master`.
 
 ---
 
@@ -386,7 +396,7 @@ later action. Agents do not create releases unless explicitly asked.
 
 New durable architectural choices should get an ADR. Cross-cutting designs may start as a
 spec and then an implementation plan. New visual values should enter
-the `@theme`/`:root.light` part-file in `packages/ui-react/src/styles/` that owns the role,
+the `@theme`/`:root.light` part-file in `packages/tailwind/src/` that owns the role,
 not component literals. User-facing web changes must preserve
 the WCAG 2.2 AA baseline.
 

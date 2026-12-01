@@ -17,6 +17,32 @@ Complete guide for developing and running the React Native mobile application.
 
 ---
 
+## 🎨 Tech Stack
+
+- **Expo SDK 58** + **React Native 0.88** + **React 19**, New Architecture and React Compiler on
+- **expo-router** — file-based routing; tabs drawn as the floating Mobile Island
+- **TanStack Query** + **openapi-fetch** typed by `@bitrate/contracts`; **Zustand** for player and preferences
+- **react-native-track-player** — native playback (the web build plays through `<audio>`)
+- **Reanimated 4** + **Gesture Handler** — motion
+- **eslint-config-expo** for lint (not Biome); **Jest** (`jest-expo`) for unit tests
+- Colours come from `packages/tailwind` through `pnpm --filter @bitrate/mobile tokens`
+
+> **Playback needs a development build.** `react-native-track-player` is a native module, so it
+> does not run in Expo Go. Build a development client once (`pnpm build:dev:android` /
+> `pnpm build:dev:ios`, or `npx expo run:android` with a local SDK). Expo Go is still fine for
+> screens that do not play audio. See `apps/mobile/README.md`.
+
+### Scripts
+
+```bash
+pnpm --filter @bitrate/mobile lint          # eslint-config-expo
+pnpm --filter @bitrate/mobile check-types   # tsc --noEmit
+pnpm --filter @bitrate/mobile test:unit     # Jest, *.unit-spec.ts(x)
+pnpm --filter @bitrate/mobile tokens:check  # design-token drift check
+```
+
+---
+
 ## ⚙️ Starting the Mobile Container
 
 **⚠️ Important:** For mobile development, native execution is recommended (without Docker), as it is simpler and faster.

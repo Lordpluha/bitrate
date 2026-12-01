@@ -15,6 +15,8 @@ paths:
   transactional boundaries, idempotency and existing deletion policy.
 - Use established guards, auth/permission checks, domain exceptions and BullMQ patterns.
   Test denied access, invalid input and meaningful failure paths, not just successful calls.
+- Lint is Biome plus the oxlint JS plugins in `apps/api/oxlint/` (`lint:data-ownership`);
+  never add ESLint to the API.
 - Secrets remain external. No real env file reads or writes to make checks pass.
 - Use scoped Jest suites and workspace scripts. For migrations, Swagger, Prisma, queues,
   aliases or module wiring read `.claude/references/api-rules-guide.md`'s relevant section.

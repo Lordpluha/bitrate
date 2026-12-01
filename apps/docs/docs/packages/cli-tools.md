@@ -151,7 +151,9 @@ import { Music } from './icons/svgr/Music'
 
 ## 🎵 media-converter
 
-Convert media files using FFmpeg (Audio → OGG Opus, Video → AAC).
+Convert media files using FFmpeg: the CLI turns video into AAC audio and images into WebP; the
+library also exports `convertAudioToCmaf`, the CMAF AAC encoder the API's transcode worker uses
+([ADR-0065](../architecture/0065-single-cmaf-aac-delivery-format.md)). There is no Opus output any more.
 
 ### Installation
 
@@ -176,22 +178,6 @@ brew install ffmpeg
 
 ### CLI Usage
 
-#### Audio Conversion
-
-```bash
-# Default (128k CBR)
-media-converter audio -i song.mp3
-
-# Custom bitrate with VBR
-media-converter audio -i song.mp3 -b 192k -v
-
-# Voice optimization
-media-converter audio -i podcast.mp3 --application voip -b 64k
-
-# High quality
-media-converter audio -i song.flac -b 256k -v -q 10
-```
-
 #### Video Conversion
 
 ```bash
@@ -205,17 +191,6 @@ media-converter video -i movie.mp4 -b 192k -q 2
 media-converter video -i video.avi -b 64k --profile aac_he
 ```
 
-### Audio Options
-
-| Flag | Description | Default |
-|------|-------------|---------|
-| `-i, --input` | Input file | Required |
-| `-o, --output` | Output file | `input.opus` |
-| `-b, --bitrate` | Bitrate (64k-320k) | `128k` |
-| `-q, --quality` | Compression (0-10) | `10` |
-| `-v, --vbr` | Enable VBR | `false` |
-| `--application` | audio/voip/lowdelay | `audio` |
-
 ### Video Options
 
 | Flag | Description | Default |
@@ -226,30 +201,39 @@ media-converter video -i video.avi -b 64k --profile aac_he
 | `-q, --quality` | Quality (0.1-2) | `1` |
 | `--profile` | AAC profile | `aac_low` |
 
+#### Image Conversion
+
+```bash
+# Convert a cover to WebP
+media-converter image -i cover.png -q 85
+
+# Lossless WebP
+media-converter image -i logo.png --lossless
+```
+
+### Image Options
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-i, --input` | Input file | Required |
+| `-o, --output` | Output file | `input.webp` |
+| `-q, --quality` | WebP quality (1-100) | `80` |
+| `--lossless` | Lossless WebP | `false` |
+
 ### Programmatic API
 
 ```javascript
-import { convertAudio, convertVideo } from '@bitrate/converter'
+import { convertAudioToCmaf, convertImage, convertVideo } from '@bitrate/converter'
 
-// Audio conversion
-const result = await convertAudio({
-  input: 'song.mp3',
-  output: 'song.opus',
-  bitrate: '192k',
-  quality: 10,
-  vbr: true,
-  application: 'audio'
+// CMAF AAC renditions, one fragmented MP4 per bitrate (what the transcode worker runs)
+const cmaf = await convertAudioToCmaf({
+  input: 'song.flac',
+  outputDir: './out',
+  bitrates: [128, 192, 320],
 })
+// { outputDir, timescale, durationTicks, renditions: [{ bitrate, path, size, initRange, indexRange, fragments }] }
 
-console.log(result)
-// {
-//   input: 'song.mp3',
-//   output: 'song.opus',
-//   inputSize: '5.2 MB',
-//   outputSize: '3.1 MB'
-// }
-
-// Video conversion
+// Video → AAC audio
 const videoResult = await convertVideo({
   input: 'movie.mp4',
   output: 'audio.m4a',
@@ -257,6 +241,10 @@ const videoResult = await convertVideo({
   quality: 1.5,
   profile: 'aac_low'
 })
+// { input, output, inputSize, outputSize }
+
+// Image → WebP
+await convertImage({ input: 'cover.png', quality: 85 })
 ```
 
 ## 🔄 Using in npm Scripts
@@ -270,7 +258,7 @@ const videoResult = await convertVideo({
     "icons:watch": "react-svgr dev -i ./assets/icons -o src/icons",
     "build": "vite build",
     "dev": "vite build --watch",
-    "convert": "media-converter audio -i input.mp3 -o output.opus"
+    "convert": "media-converter image -i cover.png -q 85"
   }
 }
 ```

@@ -69,6 +69,13 @@ and cursor locks and the grain data URI. Behaviour and acceptance:
   (see [ADR-0020](../../architecture/0020-cmaf-range-mse-playback.md))
 - **Native fallback** — without MSE the same CMAF file plays through `<audio>`
   (see [ADR-0065](../../architecture/0065-single-cmaf-aac-delivery-format.md))
+- **@bitrate/player** — the `<bitrate-player>` element that owns playback (see
+  [ADR-0039](../../architecture/0039-player-as-svelte-custom-element-package.md),
+  [ADR-0063](../../architecture/0063-player-variants-and-part-elements.md),
+  [ADR-0064](../../architecture/0064-player-owns-streaming-and-prefetch.md))
+- **GSAP** + **Three.js** — landing motion (see
+  [ADR-0069](../../architecture/0069-gsap-web-animation-standard.md))
+- **Sentry** (`@sentry/nextjs`) — error monitoring
 
 ## 🔧 API client
 
