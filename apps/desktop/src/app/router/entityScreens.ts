@@ -1,8 +1,8 @@
 import { createRoute } from '@tanstack/react-router'
 import { AlbumScreen } from '@/screens/album/AlbumScreen'
 import { ArtistScreen } from '@/screens/artist/ArtistScreen'
-import { PendingScreen } from '@/screens/pending/PendingScreen'
 import { PlaylistScreen } from '@/screens/playlist/PlaylistScreen'
+import { UserScreen } from '@/screens/user/UserScreen'
 import { mainRoute } from './mainRoute'
 import { RouteError } from './RouteError'
 
@@ -35,7 +35,7 @@ const playlistRoute = createRoute({
 const userRoute = createRoute({
   getParentRoute: () => mainRoute,
   path: 'user/$username',
-  component: PendingScreen,
+  component: UserScreen,
   errorComponent: RouteError,
 })
 

@@ -8,6 +8,7 @@ import { FriendsScreen } from '@/screens/friends/FriendsScreen'
 import { HomeScreen } from '@/screens/home/HomeScreen'
 import { LibraryScreen } from '@/screens/library/LibraryScreen'
 import { LikedSongsScreen } from '@/screens/liked-songs/LikedSongsScreen'
+import { ProfileScreen } from '@/screens/profile/ProfileScreen'
 import { QueueScreen } from '@/screens/queue/QueueScreen'
 import { RecentsScreen } from '@/screens/recents/RecentsScreen'
 import { SearchScreen } from '@/screens/search/SearchScreen'
@@ -34,7 +35,7 @@ export const shellScreens = [
   screen('activity', ActivityScreen),
   screen('notifications', NotificationsScreen),
   screen('stats'),
-  screen('profile'),
+  screen('profile', ProfileScreen),
   screen('settings'),
   screen('friends', FriendsScreen),
   screen('friends/requests', FriendRequestsScreen),
