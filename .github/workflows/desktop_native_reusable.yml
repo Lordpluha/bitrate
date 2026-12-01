@@ -62,6 +62,8 @@ jobs:
 
       # The renderer imports @bitrate/ui-react and @bitrate/player from their built dist.
       - name: Build workspace dependencies
+        # bash on every runner: Windows' default shell would mangle the `^` in the filter.
+        shell: bash
         run: pnpm exec turbo run build --filter='@bitrate/desktop^...'
 
       - name: Build desktop app (native)
