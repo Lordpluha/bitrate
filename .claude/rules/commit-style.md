@@ -46,6 +46,7 @@ The app or package name (matches `.cz-config.js`):
 | `docs` | `apps/docs/` |
 | `ui-react` | `packages/ui-react/` |
 | `player` | `packages/player/` |
+| `support-core` | `packages/support-core/` |
 | `contracts` | `packages/contracts/` |
 | `converter` | `packages/converter/` |
 | `ncs-parser` | `packages/ncs-parser/` |
@@ -145,7 +146,8 @@ consumes it) gets one changeset file listing both, not two separate files.
 
 ## Branch naming
 
-`feat/`, `fix/`, `docs/`, `refactor/`, `chore/`, `test/`, `hotfix/` prefix followed by a short slug:
+`feat/`, `fix/`, `docs/`, `refactor/`, `chore/`, `test/` prefix followed by a short slug. There is
+no `hotfix/`: production fixes land on `develop` and ship through the Cut Release PR.
 
 ```
 feat/audio-streaming

@@ -16,6 +16,17 @@ Complete guide for developing and running the Tauri desktop application.
 
 ---
 
+## 🎨 Tech Stack
+
+- **Tauri 2** (Rust shell) + **React 19** + **TypeScript**, built with **Vite**
+- **TanStack Router** + **TanStack Query** with **openapi-fetch** typed by `@bitrate/contracts`
+- **Zustand** — client state; **React Hook Form** + **Zod** — forms
+- **@bitrate/ui-react** + **@bitrate/tailwind** — shared components and tokens
+- **@bitrate/player** — the shared `<bitrate-player>` element
+- **Biome** for lint and format, **Vitest** for tests
+
+---
+
 ## 🚀 Run Options
 
 The desktop application can be run in two ways:

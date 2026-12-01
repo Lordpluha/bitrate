@@ -8,8 +8,8 @@ NestJS backend — основа всей платформы.
 
 ## Стек
 
-- **NestJS 11** + TypeScript
-- **PostgreSQL 16** через Prisma ORM
+- **NestJS 12** + TypeScript
+- **PostgreSQL 16** (+ pgvector) через Prisma ORM
 - **Redis** — сессии, BullMQ очереди
 - **BullMQ** — фоновая обработка аудио
 - **Swagger** — авто-документация на `/swagger`
@@ -22,13 +22,28 @@ apps/api/src/
 ├── modules/
 │   ├── users/             # Пользователи
 │   ├── users-auth/        # Auth пользователей (JWT, OAuth, 2FA)
+│   ├── me/                # Профиль текущего пользователя
+│   ├── friends/           # Друзья и присутствие
 │   ├── artists/           # Артисты + подписки
 │   ├── artists-auth/      # Auth артистов (JWT, OAuth, 2FA)
+│   ├── auth-core/         # Общее ядро auth (OAuth-клиент, cookies)
+│   ├── artist-profile/    # Публичный профиль артиста
+│   ├── artist-workspace/  # Рабочее пространство артиста
+│   ├── releases/          # Релизы, дашборд и аналитика артиста
+│   ├── promotion/         # AI-продвижение (ADR-0074, ADR-0076)
 │   ├── tracks/            # Треки, стриминг, like
 │   ├── albums/            # Альбомы, like
 │   ├── playlists/         # Плейлисты, управление треками
 │   ├── search/            # Full-text поиск
+│   ├── discovery/         # Подборки и витрина
+│   ├── recommendations/   # Рекомендации, события прослушиваний
 │   ├── history/           # История прослушиваний
+│   ├── notifications/     # Уведомления (очередь BullMQ)
+│   ├── support/           # Ассистент поддержки (чат, inbox, Telegram)
+│   ├── moderation/        # Модерация контента
+│   ├── admin/             # Операторский API (main.admin.js)
+│   ├── admin-auth/        # Auth операторов
+│   ├── app-boot/          # Интеграционный тест загрузки приложения
 │   └── tokens/            # JWT токены
 ├── infra/
 │   ├── prisma/            # PrismaService + геттеры моделей
@@ -77,7 +92,8 @@ http://localhost:3000/api/v1/artists
 ## Статические файлы
 
 Публичные изображения раздаются по пути `/static/<папка>/<файл>` (вне префикса `/api`).
-Файлов на диске API нет: загрузки и сиды лежат в объектном хранилище SeaweedFS (ADR-0050),
+Файлов на диске API нет: загрузки и сиды лежат в S3-совместимом объектном хранилище (Cloudflare R2 в проде,
+ADR-0072; SeaweedFS локально, ADR-0050),
 а `StaticAssetsController` читает объект через `STORAGE_SERVICE` и отдаёт его с
 `Cache-Control: public, max-age=31536000, immutable`. Само хранилище наружу не публикуется,
 доступны только ключи вида `<папка>/<файл>` из списка:

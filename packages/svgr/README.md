@@ -13,13 +13,13 @@ Converter for SVG files to React/TypeScript components with advanced color handl
 
 ## Installation
 
-```bash
-npm install @bitrate/svgr
-# or
-pnpm add @bitrate/svgr
-# or
-yarn add @bitrate/svgr
+Private workspace package, not published to npm. Inside the monorepo add it as a dev dependency:
+
+```json
+{ "devDependencies": { "@bitrate/svgr": "workspace:*" } }
 ```
+
+In Vite projects prefer the [`@bitrate/vite-svgr`](../vite-svgr/README.md) plugin, which runs the same conversion inside the build (`packages/ui-react` uses it).
 
 ## Usage
 
@@ -55,8 +55,8 @@ react-svgr dev -i ../tokens/icons -o src/icons/svgr --variables "color1,color2"
 ```json
 {
   "scripts": {
-    "icons:build": "react-svgr build -i @company/tokens/icons -o src/icons",
-    "icons:watch": "react-svgr dev -i @company/tokens/icons -o src/icons"
+    "icons:build": "react-svgr build -i @scope/pkg/icons -o src/icons",
+    "icons:watch": "react-svgr dev -i @scope/pkg/icons -o src/icons"
   }
 }
 ```
@@ -64,8 +64,8 @@ react-svgr dev -i ../tokens/icons -o src/icons/svgr --variables "color1,color2"
 ### As a module
 
 ```javascript
-import { build } from '@bitrate/svgr/build';
-import { dev } from '@bitrate/svgr/dev';
+import { build, dev, processSvgFiles, resolvePath } from '@bitrate/svgr';
+// or the per-mode entry points: '@bitrate/svgr/build', '@bitrate/svgr/dev'
 
 // Build
 await build(inputDir, outputDir, {
@@ -115,7 +115,7 @@ export const MyIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 ## Color Detection
 
-The plugin extracts colors from the following sources:
+The converter extracts colors from the following sources:
 
 1. **`fill` and `stroke` attributes**
    ```xml
@@ -158,9 +158,17 @@ Processes all SVG files from a directory.
   - `verbose` (boolean) - verbose output
   - `colorVarNames` (string[]) - array of variable names for colors
 
+### build(inputDir, outputDir, options) / dev(inputDir, outputDir, options)
+
+One-time conversion / conversion plus file watching. Same `options` as `processSvgFiles`.
+
+### resolvePath(inputPath, basePath)
+
+Resolves `@scope/pkg/subpath` through `node_modules`, a path relative to `basePath`, or an absolute path, to an absolute directory.
+
 ### extractColorsWithMapping(svgContent, varNames)
 
-Extracts colors from SVG and creates a mapping to variable names.
+Internal helper (`src/utils/color-detection.mjs`, not exported from the package entry). Extracts colors from SVG and creates a mapping to variable names.
 
 **Parameters:**
 - `svgContent` - SVG file content

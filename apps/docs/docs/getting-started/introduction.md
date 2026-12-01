@@ -18,6 +18,8 @@ This is a comprehensive music streaming service including:
 - 🌐 **Web Application** - Next.js with React 19
 - 📱 **Mobile App** - React Native with Expo
 - 🖥️ **Desktop App** - Tauri-based native application
+- 🎤 **Artists Portal** - TanStack Start app where artists publish and track their music
+- 🛠️ **Admin Panel** - Angular operator panel
 - 📚 **Documentation** - You're reading it!
 
 ## 🚀 Quick Start
@@ -27,7 +29,7 @@ This is a comprehensive music streaming service including:
 - **Node.js** 24 or above (pinned by `engines`)
 - **pnpm** 12.7.0 exactly (pinned by `packageManager`)
 - **Docker** & Docker Compose (optional, for containerized development)
-- **PostgreSQL** 15+ (or use Docker)
+- **PostgreSQL** 16 with pgvector (or use Docker)
 
 ### Installation
 
@@ -41,7 +43,7 @@ pnpm install
 
 # No env file needed — the local stack runs on the compose defaults
 # Start PostgreSQL + Redis (minimal local stack)
-docker-compose -f infra/docker-compose.dev.yaml up -d
+docker compose -f infra/docker-compose.dev.yaml up -d
 
 # Run database migrations
 pnpm --filter @bitrate/api db:migration:start
@@ -79,6 +81,7 @@ pnpm --filter @bitrate/ui-react storybook  # Component workshop
 - **[Artists Portal](/docs/applications/web-artists/overview)** - where artists publish and track their music, at `artists.bitrate.me`
 - **[Mobile App](/docs/applications/mobile/overview)** - React Native development
 - **[Desktop App](/docs/applications/desktop/overview)** - Tauri desktop application
+- **[Admin Panel](/docs/applications/admin/overview)** - Angular operator panel
 
 Two more surfaces are published from this repository but have no guide of their own, because the
 sites are the documentation: this Docusaurus site at `docs.bitrate.me`, and the component workshop
@@ -111,7 +114,6 @@ Documentation that lives next to the code rather than on this site:
 - **PostgreSQL** - Primary database
 - **Prisma** - Type-safe ORM
 - **BullMQ** - Job queue for background tasks
-- **WebSockets** - Real-time synchronization
 
 ### Frontend
 - **Next.js** - React framework with App Router, organised by Feature-Sliced Design
@@ -130,7 +132,7 @@ Documentation that lives next to the code rather than on this site:
 ### DevOps
 - **pnpm workspaces** - Monorepo package management
 - **Turbo** - Incremental builds
-- **Biome** - Fast linting and formatting
+- **Biome** - Fast linting and formatting (`apps/api` adds oxlint plugins; `apps/admin` uses ESLint)
 - **Docker** - containerisation; production runs images built in CI rather than on the server
 - **GitHub Actions** - CI/CD pipelines
 - **Changesets** - versioning; a merge to `master` releases, and the release is what gets deployed
@@ -142,7 +144,7 @@ Documentation that lives next to the code rather than on this site:
 - ✅ **User Authentication** - JWT-based auth with refresh tokens
 - ✅ **Playlists & Collections** - Organize music your way
 - ✅ **Cross-device Sync** - Seamless playback across devices
-- ✅ **Audio Conversion** - Automatic conversion to OGG Opus
+- ✅ **Audio Conversion** - Automatic conversion to CMAF AAC ([ADR-0065](../architecture/0065-single-cmaf-aac-delivery-format.md))
 - ✅ **Responsive Design** - Works on all screen sizes
 - ✅ **Type-safe API** - Shared contracts between frontend and backend
 
