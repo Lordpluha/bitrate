@@ -1,481 +1,83 @@
 version: '3'
 
+# Entry point. The tasks live in infra/taskfiles/, one file per namespace; this file holds the
+# shared vars, the includes and the few cross-cutting tasks. Task names are unchanged by the
+# split: `prod:deploy` is the `deploy` task of infra/taskfiles/prod/prod.yml.
+#
+# Why infra/taskfiles/ and not a top-level directory: the deploy (deploy_reusable.yml) rsyncs
+# exactly infra/ and this file to the production host and runs `task prod:deploy` there. Every
+# file included below must exist on that host, and under infra/ it travels with the existing
+# sync — including on a rollback to an older tag, whose infra/ replaces this one wholesale.
+#
+# Included tasks run from this directory (the includer's), so paths stay repo-root relative.
+# Root `vars:` are global: every included file reads them.
+includes:
+  infra: ./infra/taskfiles/dev/infra.yml
+  dev: ./infra/taskfiles/dev/dev.yml
+  worker: ./infra/taskfiles/dev/worker.yml
+  db: ./infra/taskfiles/dev/db.yml
+  shell: ./infra/taskfiles/dev/shell.yml
+  mobile: ./infra/taskfiles/dev/mobile.yml
+  desktop: ./infra/taskfiles/dev/desktop.yml
+  observability: ./infra/taskfiles/dev/observability.yml
+  monitor: ./infra/taskfiles/dev/monitor.yml
+  app: ./infra/taskfiles/dev/app.yml
+  prod: ./infra/taskfiles/prod/prod.yml
+  k8s: ./infra/taskfiles/k8s/k8s.yml
+
 vars:
   # The dev stack asks for no env file. Every variable in them is declared with a
   # `:-default`, so they come up on a clean checkout. `--env-file .env` used to be passed
   # here; compose treats a missing --env-file as a hard error, so once the repository stopped
   # carrying a root .env that flag made every task below fail before it started.
   #
-  # To override a value, export it in your shell — a shell variable wins over the compose
-  # default (`POSTGRES_PORT=5433 task infra:up`). Per-app .env files under apps/* configure
-  # an app run natively; deploy and CI values come from GitHub environment secrets.
+  # To override a value, export it in your shell or put it in infra/.env. Compose reads
+  # infra/.env on its own — infra/ is the project directory of the dev compose file — and a
+  # shell variable wins over it, which wins over the compose default
+  # (`POSTGRES_PORT=5433 task infra:up`). Tasks never restate those defaults: whatever prints a
+  # port asks compose for the one it bound (`_url` below).
   #
-  # One compose file for local development. DC_DEV adds the `apps` profile — api, worker,
-  # admin-api, web-player, web-artists and admin in containers on top of the infra
-  # services; mobile/desktop/docs/nginx/observability stay behind their own profiles.
-  # `dev:*`, `db:*`, `shell:*` and `mobile:*`/`desktop:*` all use it.
-  DC_DEV: docker compose -f infra/docker-compose.dev.yaml --profile apps
+  # infra/.env is deliberately NOT a `dotenv:` here. That would export the compose values
+  # (POSTGRES_*, JWT_*, …) into every task, `app:dev` included, and a process variable beats an
+  # app's own apps/*/.env. Per-app .env files under apps/* configure an app run natively;
+  # deploy and CI values come from GitHub environment secrets.
+  DEV_COMPOSE: infra/docker-compose.dev.yaml
+  # The same file without a profile: infrastructure only, for apps run natively with
+  # `pnpm dev`. Used by `infra:*`.
+  DC_INFRA: docker compose -f {{.DEV_COMPOSE}}
+  # DC_DEV adds the `apps` profile — api, worker, admin-api, web-player, web-artists and admin
+  # in containers on top of the infra services; mobile/desktop/docs/nginx/observability stay
+  # behind their own profiles. `dev:*`, `db:*`, `shell:*` and `mobile:*`/`desktop:*` use it.
+  DC_DEV: '{{.DC_INFRA}} --profile apps'
+
   # prod KEEPS --env-file, and that is not an inconsistency. It defaults nothing on purpose
   # (DOMAIN, DATABASE_URL, JWT_SECRET, POSTGRES_*, REDIS_PASSWORD, WEB_HOST, NEXT_PUBLIC_*),
   # and it never runs from a developer checkout: deploy_reusable.yml renders those values
   # from GitHub environment secrets into $HOME/bitrate/.env on the server (mode 600), rsyncs
-  # this file next to it, then runs `task prod:deploy` there. That .env is a deploy artifact
-  # on the target host, not a repository file. Dropping --env-file here would make compose
-  # look for infra/.env, find nothing, and fail every production deploy.
-  DC_PROD: docker compose --env-file .env -f infra/docker-compose.prod.yaml
-  # The same file without a profile: infrastructure only, for apps run natively with
-  # `pnpm dev`. Used by `infra:*`.
-  DC_INFRA: docker compose -f infra/docker-compose.dev.yaml
+  # infra/ and this file next to it, then runs `task prod:deploy` there. That .env is a deploy
+  # artifact on the target host, not a repository file. Dropping --env-file here would make
+  # compose look for infra/.env, find nothing, and fail every production deploy. It is not
+  # loaded with `dotenv:` either: Task expands `$` inside values, and a secret containing one
+  # would reach compose altered — a shell variable beats --env-file.
+  PROD_ENV_FILE: .env
+  PROD_COMPOSE: infra/docker-compose.prod.yaml
+  DC_PROD: docker compose --env-file {{.PROD_ENV_FILE}} -f {{.PROD_COMPOSE}}
+
+  # `pnpm run` in the api workspace — Prisma scripts for db:* and prod:migrate.
+  API_RUN: pnpm --filter @bitrate/api run
+
+  # Kubernetes names, read from the files that define them rather than restated here.
+  K3D_CLUSTER:
+    sh: awk '/^metadata:/ { m = 1; next } m && $1 == "name:" { print $2; exit }' infra/k8s/k3d.yaml
+  K8S_NS:
+    sh: awk '$1 == "namespace:" { print $2; exit }' infra/k8s/base/kustomization.yaml
 
 tasks:
-  # ─────────────────────────────────────────
-  # Default — list tasks
-  # ─────────────────────────────────────────
   default:
     desc: List all available tasks
     silent: true
     cmds:
       - task --list
-
-  # ─────────────────────────────────────────
-  # Minimal infra — no application containers
-  # Recommended for native app development
-  # ─────────────────────────────────────────
-  infra:up:
-    desc: Start infra only — postgres, postgres_test, redis, seaweedfs object store, qdrant
-    cmds:
-      - cmd: '{{.DC_INFRA}} up -d'
-
-  infra:down:
-    desc: Stop the infra-only stack
-    cmds:
-      - cmd: '{{.DC_INFRA}} down'
-
-  # ─────────────────────────────────────────
-  # Full development stack (all apps in Docker)
-  # Profile-gated services (mobile, desktop, docs, nginx) are NOT started here
-  # — use mobile:up / desktop:up for those.
-  # ─────────────────────────────────────────
-  dev:up:
-    desc: Start development stack (api, web-player, web-artists, admin + infra)
-    cmds:
-      - cmd: '{{.DC_DEV}} up -d'
-      - task: _print-urls
-
-  dev:build:
-    desc: Build images and start development stack
-    cmds:
-      - cmd: '{{.DC_DEV}} up -d --build'
-      - task: _print-urls
-
-  dev:down:
-    desc: Stop all development services
-    cmds:
-      - cmd: '{{.DC_DEV}} down'
-
-  dev:restart:
-    desc: Restart all development services
-    cmds:
-      - cmd: '{{.DC_DEV}} restart'
-
-  dev:clean:
-    desc: Stop services and remove volumes
-    prompt: This will delete all container data. Continue?
-    cmds:
-      - cmd: '{{.DC_DEV}} down -v'
-
-  dev:status:
-    desc: Show container status
-    cmds:
-      - cmd: '{{.DC_DEV}} ps'
-
-  dev:logs:
-    desc: 'Tail logs. Optionally filter by service: task dev:logs -- api'
-    cmds:
-      - cmd: '{{.DC_DEV}} logs -f {{.CLI_ARGS}}'
-
-  # ─────────────────────────────────────────
-  # Standalone transcode worker
-  # Part of the dev stack: `dev:up` starts it with the api, so there is no separate worker:up.
-  # Tail it with `task dev:logs -- worker`, or `worker:logs` below.
-  # ─────────────────────────────────────────
-  worker:logs:
-    desc: Tail the dev worker's logs
-    cmds:
-      - cmd: '{{.DC_DEV}} logs -f worker'
-
-  # ─────────────────────────────────────────
-  # Database
-  # These run Prisma inside the `api` container, so the full stack must be up
-  # (task dev:up). With the native workflow (infra:up + app:dev) there is no
-  # `api` container — use the `:native` variants, which run Prisma on the host
-  # against the same Postgres.
-  # ─────────────────────────────────────────
-  db:migrate:
-    desc: Run Prisma migrations inside the api container
-    cmds:
-      - cmd: '{{.DC_DEV}} exec api pnpm --filter @bitrate/api run db:migration:start'
-
-  db:migrate:native:
-    desc: Run Prisma migrations from the host (requires infra:up)
-    cmds:
-      - cmd: pnpm --filter @bitrate/api run db:migration:start
-
-  db:seed:
-    desc: Seed database with test data
-    cmds:
-      - cmd: '{{.DC_DEV}} exec api pnpm --filter @bitrate/api run db:seed'
-
-  db:seed:native:
-    desc: Seed database from the host (requires infra:up)
-    cmds:
-      - cmd: pnpm --filter @bitrate/api run db:seed
-
-  db:studio:
-    desc: Open Prisma Studio in browser
-    cmds:
-      - cmd: '{{.DC_DEV}} exec api pnpm --filter @bitrate/api run db:ui'
-
-  db:reset:
-    desc: Reset database — drops and recreates all tables
-    prompt: This will destroy all data. Continue?
-    cmds:
-      - cmd: '{{.DC_DEV}} exec api pnpm --filter @bitrate/api run db:migration:reset'
-
-  # ─────────────────────────────────────────
-  # Container shells
-  # ─────────────────────────────────────────
-  shell:api:
-    desc: Open shell in api container
-    interactive: true
-    cmds:
-      - cmd: '{{.DC_DEV}} exec api sh'
-
-  shell:worker:
-    desc: Open shell in the worker container (start the stack first with task dev:up)
-    interactive: true
-    cmds:
-      - cmd: '{{.DC_DEV}} exec worker sh'
-
-  shell:storage:
-    desc: Open shell in the seaweedfs container (start the stack first with task dev:up)
-    interactive: true
-    cmds:
-      - cmd: '{{.DC_DEV}} exec seaweedfs sh'
-
-  shell:web:
-    desc: Open shell in web-player container
-    interactive: true
-    cmds:
-      - cmd: '{{.DC_DEV}} exec web-player sh'
-
-  shell:admin:
-    desc: Open shell in admin container
-    interactive: true
-    cmds:
-      - cmd: '{{.DC_DEV}} exec admin sh'
-
-  shell:postgres:
-    desc: Open psql in postgres container
-    interactive: true
-    cmds:
-      - cmd: '{{.DC_DEV}} exec postgres sh -c ''psql -U "$POSTGRES_USER" "$POSTGRES_DB"'''
-
-  # ─────────────────────────────────────────
-  # Mobile
-  # ─────────────────────────────────────────
-  mobile:up:
-    desc: Start Expo Metro bundler in Docker
-    cmds:
-      - cmd: '{{.DC_DEV}} --profile mobile up -d mobile'
-      - cmd: echo "Open http://localhost:19000 for the QR code"
-
-  # `down` would tear down the whole project — it ignores --profile when
-  # removing — so stop/rm the single service instead.
-  mobile:down:
-    desc: Stop and remove the mobile service only
-    cmds:
-      - cmd: '{{.DC_DEV}} --profile mobile stop mobile'
-      - cmd: '{{.DC_DEV}} --profile mobile rm -f mobile'
-
-  mobile:logs:
-    desc: Tail mobile service logs
-    cmds:
-      - cmd: '{{.DC_DEV}} logs -f mobile'
-
-  mobile:qr:
-    desc: Print Expo tunnel URL for scanning
-    cmds:
-      - cmd: '{{.DC_DEV}} logs mobile 2>&1 | grep exp:// | tail -1'
-
-  # ─────────────────────────────────────────
-  # Desktop
-  # ─────────────────────────────────────────
-  desktop:up:
-    desc: Start desktop Vite dev server in Docker (UI only, no Tauri)
-    cmds:
-      - cmd: '{{.DC_DEV}} --profile desktop up -d desktop'
-      - cmd: echo "Open http://localhost:1420"
-
-  # Same caveat as mobile:down — scope the teardown to the one service.
-  desktop:down:
-    desc: Stop and remove the desktop service only
-    cmds:
-      - cmd: '{{.DC_DEV}} --profile desktop stop desktop'
-      - cmd: '{{.DC_DEV}} --profile desktop rm -f desktop'
-
-  desktop:logs:
-    desc: Tail desktop service logs
-    cmds:
-      - cmd: '{{.DC_DEV}} logs -f desktop'
-
-  # ─────────────────────────────────────────
-  # Observability — Prometheus + Grafana. See ADR-0044 and infra/observability/README.md.
-  # Entirely optional, local-machine-only: nothing here starts with a plain `task dev:up`.
-  # ─────────────────────────────────────────
-  observability:up:
-    desc: Start Prometheus + Grafana + Loki + exporters in Docker
-    cmds:
-      - cmd: >-
-          {{.DC_DEV}} --profile observability up -d
-          prometheus grafana grafana-cloudflared postgres-exporter redis-exporter
-          node-exporter cadvisor loki alloy
-      - cmd: echo "Open Grafana at http://localhost:${GRAFANA_PORT:-3006} (admin / your GRAFANA_ADMIN_PASSWORD)"
-      - cmd: echo "Open Prometheus at http://localhost:${PROMETHEUS_PORT:-9090}"
-      - cmd: echo "Loki logs are queried through Grafana Explore, not a direct URL"
-
-  # `down` ignores --profile when removing services — same caveat as mobile:down/desktop:down —
-  # so this stops and removes each named service instead of running `down`.
-  observability:down:
-    desc: Stop and remove the observability services only
-    cmds:
-      - cmd: >-
-          {{.DC_DEV}} --profile observability stop
-          prometheus grafana grafana-cloudflared postgres-exporter redis-exporter
-          node-exporter cadvisor loki alloy
-      - cmd: >-
-          {{.DC_DEV}} --profile observability rm -f
-          prometheus grafana grafana-cloudflared postgres-exporter redis-exporter
-          node-exporter cadvisor loki alloy
-
-  observability:logs:
-    desc: Tail every observability service's logs
-    cmds:
-      - cmd: >-
-          {{.DC_DEV}} --profile observability logs -f
-          prometheus grafana grafana-cloudflared postgres-exporter redis-exporter
-          node-exporter cadvisor loki alloy
-
-  # ─────────────────────────────────────────
-  # Production
-  # ─────────────────────────────────────────
-  prod:up:
-    desc: Start production stack
-    prompt: Start PRODUCTION environment?
-    cmds:
-      - cmd: '{{.DC_PROD}} up -d'
-
-  prod:build:
-    desc: Build images ON THE SERVER and start production — the slow fallback, prefer prod:deploy
-    prompt: Build images on this machine and start PRODUCTION? prod:deploy pulls instead.
-    cmds:
-      - cmd: '{{.DC_PROD}} up -d --build'
-
-  prod:deploy:
-    desc: Pull the images CI published, migrate, then restart production — no build on the server
-    prompt: Deploy the latest published images to PRODUCTION?
-    cmds:
-      # CI builds every app image and pushes it to GHCR, so a deploy is a pull and a restart — a
-      # couple of minutes instead of the twenty-odd a build on this box takes. --no-build is what
-      # makes that a guarantee: without it compose silently falls back to building any service
-      # whose image it cannot pull, and the deploy quietly becomes the slow path again.
-      - cmd: '{{.DC_PROD}} pull'
-      # The database comes up on its pulled image before migrating. A migration can depend on the
-      # new image (`CREATE EXTENSION vector` needs the pgvector build, ADR-0080). Compose 2.39's
-      # `run` below already recreates an outdated dependency, but that is the Compose version's
-      # choice, not this file's; doing it here makes the order hold on whatever the server runs.
-      # Unchanged image means no restart; a changed one means one short database restart.
-      - cmd: '{{.DC_PROD}} up -d --no-build --wait postgres'
-      # Migrations run between the pull and the restart, from the image just pulled. Running them
-      # afterwards meant the new code served requests against the old schema for as long as the
-      # migration took — the window in which it is most likely to fail, since new code is exactly
-      # what needs the new columns. The old code meeting a migrated schema is the safe direction,
-      # provided migrations stay additive.
-      - task: prod:migrate
-      - cmd: '{{.DC_PROD}} up -d --no-build'
-      # `up -d` can exit having created containers it never started: the v1.0.0 release left
-      # every app container in `Created`, nginx found no upstreams, and every host returned
-      # 502 while the deploy looked fine. A second `up -d` starts them (that is what fixed it
-      # by hand); if any are still `Created` after that, fail the deploy instead of leaving
-      # production down behind a green step.
-      - cmd: |
-          if [ -n "$({{.DC_PROD}} ps -a -q --status created)" ]; then
-            echo "Containers left in Created after up -d; starting them again."
-            {{.DC_PROD}} up -d --no-build
-          fi
-          stuck="$({{.DC_PROD}} ps -a -q --status created)"
-          if [ -n "$stuck" ]; then
-            echo "Containers still not started after a second up -d:"
-            {{.DC_PROD}} ps -a --status created
-            exit 1
-          fi
-      # The nginx config is bind-mounted, so compose sees no change when infra/nginx changes and
-      # never recreates the container: the image renders templates/ into conf.d/ only at start,
-      # and a synced template sat unapplied until someone restarted nginx by hand. Re-render in
-      # place, validate, then reload -- a graceful reload, no dropped connections. If `nginx -t`
-      # fails the deploy fails here and the running process keeps serving the previous config.
-      - cmd: >-
-          {{.DC_PROD}} exec -T nginx sh -c
-          '/docker-entrypoint.d/20-envsubst-on-templates.sh >/dev/null && nginx -t && nginx -s reload'
-      - cmd: '{{.DC_PROD}} ps'
-      # Retention. Last, so the generation this deploy just replaced is what becomes a
-      # candidate. Nothing removed these before and the host kept every release forever: four
-      # generations in thirteen days took Docker to 64 GiB of a 250 GiB disk.
-      #
-      # Scoped to the bitrate repositories by name. NOT `docker image prune -a`, which takes
-      # every image with no container attached — including certbot/certbot, which has none
-      # between certificate renewals.
-      #
-      # A generation is an image ID, not a tag: one release is published as :v1.2.0, :<sha> and
-      # :master at once, so counting tags would spend the whole budget on the current release
-      # and delete the one to roll back to. `docker images` lists newest first, so awk keeps
-      # every tag of the two newest IDs per repository and prints the rest. `docker rmi` refuses
-      # an image a container is still using, which is the second net under this.
-      - cmd: |
-          docker images 'ghcr.io/lordpluha/bitrate/*' \
-            | awk 'NR > 1 && $1 != "<none>" { if (!seen[$1 "@" $3]++) n[$1]++; if (n[$1] > 2) print $1 ":" $2 }' \
-            | xargs -r -n1 docker rmi || true
-          docker image prune -f
-          # -a, not a bare prune with an age filter. Plain `docker builder prune` only takes
-          # unshared dangling records and reclaimed 0 B of the 3.086 GB sitting on the
-          # production host. Keeping any of it would be pointless anyway: this host deploys by
-          # pulling CI images (ADR-0027) and never builds, so no local cache entry is ever reused.
-          docker builder prune -af
-          docker system df
-
-  prod:migrate:
-    desc: Apply pending migrations to the production database
-    cmds:
-      # migrate deploy, never migrate dev: the dev command generates migrations, wants a shadow
-      # database, and can reset the data it is pointed at.
-      #
-      # `run --rm`, not `exec`: exec needs the api container already running, which forced
-      # migrations to happen after the restart and made every deploy race the container's boot.
-      # A throwaway container from the same image needs nothing running but the database.
-      - cmd: '{{.DC_PROD}} run --rm --no-TTY api pnpm --filter @bitrate/api run db:migration:deploy'
-
-  prod:down:
-    desc: Stop production stack
-    cmds:
-      - cmd: '{{.DC_PROD}} down'
-
-  prod:logs:
-    desc: 'Tail production logs. Optionally filter: task prod:logs -- api (or -- worker)'
-    cmds:
-      - cmd: '{{.DC_PROD}} logs -f {{.CLI_ARGS}}'
-
-  # The transcode worker is its own container (ADR-0049); its activity is not in the api logs.
-  prod:worker:logs:
-    desc: Tail the production transcode worker's logs
-    cmds:
-      - cmd: '{{.DC_PROD}} logs -f --tail=100 worker'
-
-  # ─────────────────────────────────────────
-  # Monitoring
-  # Thin wrappers over infra/docker-monitor.sh — the script owns the logic,
-  # these only make it discoverable from `task --list`. It inspects the same
-  # stack as DC_DEV, so it needs `task dev:up` first.
-  # ─────────────────────────────────────────
-  monitor:
-    desc: Interactive monitoring menu
-    interactive: true
-    cmds:
-      - cmd: bash infra/docker-monitor.sh
-
-  monitor:health:
-    desc: Container status plus an HTTP reachability probe per app
-    cmds:
-      - cmd: bash infra/docker-monitor.sh health
-
-  monitor:resources:
-    desc: Per-container CPU, memory, network and block IO
-    cmds:
-      - cmd: bash infra/docker-monitor.sh resources
-
-  monitor:disk:
-    desc: Docker disk usage breakdown
-    cmds:
-      - cmd: bash infra/docker-monitor.sh disk
-
-  monitor:db:
-    desc: Database size, largest tables, connection count
-    cmds:
-      - cmd: bash infra/docker-monitor.sh db
-
-  monitor:network:
-    desc: Docker networks and container addresses on the project network
-    cmds:
-      - cmd: bash infra/docker-monitor.sh network
-
-  monitor:errors:
-    desc: Recent error lines from the api, worker, web-player, web-artists and admin logs
-    cmds:
-      - cmd: bash infra/docker-monitor.sh errors
-
-  monitor:report:
-    desc: Full report — health, resources, database, disk, recent errors
-    cmds:
-      - cmd: bash infra/docker-monitor.sh report
-
-  monitor:fix:
-    desc: Restart unhealthy containers, prune dangling networks and images
-    prompt: This restarts containers and prunes dangling resources. Continue?
-    cmds:
-      - cmd: bash infra/docker-monitor.sh fix
-
-  # ─────────────────────────────────────────
-  # Monorepo dev (native, no Docker for apps)
-  # These mirror the root pnpm scripts one-to-one and exist so the whole
-  # workflow is reachable from one runner; the pnpm scripts stay canonical.
-  # ─────────────────────────────────────────
-  app:dev:
-    desc: Start all apps natively (requires infra:up first)
-    cmds:
-      - cmd: pnpm dev
-
-  app:build:
-    desc: Build all packages and apps
-    cmds:
-      - cmd: pnpm build
-
-  app:lint:
-    desc: Lint all packages and apps
-    cmds:
-      - cmd: pnpm lint
-
-  app:test:
-    desc: Run all tests across the monorepo
-    cmds:
-      - cmd: pnpm test
-
-  # ─────────────────────────────────────────
-  # Utils
-  # ─────────────────────────────────────────
-  clean:dist:
-    desc: Remove all dist/ build artifacts from packages and apps
-    cmds:
-      - cmd: node scripts/clean-dist.mjs
-
-  # A developer-machine sledgehammer. NOT for the production host: `-a` takes every image with
-  # no container attached, and certbot/certbot has none between certificate renewals — the next
-  # renewal would then have to pull at the moment a certificate is expiring. On a server the
-  # retention built into `prod:deploy` is the one to rely on; it is scoped to the bitrate
-  # repositories and keeps the generation to roll back to.
-  prune:
-    desc: DEV MACHINES ONLY — remove all unused Docker images, containers and volumes
-    prompt: Remove ALL unused Docker resources? Never answer yes on the production host.
-    cmds:
-      - cmd: docker system prune -af
 
   # ─────────────────────────────────────────
   # Quick-start workflows
@@ -499,112 +101,40 @@ tasks:
       - task: app:dev
 
   # ─────────────────────────────────────────
+  # Utils
+  # ─────────────────────────────────────────
+  clean:dist:
+    desc: Remove all dist/ build artifacts from packages and apps
+    cmds:
+      - cmd: node scripts/clean-dist.mjs
+
+  # A developer-machine sledgehammer. NOT for the production host: `-a` takes every image with
+  # no container attached, and certbot/certbot has none between certificate renewals — the next
+  # renewal would then have to pull at the moment a certificate is expiring. On a server the
+  # retention built into `prod:deploy` is the one to rely on; it is scoped to the bitrate
+  # repositories and keeps the generation to roll back to.
+  prune:
+    desc: DEV MACHINES ONLY — remove all unused Docker images, containers and volumes
+    prompt: Remove ALL unused Docker resources? Never answer yes on the production host.
+    cmds:
+      - cmd: docker system prune -af
+
+  # ─────────────────────────────────────────
   # Internal helpers (not listed)
   # ─────────────────────────────────────────
-  # Default ports only — each is overridable in .env (API_PORT, WEB_PORT,
-  # WEB_ARTISTS_PORT, ADMIN_PORT). Profile-gated services
-  # (docs :3003, desktop :1420, mobile :19000) are not started by dev:up.
-  _print-urls:
+  # Prints the host URL of a dev-stack service from the port compose actually published for
+  # its container port, so a shell or infra/.env override shows up correctly and no default is
+  # restated. Called from included files as `task: :_url`.
+  _url:
     internal: true
     silent: true
-    cmds:
-      - cmd: echo "Services:"
-      - cmd: echo "  API     -> http://localhost:3000"
-      - cmd: echo "  Web     -> http://localhost:3001"
-      - cmd: echo "  Artists -> http://localhost:3004"
-      - cmd: echo "  Admin   -> http://localhost:3005"
-      - cmd: echo "  Mail    -> http://localhost:8025"
-      - cmd: echo "  Swagger -> http://localhost:3000/swagger"
-
-  k8s:cluster:
-    desc: Create the local k3d cluster
-    cmds:
-      - k3d cluster create --config infra/k8s/k3d.yaml
-
-  k8s:build:
-    desc: Build app images for the local cluster and import them
-    cmds:
-      # Postgres with pgvector (ADR-0080); the stock image cannot run the migrations.
-      - docker build -t bitrate/postgres:dev infra/postgres
-      - docker build -f apps/api/Dockerfile --target production -t bitrate/api:dev .
-      - >-
-        docker build -f apps/web-player/Dockerfile --target production
-        --build-arg NEXT_PUBLIC_API_URL=https://api.bitrate.localhost
-        --build-arg NEXT_PUBLIC_SITE_URL=https://bitrate.localhost
-        --build-arg API_URL=http://api:3000
-        -t bitrate/web-player:dev .
-      - >-
-        docker build -f apps/web-artists/Dockerfile --target production
-        --build-arg VITE_API_URL=https://api.bitrate.localhost
-        --build-arg VITE_PLAYER_URL=https://bitrate.localhost
-        -t bitrate/web-artists:dev .
-      - >-
-        docker build -f apps/admin/Dockerfile --target production
-        --build-arg NG_APP_API_URL=https://admin.bitrate.localhost
-        -t bitrate/admin:dev .
-      - k3d image import -m direct bitrate/postgres:dev bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev -c bitrate
-
-  k8s:up:
-    desc: Apply the local overlay to the local cluster
-    preconditions:
-      - sh: test -f infra/k8s/overlays/local/.env
-        msg: >-
-          infra/k8s/overlays/local/.env is missing. Copy .env.example next to it, or move an older
-          infra/k8s/.env there (the manifests moved into base/ and overlays/).
-    cmds:
-      - kubectl apply -k infra/k8s/overlays/local
-
-  prod:k8s:deploy:
-    desc: Deploy the release in .env to the production k3s cluster (DEPLOY_RUNTIME=k8s)
-    prompt: Deploy to the PRODUCTION Kubernetes cluster?
-    cmds:
-      # Data layer, then migrations, then apps; see the script's header.
-      - cmd: bash infra/k8s/deploy.sh
-
-  k8s:prod:render:
-    desc: Print the production manifests (nothing is applied)
-    cmds:
-      - kubectl kustomize infra/k8s/overlays/prod
-
-  k8s:restart:
-    desc: Restart app pods after a rebuild
-    cmds:
-      - kubectl -n bitrate rollout restart deployment api worker admin-api web-player web-artists admin
-
-  k8s:down:
-    desc: Delete the local cluster with all its data
-    cmds:
-      - k3d cluster delete bitrate
-
-  k8s:backup:secret:
-    desc: Create or update the backup-env Secret from infra/k8s/backup/.env
-    cmds:
-      - >-
-        kubectl -n bitrate create secret generic backup-env
-        --from-env-file=infra/k8s/backup/.env --dry-run=client -o yaml
-        | kubectl apply -f -
-
-  k8s:backup:local:
-    desc: Point backups at a local S3 stand-in for R2 (k3d only)
-    cmds:
-      - kubectl apply -f infra/k8s/backup/local-r2.yaml
-      - >-
-        kubectl -n bitrate create secret generic backup-env
-        --from-literal=BACKUP_S3_ENDPOINT=http://local-r2:8080
-        --from-literal=BACKUP_S3_BUCKET=bitrate-backups
-        --from-literal=BACKUP_S3_PROVIDER=Rclone
-        --from-literal=BACKUP_S3_ACCESS_KEY=local-backup
-        --from-literal=BACKUP_S3_SECRET_KEY=local-backup-secret
-        --from-literal=RESTIC_PASSWORD=local-only-not-a-secret
-        --dry-run=client -o yaml | kubectl apply -f -
-      - kubectl -n bitrate rollout status deployment/local-r2 --timeout=120s
-
-  k8s:backup:run:
-    desc: "Run a backup CronJob now (JOB=backup-postgres | backup-audio | backup-verify)"
     requires:
-      vars: [JOB]
+      vars: [LABEL, SERVICE, PORT]
     cmds:
-      - kubectl -n bitrate delete job {{.JOB}}-manual --ignore-not-found
-      - kubectl -n bitrate create job {{.JOB}}-manual --from=cronjob/{{.JOB}}
-      - kubectl -n bitrate wait --for=condition=complete job/{{.JOB}}-manual --timeout=30m
-      - kubectl -n bitrate logs job/{{.JOB}}-manual --all-containers
+      - cmd: |
+          bound="$({{.DC_DEV}} {{if .PROFILE}}--profile {{.PROFILE}} {{end}}port {{.SERVICE}} {{.PORT}} 2>/dev/null || true)"
+          if [ -n "$bound" ]; then
+            echo "  {{.LABEL}} -> http://localhost:${bound##*:}{{.URL_PATH}}"
+          else
+            echo "  {{.LABEL}} -> not running"
+          fi

@@ -1,0 +1,39 @@
+# Container shells. Included by the root Taskfile.yml as `shell:`.
+version: '3'
+
+tasks:
+  api:
+    desc: Open shell in api container
+    interactive: true
+    cmds:
+      - cmd: '{{.DC_DEV}} exec api sh'
+
+  worker:
+    desc: Open shell in the worker container (start the stack first with task dev:up)
+    interactive: true
+    cmds:
+      - cmd: '{{.DC_DEV}} exec worker sh'
+
+  storage:
+    desc: Open shell in the seaweedfs container (start the stack first with task dev:up)
+    interactive: true
+    cmds:
+      - cmd: '{{.DC_DEV}} exec seaweedfs sh'
+
+  web:
+    desc: Open shell in web-player container
+    interactive: true
+    cmds:
+      - cmd: '{{.DC_DEV}} exec web-player sh'
+
+  admin:
+    desc: Open shell in admin container
+    interactive: true
+    cmds:
+      - cmd: '{{.DC_DEV}} exec admin sh'
+
+  postgres:
+    desc: Open psql in postgres container
+    interactive: true
+    cmds:
+      - cmd: '{{.DC_DEV}} exec postgres sh -c ''psql -U "$POSTGRES_USER" "$POSTGRES_DB"'''

@@ -1,0 +1,36 @@
+# Observability — Prometheus + Grafana. See ADR-0044 and infra/observability/README.md.
+# Included by the root Taskfile.yml as `observability:`.
+# Entirely optional, local-machine-only: nothing here starts with a plain `task dev:up`.
+version: '3'
+
+vars:
+  # Every service behind the `observability` profile in infra/docker-compose.dev.yaml.
+  SERVICES: >-
+    prometheus grafana grafana-cloudflared postgres-exporter redis-exporter
+    node-exporter cadvisor loki alloy
+  DC_OBS: '{{.DC_DEV}} --profile observability'
+
+tasks:
+  up:
+    desc: Start Prometheus + Grafana + Loki + exporters in Docker
+    cmds:
+      - cmd: '{{.DC_OBS}} up -d {{.SERVICES}}'
+      - task: :_url
+        vars: { LABEL: Grafana, SERVICE: grafana, PORT: '3000', PROFILE: observability }
+      - cmd: echo "  Grafana login is admin / your GRAFANA_ADMIN_PASSWORD"
+      - task: :_url
+        vars: { LABEL: Prometheus, SERVICE: prometheus, PORT: '9090', PROFILE: observability }
+      - cmd: echo "Loki logs are queried through Grafana Explore, not a direct URL"
+
+  # `down` ignores --profile when removing services — same caveat as mobile:down/desktop:down —
+  # so this stops and removes each named service instead of running `down`.
+  down:
+    desc: Stop and remove the observability services only
+    cmds:
+      - cmd: '{{.DC_OBS}} stop {{.SERVICES}}'
+      - cmd: '{{.DC_OBS}} rm -f {{.SERVICES}}'
+
+  logs:
+    desc: Tail every observability service's logs
+    cmds:
+      - cmd: '{{.DC_OBS}} logs -f {{.SERVICES}}'

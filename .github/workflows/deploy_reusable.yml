@@ -988,6 +988,10 @@ jobs:
       # intermittently, and a failed fetch leaves the old compose file in place
       # while newer images get pulled -- precisely the mismatch this step prevents.
       # Pushing also guarantees the files come from the exact commit CI validated.
+      #
+      # Taskfile.yml is only the entry point: the tasks it includes (prod:deploy among them)
+      # live in infra/taskfiles/, which the infra/ rsync below carries. Task refuses to load
+      # the root file if any include is missing, so the two must always travel together.
       - name: Sync infra and Taskfile to the server
         if: ${{ inputs.run-deploy }}
         env:
