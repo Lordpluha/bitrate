@@ -5,6 +5,8 @@
 # See apps/docs/docs/infrastructure/deployment.md for how to issue them the first time.
 
 include /etc/nginx/snippets/upstreams.conf;
+# Client addresses behind Cloudflare's proxy; trusted from Cloudflare's ranges only.
+include /etc/nginx/snippets/cloudflare-real-ip.conf;
 
 # HTTP: serves the ACME challenge, sends everything else to HTTPS.
 server {
