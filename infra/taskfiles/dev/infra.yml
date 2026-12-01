@@ -1,0 +1,14 @@
+# Minimal infra — no application containers. Recommended for native app development.
+# Included by the root Taskfile.yml as `infra:`; DC_INFRA is defined there.
+version: '3'
+
+tasks:
+  up:
+    desc: Start infra only — postgres, postgres_test, redis, seaweedfs object store, qdrant
+    cmds:
+      - cmd: '{{.DC_INFRA}} up -d'
+
+  down:
+    desc: Stop the infra-only stack
+    cmds:
+      - cmd: '{{.DC_INFRA}} down'

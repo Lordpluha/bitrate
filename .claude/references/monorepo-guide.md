@@ -32,6 +32,7 @@ bitrate/
     docker-compose.dev.yaml       local stack: infra by default, apps behind `--profile apps`
     docker-compose.prod.yaml      production stack
     docker-monitor.sh             health/resource/db/error reporting — see `task monitor:*`
+    taskfiles/                    the tasks Taskfile.yml includes — dev/, prod/, k8s/
     nginx/                        reverse-proxy config for the dev and prod stacks
   biome.json      Root Biome config (extended by apps)
   turbo.json      Turborepo pipeline
@@ -147,7 +148,17 @@ that had not existed for months.
 
 [`task` (go-task)](https://taskfile.dev/installation/) is a required tool, and `Taskfile.yml`
 at the repo root is the single interface for anything involving Docker. `task` with no
-arguments lists every task with its description; the groups are:
+arguments lists every task with its description.
+
+The root file holds only the shared vars (`DC_DEV`, `DC_INFRA`, `DC_PROD`, `API_RUN`,
+`K3D_CLUSTER`, `K8S_NS`), the cross-cutting tasks (`init*`, `clean:dist`, `prune`, the
+internal `_url`) and one `includes:` entry per group. Each group is its own file under
+`infra/taskfiles/` — `dev/` for the local compose stack and native apps, `prod/prod.yml`,
+`k8s/k8s.yml` with `k8s/backup.yml` nested in it. They live under `infra/` because the deploy
+rsyncs exactly `infra/` and `Taskfile.yml` to the production host, and every included file
+must exist there for `task prod:deploy` to load. A group is a namespace, not a prefix in the
+file: `prod:deploy` is the `deploy` task of `prod/prod.yml`, and a task calls a sibling as
+`task: migrate` and a root task as `task: :_url`.
 
 | Group | Covers |
 |---|---|
@@ -159,11 +170,19 @@ arguments lists every task with its description; the groups are:
 | `mobile:*`, `desktop:*` | the profile-gated services |
 | `monitor:*` | wrappers over `infra/docker-monitor.sh` — health, resources, db, errors |
 | `app:*` | thin mirrors of the root pnpm scripts |
+| `observability:*` | the `observability` profile — Prometheus, Grafana, Loki, exporters |
+| `worker:*` | the dev transcode worker's logs |
+| `k8s:*`, `k8s:backup:*` | the local k3d cluster, production manifests, backup CronJobs |
 | `init`, `init:native` | first-run setup, all-Docker or infra-only |
 
-Two conventions worth keeping when editing it: destructive tasks declare `prompt:`, and
-tasks never hardcode database credentials — they read `POSTGRES_USER`/`POSTGRES_DB` from
-the container's own environment so an override in `.env` cannot silently break them.
+Conventions worth keeping when editing them: destructive tasks declare `prompt:`, and tasks
+never restate a value another file owns. Database credentials come from the container's own
+environment (`POSTGRES_USER`/`POSTGRES_DB`), so an override in `.env` cannot silently break
+them; host ports come from `docker compose port` through `_url`, never a copied compose
+default; the k3d cluster name and namespace are read from `infra/k8s/k3d.yaml` and the base
+kustomization. Env files are passed to the tool that reads them (`--env-file`,
+`--from-env-file`, compose's own `infra/.env`), not loaded with a global `dotenv:`: that would
+export compose values into `app:dev`, where they beat the apps' own `.env`.
 
 `check-types` runs in `api`, `desktop`, `mobile`, `docs`, `web-player`,
 `web-artists`, `ui-react`, `player`, `contracts`, and `ncs-parser`. The remaining packages
