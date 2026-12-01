@@ -1,5 +1,67 @@
 # @bitrate/web-artists
 
+## 1.9.0
+
+### Minor Changes
+
+- d390a4b: Added free placement and resizing from every edge and corner for Dashboard and Analytics tiles, with keyboard controls, a block tray above the grid, and a separate stacked mobile layout.
+- 5540d8f: Added the AI promotion pages for artists with promotion enabled: the Promotion page lists upcoming
+  plan steps across releases (this week, later, earlier) with the month's numbers and active plans,
+  and the promotion profile page sets the goal, channels, weekly time, audience and voice that every
+  plan starts from. The Promotion navigation item now opens the page instead of a "Coming soon"
+  notice; artists without access see that it is not available yet.
+- d1f6b52: Added the Promotion stage to the release workspace for artists with AI promotion enabled. It covers
+  every state from "set up your profile" and "pick a release date" to generating, failed and the
+  plan itself: dated steps from four weeks before to four weeks after the release, grouped by phase,
+  each approved, edited, rejected, regenerated with a hint or marked done by the artist, with the
+  "Created with AI" marker on AI text. POST steps open their drafts: one English master per channel
+  to edit, copy or download, and Ukrainian and Polish machine translations to review, edit and rate.
+  The plan summary, promotion profile and monthly AI allowance sit beside the plan, and the Launch
+  stage's promotion row now opens the stage.
+- 5fe366f: Artists can propose a new title, cover and recording titles for a published release from the
+  music catalogue and the release page, follow each change in review, withdraw it and read why a
+  change was rejected.
+- c0d158d: Published the Terms of Use on the artist portal, matching the listener app: no draft banner, "(draft)" title or noindex tag, and the last placeholders filled in (account deletion, a liability clause valid under EU consumer law, Polish governing law).
+- 2c2dfbf: The artists portal reported its errors to Sentry: browser and SSR server errors, route-boundary errors, request and navigation traces, and session replays with all text and input masked, sent through the portal's own origin so ad-blockers did not drop them. In the player, errors caught by a page's error screen reached Sentry too instead of only the app-wide one. The Privacy Policy now named the artists portal alongside the listener app for error monitoring and session replays.
+- 72c1e2b: Added the support assistant chat to every page of the listener app and the artist portal, behind `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED` / `VITE_SUPPORT_CHAT_ENABLED`, which default to off. The chat keeps its conversation for the browser session (a reload restores it, closing the tab ends it, and another account never sees it), streams each answer with its sources, and shows when an operator has taken over and picks up their replies while they hold the conversation, when the limit is reached, or when the connection fails. The texts are in English, Ukrainian and Polish.
+- 46ee2f8: Made the Google and Facebook sign-in buttons work end to end. A social sign-in now links the provider to an existing account with the same, already verified email instead of refusing it, and still asks for the 2FA code when the account has it on. Every failure — a cancelled consent screen, a provider that is not configured yet, a missing or unverified email, an unverified existing account — returns the browser to the login page with an error code that both web apps explain in English, Ukrainian and Polish, instead of leaving it on a raw JSON response from the API. The artist portal now keeps the error on its login page and opens the 2FA step there after a social sign-in, where it used to land on a missing `/login/2fa` page. The web-player landing no longer carries its own Google button and consent box in the hero; social sign-in lives on the sign-in and sign-up screens only.
+
+### Patch Changes
+
+- eda20f6: Brought the web surfaces to WCAG 2.2 AA in the dark, light and dim themes, with CI gates.
+
+  - **Tokens:** text and filled-control contrast holds in every theme, through the new
+    `text-brand`, `destructive-surface` and `text-contrast-subdued` roles. A forced-colours layer
+    keeps focus, selection and pressed states visible.
+  - **Player:** seek and volume speak human values through the new `seekValue` and `volumeValue`
+    labels.
+  - **ui-react:** list items, separators and lint suppressions are fixed. A `Button`
+    `loadingLabel` was added.
+  - **web-player:**
+    - Settings → Keyboard switches off single-key shortcuts and lists them all.
+    - Arrow keys no longer steal page scrolling.
+    - Every page has a title.
+    - Accessible names include their visible labels.
+  - **web-artists:** links in text are underlined, and the 404 page has its own surface.
+  - **admin:** `<html lang>` follows the language switch, and destructive buttons meet contrast.
+  - **Skip links:** added to the web-player and admin shells.
+  - **axe gates:** run over ui-react stories, player layouts and the main web routes.
+
+- ab3bf20: Links from the artists portal to a released album opened the Bitrate player at bitrate.me instead of `http://localhost:3001`. The production image was built without the player address and shipped the development fallback; a deployable build now refuses to start without real public addresses.
+- 15c4305: The Privacy Policy now spelled out how to delete account data, for artists and listeners, including the identity received from Google or Facebook sign-in and how to remove Bitrate from those accounts.
+- fb0ad2e: Updated the Privacy Policy (effective 25 November 2026) for the support assistant: what support conversations collect and why, the session storage the web chat uses, Anthropic and OpenAI as processors, Telegram as a channel the user chooses, the 90-day retention, and that the assistant's answers are automated and a person is available on request. `LEGAL_VERSION` is now `2026-11-25`, so every account accepts the revised documents again at its next sign-in.
+- Updated dependencies [eda20f6]
+- Updated dependencies [118e57b]
+- Updated dependencies [365b735]
+- Updated dependencies [20b2efb]
+- Updated dependencies [67d6583]
+- Updated dependencies [1e8e5f3]
+- Updated dependencies [8ccab1b]
+- Updated dependencies [9535870]
+  - @bitrate/ui-react@1.4.0
+  - @bitrate/player@2.1.0
+  - @bitrate/support-core@0.2.0
+
 ## 1.8.0
 
 ### Minor Changes

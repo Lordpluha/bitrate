@@ -103,6 +103,9 @@ x-api-env: &api-env
   PROMOTION_AI_ENABLED: ${PROMOTION_AI_ENABLED:-false}
   PROMOTION_AI_MONTHLY_LIMIT_USD:
   MISTRAL_API_KEY:
+  # Content encryption (ADR-0077): the key-encryption key for every track's content keys. Unset,
+  # the API and the worker keep publishing clear renditions.
+  PLAYBACK_KEY_ENCRYPTION_KEY:
 
 services:
   postgres:
@@ -110,7 +113,7 @@ services:
     # Postgres + pgvector (infra/postgres), published by postgres_image.yml. Versioned on its own
     # tag, not ${IMAGE_TAG}: a per-release rebuild would change the digest and restart the
     # database on every deploy. Bump the tag together with the Dockerfile's PGVECTOR_VERSION.
-    image: ghcr.io/lordpluha/bitrate/postgres:16-pgvector0.8.7
+    image: &postgres-image ghcr.io/lordpluha/bitrate/postgres:16-pgvector0.8.7
     container_name: bitrate-postgres-prod
     restart: always
     environment:
@@ -280,7 +283,12 @@ services:
   backup:
     profiles: [backup]
     logging: *default-logging
-    image: postgres:16-alpine
+    # The database's own image: the weekly restore check replays `CREATE EXTENSION vector`
+    # from the dump, which a stock postgres has no library for (ADR-0080). That image runs as
+    # postgres; this service starts as root for crond and drops to postgres for the restore.
+    # The anchor keeps one literal tag in this file (postgres_image.yml checks it).
+    image: *postgres-image
+    user: "0:0"
     container_name: bitrate-backup-prod
     restart: always
     entrypoint: ["sh", "/scripts/compose-entrypoint.sh"]

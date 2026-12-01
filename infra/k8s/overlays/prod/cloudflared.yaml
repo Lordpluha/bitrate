@@ -1,0 +1,42 @@
+# The Cloudflare tunnel in front of the operator panel. Its ingress lives in the Cloudflare
+# dashboard and points admin.<domain> at http://nginx:8081 — the `nginx` Service in edge.yaml,
+# the same name the compose stack used, so the dashboard needs no change.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudflared
+  namespace: bitrate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudflared
+  template:
+    metadata:
+      labels:
+        app: cloudflared
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: cloudflared
+          # Pinned: a moving tag is never pulled again on a cluster (IfNotPresent).
+          image: cloudflare/cloudflared:2026.11.2
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          args: ["tunnel", "--no-autoupdate", "run"]
+          env:
+            # Read from the environment instead of the command line, so it is not in `ps`.
+            - name: TUNNEL_TOKEN
+              valueFrom:
+                secretKeyRef: { name: bitrate-env, key: CLOUDFLARE_TUNNEL_TOKEN }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 128Mi }

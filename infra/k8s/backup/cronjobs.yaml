@@ -20,6 +20,8 @@ spec:
       backoffLimit: 2
       activeDeadlineSeconds: 3600
       template:
+        metadata:
+          labels: { app: backup }
         spec:
           restartPolicy: Never
           enableServiceLinks: false
@@ -43,7 +45,8 @@ spec:
                 limits: { cpu: 100m, memory: 64Mi }
           containers:
             - name: backup
-              image: postgres:16-alpine
+              image: bitrate/postgres:dev
+              imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
@@ -86,6 +89,8 @@ spec:
       # The first run uploads the whole bucket; later runs only the difference.
       activeDeadlineSeconds: 21600
       template:
+        metadata:
+          labels: { app: backup }
         spec:
           restartPolicy: Never
           enableServiceLinks: false
@@ -134,6 +139,8 @@ spec:
       backoffLimit: 1
       activeDeadlineSeconds: 3600
       template:
+        metadata:
+          labels: { app: backup }
         spec:
           restartPolicy: Never
           enableServiceLinks: false
@@ -159,7 +166,8 @@ spec:
                 limits: { cpu: 100m, memory: 64Mi }
           containers:
             - name: verify
-              image: postgres:16-alpine
+              image: bitrate/postgres:dev
+              imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true

@@ -4,8 +4,8 @@
 # a random sample of the repository's data. A backup that was never restored is not a
 # backup.
 #
-# Runs in postgres:16-alpine as the postgres user (uid 70). Once the database needs
-# extensions that plain postgres lacks (pgvector), this image must follow the server's.
+# Runs as the postgres user (uid 70) in the database's own image, postgres:16-alpine plus
+# pgvector (ADR-0080): the dump creates the vector extension, which stock postgres cannot load.
 set -eu
 
 export RESTIC_REPOSITORY="s3:${BACKUP_S3_ENDPOINT}/${BACKUP_S3_BUCKET}/postgres"

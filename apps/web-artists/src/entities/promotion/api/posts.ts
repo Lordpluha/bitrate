@@ -71,7 +71,7 @@ export function useRequestPosts(ref: StepRef) {
   })
 }
 
-export interface PostEdit {
+interface PostEdit {
   postId: string
   input: ApiSchemas['UpdatePromotionPostDto']
 }
@@ -92,7 +92,7 @@ export function useUpdatePost(ref: StepRef) {
   })
 }
 
-export interface TranslationRequest {
+interface TranslationRequest {
   postId: string
   language: ApiSchemas['RequestTranslationDto']['language']
 }
@@ -115,7 +115,7 @@ export function useRequestTranslation(ref: StepRef) {
   )
 }
 
-export interface TranslationEdit {
+interface TranslationEdit {
   translationId: string
   input: ApiSchemas['UpdatePromotionTranslationDto']
 }
