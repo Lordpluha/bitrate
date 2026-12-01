@@ -60,6 +60,10 @@ jobs:
       - name: Install desktop dependencies
         run: pnpm install --frozen-lockfile --filter @bitrate/desktop...
 
+      # The renderer imports @bitrate/ui-react and @bitrate/player from their built dist.
+      - name: Build workspace dependencies
+        run: pnpm exec turbo run build --filter='@bitrate/desktop^...'
+
       - name: Build desktop app (native)
         run: pnpm --filter @bitrate/desktop run tauri build
 
