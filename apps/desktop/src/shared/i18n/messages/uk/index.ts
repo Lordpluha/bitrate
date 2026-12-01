@@ -5,6 +5,7 @@ import { content } from './content'
 import { library } from './library'
 import { search } from './search'
 import { shell } from './shell'
+import { social } from './social'
 
 export const uk: Messages = {
   auth,
@@ -13,4 +14,5 @@ export const uk: Messages = {
   library,
   search,
   shell,
+  social,
 }

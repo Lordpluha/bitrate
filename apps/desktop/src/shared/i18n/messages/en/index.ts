@@ -4,6 +4,7 @@ import { content } from './content'
 import { library } from './library'
 import { search } from './search'
 import { shell } from './shell'
+import { social } from './social'
 
 /** English: the source language. Every other dictionary has exactly this shape. */
 export const en = {
@@ -13,4 +14,5 @@ export const en = {
   library,
   search,
   shell,
+  social,
 } as const
