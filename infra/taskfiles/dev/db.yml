@@ -1,0 +1,38 @@
+# Database. Included by the root Taskfile.yml as `db:`.
+# These run Prisma inside the `api` container, so the full stack must be up
+# (task dev:up). With the native workflow (infra:up + app:dev) there is no
+# `api` container — use the `:native` variants, which run Prisma on the host
+# against the same Postgres.
+version: '3'
+
+tasks:
+  migrate:
+    desc: Run Prisma migrations inside the api container
+    cmds:
+      - cmd: '{{.DC_DEV}} exec api {{.API_RUN}} db:migration:start'
+
+  migrate:native:
+    desc: Run Prisma migrations from the host (requires infra:up)
+    cmds:
+      - cmd: '{{.API_RUN}} db:migration:start'
+
+  seed:
+    desc: Seed database with test data
+    cmds:
+      - cmd: '{{.DC_DEV}} exec api {{.API_RUN}} db:seed'
+
+  seed:native:
+    desc: Seed database from the host (requires infra:up)
+    cmds:
+      - cmd: '{{.API_RUN}} db:seed'
+
+  studio:
+    desc: Open Prisma Studio in browser
+    cmds:
+      - cmd: '{{.DC_DEV}} exec api {{.API_RUN}} db:ui'
+
+  reset:
+    desc: Reset database — drops and recreates all tables
+    prompt: This will destroy all data. Continue?
+    cmds:
+      - cmd: '{{.DC_DEV}} exec api {{.API_RUN}} db:migration:reset'

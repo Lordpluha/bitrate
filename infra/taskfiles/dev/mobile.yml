@@ -1,0 +1,29 @@
+# Mobile. Included by the root Taskfile.yml as `mobile:`.
+version: '3'
+
+tasks:
+  up:
+    desc: Start Expo Metro bundler in Docker
+    cmds:
+      - cmd: '{{.DC_DEV}} --profile mobile up -d mobile'
+      - cmd: echo "Expo devtools (QR code):"
+      - task: :_url
+        vars: { LABEL: Expo, SERVICE: mobile, PORT: '19000', PROFILE: mobile }
+
+  # `down` would tear down the whole project — it ignores --profile when
+  # removing — so stop/rm the single service instead.
+  down:
+    desc: Stop and remove the mobile service only
+    cmds:
+      - cmd: '{{.DC_DEV}} --profile mobile stop mobile'
+      - cmd: '{{.DC_DEV}} --profile mobile rm -f mobile'
+
+  logs:
+    desc: Tail mobile service logs
+    cmds:
+      - cmd: '{{.DC_DEV}} logs -f mobile'
+
+  qr:
+    desc: Print Expo tunnel URL for scanning
+    cmds:
+      - cmd: '{{.DC_DEV}} logs mobile 2>&1 | grep exp:// | tail -1'
