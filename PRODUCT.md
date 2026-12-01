@@ -7,9 +7,9 @@
 adaptive
 
 Web is the mature surface today (`apps/web-player`, `apps/web-artists`). The Expo app
-(`apps/mobile`, roadmap v0.5.0) is scaffolded but unstarted; the Tauri app (`apps/desktop`,
-roadmap v1.2.0) renders web-player's screens in a native window with a tray, deep links and
-a single instance. `adaptive` is a decision about where this product is going: the
+(`apps/mobile`, roadmap v0.5.0) is an MVP (auth, tabs, now playing) still being built out;
+the Tauri app (`apps/desktop`, roadmap v1.2.0) is a native player with its own renderer,
+drawn from web-player's designs, with a tray, deep links and a single instance. `adaptive` is a decision about where this product is going: the
 mobile surface is expected to read as native on each OS rather than inherit web
 conventions, so native platform guidance applies to its design work when it begins.
 
@@ -102,12 +102,12 @@ this question to be answered first, not assumed.
   quality cap.
 - Artist workspace (see Users) and the operator panel (see Users).
 
-**Built but incomplete.** Lyrics are plain text with no timing. Playback runs on web-player's
-own engine; the redesign and the move onto `@bitrate/player` are planned (Player V2), and that
-package is used only by the admin panel today. Treat "the API supports it" as a reason a
+**Built but incomplete.** Lyrics are plain text with no timing. Playback runs through the
+`@bitrate/player` custom element (ADR-0039, ADR-0064), embedded by web-player, the artists
+portal, the admin panel and the desktop app; the player redesign (Player V2) is still planned. Treat "the API supports it" as a reason a
 surface is worth designing, not as evidence it already works.
 
-**Not started:** mobile app beyond scaffolding, artist
+**Not started:** mobile app beyond its MVP, artist
 verification, monetization/subscriptions, delivery to external stores, gapless playback,
 equalizer, offline mode, recommendations.
 
@@ -116,10 +116,11 @@ is a separate product, possibly under another brand
 ([ADR-0066](apps/docs/docs/architecture/0066-music-only-product-boundary.md)).
 
 **Technical constraints that bind design work:**
-- Web UI is Next.js App Router with Feature-Sliced Design; imports flow
+- Web UI uses Feature-Sliced Design (web-player on Next.js App Router, web-artists on
+  TanStack Start); imports flow
   `app → views → widgets → features → entities → shared`.
 - All design values are hand-written Tailwind v4 `@theme` layers in
-  `packages/ui-react/src/styles/` — there is no generator and no `tokens.json`, see
+  `packages/tailwind/src/` — there is no generator and no `tokens.json`, see
   ADR-0023. Hardcoded color, spacing, radius, shadow, breakpoint, and
   z-index values are not permitted — a missing role gets a named token, not an arbitrary
   utility.
@@ -167,7 +168,7 @@ Author: Vladyslav Tesliuk (github.com/Lordpluha). MIT licensed.
 - Documentation site — https://docs.bitrate.me
 - Live API at https://api.bitrate.me with the Swagger contract at `/swagger`; generated types in
   `@bitrate/contracts`
-- Icon set and design tokens in `packages/ui-react/` (icons, palette, themes, typography)
+- Icon set in `packages/ui-react/`; design tokens (palette, themes, typography) in `packages/tailwind/`
 - Seeded development data with genuinely downloaded audio files and cover images
   (`apps/api/src/infra/seeds/`) — usable as realistic content in comps, though the artist
   and user names are Faker-generated, not real people
@@ -178,7 +179,7 @@ Author: Vladyslav Tesliuk (github.com/Lordpluha). MIT licensed.
 - No users, no listener numbers, no play counts, no artist roster
 - No testimonials, reviews, press, case studies, or named customers
 - No pricing, no subscription tiers, no monetization (roadmap "Future 2027+")
-- No product name, logo, or brand identity
+- No finalised logo or mark (the name and brand primary are settled — see Brand Commitments)
 - No app-store presence
 - No company, team, or founding story
 

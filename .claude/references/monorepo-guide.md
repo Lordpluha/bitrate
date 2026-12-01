@@ -309,5 +309,5 @@ vars: `DATABASE_URL`, `REDIS_HOST`, `REDIS_PORT`, `JWT_SECRET`, `WEB_HOST`.
 `lefthook` runs a full monorepo build before push. Alternatives:
 ```bash
 WEB_ONLY=true git push   # build only api + web-player + ui-react
-LEFTHOOK=0 git push      # skip hooks (hotfixes/docs only)
+LEFTHOOK=0 git push      # skip hooks (urgent docs only)
 ```

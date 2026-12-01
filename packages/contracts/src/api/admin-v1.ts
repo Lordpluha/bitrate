@@ -3485,13 +3485,13 @@ export interface components {
         | {
             /** Format: uuid */
             changeId: string
-            /** @constant */
+            /** @enum {string} */
             decision: 'APPROVE'
           }
         | {
             /** Format: uuid */
             changeId: string
-            /** @constant */
+            /** @enum {string} */
             decision: 'REJECT'
             /** @description Why the change was rejected, in Markdown */
             reason: string

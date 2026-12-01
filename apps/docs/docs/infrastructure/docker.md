@@ -12,7 +12,7 @@ Docker Compose files live in `infra/`:
 
 | File | Purpose |
 |------|---------|
-| `infra/docker-compose.dev.yaml` | Local development. Without a profile: infrastructure only (postgres, postgres_test, redis, SeaweedFS) for native app dev. `--profile apps`: every app in containers too. |
+| `infra/docker-compose.dev.yaml` | Local development. Without a profile: infrastructure only (postgres, postgres_test, redis, qdrant, SeaweedFS) for native app dev. `--profile apps`: every app in containers too. |
 | `infra/docker-compose.prod.yaml` | Production stack with nginx reverse proxy. |
 
 ## 📦 Services
@@ -24,6 +24,7 @@ services:
   postgres:       # PostgreSQL 16 database
   postgres_test:  # Test database on port 5433
   redis:          # Cache & sessions
+  qdrant:         # Vector database (127.0.0.1:6333)
   seaweedfs:      # S3 object store for audio (127.0.0.1:8333)
   api:            # NestJS backend                [--profile apps]
   worker:         # Audio transcode worker        [--profile apps]
@@ -43,10 +44,20 @@ services:
 ```yaml
 services:
   nginx:        # Reverse proxy
-  postgres:     # Database
-  redis:        # Cache
+  postgres:     # Database (PostgreSQL 16 + pgvector)
+  redis:        # Cache and queues
+  qdrant:       # Vector database
+  seaweedfs:    # Object store — rollback only; production audio lives in Cloudflare R2 (ADR-0072)
+  backup:       # Scheduled Postgres + audio backups
   api:          # Backend API
-  web:          # Web app
+  worker:       # Audio transcode worker
+  admin-api:    # Operator API
+  web-player:   # Listener web app
+  web-artists:  # Artists portal
+  admin:        # Angular admin panel
+  cloudflared:  # Cloudflare tunnel
+  docs:         # This site
+  storybook:    # Component workshop
 ```
 
 ## 🚀 Quick Start

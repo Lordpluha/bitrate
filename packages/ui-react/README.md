@@ -1,32 +1,21 @@
 # @bitrate/ui-react
 
-UI kit for [Bitrate](https://github.com/Lordpluha/bitrate), built on **React 19**, **Next.js 15**, **TailwindCSS**, and **shadcn/ui**.
-Contains reusable components, styles, and a Tailwind preset for consistent styling across frontend applications.
+The Bitrate UI kit: React 19 components built on **Base UI** (`@base-ui/react`), styled with **Tailwind CSS v4** utilities and **CVA** variants, and bundled with **Vite**. Storybook runs at <https://ui.bitrate.me>. The design tokens are not in this package. They live in [`@bitrate/tailwind`](../tailwind/README.md).
 
----
-
-## 🚀 Installation
-
-```bash
-pnpm add @bitrate/ui-react
-```
-
-or
-
-```bash
-npm install @bitrate/ui-react
-```
+It is a private workspace package. Add it as a dependency with `"@bitrate/ui-react": "workspace:*"`.
 
 ---
 
 ## ⚡ Usage
 
-### 1. Import global styles
+### 1. Tokens and source scanning
 
-In `app/layout.tsx` or `pages/_app.tsx`:
+The package ships no CSS of its own. In the app's main CSS file, import the tokens and let Tailwind scan the kit's source so its utility classes are generated:
 
-```tsx
-import '@bitrate/ui-react/globals.css'
+```css
+@import "tailwindcss";
+@import "@bitrate/tailwind/themes.css";
+@source "../node_modules/@bitrate/ui-react/src"; /* path relative to this CSS file */
 ```
 
 ### 2. Use components
@@ -48,29 +37,12 @@ export default function Example() {
 
 ---
 
-## 🎨 Tailwind Configuration
-
-The UI kit uses **Tailwind CSS v4** with CSS-based configuration (`@theme`).
-
-All styles and settings are defined in `globals.css`, which must be imported in your application:
-
-```ts
-// In your main CSS file (e.g., app/global.css)
-import '@bitrate/ui-react/globals.css';
-```
-
-Or import directly in the layout/main component:
-
-```tsx
-import '@bitrate/ui-react/globals.css';
-```
-
----
-
 ## 📦 Exports
 
-- `@bitrate/ui-react` — main React components and hooks.
-- `@bitrate/ui-react/globals.css` — global Tailwind CSS v4 styles with @theme configuration.
+- `@bitrate/ui-react`: components (`src/components/ui/*`), icons and `lib` helpers (`cn`, …). Built to `dist/`.
+- `@bitrate/ui-react/src`: the raw TypeScript source, for workspace tooling.
+
+Peer dependencies: `react`/`react-dom` 19, `next-themes`, `embla-carousel(-react)`.
 
 ---
 
@@ -83,33 +55,34 @@ import '@bitrate/ui-react/globals.css';
 | `Form`               | `import { Form } from '@bitrate/ui-react'`         | `<Form {...methods}>...</Form>` |
 | `Carousel`           | `import { Carousel } from '@bitrate/ui-react'`     | `<Carousel>...</Carousel>` |
 
+The full list is in Storybook.
+
 ---
 
 ## 🛠 Development
 
-Local build:
-
 ```bash
-pnpm -F @bitrate/ui-react build
+pnpm -F @bitrate/ui-react build            # clean + vite build to dist/
+pnpm -F @bitrate/ui-react dev              # vite build --watch
+pnpm -F @bitrate/ui-react storybook        # http://localhost:6006
+pnpm -F @bitrate/ui-react lint             # Biome
+pnpm -F @bitrate/ui-react check-types
+pnpm -F @bitrate/ui-react test             # Vitest: unit + integration + snapshot
+pnpm -F @bitrate/ui-react test:a11y
+pnpm -F @bitrate/ui-react test:screenshot  # browser screenshots
 ```
 
-Clean:
-
-```bash
-pnpm -F @bitrate/ui-react clean
-```
+Conventions: [.claude/skills/ui-react-rules](../../.claude/skills/ui-react-rules/SKILL.md).
 
 ---
 
 ## 🧩 Technologies
 
 - **React 19**
-- **Next.js 15**
-- **TailwindCSS**
-- **shadcn/ui** (component style)
 - **Base UI** (`@base-ui/react`)
+- **Tailwind CSS v4** + `class-variance-authority` + `tailwind-merge`
+- **shadcn-style** component patterns (not the shadcn/ui runtime)
 - **Lucide Icons**
-
-> If you want to use predefined stories from @shadcn/ui - https://github.com/lloydrichards/shadcn-storybook-registry/tree/main/registry preview (https://registry.lloydrichards.dev/storybook/?path=/docs/design-typography--docs&globals=backgrounds.grid:!true)
+- **Vite** (build) and **Storybook** (docs)
 
 💚 Made for [bitrate](https://github.com/Lordpluha/bitrate)
