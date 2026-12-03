@@ -38,6 +38,9 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
+      /* Inlining a constant across preserved modules leaves a bare `import "./module.js"` behind,
+         which a consumer's bundler warns about: package.json marks that module side-effect free. */
+      optimization: { inlineConst: false },
       /* Only bare package specifiers are external. `isAbsolute` keeps this package's own
          resolved files in the bundle on Windows too, where they start with `D:\`, not `/`. */
       external: (id) => !id.startsWith('.') && !isAbsolute(id) && !id.startsWith('\0'),
