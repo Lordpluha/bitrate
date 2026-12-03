@@ -24,6 +24,7 @@ export default defineConfig({
         '**/*.snapshot-spec.*',
         '**/*.unit-spec.*',
         '**/*.int-spec.*',
+        '**/*.a11y-spec.*',
       ],
       outDirs: 'dist/types',
       tsconfigPath: './tsconfig.build.json',
