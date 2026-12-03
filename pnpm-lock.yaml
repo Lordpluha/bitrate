@@ -294,9 +294,9 @@ importers:
       '@jsverse/transloco':
         specifier: ^8.4.0
         version: 8.4.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)(typescript@6.0.3)
-      '@jsverse/transloco-messageformat':
-        specifier: ^8.4.0
-        version: 8.4.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@jsverse/transloco@8.4.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)(typescript@6.0.3))(@jsverse/utils@1.0.0-beta.5)(rxjs@7.8.2)
+      '@messageformat/parser':
+        specifier: ^5.1.1
+        version: 5.1.1
       '@ng-icons/core':
         specifier: ^36.1.0
         version: 36.1.0(@angular-devkit/schematics@22.3.0)(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@schematics/angular@22.3.0)(rxjs@7.8.2)
@@ -5472,14 +5472,6 @@ packages:
     engines: {node: '>=10.0'}
     peerDependencies:
       tslib: '2'
-
-  '@jsverse/transloco-messageformat@8.4.0':
-    resolution: {integrity: sha512-1ZIpGUnppDyZwpURqbH9ppURe1P5sLG7hXLZtUxrO6SJdhSboBFllzKnYdRUU7RYR5atw8w6uCEIquXrWgAJ8A==}
-    peerDependencies:
-      '@angular/core': '>=16.0.0'
-      '@jsverse/transloco': '>=8.0.0'
-      '@jsverse/utils': 1.0.0-beta.5
-      rxjs: '>=6.0.0'
 
   '@jsverse/transloco-utils@8.4.0':
     resolution: {integrity: sha512-0gJIpjX15a1UmBmwxHI3fXDu0VElU4FaunbYv6O13DOkhdSY8eV6Whdljokv5dJqXSLKdMxI624upkN13enKJg==}
@@ -26714,15 +26706,6 @@ snapshots:
     dependencies:
       '@jsonjoy.com/buffers': 17.67.0(tslib@2.9.1)
       '@jsonjoy.com/codegen': 17.67.0(tslib@2.9.1)
-      tslib: 2.9.1
-
-  '@jsverse/transloco-messageformat@8.4.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@jsverse/transloco@8.4.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)(typescript@6.0.3))(@jsverse/utils@1.0.0-beta.5)(rxjs@7.8.2)':
-    dependencies:
-      '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
-      '@jsverse/transloco': 8.4.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)(typescript@6.0.3)
-      '@jsverse/utils': 1.0.0-beta.5
-      '@messageformat/core': 3.4.0
-      rxjs: 7.8.2
       tslib: 2.9.1
 
   '@jsverse/transloco-utils@8.4.0(typescript@6.0.3)':
