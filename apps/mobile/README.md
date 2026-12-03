@@ -79,8 +79,10 @@ scripts/tokens/       — the design-token bridge generator
 
 ## Environment
 
-Copy `.env.example` to `.env`. `EXPO_PUBLIC_API_URL` defaults to `http://localhost:3000`; an
-Android emulator needs `http://10.0.2.2:3000`, a phone your machine's LAN address.
+Copy `.env.example` to `.env`; both addresses are required and have no defaults. For
+`EXPO_PUBLIC_API_URL` an Android emulator needs `http://10.0.2.2:3000`, a phone your machine's LAN
+address. CI and release builds take them from the repository variables `NEXT_PUBLIC_API_URL` and
+`NEXT_PUBLIC_SITE_URL`.
 
 ## Development build (required for playback)
 
