@@ -1,7 +1,7 @@
 import { artistSessionCheck } from '@shared/auth/artistSessionCheck'
 import { useI18n } from '@shared/i18n'
 import { ROUTES } from '@shared/routes/routes'
-import { PageSkeleton } from '@shared/ui'
+import { PageSkeleton } from '@shared/ui/Loading'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import {
   ArtistDashboard,
