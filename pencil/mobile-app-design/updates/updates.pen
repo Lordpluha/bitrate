@@ -1,0 +1,1963 @@
+{
+  "version": "2.20",
+  "imports": {
+    "ds": "../../web-player-design/design-system/bitrate.lib.pen"
+  },
+  "children": [
+    {
+      "type": "frame",
+      "id": "2UAotV",
+      "name": "Mobile / In-app updates / Mobile / Dark",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "O7JJJm",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "LjWrFq",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "uJCTSK",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "klsi2s",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "TNEU5C",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "BE3QKp",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "En66QZ",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "It downloads only after you press Update."
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DE6JfQ",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "981zKC",
+                          "ref": "ds:exjwf",
+                          "name": "Button / Update",
+                          "descendants": {
+                            "ds:E23bq6": {
+                              "content": "Update"
+                            },
+                            "ds:o7NXW": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "iaElDS",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / Later",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "Later"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "pbweTp",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / What's new",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "What's new"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "zanMtx",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "HZNFWX",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 0,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer."
+    },
+    {
+      "type": "frame",
+      "id": "CMD7q0",
+      "name": "Mobile / In-app updates / Mobile / Light",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "cHZgYa",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "jV2YZZ",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "AHYaev",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "EHKKpr",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "NWdOjA",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "1RotzO",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "c7dZV5",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "It downloads only after you press Update."
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d4T7d2",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "z3NbME",
+                          "ref": "ds:exjwf",
+                          "name": "Button / Update",
+                          "descendants": {
+                            "ds:E23bq6": {
+                              "content": "Update"
+                            },
+                            "ds:o7NXW": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "E6G7Jq",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / Later",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "Later"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "nSnuhG",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / What's new",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "What's new"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vqc1YJ",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "5PCaYE",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 490,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Light"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer."
+    },
+    {
+      "type": "frame",
+      "id": "qYKfwU",
+      "name": "Mobile / In-app updates / Mobile / Dim",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "SWAZpO",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "PBdMNn",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "MzUlIo",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "MGcT2I",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "hbQpkO",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "JiuHVQ",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "KwkijM",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "It downloads only after you press Update."
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tdSgZJ",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "ndEPhh",
+                          "ref": "ds:exjwf",
+                          "name": "Button / Update",
+                          "descendants": {
+                            "ds:E23bq6": {
+                              "content": "Update"
+                            },
+                            "ds:o7NXW": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "kP9Y7z",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / Later",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "Later"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "DkvXmZ",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / What's new",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "What's new"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DgzZes",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "5mye0i",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 980,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dim"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer."
+    },
+    {
+      "type": "frame",
+      "id": "8vE6u8",
+      "name": "Mobile / In-app updates / Downloading / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "UUcB3H",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "P7YsQS",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "MtitBr",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "W36Cu7",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "bqxSyz",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "bHPzbj",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "ejnC92",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Downloading… 60%"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "VIuRSq",
+                      "ref": "ds:AQPfV",
+                      "name": "Progress",
+                      "width": "fill_container"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "D4BT2z",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "XPnsEx",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 1470,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "ZF5fWI",
+      "name": "Mobile / In-app updates / Download failed / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "BRoVpU",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "wS1REE",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "zaQpa7",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "9CKdRo",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "UJ4hKu",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "k35bEN",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "pEjlZO",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "The update could not be downloaded. Check your connection and try again."
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IHitw9",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "8bZa9w",
+                          "ref": "ds:exjwf",
+                          "name": "Button / Try again",
+                          "descendants": {
+                            "ds:E23bq6": {
+                              "content": "Try again"
+                            },
+                            "ds:o7NXW": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "ZD9zce",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / Later",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "Later"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "e8Opxp",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / What's new",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "What's new"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ctp4Mu",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "qbKDMm",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 1960,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "P4Bis1",
+      "name": "Mobile / In-app updates / Ready to install / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "vsPELe",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "AIIUn7",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "fNm2hG",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "tPqPxS",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "4sEfYD",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "sfckDB",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "rdV4YP",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Downloaded. Music stops while Bitrate updates."
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mH1pTE",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "4DU5M7",
+                          "ref": "ds:exjwf",
+                          "name": "Button / Install",
+                          "descendants": {
+                            "ds:E23bq6": {
+                              "content": "Install"
+                            },
+                            "ds:o7NXW": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "1lafbA",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / Later",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "Later"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "YhcxGB",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / What's new",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "What's new"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sCrY5h",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "m1rq1E",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 2450,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "nfYZVT",
+      "name": "Mobile / In-app updates / Installing / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "hXIhLW",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "samSBx",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "tKRl9A",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "ZAV0Er",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "mj0vzS",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "sTavyZ",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "jclWIB",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Confirm the installation in the Android window."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "yjRkd3",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "yCPQei",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 2940,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "wQbyFY",
+      "name": "Mobile / In-app updates / Install failed / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "SdhJ3f",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "RZL0A2",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Home"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "OdgEOm",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "sRTDWl",
+              "ref": "ds:x4Fixv",
+              "name": "Surface/Panel",
+              "width": "fill_container",
+              "descendants": {
+                "ds:xhr0E3": {
+                  "type": "frame",
+                  "id": "vXBNRQ",
+                  "name": "Panel Content",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "PDhPd9",
+                      "ref": "ds:fLuqjC",
+                      "name": "Text/H4",
+                      "content": "Bitrate 3.2.0 is available"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "SZ1IIg",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "The update was not installed."
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zOIMkz",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "Va1iXY",
+                          "ref": "ds:exjwf",
+                          "name": "Button / Try again",
+                          "descendants": {
+                            "ds:E23bq6": {
+                              "content": "Try again"
+                            },
+                            "ds:o7NXW": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "SP4nRF",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / Later",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "Later"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "XmX4tq",
+                          "ref": "ds:DTwJb",
+                          "name": "Button / What's new",
+                          "descendants": {
+                            "ds:GyGLK": {
+                              "content": "What's new"
+                            },
+                            "ds:uRXDu": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "B8Nvxj",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "xxexAv",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 3430,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "ZqjRlE",
+      "name": "Mobile / In-app updates / Profile: check / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "pAfNSI",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "onvJ5k",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Profile"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "rBmIiI",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "LRcNZa",
+              "name": "Updates",
+              "layout": "vertical",
+              "gap": 10,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "ThMNVI",
+                  "ref": "ds:Wveyx",
+                  "name": "Button / Check for updates",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:f8YTr": {
+                      "content": "Check for updates"
+                    },
+                    "ds:q1x1J": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "OsocwE",
+              "ref": "ds:PiqhAO",
+              "name": "Text/Caption",
+              "content": "Version 3.1.2"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sPjCPj",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "O7PbdD",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 3920,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "vVmhmQ",
+      "name": "Mobile / In-app updates / Profile: checking / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "zC3Ezt",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "CHbFYa",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Profile"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "nx39lg",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "LghXuW",
+              "name": "Updates",
+              "layout": "vertical",
+              "gap": 10,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "pFVLDx",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Checking for updates…"
+                },
+                {
+                  "type": "ref",
+                  "id": "k0LMiB",
+                  "ref": "ds:Wveyx",
+                  "name": "Button / Check for updates",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:f8YTr": {
+                      "content": "Check for updates"
+                    },
+                    "ds:q1x1J": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "WkGGMm",
+              "ref": "ds:PiqhAO",
+              "name": "Text/Caption",
+              "content": "Version 3.1.2"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gjF8SJ",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "QOVKMd",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 4410,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "XmA2LM",
+      "name": "Mobile / In-app updates / Profile: up to date / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "5QbWD9",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "iHPxcl",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Profile"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "lLcYVj",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "nKnEAF",
+              "name": "Updates",
+              "layout": "vertical",
+              "gap": 10,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "ZTRH7c",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "You have the latest version."
+                },
+                {
+                  "type": "ref",
+                  "id": "0iunfV",
+                  "ref": "ds:Wveyx",
+                  "name": "Button / Check for updates",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:f8YTr": {
+                      "content": "Check for updates"
+                    },
+                    "ds:q1x1J": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "qUvfkD",
+              "ref": "ds:PiqhAO",
+              "name": "Text/Caption",
+              "content": "Version 3.1.2"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mog22O",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "eAgcbE",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 4900,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "gaTg6a",
+      "name": "Mobile / In-app updates / Profile: check failed / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "uEdCqq",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "BMNWeG",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Profile"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "Qoxt9f",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "8dBM2p",
+              "name": "Updates",
+              "layout": "vertical",
+              "gap": 10,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "A7hLhE",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Could not check for updates. Try again later."
+                },
+                {
+                  "type": "ref",
+                  "id": "vTrN9F",
+                  "ref": "ds:Wveyx",
+                  "name": "Button / Check for updates",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:f8YTr": {
+                      "content": "Check for updates"
+                    },
+                    "ds:q1x1J": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "ZeyOz2",
+              "ref": "ds:PiqhAO",
+              "name": "Text/Caption",
+              "content": "Version 3.1.2"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N9tGZ7",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "9Yt8gY",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 5390,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "WgREvO",
+      "name": "Mobile / In-app updates / Profile: available / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "8m6ybF",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "foixAp",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Profile"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "enVwyv",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "wn3fgS",
+              "name": "Updates",
+              "layout": "vertical",
+              "gap": 10,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "yxLEzm",
+                  "ref": "ds:fLuqjC",
+                  "name": "Text/H4",
+                  "content": "Bitrate 3.2.0 is available"
+                },
+                {
+                  "type": "ref",
+                  "id": "vFgz0f",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "It downloads only after you press Update."
+                },
+                {
+                  "type": "ref",
+                  "id": "eBMFc0",
+                  "ref": "ds:exjwf",
+                  "name": "Button / Update",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:E23bq6": {
+                      "content": "Update"
+                    },
+                    "ds:o7NXW": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "BrFbGl",
+              "ref": "ds:PiqhAO",
+              "name": "Text/Caption",
+              "content": "Version 3.1.2"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bVZXuX",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "xdYz37",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 5880,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app: card above the island on every screen except Now playing; Profile has the check — Android APK only. Same flow as the desktop app: offered at launch, downloads after Update, Install opens the Android installer. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    }
+  ]
+}

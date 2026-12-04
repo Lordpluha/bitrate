@@ -61,7 +61,7 @@ app/                  — expo-router routes (a file is a route)
 components/           — screen parts; components/ui/ holds the primitives
 constants/            — theme.ts + tokens.gen.ts (bridged design tokens)
 hooks/                — use-*.ts React hooks
-lib/                  — logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/
+lib/                  — logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/, updates/
 scripts/tokens/       — the design-token bridge generator
 ```
 
@@ -90,6 +90,20 @@ address. CI and release builds take them from the repository variables `NEXT_PUB
 development client once (`pnpm build:dev:android` / `pnpm build:dev:ios`, or `npx expo run:android`
 with a local SDK) and start Metro with `pnpm start`. The web build (`pnpm web`) plays through an
 `<audio>` element and needs no native build.
+
+## In-app updates (Android)
+
+The APK from a GitHub Release updates itself, like the desktop app. It reads `latest-android.json`
+from the newest Release at launch, and on returning to the app after six hours, and offers a newer
+version in a card. It downloads only after **Update**; **Install** opens Android's own installer.
+Profile has a manual check. `lib/updates/` does the work, `components/updates/` shows it.
+Development, store, iOS and web builds never offer an update.
+
+- **Signing.** Android installs an update only if it is signed with the same key as the installed
+  app. The key is in the four `ANDROID_*` secrets; losing it means everyone has to uninstall first.
+  Keep a backup outside GitHub.
+- **Publishing.** `release_apps_reusable.yml` writes `latest-android.json` after attaching the APK.
+  Without the secrets the APK is debug-signed and is not offered.
 
 ## EAS Build
 

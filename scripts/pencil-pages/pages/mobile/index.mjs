@@ -6,6 +6,7 @@ import { libraryPages } from './library.mjs'
 import { nowPlayingPages } from './now-playing.mjs'
 import { profilePage } from './profile.mjs'
 import { searchPage } from './search.mjs'
+import { updatesPage } from './updates.mjs'
 
 export const mobilePages = {
   ...signInPages,
@@ -15,4 +16,5 @@ export const mobilePages = {
   ...libraryPages,
   ...profilePage,
   ...nowPlayingPages,
+  ...updatesPage,
 }
