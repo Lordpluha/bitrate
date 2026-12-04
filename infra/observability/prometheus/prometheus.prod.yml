@@ -1,0 +1,76 @@
+# Production scrape config (infra/k8s/monitoring). The dev stack uses prometheus.yml instead.
+# Job names match the dev ones, so the dashboards work on both.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+# The app pods are found through the Kubernetes API: the worker has no Service, and a pod's own
+# address keeps two pods of a rolling update apart. Each job keeps one app and its metrics port.
+scrape_configs:
+  - job_name: bitrate-api
+    metrics_path: /api/v1/metrics
+    authorization: { credentials_file: /etc/prometheus/secrets/METRICS_TOKEN }
+    kubernetes_sd_configs: &app-pods
+      - role: pod
+        namespaces: { names: [bitrate] }
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: api, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:3000" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
+  - job_name: bitrate-admin-api
+    metrics_path: /api/v1/metrics
+    authorization: { credentials_file: /etc/prometheus/secrets/METRICS_TOKEN }
+    kubernetes_sd_configs: *app-pods
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: admin-api, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:3007" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
+  - job_name: bitrate-worker
+    metrics_path: /metrics
+    authorization: { credentials_file: /etc/prometheus/secrets/METRICS_TOKEN }
+    kubernetes_sd_configs: *app-pods
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: worker, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:9101" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
+  # The extra labels are what the vendored Postgres and Redis dashboards filter by.
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+        labels: { kubernetes_namespace: bitrate, release: bitrate }
+
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+        labels: { namespace: bitrate }
+
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+    metric_relabel_configs:
+      # The exporter sees the server's disk through this one file (exporters.yaml).
+      - { source_labels: [mountpoint], regex: /etc/hosts, target_label: mountpoint, replacement: / }
+
+  # Per-container CPU, memory and network: the kubelet has cAdvisor built in.
+  - job_name: cadvisor
+    scheme: https
+    metrics_path: /metrics/cadvisor
+    authorization: { credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token }
+    # The kubelet's certificate is self-signed; the traffic never leaves this one node.
+    tls_config: { insecure_skip_verify: true }
+    kubernetes_sd_configs:
+      - role: node
+    metric_relabel_configs:
+      # Pod-level totals repeat the containers' own numbers; only network is measured per pod.
+      - { source_labels: [__name__, container], regex: "container_[^n].*;(POD)?", action: drop }
+      # The dashboard groups by `name`, which is an opaque container ID here.
+      - { source_labels: [container], regex: "(.+)", target_label: name }
+      - source_labels: [__name__, pod]
+        regex: "container_network_.*;(.+?)(?:-[a-f0-9]{6,10}-[a-z0-9]{5}|-[0-9]+)?"
+        target_label: name

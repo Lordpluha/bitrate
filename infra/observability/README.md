@@ -2,8 +2,10 @@
 
 See [ADR-0044](../../apps/docs/docs/architecture/0044-observability-stack-prometheus-grafana.md)
 (metrics) and [ADR-0046](../../apps/docs/docs/architecture/0046-loki-log-aggregation.md) (logs)
-for the decisions behind everything here. In short: local-machine-only, entirely optional,
-never touches production or anything remotely deployed. Nothing in this directory starts with
+for the decisions behind the dev stack described here: local-machine-only and entirely optional.
+Production has its own deployment of the same tools, with the `*.prod.*` files of this directory:
+[infra/k8s/monitoring](../k8s/monitoring/) and
+[ADR-0082](../../apps/docs/docs/architecture/0082-production-monitoring.md). Nothing in this directory starts with
 a plain `task dev:up` — it needs `task observability:up`, gated behind a Compose `profiles:`
 entry the same way `mobile`/`desktop` already are.
 
