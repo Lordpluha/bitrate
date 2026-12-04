@@ -1,6 +1,6 @@
 import type { LoginResult } from '@common/auth.types'
 import type { AppConfig } from '@common/config'
-import { LEGAL_VERSION, LegalAcceptanceRequiredError } from '@common/legal'
+import { LegalAcceptanceRequiredError } from '@common/legal'
 import { PrismaService } from '@infra/prisma/prisma.service'
 import {
   type OAuthProfile,
@@ -9,14 +9,18 @@ import {
   OAuthSignInError,
   oauthUsername,
 } from '@modules/auth-core'
+import { currentLegalAcceptance } from '@modules/users/current-legal-acceptance'
 import { ConflictException, Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Prisma } from '@prisma/client'
+import { isSelfDeleted, resolvePendingDeletion } from './account-deletion/resolve-pending-deletion'
 import { UserAuthService } from './user-auth.service'
 
 /** What the user accepted before leaving for the provider. */
 interface LegalAcceptance {
   acceptLegal: boolean
+  /** Cancel a deletion the listener asked for earlier. */
+  restoreAccount?: boolean
 }
 
 /** The listener OAuth routes; the provider returns to `<this>/<provider>/callback`. */
@@ -78,14 +82,27 @@ export class OAuthService {
     const existing = await this.prisma.userOAuthAccount.findUnique({
       where: { provider_providerAccountId: { provider, providerAccountId: profile.id } },
       select: {
-        user: { select: { id: true, username: true, twoFactorEnabled: true, deletedAt: true } },
+        user: {
+          select: {
+            id: true,
+            username: true,
+            twoFactorEnabled: true,
+            deletedAt: true,
+            selfDeletedAt: true,
+          },
+        },
       },
     })
 
     if (existing) {
-      if (existing.user.deletedAt) {
+      const { user } = existing
+      if (user.deletedAt && !isSelfDeleted(user)) {
         throw new OAuthSignInError('account_unavailable', 'Invalid credentials')
       }
+      if (user.deletedAt && !acceptance.restoreAccount) {
+        throw new OAuthSignInError('deletion_pending', 'The account is being deleted')
+      }
+      await resolvePendingDeletion({ prisma: this.prisma, account: user, restore: true })
       return this.auth.signInVerified(existing.user)
     }
 
@@ -128,8 +145,7 @@ export class OAuthService {
           description: null,
           emailVerifiedAt: new Date(),
           updatedAt: new Date(),
-          legalVersion: LEGAL_VERSION,
-          legalAcceptedAt: new Date(),
+          ...currentLegalAcceptance(),
           oauthAccounts: { create: { provider, providerAccountId: profile.id } },
         },
       })

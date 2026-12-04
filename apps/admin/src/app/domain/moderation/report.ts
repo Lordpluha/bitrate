@@ -16,7 +16,8 @@ export type ModerationEntityType = 'track' | 'album' | 'playlist' | 'artist' | '
 /** A report a listener filed against some piece of content. */
 export type ModerationReport = {
   id: string
-  reporterId: string
+  /** Null once the reporter's account was deleted. */
+  reporterId: string | null
   entityType: string
   entityId: string
   reason: string

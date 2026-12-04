@@ -44,9 +44,18 @@ export class UsersOAuthController {
   /** Runs the google auth operation. */
   @OAuthGoogleSwagger()
   @Get('google')
-  googleAuth(@Res() res: Response, @Query('acceptLegal') acceptLegal?: string) {
-    return this.startOAuth(res, { acceptLegal: acceptLegal === 'true' }, (state) =>
-      this.oauthService.getGoogleAuthUrl(state),
+  googleAuth(
+    @Res() res: Response,
+    @Query('acceptLegal') acceptLegal?: string,
+    @Query('restoreAccount') restoreAccount?: string,
+  ) {
+    return this.startOAuth(
+      res,
+      {
+        acceptLegal: acceptLegal === 'true',
+        ...(restoreAccount === 'true' ? { restoreAccount: true } : {}),
+      },
+      (state) => this.oauthService.getGoogleAuthUrl(state),
     )
   }
 
@@ -72,9 +81,18 @@ export class UsersOAuthController {
   /** Runs the facebook auth operation. */
   @OAuthFacebookSwagger()
   @Get('facebook')
-  facebookAuth(@Res() res: Response, @Query('acceptLegal') acceptLegal?: string) {
-    return this.startOAuth(res, { acceptLegal: acceptLegal === 'true' }, (state) =>
-      this.oauthService.getFacebookAuthUrl(state),
+  facebookAuth(
+    @Res() res: Response,
+    @Query('acceptLegal') acceptLegal?: string,
+    @Query('restoreAccount') restoreAccount?: string,
+  ) {
+    return this.startOAuth(
+      res,
+      {
+        acceptLegal: acceptLegal === 'true',
+        ...(restoreAccount === 'true' ? { restoreAccount: true } : {}),
+      },
+      (state) => this.oauthService.getFacebookAuthUrl(state),
     )
   }
 
@@ -103,7 +121,7 @@ export class UsersOAuthController {
    */
   private startOAuth(
     res: Response,
-    accepted: Pick<OAuthAcceptance, 'acceptLegal'>,
+    accepted: Pick<OAuthAcceptance, 'acceptLegal' | 'restoreAccount'>,
     buildAuthUrl: (state: string) => string,
   ) {
     const state = this.oauthService.generateState()
@@ -133,7 +151,7 @@ export class UsersOAuthController {
     callback: OAuthCallback,
     exchange: (
       code: string,
-      acceptance: Pick<OAuthAcceptance, 'acceptLegal'>,
+      acceptance: Pick<OAuthAcceptance, 'acceptLegal' | 'restoreAccount'>,
     ) => Promise<LoginResult>,
   ) {
     const host = this.config.getOrThrow('web').userHost
@@ -143,7 +161,7 @@ export class UsersOAuthController {
     }
 
     clearOAuthStateCookie(res)
-    const { acceptLegal } = readOAuthAcceptance(req.cookies)
+    const { acceptLegal, restoreAccount } = readOAuthAcceptance(req.cookies)
     clearOAuthAcceptCookie(res)
 
     if (callback.providerError || !callback.code) {
@@ -152,7 +170,10 @@ export class UsersOAuthController {
 
     let result: LoginResult
     try {
-      result = await exchange(callback.code, { acceptLegal })
+      result = await exchange(callback.code, {
+        acceptLegal,
+        ...(restoreAccount ? { restoreAccount } : {}),
+      })
     } catch (err) {
       return this.failOAuth(res, err)
     }

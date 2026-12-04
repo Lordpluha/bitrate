@@ -14,6 +14,7 @@ export const DATA_OWNERS = {
   userOAuthAccount: ['users-auth'],
   userPasswordReset: ['users-auth'],
   userSession: ['users-auth'],
+  legalAcceptance: ['users-auth', 'users'],
 
   artist: ['artists-auth', 'artists', 'artist-profile'],
   artistEmailVerification: ['artists-auth'],

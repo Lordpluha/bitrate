@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core'
-import { ActivatedRoute, RouterLink } from '@angular/router'
+import { ActivatedRoute, Router, RouterLink } from '@angular/router'
 import { SessionStore } from '@application/session'
 import {
   DeactivateUserUseCase,
   GetUserUseCase,
+  PurgeUserUseCase,
   RestoreUserUseCase,
   RevokeUserSessionsUseCase,
 } from '@application/users'
@@ -22,6 +23,7 @@ import {
   lucideHistory,
   lucideLogOut,
   lucideRotateCcw,
+  lucideTrash2,
   lucideX,
 } from '@ng-icons/lucide'
 import {
@@ -46,10 +48,11 @@ import { HlmButtonImports } from '@spartan-ng/helm/button'
 import { ListeningHistory } from './listening-history'
 
 /** The one action armed at a time — at most one confirm panel is ever open. */
-type ArmedAction = 'deactivate' | 'restore' | 'revoke-sessions' | null
+type ArmedAction = 'deactivate' | 'purge' | 'restore' | 'revoke-sessions' | null
 
 const CONFIRM: Record<Exclude<ArmedAction, null>, { body: string; action: string }> = {
-  deactivate: { body: 'account.confirm.deactivate', action: 'account.confirm.deactivateAction' },
+  deactivate: { body: 'user.confirm.deactivate', action: 'account.confirm.deactivateAction' },
+  purge: { body: 'user.confirm.purge', action: 'user.confirm.purgeAction' },
   restore: { body: 'account.confirm.restore', action: 'account.confirm.restoreAction' },
   'revoke-sessions': {
     body: 'account.confirm.revokeSessions',
@@ -89,6 +92,7 @@ const CONFIRM: Record<Exclude<ArmedAction, null>, { body: string; action: string
       lucideHistory,
       lucideLogOut,
       lucideRotateCcw,
+      lucideTrash2,
       lucideX,
     }),
   ],
@@ -100,12 +104,15 @@ export class UserDetailPage {
   private readonly getUser = inject(GetUserUseCase)
   private readonly deactivateUser = inject(DeactivateUserUseCase)
   private readonly restoreUser = inject(RestoreUserUseCase)
+  private readonly purgeUser = inject(PurgeUserUseCase)
+  private readonly router = inject(Router)
   private readonly revokeSessionsUseCase = inject(RevokeUserSessionsUseCase)
   private readonly transloco = inject(TranslocoService)
   private readonly locale = inject(LocaleStore).locale
 
   protected readonly canDeactivate = inject(SessionStore).can('users:delete')
   protected readonly canRestore = inject(SessionStore).can('users:restore')
+  protected readonly canPurge = inject(SessionStore).can('users:purge')
   protected readonly canRevokeSessions = inject(SessionStore).can('users:revoke-sessions')
   protected readonly userId = this.route.snapshot.paramMap.get('id') ?? ''
   protected readonly confirmCopy = CONFIRM
@@ -169,6 +176,12 @@ export class UserDetailPage {
     this.pending.set(true)
     this.actionError.set(null)
     try {
+      if (action === 'purge') {
+        await this.purgeUser.execute({ id: current.id, reason })
+        /* The record is gone, so there is nothing left to show here. */
+        await this.router.navigateByUrl('/users')
+        return
+      }
       if (action === 'deactivate') {
         await this.deactivateUser.execute({ user: current, reason })
         this.status.set({ key: 'account.done.deactivated', params: { name } })
@@ -202,6 +215,6 @@ export class UserDetailPage {
 
 function toWriteAction(
   action: Exclude<ArmedAction, null>,
-): 'deactivate' | 'restore' | 'revoke sessions for' {
+): 'deactivate' | 'purge' | 'restore' | 'revoke sessions for' {
   return action === 'revoke-sessions' ? 'revoke sessions for' : action
 }

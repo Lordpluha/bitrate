@@ -15,6 +15,9 @@ model User {
   failedLoginAttempts Int       @default(0)
   lockedUntil         DateTime?
   deletedAt           DateTime?
+  /// Set with the same instant as `deletedAt` when the listener deleted the account themselves.
+  /// Only while both match may signing in cancel the deletion; a staff take-down never matches.
+  selfDeletedAt       DateTime?
 
   /// Transactional-email and (future) UI locale, set at registration from Accept-Language.
   /// Never derived from a live request after that — see apps/api/src/infra/mail/templates.
@@ -54,6 +57,7 @@ model User {
   subscriptions          Subscription[]
   auditLogs              AuditLog[]
   moderationReports      ModerationReport[]
+  legalAcceptances       LegalAcceptance[]
   supportConversations   SupportConversation[]
 
 }
@@ -147,4 +151,20 @@ model Friendship {
 
   @@id([userAId, userBId])
   @@index([userBId])
+}
+
+/// One acceptance of the legal documents, kept 3 years after the account is deleted to prove it
+/// (Privacy Policy). `formerUserId` and `accountDeletedAt` are filled by the purge.
+model LegalAcceptance {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  userId           String?   @db.Uuid
+  formerUserId     String?   @db.Uuid
+  version          String
+  acceptedAt       DateTime
+  accountDeletedAt DateTime?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([accountDeletedAt])
 }

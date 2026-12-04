@@ -53,6 +53,10 @@ class StubUserRepository extends UserRepository {
     return deactivateMany(ids)
   }
 
+  override purge(): Promise<void> {
+    throw new Error('not used')
+  }
+
   override restore(_input: TakeDownInput): Promise<void> {
     throw new Error('not used')
   }

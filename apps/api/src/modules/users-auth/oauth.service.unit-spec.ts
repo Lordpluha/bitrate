@@ -21,13 +21,13 @@ describe('OAuthService', () => {
   const callFindOrCreate = (
     provider: string,
     profile: { id: string; email: string; name: string },
-    acceptance: { acceptLegal: boolean } = { acceptLegal: false },
+    acceptance: { acceptLegal: boolean; restoreAccount?: boolean } = { acceptLegal: false },
   ) =>
     (
       Reflect.get(service, 'findOrCreateUserAndLogin') as (
         provider: string,
         profile: { id: string; email: string; name: string },
-        acceptance: { acceptLegal: boolean },
+        acceptance: { acceptLegal: boolean; restoreAccount?: boolean },
       ) => Promise<unknown>
     ).call(service, provider, profile, acceptance)
 
@@ -115,6 +115,28 @@ describe('OAuthService', () => {
       expect(prisma.userSession.create).not.toHaveBeenCalled()
     })
 
+    it('signs in an account its owner deleted only when they cancel that', async () => {
+      const deletedAt = new Date()
+      prisma.userOAuthAccount.findUnique.mockResolvedValue({
+        user: {
+          id: 'user-7',
+          username: 'old',
+          twoFactorEnabled: false,
+          deletedAt,
+          selfDeletedAt: deletedAt,
+        },
+      } as never)
+      prisma.user.updateMany.mockResolvedValue({ count: 1 })
+      const profile = { id: 'google-7', email: 'old@example.com', name: 'Old' }
+
+      await expect(call('google', profile)).rejects.toMatchObject({ reason: 'deletion_pending' })
+      expect(prisma.userSession.create).not.toHaveBeenCalled()
+
+      await call('google', profile, { acceptLegal: false, restoreAccount: true })
+      expect(prisma.user.updateMany).toHaveBeenCalledTimes(1)
+      expect(prisma.userSession.create).toHaveBeenCalledTimes(1)
+    })
+
     it('loads only the sign-in fields of a linked account, never its password hash', async () => {
       prisma.userOAuthAccount.findUnique.mockResolvedValue({
         user: { id: 'user-6', username: 'old', twoFactorEnabled: false, deletedAt: null },
@@ -128,7 +150,15 @@ describe('OAuthService', () => {
           provider_providerAccountId: { provider: 'google', providerAccountId: 'google-6' },
         },
         select: {
-          user: { select: { id: true, username: true, twoFactorEnabled: true, deletedAt: true } },
+          user: {
+            select: {
+              id: true,
+              username: true,
+              twoFactorEnabled: true,
+              deletedAt: true,
+              selfDeletedAt: true,
+            },
+          },
         },
       })
     })

@@ -7,7 +7,8 @@ enum ModerationStatus {
 
 model ModerationReport {
   id         String           @id @default(uuid(7)) @db.Uuid
-  reporterId String           @db.Uuid
+  /// Null once the reporter's account is deleted; the report itself is kept (Privacy Policy).
+  reporterId String?          @db.Uuid
   entityType String
   entityId   String           @db.Uuid
   reason     String
@@ -17,7 +18,7 @@ model ModerationReport {
   createdAt  DateTime         @default(now())
   updatedAt  DateTime         @default(now()) @updatedAt
 
-  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  reporter User? @relation(fields: [reporterId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
   @@index([entityType, entityId])
