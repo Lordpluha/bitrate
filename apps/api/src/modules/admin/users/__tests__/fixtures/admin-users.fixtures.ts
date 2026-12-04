@@ -15,6 +15,7 @@ export const buildUser = (overrides: Partial<User> = {}): User => ({
   lockedUntil: null,
   deletedAt: null,
   locale: 'en',
+  selfDeletedAt: null,
   legalVersion: null,
   legalAcceptedAt: null,
   createdAt: new Date(),

@@ -7,6 +7,7 @@ import { listen, type UnlistenFn } from '@tauri-apps/api/event'
  */
 const PLAYBACK_EVENT = 'bitrate://playback'
 const NAVIGATE_EVENT = 'bitrate://navigate'
+const UPDATE_PROGRESS_EVENT = 'bitrate://update-progress'
 
 /** A playback command from the tray menu. */
 export type PlaybackCommand = 'toggle' | 'next' | 'previous'
@@ -41,5 +42,15 @@ export const onNavigateRequest = async (
     if (typeof payload === 'string' && /^\/(?!\/)/.test(payload)) {
       onNavigate(payload)
     }
+  })
+}
+
+/** Calls `onProgress` with the downloaded percentage of an update, 0 to 100. */
+export const onUpdateProgress = async (
+  onProgress: (percent: number) => void,
+): Promise<UnlistenFn> => {
+  if (!isTauri()) return noop
+  return listen<unknown>(UPDATE_PROGRESS_EVENT, ({ payload }) => {
+    if (typeof payload === 'number') onProgress(payload)
   })
 }

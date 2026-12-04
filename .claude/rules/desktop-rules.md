@@ -59,7 +59,9 @@ deep links and window state are) over granting the renderer a plugin permission.
 ## Capabilities are security, not configuration
 
 The window loads a non-`tauri://` origin, so `capabilities/default.json` lists it under
-`remote.urls`, and grants only `core:event:allow-listen` / `allow-unlisten`. Every
+`remote.urls`, and grants only `core:event:allow-listen` / `allow-unlisten` and the app's own
+update commands. A new command needs an entry in `build.rs` **and** its `allow-*` permission
+there, or the renderer's call is rejected. Every
 permission added grants the renderer — and anything that ever executes in it — real access
 to the user's machine. Add the **narrowest** permission, scope filesystem grants with path
 variables, and **state in your report exactly what you widened and why**.

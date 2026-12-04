@@ -10,6 +10,7 @@ import {
   type SceneEnterEnv,
   type SceneEnterRegistry,
 } from './enter'
+import { writeSceneHash } from './writeSceneHash'
 
 /** Panels that scroll on their own and the physics fields keep their native gestures. */
 const OWN_GESTURES =
@@ -210,7 +211,7 @@ export const mountScenes = (ctx: EngineContext, deps: SceneDeps) => {
     })
     state.index = target
     mark(target, 0.9)
-    history.replaceState(null, '', `#${nxt.id}`)
+    writeSceneHash(nxt.id)
   }
 
   for (const [i, b] of dots.entries())
@@ -260,7 +261,7 @@ export const mountScenes = (ctx: EngineContext, deps: SceneDeps) => {
       state.index = i
       mark(i, 0.6)
       deps.stage?.go(i)
-      history.replaceState(null, '', `#${s.id}`)
+      writeSceneHash(s.id)
       if (!entered.has(s)) {
         entered.add(s)
         enter(s, 1)

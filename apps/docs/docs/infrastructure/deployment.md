@@ -6,11 +6,11 @@ sidebar_position: 2
 
 Deploying Bitrate to a single Linux server.
 
-Production runs `infra/docker-compose.prod.yaml` over SSH. A single-node k3s path is prepared in
-`infra/k8s/` ([ADR-0081](../architecture/0081-single-node-k3s-production.md)) and switched on by the
-`DEPLOY_RUNTIME` variable (`compose` by default, `k8s` after the cutover described in
-[Kubernetes (k3s) cutover](#kubernetes-k3s-cutover)). Until that cutover, Compose is what serves
-production. Earlier revisions of this page also described Elastic Beanstalk, Cloud Run and Azure
+Production has run on single-node k3s since 2026-12-01
+([ADR-0081](../architecture/0081-single-node-k3s-production.md), manifests in `infra/k8s/`). The
+`DEPLOY_RUNTIME` variable of the `production` environment selects the path: it is set to `k8s`;
+unset, it means `compose`. The Compose stack described below remains the rollback path, see
+[Kubernetes (k3s) cutover](#kubernetes-k3s-cutover). Earlier revisions of this page also described Elastic Beanstalk, Cloud Run and Azure
 Container Instances; none of them had configuration in the repository, so they were removed.
 
 ## What you are deploying
@@ -161,7 +161,7 @@ GitHub, so editing it by hand on the server works only until the next deploy ove
 
 | Kind | Stored as | Holds |
 |---|---|---|
-| Secret | **environment** secret | `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, both OAuth client secrets, `METRICS_TOKEN`, `SENTRY_DSN`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (object store: SeaweedFS per ADR-0050, or the R2 application token per ADR-0072), `BACKUP_S3_ACCESS_KEY`, `BACKUP_S3_SECRET_KEY`, `RESTIC_PASSWORD` (off-site backups, ADR-0072), `DEPLOY_SSH_KEY` |
+| Secret | **environment** secret | `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, both OAuth client secrets, `METRICS_TOKEN`, `GRAFANA_ADMIN_PASSWORD`, `GRAFANA_TUNNEL_TOKEN`, `LOGS_S3_ACCESS_KEY`, `LOGS_S3_SECRET_KEY` (monitoring, ADR-0082), `SENTRY_DSN`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (object store: SeaweedFS per ADR-0050, or the R2 application token per ADR-0072), `BACKUP_S3_ACCESS_KEY`, `BACKUP_S3_SECRET_KEY`, `RESTIC_PASSWORD` (off-site backups, ADR-0072), `DEPLOY_SSH_KEY` |
 | Configuration | **environment** variable | hosts, ports, token lifetimes, cookie names, `S3_BUCKET` (optional), `S3_ENDPOINT` and `S3_REGION` (optional; unset keeps the in-stack SeaweedFS, set to the R2 endpoint and `auto` for Cloudflare R2), `BACKUP_S3_ENDPOINT` and `BACKUP_S3_BUCKET` (backups; bucket defaults to `bitrate-backups`), `AUDIO_PROCESSING_WORKER_ENABLED` (optional, `true` or `false`; unset means `true`, see the [worker rollout runbook](./worker-rollout-runbook.md)), both OAuth client ids, `DEPLOY_HOST`, `DEPLOY_USER` |
 
 `NEXT_PUBLIC_*` belong in the variable column on purpose: they are compiled into a client bundle
@@ -1253,8 +1253,35 @@ good.
 ## Monitoring
 
 The API exposes Prometheus metrics at `/metrics` under the names `bitrate_api_http_requests_total`
-and `bitrate_api_http_request_duration_ms_sum`. Set `METRICS_TOKEN` (32 characters or more) to
-require a bearer token; without it the endpoint is unauthenticated.
+and `bitrate_api_http_request_duration_ms_sum`. Every scrape needs `METRICS_TOKEN` (32 characters
+or more) as a bearer token; without one set, the endpoint answers 404.
+
+### Grafana, metrics and logs
+
+`https://metrics.bitrate.me` is Grafana: metrics for 30 days, and the logs of every Bitrate pod for
+30 days in the R2 bucket `bitrate-logs` (Explore → Loki, e.g. `{app="api", level="error"}`). It runs
+in the `monitoring` namespace and is deployed after the apps; a failure there is a warning, never a
+failed deploy. Until the settings below exist, that step is skipped.
+
+One-time setup:
+
+1. **R2**: create a private bucket `bitrate-logs` and an API token with Object Read & Write on that
+   bucket only.
+2. **GitHub**, `production` environment secrets: `LOGS_S3_ACCESS_KEY` and `LOGS_S3_SECRET_KEY` (from
+   that token), `GRAFANA_ADMIN_PASSWORD` (16 characters or more), `METRICS_TOKEN`
+   (`openssl rand -hex 32`). The endpoint defaults to `S3_ENDPOINT`, the bucket to `bitrate-logs`.
+3. **Server**, once, as root (new servers get it from `install-k3s.sh`):
+   `echo 'fs.inotify.max_user_instances = 1024' > /etc/sysctl.d/60-bitrate-inotify.conf && sysctl --system`
+4. **Cloudflare Access**: a self-hosted application for `metrics.bitrate.me` with the same policy as
+   `admin.bitrate.me`. Create it before the next step, or Grafana's login page is public meanwhile.
+5. **Cloudflare tunnel** of its own, not the one serving `admin.bitrate.me`: public hostname
+   `metrics.bitrate.me`, service `http://grafana.monitoring.svc.cluster.local:3000`. Put its token in
+   the GitHub secret `GRAFANA_TUNNEL_TOKEN`.
+
+`GRAFANA_ADMIN_PASSWORD` applies to an empty Grafana volume only; change the password later in
+Grafana. To remove monitoring: delete the tunnel hostname, then
+`kubectl delete -k infra/k8s/monitoring`. The app data is not touched; the metrics history is
+deleted, the logs stay in R2.
 
 Container logs are capped at 10 MB × 3 files per service in the production compose. Without that
 cap Docker's json-file driver grows until the disk is full.

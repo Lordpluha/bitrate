@@ -40,5 +40,19 @@ Sentry.init({
    */
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
-  integrations: [Sentry.replayIntegration()],
 })
+
+/**
+ * Replay is a large part of the SDK, so it starts after the page's own code. An error thrown
+ * before then is still reported, only without a recording.
+ */
+const startReplay = async () => {
+  try {
+    const { replayIntegration } = await import('./replay.client')
+    Sentry.addIntegration(replayIntegration())
+  } catch {
+    // Blocked or offline: the session simply has no recording.
+  }
+}
+
+void startReplay()

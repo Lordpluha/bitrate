@@ -1,7 +1,7 @@
 {
   "name": "@bitrate/mobile",
   "main": "expo-router/entry",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "private": true,
   "scripts": {
     "start": "expo start",
@@ -21,6 +21,7 @@
     "build": "pnpm export",
     "check-types": "tsc --noEmit",
     "test:unit": "jest --maxWorkers=2",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "tokens": "tsx scripts/tokens/generate-tokens.ts",
     "tokens:check": "tsx scripts/tokens/generate-tokens.ts --check"
   },
@@ -33,9 +34,11 @@
     "@tanstack/react-query": "^5.104.1",
     "expo": "~58.0.21",
     "expo-constants": "~58.0.14",
+    "expo-file-system": "~58.0.16",
     "expo-font": "~58.0.11",
     "expo-haptics": "~58.0.7",
     "expo-image": "~58.0.18",
+    "expo-intent-launcher": "~58.0.3",
     "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.15",
     "expo-router": "~58.0.29",

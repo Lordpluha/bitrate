@@ -7,6 +7,7 @@ import { shouldRetryApiQuery } from '@shared/api/errors'
 import { showApiErrorToast, showApiSuccessToast } from '@shared/api/feedback'
 import { ThemeProvider } from '@shared/contexts'
 import { I18nProvider } from '@shared/i18n'
+import { getPathLocale } from '@shared/routes'
 import { ServiceWorkerRegistration } from '@shared/ui/ServiceWorkerRegistration'
 import {
   MutationCache,
@@ -15,6 +16,7 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { usePathname } from 'next/navigation'
 import type { PropsWithChildren } from 'react'
 import { useState } from 'react'
 
@@ -65,7 +67,9 @@ const createQueryClient = () =>
 
 export const Provider = ({ children }: PropsWithChildren) => {
   const [queryClient] = useState(createQueryClient)
-  const locale = useSettingsStore((state) => state.language)
+  const language = useSettingsStore((state) => state.language)
+  /** A localised URL keeps its language, whatever the visitor's settings say. */
+  const locale = getPathLocale(usePathname()) ?? language
   useSettingsPersistence()
 
   return (

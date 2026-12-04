@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import Link from 'next/link'
+import { DeleteAccount } from '@/features/DeleteAccount'
 import { useAuth } from '@/shared/hooks'
 import { useI18n } from '@/shared/i18n'
 import { ROUTES } from '@/shared/routes'
@@ -43,6 +44,11 @@ export const AccountSettingsSection = () => {
               Verify email
             </Link>
           )}
+        </div>
+      ) : null}
+      {user ? (
+        <div className="mt-4 border-t border-border pt-4">
+          <DeleteAccount />
         </div>
       ) : null}
     </SettingsSection>

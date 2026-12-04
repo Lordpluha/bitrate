@@ -1,0 +1,85 @@
+// Production log collection (infra/k8s/monitoring): every pod of the `bitrate` namespace, read
+// through the Kubernetes API, so the agent needs no root and no host mounts.
+// Dev uses config.alloy (Docker).
+
+discovery.kubernetes "pods" {
+  role = "pod"
+
+  namespaces {
+    names = ["bitrate"]
+  }
+}
+
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
+
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app"]
+    target_label  = "app"
+  }
+
+  rule {
+    source_labels = ["__meta_kubernetes_pod_container_name"]
+    target_label  = "container"
+  }
+}
+
+loki.source.kubernetes "pods" {
+  targets    = discovery.relabel.pods.output
+  forward_to = [loki.process.pods.receiver]
+}
+
+loki.process "pods" {
+  // Successful health probes and metric scrapes are noise; failed ones are kept.
+  stage.drop {
+    expression          = "\"url\":\"/api/v1/(health|metrics)[^\"]*\".*\"statusCode\":2\\d\\d"
+    drop_counter_reason = "successful_probe"
+  }
+
+  // Credentials must not reach storage: the Cloudflare Access token of operator requests, and
+  // one-time tokens and OAuth codes in URLs (request, Referer, nginx access log) and parsed queries.
+  stage.replace {
+    expression = "\"cf-access-jwt-assertion\":\"([^\"]+)\""
+    replace    = "[REDACTED]"
+  }
+
+  stage.replace {
+    expression = "(?i)[?&](?:t|code|state|[a-z_]*token)=([^&\"\\s]+)"
+    replace    = "[REDACTED]"
+  }
+
+  stage.replace {
+    expression = "(?i)\"query\":\\{[^}]*?\"(?:t|code|state|[a-z_]*token)\":\"([^\"]+)\""
+    replace    = "[REDACTED]"
+  }
+
+  // The API processes log JSON with pino's numeric levels.
+  stage.match {
+    selector = "{app=~\"api|admin-api|worker\"}"
+
+    stage.json {
+      expressions = { level = "level" }
+    }
+
+    stage.template {
+      source   = "level"
+      template = "{{ if eq .Value \"10\" }}trace{{ else if eq .Value \"20\" }}debug{{ else if eq .Value \"30\" }}info{{ else if eq .Value \"40\" }}warn{{ else if eq .Value \"50\" }}error{{ else if eq .Value \"60\" }}fatal{{ end }}"
+    }
+
+    stage.labels {
+      values = { level = "level" }
+    }
+  }
+
+  forward_to = [loki.write.loki.receiver]
+}
+
+loki.write "loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+
+    // Keep retrying while Loki is down; the defaults drop the batch after ten attempts.
+    max_backoff_period  = "30s"
+    max_backoff_retries = 0
+  }
+}

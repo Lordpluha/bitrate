@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AppProviders } from './app/providers/AppProviders'
 import { router } from './app/router/router'
+import { UpdateBanner } from './features/app-update/ui/UpdateBanner'
 import { NativeBridge } from './native/NativeBridge'
 import { applyTheme } from './shared/theme/applyTheme'
 import { useThemeStore } from './shared/theme/useThemeStore'
@@ -20,6 +21,7 @@ createRoot(root).render(
     <AppProviders>
       <NativeBridge />
       <RouterProvider router={router} />
+      <UpdateBanner />
     </AppProviders>
   </StrictMode>,
 )

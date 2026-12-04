@@ -39,6 +39,24 @@ export const en = {
   'nav.main': 'Main navigation',
   'nav.search': 'Search',
   'settings.account': 'Account',
+  'settings.deleteAccount.open': 'Delete',
+  'settings.deleteAccount.action': 'Delete account',
+  'settings.deleteAccount.title': 'Delete your account?',
+  'settings.deleteAccount.consequence':
+    'You are signed out everywhere now, and your playlists, likes and history are deleted within 30 days. Until then, log in to keep the account.',
+  'settings.deleteAccount.confirm':
+    'Password, or your username if you only use Google or Facebook',
+  'settings.deleteAccount.refused':
+    'That does not match. Check your password or username.',
+  'settings.deleteAccount.failed':
+    'The account was not deleted. Try again in a moment.',
+  'settings.deleteAccount.deleting': 'Deleting...',
+  'auth.login.deleting': 'This account is being deleted',
+  'auth.login.deleting.password':
+    'You can still keep it, with everything in it.',
+  'auth.login.deleting.social':
+    'To keep it, continue with the same Google or Facebook account again.',
+  'auth.login.deleting.keep': 'Keep my account and log in',
   'settings.account.edit': 'Edit login methods',
   'settings.audio': 'Audio quality',
   'settings.audio.quality': 'Streaming quality',
@@ -177,6 +195,12 @@ export const en = {
   'tracks.artist': 'Artist',
   'tracks.dateAdded': 'Date added',
   'tracks.title': 'Title',
+  'taste.notInterested': 'Not interested',
+  'taste.notInterested.saved': "We won't recommend this to you",
+  'taste.exclusion': "Don't use for my taste",
+  'taste.exclusion.saved': 'It will not count when we learn what you like',
+  'taste.undo': 'Undo',
+  'taste.failed': 'Not saved. Try again in a moment.',
   'trackMenu.addToQueue': 'Add to queue',
   'trackMenu.actions': 'Track actions',
   'trackMenu.pause': 'Pause',
@@ -193,6 +217,9 @@ export const en = {
   'activity.popoverDescription': 'What people you follow played this week',
   'activity.title': 'Activity',
   'activity.unavailable': 'Activity is unavailable',
+  'publicCatalog.artist': 'Artist',
+  'publicCatalog.listenFree': 'Listen free on Bitrate',
+  'publicCatalog.moreFrom': 'More from {name}',
   'album.actions': '{title} actions',
   'album.loadFailed': 'Album could not be loaded',
   'album.loading': 'Loading album',

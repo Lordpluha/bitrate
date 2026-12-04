@@ -1,7 +1,7 @@
 {
   "name": "@bitrate/desktop",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +9,7 @@
     "generate-types": "tsc -b tsconfig.check-types.json",
     "check-types": "tsc -b tsconfig.check-types.json",
     "test": "vitest run",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "preview": "vite preview",
     "tauri": "tauri"
   },

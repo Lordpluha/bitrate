@@ -10,7 +10,7 @@ export const ME_QUERY_KEY = ['auth', 'me'] as const
 
 /**
  * The signed-in listener, or null when there is no session. A 401 here is an answer ("signed
- * out"), not a failure — the refresh middleware has already tried to renew the session.
+ * out"), not a failure — the client has already tried to renew the session.
  */
 export const meQuery = queryOptions({
   queryKey: ME_QUERY_KEY,

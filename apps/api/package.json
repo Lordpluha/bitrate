@@ -1,6 +1,6 @@
 {
   "name": "@bitrate/api",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "description": "",
   "author": "Lordpluha",
   "private": true,
@@ -36,6 +36,8 @@
     "db:start": "prisma dev",
     "db:migration:reset": "prisma migrate reset --force",
     "test:db:migration:reset": "cross-env DATABASE_URL=postgresql://admin:admin@localhost:5433/bitrate_test SHADOW_DATABASE_URL=postgresql://admin:admin@localhost:5433/bitrate_test_shadow prisma migrate reset --force",
+    "pretest:mutation": "prisma generate",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "db:migration:start": "prisma migrate dev --name init",
     "db:migration:deploy": "prisma migrate deploy",
     "db:gen": "prisma generate",

@@ -178,6 +178,14 @@ jobs:
           - nginx:alpine
           - chrislusf/seaweedfs:4.53
           - cloudflare/cloudflared:latest
+          # Production monitoring: the images of infra/k8s/monitoring.
+          - grafana/grafana:13.3.2
+          - grafana/loki:3.7.11
+          - grafana/alloy:v1.22.0
+          - prom/prometheus:v3.16.0
+          - prom/node-exporter:v1.13.1
+          - prometheuscommunity/postgres-exporter:v0.21.1
+          - oliver006/redis_exporter:v1.99.0
 
     steps:
       - name: Run Trivy on the image

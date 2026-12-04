@@ -1,0 +1,54 @@
+import type { StorageService } from '@infra/storage/storage.types'
+import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import type { PlaybackSessionService } from '@modules/tracks/playback'
+import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
+import { mockDeep } from 'jest-mock-extended'
+import { AccountPurgeService } from './account-purge.service'
+
+const USER = '0199aee0-0000-7000-8000-000000000001'
+
+describe('AccountPurgeService', () => {
+  let prisma: PrismaMock
+  const storage = mockDeep<StorageService>()
+  const playback = mockDeep<PlaybackSessionService>()
+  let service: AccountPurgeService
+
+  beforeEach(() => {
+    resetPrismaMock()
+    jest.clearAllMocks()
+    prisma = prismaMock
+    prisma.$transaction.mockImplementation(((run: (tx: PrismaMock) => unknown) =>
+      run(prisma)) as never)
+    prisma.user.findFirst.mockResolvedValue({ avatar: '/static/users/avatars/me.webp' } as never)
+    prisma.user.updateMany.mockResolvedValue({ count: 1 })
+    service = new AccountPurgeService(prisma, storage, playback)
+  })
+
+  it('deletes the account, keeps its acceptance records and ends playback', async () => {
+    await expect(service.purge({ userId: USER })).resolves.toBe(true)
+
+    expect(prisma.legalAcceptance.updateMany).toHaveBeenCalledWith({
+      where: { userId: USER },
+      data: { formerUserId: USER, accountDeletedAt: expect.any(Date) },
+    })
+    expect(prisma.user.delete).toHaveBeenCalledWith({ where: { id: USER } })
+    expect(playback.revokeUser).toHaveBeenCalledWith(USER)
+    expect(storage.deleteObject).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves an account alone that was restored after it was selected', async () => {
+    prisma.user.updateMany.mockResolvedValue({ count: 0 })
+
+    await expect(service.purge({ userId: USER })).resolves.toBe(false)
+    expect(prisma.user.delete).not.toHaveBeenCalled()
+    expect(storage.deleteObject).not.toHaveBeenCalled()
+  })
+
+  it('never deletes a file it did not store', async () => {
+    prisma.user.findFirst.mockResolvedValue({ avatar: 'https://example.com/a.png' } as never)
+
+    await service.purge({ userId: USER })
+
+    expect(storage.deleteObject).not.toHaveBeenCalled()
+  })
+})

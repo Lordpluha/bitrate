@@ -8,7 +8,8 @@ import { knowledgeIngestDepsProvider } from './knowledge-ingest-deps.provider'
 
 /**
  * The support assistant's knowledge index (ADR-0075): rebuilt from the bundled help articles
- * when the API starts. Imported by the public API process only, so one process consumes.
+ * when the API starts and every 15 minutes after. Imported by the public API process only, so
+ * one process consumes.
  */
 @Module({
   imports: [BullModule.registerQueue({ name: SUPPORT_KNOWLEDGE_QUEUE })],

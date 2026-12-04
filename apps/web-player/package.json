@@ -1,6 +1,6 @@
 {
   "name": "@bitrate/web-player",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -22,6 +22,7 @@
     "test:player": "playwright test --config=tests/configs/playwright.player.config.ts",
     "test:screenshot": "playwright test --config=tests/configs/playwright.screenshot.config.ts",
     "test:screenshot:update": "playwright test --config=tests/configs/playwright.screenshot.config.ts --update-snapshots",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "capture:landing-previews": "node scripts/capture-landing-previews.mjs"
   },
   "dependencies": {

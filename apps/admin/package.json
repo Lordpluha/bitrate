@@ -1,6 +1,6 @@
 {
   "name": "@bitrate/admin",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -15,6 +15,8 @@
     "check-types": "pnpm env:gen && tsc -b tsconfig.check-types.json",
     "test": "node scripts/with-env.mjs test",
     "test:unit": "node scripts/with-env.mjs test",
+    "pretest:mutation": "node scripts/with-env.mjs --generate-only",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "check:i18n": "node scripts/check-i18n-keys.mjs",
     "storybook": "ng run admin:storybook",
     "storybook:build": "ng run admin:build-storybook"
@@ -29,7 +31,7 @@
     "@angular/router": "^22.2.3",
     "@bitrate/player": "workspace:*",
     "@jsverse/transloco": "^8.4.0",
-    "@jsverse/transloco-messageformat": "^8.4.0",
+    "@messageformat/parser": "^5.1.1",
     "@ng-icons/core": "^36.1.0",
     "@ng-icons/lucide": "^36.1.0",
     "@spartan-ng/brain": "^1.6.1",

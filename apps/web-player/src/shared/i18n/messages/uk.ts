@@ -41,6 +41,24 @@ export const uk = {
   'nav.main': 'Головна навігація',
   'nav.search': 'Пошук',
   'settings.account': 'Обліковий запис',
+  'settings.deleteAccount.open': 'Видалити',
+  'settings.deleteAccount.action': 'Видалити акаунт',
+  'settings.deleteAccount.title': 'Видалити ваш акаунт?',
+  'settings.deleteAccount.consequence':
+    'Ви одразу вийдете на всіх пристроях, а плейлисти, вподобання та історію буде видалено протягом 30 днів. До того часу увійдіть, щоб зберегти акаунт.',
+  'settings.deleteAccount.confirm':
+    'Пароль або імʼя користувача, якщо ви входите лише через Google чи Facebook',
+  'settings.deleteAccount.refused':
+    'Не збігається. Перевірте пароль або імʼя користувача.',
+  'settings.deleteAccount.failed':
+    'Акаунт не видалено. Спробуйте ще раз за мить.',
+  'settings.deleteAccount.deleting': 'Видалення...',
+  'auth.login.deleting': 'Цей акаунт видаляється',
+  'auth.login.deleting.password':
+    'Ви ще можете зберегти його разом з усім вмістом.',
+  'auth.login.deleting.social':
+    'Щоб зберегти його, увійдіть ще раз через той самий акаунт Google або Facebook.',
+  'auth.login.deleting.keep': 'Зберегти акаунт і увійти',
   'settings.account.edit': 'Змінити способи входу',
   'settings.audio': 'Якість аудіо',
   'settings.audio.quality': 'Якість трансляції',
@@ -180,6 +198,12 @@ export const uk = {
   'tracks.artist': 'Виконавець',
   'tracks.dateAdded': 'Дата додавання',
   'tracks.title': 'Назва',
+  'taste.notInterested': 'Не цікаво',
+  'taste.notInterested.saved': 'Ми не будемо це рекомендувати',
+  'taste.exclusion': 'Не враховувати у смаку',
+  'taste.exclusion.saved': 'Це не враховуватиметься, коли ми вивчаємо ваш смак',
+  'taste.undo': 'Скасувати',
+  'taste.failed': 'Не збережено. Спробуйте ще раз за мить.',
   'trackMenu.addToQueue': 'Додати до черги',
   'trackMenu.actions': 'Дії з треком',
   'trackMenu.pause': 'Призупинити',
@@ -197,6 +221,9 @@ export const uk = {
     'Що цього тижня слухали люди, на яких ви підписані',
   'activity.title': 'Активність',
   'activity.unavailable': 'Активність недоступна',
+  'publicCatalog.artist': 'Виконавець',
+  'publicCatalog.listenFree': 'Слухати безкоштовно на Bitrate',
+  'publicCatalog.moreFrom': 'Більше від {name}',
   'album.actions': 'Дії з «{title}»',
   'album.loadFailed': 'Не вдалося завантажити альбом',
   'album.loading': 'Завантажуємо альбом',

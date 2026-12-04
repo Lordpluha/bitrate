@@ -2,8 +2,9 @@
 
 import { cn } from '@bitrate/ui-react'
 import { menuItemClassName, menuPanelClassName } from '@shared/ui'
-import { ListPlus, Pause, Play, Trash2 } from 'lucide-react'
+import { Ban, EyeOff, ListPlus, Pause, Play, Trash2 } from 'lucide-react'
 import { createPortal } from 'react-dom'
+import { useTasteFeedback } from '@/entities/Taste'
 import { useTrackContextMenu } from '@/entities/Track/models/useTrackContextMenu'
 import type { TrackContextMenuPosition } from '@/entities/Track/models/useTrackContextMenuPosition'
 import { useI18n } from '@/shared/i18n'
@@ -15,6 +16,7 @@ type TrackContextMenuProps = {
   onPlay: () => void
   onRemove?: () => void
   position: TrackContextMenuPosition
+  trackId: string
 }
 
 export const TrackContextMenu = ({
@@ -24,8 +26,10 @@ export const TrackContextMenu = ({
   onPlay,
   onRemove,
   position,
+  trackId,
 }: TrackContextMenuProps) => {
   const { t } = useI18n()
+  const giveFeedback = useTasteFeedback()
   const { handleMenuKeyDown, menuRef, runAction } = useTrackContextMenu(onClose)
 
   return createPortal(
@@ -72,6 +76,41 @@ export const TrackContextMenu = ({
           {t('trackMenu.remove')}
         </button>
       ) : null}
+      <div className="mx-2 my-1 border-t border-border" />
+      <button
+        className={menuItemClassName}
+        onClick={() =>
+          runAction(() =>
+            giveFeedback({
+              feedback: 'notInterested',
+              id: trackId,
+              kind: 'tracks',
+            }),
+          )
+        }
+        role="menuitem"
+        type="button"
+      >
+        <Ban aria-hidden="true" size={17} />
+        {t('taste.notInterested')}
+      </button>
+      <button
+        className={menuItemClassName}
+        onClick={() =>
+          runAction(() =>
+            giveFeedback({
+              feedback: 'exclusion',
+              id: trackId,
+              kind: 'tracks',
+            }),
+          )
+        }
+        role="menuitem"
+        type="button"
+      >
+        <EyeOff aria-hidden="true" size={17} />
+        {t('taste.exclusion')}
+      </button>
     </div>,
     document.body,
   )

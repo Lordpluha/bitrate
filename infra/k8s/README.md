@@ -1,12 +1,13 @@
 # Kubernetes (k3s / k3d)
 
 The whole stack as Kubernetes manifests: a local [k3d](https://k3d.io) cluster built from the
-production Dockerfiles, and the production overlay for single-node k3s. Production still runs
-`infra/docker-compose.prod.yaml` until the cutover.
+production Dockerfiles, and the production overlay for single-node k3s, which has served
+production since 2026-12-01. `infra/docker-compose.prod.yaml` is the rollback path.
 
 ```
 infra/k8s/
   base/             every workload both environments run, plus NetworkPolicies
+  monitoring/       production metrics, logs and Grafana, in their own namespace (ADR-0082)
   backup/           backup CronJobs (runbook: backup/README.md); scripts in infra/backup
   overlays/local/   k3d: Traefik on *.bitrate.localhost, SeaweedFS, Mailpit, Secret from .env
   overlays/prod/    k3s: GHCR images, nginx edge (infra/nginx), Cloudflare tunnel, docs, storybook

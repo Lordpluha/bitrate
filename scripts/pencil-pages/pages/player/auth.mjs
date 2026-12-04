@@ -35,6 +35,13 @@ const loginForm = (extra, open) => [
   providers(open),
   footer("Don't have an account?", 'Sign up'),
 ]
+const deletionPending = () =>
+  loginForm(
+    Col({ name: 'Deletion Pending', gap: 12, width: 'fill_container' }, [
+      Alert('This account is being deleted', 'You can still keep it, with everything in it.'),
+      Button('Keep my account and log in', 'large-outline', { width: 'fill_container' }),
+    ]),
+  )
 const loggingIn = () => [
   title('Login to your account', 'Welcome back! Please sign in to continue.'),
   Col({ gap: 14, width: 'fill_container' }, [
@@ -163,6 +170,15 @@ export const authPages = {
       authState('Submitting', loggingIn),
       authState('Error', () =>
         loginForm(Alert('Sign-in failed', 'Check your email and password and try again.')),
+      ),
+      authState('Account being deleted', deletionPending),
+      authState('Account being deleted · Google or Facebook', () =>
+        loginForm(
+          Alert(
+            'This account is being deleted',
+            'To keep it, continue with the same Google or Facebook account again.',
+          ),
+        ),
       ),
       authState('More sign-in options', () => loginForm(null, true)),
     ],

@@ -349,13 +349,12 @@ playing); the web conventions above deliberately do not apply there. See
   storybook) and pushes them to
   [GHCR](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry);
   production pulls those images rather than building, behind a required-reviewer gate.
-- **Runtime:** [Docker Compose](https://docs.docker.com/compose/) runs the stack, `Taskfile.yml`
-  ([Task](https://taskfile.dev)) is the only interface to it. [nginx](https://nginx.org)
+- **Runtime:** single-node [k3s](https://k3s.io) runs production
+  ([ADR-0081](apps/docs/docs/architecture/0081-single-node-k3s-production.md), manifests in
+  `infra/k8s/`) and [Docker Compose](https://docs.docker.com/compose/) runs local development;
+  `Taskfile.yml` ([Task](https://taskfile.dev)) is the only interface to both. [nginx](https://nginx.org)
   terminates TLS for every production hostname. Production object storage is Cloudflare R2
-  ([ADR-0072](apps/docs/docs/architecture/0072-cloudflare-r2-production-storage-and-backups.md));
-  a move to single-node k3s is accepted in
-  [ADR-0081](apps/docs/docs/architecture/0081-single-node-k3s-production.md) (manifests in
-  `infra/k8s/`), but production still deploys with Compose until that cutover.
+  ([ADR-0072](apps/docs/docs/architecture/0072-cloudflare-r2-production-storage-and-backups.md)).
 
 ## Sponsorship
 

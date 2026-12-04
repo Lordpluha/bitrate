@@ -14,12 +14,12 @@ import {
 import { DEFAULT_LOCALE, INTL_LOCALE_TAG, readPersistedLocale } from '@domain/locale'
 import {
   authInterceptor,
+  IcuTranspiler,
   localeInterceptor,
   provideAdminInfrastructure,
   TranslocoHttpLoader,
 } from '@infrastructure'
-import { provideTransloco } from '@jsverse/transloco'
-import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat'
+import { provideTransloco, provideTranslocoTranspiler } from '@jsverse/transloco'
 import { OperatorTitleStrategy } from '@presentation/navigation'
 import { routes } from './app.routes'
 
@@ -62,6 +62,6 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    provideTranslocoMessageformat(),
+    provideTranslocoTranspiler(IcuTranspiler),
   ],
 }

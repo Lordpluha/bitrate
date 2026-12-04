@@ -28,6 +28,17 @@ export class UsersPrivateService {
     })
   }
 
+  /** An account its owner may have deleted; signing in can still cancel that. */
+  async getSelfDeletedByEmail(email: UserEntity['email']) {
+    return await this.prisma.user.findFirst({
+      where: {
+        email: { equals: email, mode: 'insensitive' },
+        deletedAt: { not: null },
+        selfDeletedAt: { not: null },
+      },
+    })
+  }
+
   /** Runs the get by username operation. Filters `deletedAt` — see `findById`. */
   async getByUsername(username: UserEntity['username']) {
     return await this.prisma.user.findFirst({

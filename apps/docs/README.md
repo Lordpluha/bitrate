@@ -75,5 +75,5 @@ graph TD
 Production does not use `docusaurus deploy` / GitHub Pages (the `deploy` script and the
 GitHub Pages fields in `docusaurus.config.ts` are leftovers). The release workflow builds the
 `ghcr.io/lordpluha/bitrate/docs` image from [`Dockerfile`](Dockerfile)
-(`.github/workflows/docs_reusable.yml`), and `infra/docker-compose.prod.yaml` serves it at
+(`.github/workflows/docs_reusable.yml`), and the production k3s cluster serves it at
 <https://docs.bitrate.me>. See [Deployment](docs/infrastructure/deployment.md).

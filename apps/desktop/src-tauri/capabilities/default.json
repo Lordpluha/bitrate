@@ -1,10 +1,17 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "The main window may only receive the shell's tray and deep-link events. Links, tray, deep links and window state are handled in Rust, so the renderer gets no other native access.",
+  "description": "The main window may receive the shell's events and run the in-app update commands. Links, tray, deep links and window state are handled in Rust, so the renderer gets no other native access.",
   "windows": ["main"],
   "remote": {
     "urls": ["http://127.0.0.1:*", "http://localhost:1420"]
   },
-  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-app-version",
+    "allow-check-for-update",
+    "allow-download-update",
+    "allow-install-update"
+  ]
 }

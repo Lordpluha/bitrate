@@ -70,6 +70,9 @@ const trackMenu = ({ offline = false, open = 'playlist', where = 'playlist' } = 
         offline ? 'circle-check' : 'download',
       ),
       where === 'playlist' && it('Destructive', 'Remove from this playlist', 'trash-2', '⌫'),
+      sep(),
+      it(null, 'Not interested', 'ban'),
+      it(null, "Don't use for my taste", 'eye-off'),
     ].filter(Boolean),
   )
 const playlistSub = () =>
@@ -101,6 +104,7 @@ const playlistMenu = () =>
     it(null, 'Version history', 'history'),
     check('Show on profile', true),
     check('Available offline', false),
+    it(null, "Don't use for my taste", 'eye-off'),
     sep(),
     it('Sub', 'Share', 'share-2'),
     it('Destructive', 'Delete playlist', 'trash-2'),
@@ -112,6 +116,7 @@ const artistMenu = () =>
     check('Following', true),
     it(null, 'Go to artist', 'mic-vocal'),
     sep(),
+    it(null, 'Not interested', 'thumbs-down'),
     it(null, "Don't play this artist", 'ban'),
     it('Sub', 'Share', 'share-2'),
   ])
@@ -176,6 +181,9 @@ const trackDrawer = ({ offline = false, where = 'playlist' } = {}) =>
       ),
       dw('Sub', 'Play on… (Bitrate Connect)', 'monitor-speaker'),
       dw('Sub', 'Share', 'share-2'),
+      dsep(),
+      dw(null, 'Not interested', 'ban'),
+      dw(null, "Don't use for my taste", 'eye-off'),
       where === 'playlist' && dsep(),
       where === 'playlist' && dw('Destructive', 'Remove from this playlist', 'trash-2'),
     ].filter(Boolean),
@@ -211,6 +219,7 @@ const playlistMenuDrawer = () =>
       dw(null, 'Edit details', 'pencil'),
       dw(null, 'Version history', 'history'),
       dw('Checked', 'Show on profile', 'user-round'),
+      dw(null, "Don't use for my taste", 'eye-off'),
       dsep(),
       dw('Destructive', 'Delete playlist', 'trash-2'),
     ],
@@ -240,6 +249,7 @@ const artistDrawer = () =>
       dw(null, 'Start a Jam', 'users-round'),
       dw('Sub', 'Share', 'share-2'),
       dsep(),
+      dw(null, 'Not interested', 'thumbs-down'),
       dw(null, "Don't play this artist", 'ban'),
     ],
     {
@@ -303,12 +313,33 @@ const playlistDesk = (name, m) =>
     }),
     Row({ name: 'Actions', gap: 24, alignItems: 'start' }, [ActionBar(['invite']), m]),
   ])
+const tasteToast = (kind, title, desc, width) =>
+  R(`Toast/${kind}`, width ? { width } : {}, { title: { content: title }, desc: { content: desc } })
+const tasteState = (label, kind, title, desc) =>
+  state(
+    label,
+    () => desk(label, [tasteToast(kind, title, desc)]),
+    () => mob(label, tasteToast(kind, title, desc, 'fill_container')),
+  )
 export const CONTEXT_STATES = {
   playlist: [
+    tasteState(
+      'Not interested · saved',
+      'Undo',
+      'Not interested',
+      "We won't recommend this to you.",
+    ),
+    tasteState(
+      "Don't use for my taste · saved",
+      'Undo',
+      'Left out of your taste',
+      'It will not count when we learn what you like.',
+    ),
+    tasteState('Taste feedback · error', 'Error', 'Not saved', 'Try again in a moment.'),
     state(
       'Track menu',
       () => desk('Track menu', [trackMenu(), playlistSub()]),
-      () => mob('Track menu', trackDrawer(), 1100),
+      () => mob('Track menu', trackDrawer(), 1220),
     ),
     state(
       'Track menu · Add to playlist',
@@ -325,7 +356,7 @@ export const CONTEXT_STATES = {
     state(
       'Track menu · Offline',
       () => desk('Offline', [trackMenu({ offline: true, open: null })]),
-      () => mob('Offline', trackDrawer({ offline: true }), 1100),
+      () => mob('Offline', trackDrawer({ offline: true }), 1220),
     ),
   ],
   playlistMore: state(
@@ -338,7 +369,7 @@ export const CONTEXT_STATES = {
       'Track menu',
       () =>
         desk('Track menu', [trackMenu({ open: null, where: 'album' })], { heading: 'Afterglow' }),
-      () => mob('Track menu', trackDrawer({ where: 'album' }), 1040, 'Afterglow'),
+      () => mob('Track menu', trackDrawer({ where: 'album' }), 1160, 'Afterglow'),
     ),
   ],
   artist: [

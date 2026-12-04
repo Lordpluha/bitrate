@@ -590,11 +590,17 @@ jobs:
       # What lefthook's pre-push hook runs for every human push. A release branch
       # is a push; exempting it would make the release the least-checked branch in
       # the repository.
+      #
+      # apps/mobile renders its routes during `expo export` and throws when either
+      # EXPO_PUBLIC_* address is unset. As with NG_APP_API_URL, the values only have
+      # to be present: nothing built here ships.
       - name: "Gate: pnpm build"
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/test
           SHADOW_DATABASE_URL: postgresql://test:test@localhost:5432/test_shadow
           NG_APP_API_URL: https://api.bitrate.me
+          EXPO_PUBLIC_API_URL: https://api.bitrate.me
+          EXPO_PUBLIC_WEB_PLAYER_URL: https://bitrate.me
         run: pnpm build
 
       - name: Report the gates as a commit status

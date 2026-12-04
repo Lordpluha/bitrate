@@ -41,6 +41,24 @@ export const pl = {
   'nav.main': 'Główna nawigacja',
   'nav.search': 'Szukaj',
   'settings.account': 'Konto',
+  'settings.deleteAccount.open': 'Usuń',
+  'settings.deleteAccount.action': 'Usuń konto',
+  'settings.deleteAccount.title': 'Usunąć konto?',
+  'settings.deleteAccount.consequence':
+    'Od razu wylogujemy Cię wszędzie, a playlisty, polubienia i historia zostaną usunięte w ciągu 30 dni. Do tego czasu zaloguj się, aby zachować konto.',
+  'settings.deleteAccount.confirm':
+    'Hasło albo nazwa użytkownika, jeśli używasz tylko Google lub Facebooka',
+  'settings.deleteAccount.refused':
+    'To się nie zgadza. Sprawdź hasło lub nazwę użytkownika.',
+  'settings.deleteAccount.failed':
+    'Konto nie zostało usunięte. Spróbuj ponownie za chwilę.',
+  'settings.deleteAccount.deleting': 'Usuwanie...',
+  'auth.login.deleting': 'To konto jest usuwane',
+  'auth.login.deleting.password':
+    'Nadal możesz je zachować razem z całą zawartością.',
+  'auth.login.deleting.social':
+    'Aby je zachować, zaloguj się ponownie tym samym kontem Google lub Facebook.',
+  'auth.login.deleting.keep': 'Zachowaj konto i zaloguj się',
   'settings.account.edit': 'Edytuj metody logowania',
   'settings.audio': 'Jakość dźwięku',
   'settings.audio.quality': 'Jakość transmisji',
@@ -178,6 +196,12 @@ export const pl = {
   'tracks.artist': 'Wykonawca',
   'tracks.dateAdded': 'Data dodania',
   'tracks.title': 'Tytuł',
+  'taste.notInterested': 'Nie interesuje mnie',
+  'taste.notInterested.saved': 'Nie będziemy tego polecać',
+  'taste.exclusion': 'Nie uwzględniaj w guście',
+  'taste.exclusion.saved': 'Nie będzie się liczyć, gdy poznajemy Twój gust',
+  'taste.undo': 'Cofnij',
+  'taste.failed': 'Nie zapisano. Spróbuj ponownie za chwilę.',
   'trackMenu.addToQueue': 'Dodaj do kolejki',
   'trackMenu.actions': 'Działania utworu',
   'trackMenu.pause': 'Wstrzymaj',
@@ -195,6 +219,9 @@ export const pl = {
     'Czego w tym tygodniu słuchały obserwowane osoby',
   'activity.title': 'Aktywność',
   'activity.unavailable': 'Aktywność jest niedostępna',
+  'publicCatalog.artist': 'Artysta',
+  'publicCatalog.listenFree': 'Słuchaj za darmo na Bitrate',
+  'publicCatalog.moreFrom': 'Więcej od {name}',
   'album.actions': 'Akcje: {title}',
   'album.loadFailed': 'Nie udało się wczytać albumu',
   'album.loading': 'Wczytujemy album',

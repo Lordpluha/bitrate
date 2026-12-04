@@ -56,7 +56,7 @@ apps/mobile/
   components/     screen parts; components/ui/ for primitives
   hooks/          use-*.ts
   constants/      theme.ts + tokens.gen.ts
-  lib/            logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/
+  lib/            logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/, updates/
   scripts/tokens/ design-token bridge generator
 ```
 
@@ -108,8 +108,8 @@ sources first). `tokens:check` fails CI on drift.
 Types come from `@bitrate/contracts`. Do not hand-write a duplicate response shape, and do
 not import `@bitrate/ui-react`.
 
-Use the one client, `api` from `lib/api/client.ts` (openapi-fetch + the 401 refresh
-middleware). Session cookies stay in the native cookie store; never read or store a token.
+Use the one client, `api` from `lib/api/client.ts` (openapi-fetch + a `fetch` that
+refreshes on 401). Session cookies stay in the native cookie store; never read or store a token.
 Queries are `queryOptions` factories in `lib/<domain>/…-query.ts` with keys from
 `lib/catalog/query-keys.ts`. A response the contract leaves untyped is validated with zod
 (`lib/catalog/schemas/`). `apiFetch` exists only for paths whose generated contract is wrong.

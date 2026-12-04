@@ -19,6 +19,8 @@ node_modules
 
 # Testing
 coverage
+.stryker-tmp/
+**/reports/mutation/
 .playwright-cli/
 .playwright-mcp/
 **/playwright-report/

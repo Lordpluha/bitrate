@@ -51,6 +51,13 @@ const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
   poweredByHeader: false,
   transpilePackages: ['@bitrate/ui-react', '@bitrate/contracts'],
+  /** Bing reads a page's language from this header; `<html lang>` is English on every page. */
+  async headers() {
+    return ['pl', 'uk'].map((locale) => ({
+      headers: [{ key: 'Content-Language', value: locale }],
+      source: `/${locale}`,
+    }))
+  },
   async rewrites() {
     return [
       {
