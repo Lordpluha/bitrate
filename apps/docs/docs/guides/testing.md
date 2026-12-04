@@ -148,7 +148,7 @@ Playwright автоматически запускает Next.js dev server на
 ## Мутационные тесты
 
 [Stryker](https://stryker-mutator.io/) намеренно ломает код и проверяет, заметят ли это unit-тесты.
-Минимум — **80%** пойманных мутантов ([ADR-0082](../architecture/0082-mutation-testing.md)).
+Минимум — **80%** пойманных мутантов ([ADR-0083](../architecture/0083-mutation-testing.md)).
 
 ```bash
 # только строки, изменённые относительно develop — то же, что проверяет PR

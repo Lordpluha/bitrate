@@ -1,10 +1,11 @@
-import { findLegalDocument } from '@shared/legal'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { LegalView } from '@views/LegalView'
 
 export const Route = createFileRoute('/legal/$slug')({
   /** An unknown slug is a 404 rather than an empty page. */
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    // Loaded here, or every page would ship the legal texts with the route tree.
+    const { findLegalDocument } = await import('@shared/legal')
     const document = findLegalDocument({ slug: params.slug })
     if (!document) throw notFound()
     return document

@@ -1,7 +1,7 @@
 # Mutation testing: behavior and acceptance
 
 > Status: decisions confirmed in chat on 2026-12-04. The reasons are in
-> [ADR-0082](../architecture/0082-mutation-testing.md).
+> [ADR-0083](../architecture/0083-mutation-testing.md).
 
 ## Scope
 

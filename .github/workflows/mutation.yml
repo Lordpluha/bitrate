@@ -1,7 +1,7 @@
 name: "[monorepo] Mutation Tests"
 
 # A pull request mutates only the lines it changes; a push to develop mutates every workspace it
-# touched; a manual run measures the whole repository from scratch. See ADR-0082.
+# touched; a manual run measures the whole repository from scratch. See ADR-0083.
 #
 # The pull request trigger has no path filter so that "Mutation Score" always reports and can be
 # a required check.

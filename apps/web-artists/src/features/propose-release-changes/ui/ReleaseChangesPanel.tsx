@@ -8,7 +8,8 @@ import {
   useWithdrawReleaseChanges,
 } from '@entities/release'
 import { useI18n } from '@shared/i18n'
-import { MarkdownText, PanelIcon } from '@shared/ui'
+import { PanelIcon } from '@shared/ui'
+import { MarkdownText } from '@shared/ui/MarkdownText'
 import { ArrowRight, FilePen } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { readSeenApproval, rememberSeenApproval } from '../model/seenApprovals'

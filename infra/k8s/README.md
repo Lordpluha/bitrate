@@ -7,6 +7,7 @@ production since 2026-12-01. `infra/docker-compose.prod.yaml` is the rollback pa
 ```
 infra/k8s/
   base/             every workload both environments run, plus NetworkPolicies
+  monitoring/       production metrics, logs and Grafana, in their own namespace (ADR-0082)
   backup/           backup CronJobs (runbook: backup/README.md); scripts in infra/backup
   overlays/local/   k3d: Traefik on *.bitrate.localhost, SeaweedFS, Mailpit, Secret from .env
   overlays/prod/    k3s: GHCR images, nginx edge (infra/nginx), Cloudflare tunnel, docs, storybook

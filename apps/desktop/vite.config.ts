@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
-import { createDevApiProxy } from './vite/apiProxy'
+import { createDevApiProxy } from './vite/apiProxy.ts'
 
 /** Set by `tauri dev` when serving to a device on the LAN. */
 const host = process.env.TAURI_DEV_HOST
@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       environment: 'jsdom',
-      include: ['src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
       restoreMocks: true,
     },
   }

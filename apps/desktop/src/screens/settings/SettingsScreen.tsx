@@ -4,6 +4,7 @@ import { useT } from '@/shared/i18n/useT'
 import { FailureState } from '@/shared/ui/FailureState'
 import { QueryBoundary } from '@/shared/ui/QueryBoundary'
 import { SkeletonLine } from '@/shared/ui/SkeletonLine'
+import { AboutCard } from './ui/AboutCard'
 import { AccountCard } from './ui/AccountCard'
 import { AppearanceCard } from './ui/AppearanceCard'
 import { AudioCard } from './ui/AudioCard'
@@ -52,6 +53,8 @@ export const SettingsScreen = () => {
           </div>
         )}
       </QueryBoundary>
+      {/* Outside the boundary: an update may be what fixes settings that cannot load. */}
+      <AboutCard />
     </div>
   )
 }

@@ -1,0 +1,15 @@
+# Production monitoring: metrics, logs and Grafana at metrics.<domain> (ADR-0082). Its own
+# namespace and its own deploy step, so a failure here never fails an app deploy.
+# Applied by deploy.sh next to this file, which also creates the `monitoring-env` Secret.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - ../../observability
+  - prometheus.yaml
+  - loki.yaml
+  - alloy.yaml
+  - grafana.yaml
+  - exporters.yaml
+  - network-policies.yaml

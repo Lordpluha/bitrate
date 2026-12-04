@@ -24,7 +24,7 @@ const IGNORED = [
 ]
 
 /**
- * Shared Stryker settings (ADR-0082). A workspace's `stryker.config.mjs` adds its test runner,
+ * Shared Stryker settings (ADR-0083). A workspace's `stryker.config.mjs` adds its test runner,
  * and `mutate` when its logic is not in `src/**\/*.ts`.
  */
 export const mutationConfig = ({ mutate = ['src/**/*.ts'], ignorePatterns = [], ...options }) => ({

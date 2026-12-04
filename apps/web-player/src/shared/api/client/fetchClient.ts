@@ -1,7 +1,7 @@
 'use client'
 
 import type { ApiPaths } from '@bitrate/contracts'
-import { ROUTES } from '@shared/routes'
+import { isProtectedRoute, ROUTES } from '@shared/routes'
 import createClient, { type Middleware } from 'openapi-fetch'
 
 /** Shared refresh state so concurrent 401s trigger only one refresh call. */
@@ -41,9 +41,10 @@ async function refreshToken(): Promise<boolean> {
   return refreshPromise
 }
 
+/** Only the player needs a session; a signed-out visitor stays on a public page. */
 const redirectToLogin = () => {
   if (typeof window === 'undefined') return
-  if (!window.location.pathname.startsWith('/auth/')) {
+  if (isProtectedRoute(window.location.pathname)) {
     window.location.href = ROUTES.auth.login
   }
 }

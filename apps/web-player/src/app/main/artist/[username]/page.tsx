@@ -16,7 +16,7 @@ export const generateMetadata = async ({
     title: artist?.username ?? 'Artist',
     description: artist?.bio ?? 'Explore music from this artist.',
     image: artist ? getArtistAvatarUrl(artist.avatar) : undefined,
-    path: ROUTES.artist(artist?.username ?? username),
+    path: ROUTES.publicArtist(artist?.username ?? username),
   })
 }
 

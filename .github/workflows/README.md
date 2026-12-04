@@ -54,7 +54,7 @@ exceptions cover Knip's Docusaurus search-theme name expansion and its assumptio
 Expo app installs `expo-updates`. Playwright comes from the test workspaces; EAS is installed
 by the Expo workflow action.
 
-- mutation.yml — mutation tests (ADR-0082): changed lines on a `pull_request` into develop, every
+- mutation.yml — mutation tests (ADR-0083): changed lines on a `pull_request` into develop, every
   touched workspace on a push to develop, everything on `workflow_dispatch`. No path filter on pull
   requests, so `Mutation Score` always reports and can be a required check.
 - mutation_reusable.yml — plans one job per workspace or shard (`scripts/mutation/plan.mjs`), runs
