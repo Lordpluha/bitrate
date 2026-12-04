@@ -1,5 +1,4 @@
 import type { LoginResult } from '@common/auth.types'
-import { LEGAL_VERSION } from '@common/legal'
 import { MailService } from '@infra/mail/mail.service'
 import {
   DEFAULT_MAIL_LOCALE,
@@ -9,6 +8,7 @@ import {
 import { PrismaService } from '@infra/prisma/prisma.service'
 import { AccountAuthCore, type SignInAccount } from '@modules/auth-core'
 import { PlaybackSessionService } from '@modules/tracks/playback'
+import { currentLegalAcceptance } from '@modules/users/current-legal-acceptance'
 import { UsersPrivateService } from '@modules/users/users.private.service'
 import {
   BadRequestException,
@@ -20,6 +20,7 @@ import { JwtService } from '@nestjs/jwt'
 import type { User } from '@prisma/client'
 import { TokenService } from '../tokens/token.service'
 import { UsersService } from '../users/users.service'
+import { resolvePendingDeletion } from './account-deletion/resolve-pending-deletion'
 import type { RegistrationDto } from './dtos'
 import type { UserSessionEntity } from './entities'
 import { UserAuthStore, type UserSessionClient } from './user-auth.store'
@@ -66,8 +67,7 @@ export class UserAuthService {
       description: null,
       updatedAt: new Date(),
       locale,
-      legalVersion: LEGAL_VERSION,
-      legalAcceptedAt: new Date(),
+      ...currentLegalAcceptance(),
     })
 
     await this.issueEmailVerification(
@@ -79,8 +79,11 @@ export class UserAuthService {
     return { requiresEmailVerification: true as const }
   }
 
-  loginUser(email: string, password: string): Promise<LoginResult> {
-    return this.core.login(email, password, undefined)
+  /** `restore` cancels a deletion the listener asked for earlier; without it that is a 409. */
+  async loginUser(email: string, password: string, restore = false): Promise<LoginResult> {
+    const account = await this.core.verifyCredentials(email, password)
+    await resolvePendingDeletion({ prisma: this.prisma, account, restore })
+    return this.core.issueSessionOrChallenge(account, undefined)
   }
 
   /** Signs in an account whose identity a social provider proved: 2FA challenge or session. */

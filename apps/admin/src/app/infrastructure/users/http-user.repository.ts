@@ -75,6 +75,16 @@ export class HttpUserRepository extends UserRepository {
     }
   }
 
+  override async purge({ id, reason }: TakeDownInput): Promise<void> {
+    try {
+      await firstValueFrom(
+        this.http.delete(`${this.base}/${id}/permanent`, { body: buildTakeDownBody(reason) }),
+      )
+    } catch (error) {
+      throw toResourceWriteError(error, 'purge')
+    }
+  }
+
   override async revokeSessions({ id, reason }: TakeDownInput): Promise<number> {
     const response = await firstValueFrom(
       this.http.post<unknown>(`${this.base}/${id}/sessions/revoke`, buildTakeDownBody(reason)),

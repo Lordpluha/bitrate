@@ -1,0 +1,91 @@
+# Reachable only through the Cloudflare tunnel (network-policies.yaml), behind Cloudflare Access.
+# The tunnel's public hostname metrics.<domain> points at
+# http://grafana.monitoring.svc.cluster.local:3000.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-data
+  namespace: monitoring
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  selector:
+    app: grafana
+  ports:
+    - port: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 472
+        runAsGroup: 472
+        fsGroup: 472
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: grafana
+          image: grafana/grafana:13.3.2
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          env:
+            # Read only when the volume is empty; change the password later in Grafana itself.
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: monitoring-env, key: GRAFANA_ADMIN_PASSWORD } }
+            - name: GF_SERVER_ROOT_URL
+              valueFrom: { secretKeyRef: { name: monitoring-env, key: GRAFANA_URL } }
+            - { name: GF_SECURITY_COOKIE_SECURE, value: "true" }
+            - { name: GF_USERS_ALLOW_SIGN_UP, value: "false" }
+            - { name: GF_ANALYTICS_REPORTING_ENABLED, value: "false" }
+            # Bundled plugins stay at the image's versions instead of updating at every start.
+            - { name: GF_PLUGINS_PREINSTALL_AUTO_UPDATE, value: "false" }
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: "1", memory: 768Mi }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/grafana }
+            - { name: tmp, mountPath: /tmp }
+            - { name: datasources, mountPath: /etc/grafana/provisioning/datasources }
+            - { name: provider, mountPath: /etc/grafana/provisioning/dashboards }
+            - { name: dashboards, mountPath: /var/lib/grafana/dashboards/bitrate }
+            - { name: dashboard-node, mountPath: /var/lib/grafana/dashboards/node }
+      volumes:
+        - { name: data, persistentVolumeClaim: { claimName: grafana-data } }
+        - { name: tmp, emptyDir: {} }
+        - { name: datasources, configMap: { name: grafana-datasources } }
+        - { name: provider, configMap: { name: grafana-dashboard-provider } }
+        - { name: dashboards, configMap: { name: grafana-dashboards } }
+        - { name: dashboard-node, configMap: { name: grafana-dashboard-node } }

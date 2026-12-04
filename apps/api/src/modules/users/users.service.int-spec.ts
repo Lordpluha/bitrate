@@ -52,14 +52,14 @@ describe('UsersService (int)', () => {
     expect(result).toBeNull()
   })
 
-  it('getByEmail should filter deletedAt and look up the id only', async () => {
+  it('getByEmail should count a deleted account as holding its email', async () => {
     const user = buildUser()
     prismaMock.user.findFirst.mockResolvedValue(user as never)
 
     const result = await service.getByEmail('user@example.com')
 
     expect(prismaMock.user.findFirst).toHaveBeenCalledWith({
-      where: { email: { equals: 'user@example.com', mode: 'insensitive' }, deletedAt: null },
+      where: { email: { equals: 'user@example.com', mode: 'insensitive' } },
       select: { id: true },
     })
     expect(result).toEqual(user)

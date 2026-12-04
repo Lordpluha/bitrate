@@ -513,6 +513,26 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/admin/users/{id}/permanent': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    /**
+     * Permanently delete a user and their data
+     * @description Cannot be undone. Works on active and on deactivated users.
+     */
+    delete: operations['AdminUserPurgeController_purge_v1']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/v1/admin/tracks': {
     parameters: {
       query?: never
@@ -1367,6 +1387,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -1450,8 +1471,8 @@ export interface components {
     AdminModerationReportEntity: {
       /** @description The id value. */
       id: string
-      /** @description The reporter id value. */
-      reporterId: string
+      /** @description Who filed the report; null once that account was deleted. */
+      reporterId: string | null
       /** @description The reported entity's type. */
       entityType: string
       /** @description The reported entity's id. */
@@ -1534,8 +1555,8 @@ export interface components {
     AdminModerationReportDetailEntity: {
       /** @description The id value. */
       id: string
-      /** @description The reporter id value. */
-      reporterId: string
+      /** @description Who filed the report; null once that account was deleted. */
+      reporterId: string | null
       /** @description The reported entity's type. */
       entityType: string
       /** @description The reported entity's id. */
@@ -2263,6 +2284,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2324,6 +2346,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2376,6 +2399,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2421,6 +2445,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2553,6 +2578,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2608,6 +2634,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2691,6 +2718,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2736,6 +2764,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -2779,6 +2808,7 @@ export interface components {
         | 'users:read'
         | 'users:delete'
         | 'users:restore'
+        | 'users:purge'
         | 'users:revoke-sessions'
         | 'users:export'
         | 'audit:read'
@@ -7865,6 +7895,158 @@ export interface operations {
         content: {
           'application/json': components['schemas']['AdminRevokeSessionsResultEntity']
         }
+      }
+    }
+  }
+  AdminUserPurgeController_purge_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['TakeDownReasonDto']
+      }
+    }
+    responses: {
+      /** @description Deleted */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example Invalid or expired token
+             * @enum {string}
+             */
+            message?:
+              | 'Access token required'
+              | 'Refresh token required'
+              | 'Invalid token requirement'
+              | 'Invalid or expired token'
+              | 'Staff not found'
+              | 'Session not found'
+            /** @example Unauthorized */
+            error?: string
+            /** @description Stable machine-readable error code (the message key); omitted while the staff errors are still untranslated literals. */
+            code?: string
+          }
+        }
+      }
+      /**
+       * @description Requires `users:purge`
+       *
+       *     Requires the users:purge permission
+       */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description User not found */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
       }
     }
   }

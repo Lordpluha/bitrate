@@ -444,6 +444,11 @@ jobs:
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
           OAUTH_FACEBOOK_APP_SECRET: ${{ secrets.OAUTH_FACEBOOK_APP_SECRET }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          LOGS_S3_ENDPOINT: ${{ vars.LOGS_S3_ENDPOINT || vars.S3_ENDPOINT }}
+          LOGS_S3_BUCKET: ${{ vars.LOGS_S3_BUCKET }}
+          LOGS_S3_ACCESS_KEY: ${{ secrets.LOGS_S3_ACCESS_KEY }}
+          LOGS_S3_SECRET_KEY: ${{ secrets.LOGS_S3_SECRET_KEY }}
           S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
           S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
           BACKUP_S3_ACCESS_KEY: ${{ secrets.BACKUP_S3_ACCESS_KEY }}
@@ -499,6 +504,7 @@ jobs:
             OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_CLIENT_SECRET
             OAUTH_FACEBOOK_APP_ID OAUTH_FACEBOOK_APP_SECRET
             METRICS_TOKEN SENTRY_DSN SENTRY_RELEASE SENTRY_ENVIRONMENT
+            GRAFANA_ADMIN_PASSWORD LOGS_S3_ENDPOINT LOGS_S3_BUCKET LOGS_S3_ACCESS_KEY LOGS_S3_SECRET_KEY
           "
 
           missing=()
@@ -520,6 +526,10 @@ jobs:
           [ "${#JWT_SECRET}" -ge 10 ] || bad+=("JWT_SECRET (env.schema.ts requires at least 10 characters)")
           if [ -n "${METRICS_TOKEN:-}" ] && [ "${#METRICS_TOKEN}" -lt 32 ]; then
             bad+=("METRICS_TOKEN (schema requires at least 32 characters when set)")
+          fi
+          # Grafana is on the internet (behind Cloudflare Access): no short password.
+          if [ -n "${GRAFANA_ADMIN_PASSWORD:-}" ] && [ "${#GRAFANA_ADMIN_PASSWORD}" -lt 16 ]; then
+            bad+=("GRAFANA_ADMIN_PASSWORD (use at least 16 characters)")
           fi
           # The SeaweedFS service writes these into its JSON identity file with printf, so
           # anything beyond letters and digits would break the JSON and the object store with it.
@@ -811,6 +821,11 @@ jobs:
           OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.OAUTH_GOOGLE_CLIENT_SECRET }}
           OAUTH_FACEBOOK_APP_SECRET: ${{ secrets.OAUTH_FACEBOOK_APP_SECRET }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          LOGS_S3_ENDPOINT: ${{ vars.LOGS_S3_ENDPOINT || vars.S3_ENDPOINT }}
+          LOGS_S3_BUCKET: ${{ vars.LOGS_S3_BUCKET }}
+          LOGS_S3_ACCESS_KEY: ${{ secrets.LOGS_S3_ACCESS_KEY }}
+          LOGS_S3_SECRET_KEY: ${{ secrets.LOGS_S3_SECRET_KEY }}
           S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
           S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
           BACKUP_S3_ACCESS_KEY: ${{ secrets.BACKUP_S3_ACCESS_KEY }}
@@ -967,6 +982,12 @@ jobs:
 
             printf '\n# --- Observability ---\n'
             opt METRICS_TOKEN
+            # Production monitoring (ADR-0082); skipped until all of these are set.
+            opt GRAFANA_ADMIN_PASSWORD
+            opt LOGS_S3_ENDPOINT
+            opt LOGS_S3_BUCKET
+            opt LOGS_S3_ACCESS_KEY
+            opt LOGS_S3_SECRET_KEY
             opt SENTRY_DSN
             # Inert until infra/docker-compose.prod.yaml lists both names in the
             # api service's `environment:` block -- compose passes through only

@@ -1,0 +1,34 @@
+# The production monitoring configuration as ConfigMaps for infra/k8s/monitoring.
+# Dashboards and datasources are the dev stack's own files.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=prometheus/prometheus.prod.yml
+  - name: loki-config
+    files:
+      - loki-config.yaml=loki/loki-config.prod.yaml
+  - name: alloy-config
+    files:
+      - config.alloy=alloy/config.prod.alloy
+  - name: grafana-datasources
+    files:
+      - grafana/provisioning/datasources/loki.yml
+      - grafana/provisioning/datasources/prometheus.yml
+  - name: grafana-dashboard-provider
+    files:
+      - grafana/provisioning/dashboards/dashboards.yml
+  - name: grafana-dashboards
+    files:
+      - grafana/dashboards/cadvisor.json
+      - grafana/dashboards/nodejs-application.json
+      - grafana/dashboards/postgresql-database.json
+      - grafana/dashboards/redis-exporter.json
+      - grafana/dashboards/transcode-pipeline.json
+  # On its own: a ConfigMap holds at most 1 MiB, and this one file is almost half of it.
+  - name: grafana-dashboard-node
+    files:
+      - grafana/dashboards/node-exporter-full.json

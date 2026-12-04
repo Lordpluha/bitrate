@@ -43,6 +43,11 @@ export class AccountAuthCore<Account extends AuthCredentials, Client> {
 
   /** Checks the password, applies lockout, and issues a session or a two-factor challenge. */
   async login(email: string, password: string, client: Client): Promise<LoginResult> {
+    return this.issueSessionOrChallenge(await this.verifyCredentials(email, password), client)
+  }
+
+  /** Checks the password and applies lockout, without signing the account in. */
+  async verifyCredentials(email: string, password: string): Promise<Account> {
     const found = await this.store.findByEmail(email)
     if (found?.lockedUntil && found.lockedUntil > new Date()) {
       throw new HttpException('Account is temporarily locked', HttpStatus.TOO_MANY_REQUESTS)
@@ -71,7 +76,7 @@ export class AccountAuthCore<Account extends AuthCredentials, Client> {
       await this.store.resetFailedLogins(account.id)
     }
 
-    return this.issueSessionOrChallenge(account, client)
+    return account
   }
 
   /**

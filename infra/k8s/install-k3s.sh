@@ -15,6 +15,11 @@ DEPLOY_USER="${1:-bitrate}"
 id "$DEPLOY_USER" >/dev/null 2>&1 || { echo "user $DEPLOY_USER does not exist" >&2; exit 1; }
 HOME_DIR="$(getent passwd "$DEPLOY_USER" | cut -d: -f6)"
 
+# The kubelet uses one inotify instance per log stream it follows (monitoring reads every pod's
+# log); the default of 128 for all of root's processes is easy to run out of.
+echo 'fs.inotify.max_user_instances = 1024' > /etc/sysctl.d/60-bitrate-inotify.conf
+sysctl --quiet --load=/etc/sysctl.d/60-bitrate-inotify.conf
+
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="$K3S_VERSION" \
   INSTALL_K3S_EXEC="server --disable=traefik --write-kubeconfig-mode=600 --secrets-encryption" sh -
 

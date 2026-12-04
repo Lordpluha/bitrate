@@ -31,6 +31,12 @@
           {{ 'account.action.restore' | transloco }}
         </button>
       }
+      @if (canPurge() && armed() !== 'purge') {
+        <button hlmBtn variant="destructive" type="button" (click)="arm('purge')">
+          <ng-icon name="lucideTrash2" aria-hidden="true" />
+          {{ 'user.action.purge' | transloco }}
+        </button>
+      }
     </ng-container>
   </app-page-header>
 

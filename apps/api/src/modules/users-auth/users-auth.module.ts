@@ -4,6 +4,8 @@ import { TokensModule } from '@modules/tokens/tokens.module'
 import { PlaybackSessionsModule } from '@modules/tracks/playback'
 import { forwardRef, Module } from '@nestjs/common'
 import { UsersModule } from '../users/users.module'
+import { AccountDeletionController } from './account-deletion/account-deletion.controller'
+import { AccountDeletionService } from './account-deletion/account-deletion.service'
 import { OAuthService } from './oauth.service'
 import { TwoFactorService } from './two-factor.service'
 import { UserAuthService } from './user-auth.service'
@@ -19,9 +21,10 @@ import { UsersOAuthController } from './users-oauth.controller'
     MailModule,
     PlaybackSessionsModule,
   ],
-  controllers: [UsersAuthController, UsersOAuthController],
+  controllers: [UsersAuthController, UsersOAuthController, AccountDeletionController],
   providers: [
     UserAuthService,
+    AccountDeletionService,
     OAuthService,
     TwoFactorService,
     UserAuthGuard,

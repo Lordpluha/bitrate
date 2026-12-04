@@ -70,10 +70,13 @@ export function clearOAuthStateCookie(res: Response): void {
 export interface OAuthAcceptance {
   acceptLegal: boolean
   acceptArtistAgreement: boolean
+  /** Cancel a deletion the listener asked for earlier. */
+  restoreAccount?: boolean
 }
 
 const ACCEPT_LEGAL_TOKEN = 'legal'
 const ACCEPT_ARTIST_AGREEMENT_TOKEN = 'artist-agreement'
+const RESTORE_ACCOUNT_TOKEN = 'restore'
 
 /**
  * Remembers what was accepted across the provider round trip. Nothing is stored when
@@ -83,6 +86,7 @@ export function setOAuthAcceptCookie(res: Response, accepted: Partial<OAuthAccep
   const tokens = [
     accepted.acceptLegal ? ACCEPT_LEGAL_TOKEN : null,
     accepted.acceptArtistAgreement ? ACCEPT_ARTIST_AGREEMENT_TOKEN : null,
+    accepted.restoreAccount ? RESTORE_ACCOUNT_TOKEN : null,
   ].filter((token): token is string => token !== null)
   if (tokens.length === 0) return
 
@@ -101,6 +105,7 @@ export function readOAuthAcceptance(cookies: Record<string, string> | undefined)
   return {
     acceptLegal: tokens.includes(ACCEPT_LEGAL_TOKEN),
     acceptArtistAgreement: tokens.includes(ACCEPT_ARTIST_AGREEMENT_TOKEN),
+    ...(tokens.includes(RESTORE_ACCOUNT_TOKEN) ? { restoreAccount: true } : {}),
   }
 }
 

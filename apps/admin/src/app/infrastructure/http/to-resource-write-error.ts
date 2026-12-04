@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http'
 import { ResourceWriteError } from '@domain/shared'
 
 /** Which write the failing request was — a 409 means something different for each. */
-type ResourceWriteOperation = 'deactivate' | 'restore' | 'visibility'
+type ResourceWriteOperation = 'deactivate' | 'purge' | 'restore' | 'visibility'
 
 /**
  * Maps a failed deactivate/restore/visibility write onto `ResourceWriteError`. This is the only place that
