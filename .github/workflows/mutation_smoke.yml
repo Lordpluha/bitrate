@@ -21,9 +21,6 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - { workspace: packages/player, shard: 1/1 }
-          - { workspace: packages/ui-react, shard: 1/1 }
-          - { workspace: apps/api, shard: 1/60 }
           - { workspace: apps/mobile, shard: 1/4 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

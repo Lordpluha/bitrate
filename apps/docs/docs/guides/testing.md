@@ -144,3 +144,18 @@ E2E-сценарии приложения принадлежат `web-player`.
 
 Playwright автоматически запускает Next.js dev server на `http://localhost:3001`, если
 `BASE_URL` не указывает на уже развёрнутое окружение.
+
+## Мутационные тесты
+
+[Stryker](https://stryker-mutator.io/) намеренно ломает код и проверяет, заметят ли это unit-тесты.
+Минимум — **80%** пойманных мутантов ([ADR-0082](../architecture/0082-mutation-testing.md)).
+
+```bash
+# только строки, изменённые относительно develop — то же, что проверяет PR
+pnpm --filter @bitrate/api test:mutation --changed origin/develop
+# весь воркспейс
+pnpm --filter @bitrate/support-core test:mutation
+```
+
+Выжившие мутанты выводятся в консоль с файлом и строкой. В PR проверяются только изменённые строки,
+после мержа в `develop` — затронутые воркспейсы целиком.

@@ -3,7 +3,7 @@
   "tags": ["-lintignore"],
   "workspaces": {
     ".": {
-      "entry": [".cz-config.js", "scripts/smoke-api-image.mjs"],
+      "entry": [".cz-config.js", "scripts/smoke-api-image.mjs", "scripts/mutation/*.mjs"],
       "ignore": [".cz-config.js"],
       "ignoreBinaries": ["biome", "playwright"]
     },
@@ -72,6 +72,7 @@
         "src/**/*.screenshot-spec.ts",
         "src/**/*.screenshot-spec.tsx",
         "vitest.config.ts",
+        "vitest.mutation.config.ts",
         ".storybook/preview.tsx"
       ],
       "ignoreDependencies": ["tsc-alias"],
@@ -81,7 +82,12 @@
       }
     },
     "apps/admin": {
-      "entry": ["src/**/*.unit-spec.ts", "eslint.config.js"],
+      "entry": [
+        "src/**/*.unit-spec.ts",
+        "eslint.config.js",
+        "vitest.mutation.config.ts",
+        "src/testing/mutation-setup.ts"
+      ],
       "ignore": ["src/**/index.ts", "src/styles.css", "src/app/presentation/ui/**"],
       "ignoreDependencies": ["@spartan-ng/cli", "@bitrate/tailwind"]
     },
@@ -93,6 +99,7 @@
         "src/**/*.unit-spec.ts",
         "src/**/*.node-spec.ts",
         "src/**/*.browser-spec.ts",
+        "vitest.mutation.config.ts",
         "scripts/make-cmaf-fixture.mjs",
         "scripts/make-encrypted-cmaf-fixture.mjs"
       ],
@@ -106,7 +113,7 @@
       ]
     },
     "apps/mobile": {
-      "entry": ["**/*.{ios,android,web}.{ts,tsx}", "**/*.unit-spec.{ts,tsx}", "jest.setup.ts"],
+      "entry": ["**/*.{ios,android,web}.{ts,tsx}", "**/*.unit-spec.{ts,tsx}", "jest.setup.ts", "jest.mutation-setup.ts"],
       "ignoreBinaries": ["eas"],
       "ignoreDependencies": ["expo-updates"]
     },

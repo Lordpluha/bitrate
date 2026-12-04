@@ -10,7 +10,7 @@ import { planJobs } from './plan-jobs.mjs'
 import { readChangedLines } from './read-changed-lines.mjs'
 
 /** Workspaces too large for one job on develop, split so each part ends well within 6 hours. */
-const SHARDS = { 'apps/api': 8, 'apps/web-player': 4, 'apps/web-artists': 4, 'apps/desktop': 2 }
+const SHARDS = { 'apps/api': 8, 'apps/web-artists': 4, 'apps/web-player': 2 }
 
 const [mode, base] = process.argv.slice(2)
 
