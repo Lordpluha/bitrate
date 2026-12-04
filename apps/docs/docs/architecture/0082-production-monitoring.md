@@ -16,8 +16,9 @@ single-node k3s (ADR-0081) with about 5 GB of memory free, and its audio and bac
    datasources. Grafana is the only user interface; the admin panel stays business-only (#175).
 2. **A separate `monitoring` namespace and deploy step.** It runs after the apps and cannot fail
    their deploy. Its credentials are not given to the app pods.
-3. **Access** is the existing Cloudflare tunnel, at `metrics.bitrate.me`, behind Cloudflare Access and
-   Grafana's own login. A NetworkPolicy admits only the tunnel, so Access cannot be bypassed.
+3. **Access** is a Cloudflare tunnel of its own, at `metrics.bitrate.me`, behind Cloudflare Access and
+   Grafana's own login. A NetworkPolicy admits only that tunnel, so Access cannot be bypassed. The
+   operator panel keeps its separate tunnel: a leaked token of one does not expose the other.
 4. **Logs**: Grafana Alloy reads every pod of the `bitrate` namespace through the Kubernetes API. Loki
    stores them in the R2 bucket `bitrate-logs` for 30 days. Successful health checks are dropped,
    failed ones kept. Alloy removes Cloudflare Access tokens, and tokens and OAuth codes in URLs,
@@ -41,5 +42,6 @@ Alerts, to a staff Telegram bot, follow in a separate change.
 ## Alternatives considered
 
 - **Reading log files from the host**: no inotify use, but it needs a root agent with a host mount.
-- **A second tunnel for Grafana** (as in dev): another token to manage, with no added isolation.
+- **Sharing the operator panel's tunnel**: one token less to manage, but a leak of it would expose
+  both the panel and Grafana.
 - **Logs on the server's disk**: simpler, but lost together with the server.

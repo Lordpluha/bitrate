@@ -9,7 +9,7 @@ spec:
   podSelector: {}
   policyTypes: [Ingress]
 ---
-# Only the Cloudflare tunnel, so Cloudflare Access cannot be bypassed.
+# Only Grafana's own Cloudflare tunnel, so Cloudflare Access cannot be bypassed.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -21,9 +21,7 @@ spec:
   policyTypes: [Ingress]
   ingress:
     - from:
-        - namespaceSelector:
-            matchLabels: { kubernetes.io/metadata.name: bitrate }
-          podSelector:
+        - podSelector:
             matchLabels: { app: cloudflared }
       ports:
         - { port: 3000, protocol: TCP }
