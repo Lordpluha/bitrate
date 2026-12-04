@@ -1,0 +1,49 @@
+name: "[temporary] Mutation Smoke"
+
+on:
+  push:
+    branches: [chore/mutation-testing]
+
+concurrency:
+  group: mutation-smoke
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke ${{ matrix.workspace }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - { workspace: packages/support-core, shard: 1/4 }
+          - { workspace: packages/converter, shard: 1/2 }
+          - { workspace: packages/svgr, shard: 1/2 }
+          - { workspace: packages/player, shard: 1/6 }
+          - { workspace: packages/ui-react, shard: 1/2 }
+          - { workspace: apps/api, shard: 1/60 }
+          - { workspace: apps/admin, shard: 1/20 }
+          - { workspace: apps/web-player, shard: 1/30 }
+          - { workspace: apps/web-artists, shard: 1/30 }
+          - { workspace: apps/desktop, shard: 1/12 }
+          - { workspace: apps/mobile, shard: 1/4 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup-node-pnpm
+      - name: Build workspace dependencies
+        env:
+          WORKSPACE: ${{ matrix.workspace }}
+        run: pnpm exec turbo run build --filter="{./$WORKSPACE}^..."
+      - name: Run mutation tests
+        working-directory: ${{ matrix.workspace }}
+        env:
+          SHARD: ${{ matrix.shard }}
+          NG_APP_API_URL: https://api.bitrate.me
+        run: pnpm test:mutation --report-only --shard "$SHARD"
