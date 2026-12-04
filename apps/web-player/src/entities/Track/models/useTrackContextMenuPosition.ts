@@ -18,7 +18,7 @@ export const useTrackContextMenuPosition = () => {
   const open = (left: number, top: number) => {
     setPosition({
       left: Math.max(8, Math.min(left, window.innerWidth - 232)),
-      top: Math.max(8, Math.min(top, window.innerHeight - 152)),
+      top: Math.max(8, Math.min(top, window.innerHeight - 240)),
     })
   }
 

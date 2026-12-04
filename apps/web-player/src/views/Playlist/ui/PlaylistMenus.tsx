@@ -1,6 +1,7 @@
 import { cn } from '@bitrate/ui-react'
 import {
   Check,
+  EyeOff,
   Flag,
   List,
   ListPlus,
@@ -68,6 +69,7 @@ type PlaylistMoreMenuProps = {
   onCopyLink: () => void
   onDelete: () => void
   onEdit: () => void
+  onExcludeFromTaste: () => void
   onReport: () => void
 }
 
@@ -78,6 +80,7 @@ export const PlaylistMoreMenu = ({
   onCopyLink,
   onDelete,
   onEdit,
+  onExcludeFromTaste,
   onReport,
 }: PlaylistMoreMenuProps) => {
   const { t } = useI18n()
@@ -114,6 +117,11 @@ export const PlaylistMoreMenu = ({
         icon={<Share2 size={17} />}
         label={t('playlist.share')}
         onClick={onCopyLink}
+      />
+      <MenuItem
+        icon={<EyeOff size={17} />}
+        label={t('taste.exclusion')}
+        onClick={onExcludeFromTaste}
       />
       {!canEdit && (
         <MenuItem
