@@ -31,10 +31,13 @@ export function UpdateBanner() {
 
   if (!offer || dismissed || status === 'checking' || status === 'check-failed') return null
   if (root === 'now-playing') return null
+  /* On the sign-in screens the form fills the bottom, so the card covers the heading instead. */
+  const place =
+    root === '(auth)' ? { top: insets.top + spacing['2'] } : { bottom: insets.bottom + ISLAND_CLEARANCE }
   const working = status === 'downloading' || status === 'installing'
 
   return (
-    <View pointerEvents="box-none" style={[styles.slot, { bottom: insets.bottom + ISLAND_CLEARANCE }]}>
+    <View pointerEvents="box-none" style={[styles.slot, place]}>
       <Tile>
         <ThemedText accessibilityRole="header" variant="heading">
           {t('updates.title', { version: offer.version })}
