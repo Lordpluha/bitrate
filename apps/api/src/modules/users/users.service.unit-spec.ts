@@ -89,7 +89,13 @@ describe('UsersService', () => {
 
       expect(prisma.user.update).toHaveBeenCalledWith({
         where: { id: 'user-1' },
-        data: { legalVersion: LEGAL_VERSION, legalAcceptedAt: expect.any(Date) },
+        data: {
+          legalVersion: LEGAL_VERSION,
+          legalAcceptedAt: expect.any(Date),
+          legalAcceptances: {
+            create: { version: LEGAL_VERSION, acceptedAt: expect.any(Date) },
+          },
+        },
         select: SELF_USER_SELECT,
       })
       expect(prisma.user.findUniqueOrThrow).not.toHaveBeenCalled()
@@ -97,14 +103,14 @@ describe('UsersService', () => {
     })
   })
 
-  it('getByEmail should filter deletedAt and omit password', async () => {
+  it('getByEmail should count a deleted account as holding its email, and omit password', async () => {
     const user = buildUser()
     prisma.user.findFirst.mockResolvedValue(user)
 
     const result = await service.getByEmail('user@example.com')
 
     expect(prisma.user.findFirst).toHaveBeenCalledWith({
-      where: { email: { equals: 'user@example.com', mode: 'insensitive' }, deletedAt: null },
+      where: { email: { equals: 'user@example.com', mode: 'insensitive' } },
       select: { id: true },
     })
     expect(result).toBe(user)

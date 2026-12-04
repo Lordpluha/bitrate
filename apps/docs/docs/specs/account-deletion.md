@@ -1,6 +1,6 @@
 # Listener account deletion: behavior and implementation
 
-Canonical specification. Status: approved by the owner on 2026-11-30; implementation not started.
+Canonical specification. Status: approved by the owner on 2026-11-30; the API is implemented (PR 1).
 
 ## Goal and boundaries
 
@@ -19,17 +19,18 @@ delete for now).
      confirms by typing a confirmation word.
    - The account is deactivated at once (`deletedAt`, plus a new `selfDeletedAt`). All sessions and
      playback sessions are revoked, and the listener is signed out.
-   - Signing in again within 30 days offers to cancel the deletion. Valid credentials for a
-     pending self-deleted account return `account_deletion_pending` with a short-lived signed restore
-     token, and `POST /auth/restore-account` uses that token to reactivate. OAuth sign-in does the same
-     through a redirect that carries the token.
+   - Signing in again before the purge offers to cancel the deletion. `POST /auth/login` answers 409
+     `errors.auth.account_deletion_pending`; `POST /auth/account/restore` takes the same credentials,
+     cancels the deletion and signs in, under the same lockout and two-factor rules. Social sign-in
+     redirects with `?error=oauth_deletion_pending`, and starting it again with
+     `?restoreAccount=true` cancels the deletion.
 2. **Staff deactivation** is unchanged. Signing in cannot undo it, only an admin restore can. The
-   difference from self-deletion is `selfDeletedAt` being null.
-3. **Daily purge**: accounts deactivated more than 30 days ago, by either path, are hard-deleted in
-   batches, one transaction per account.
+   difference from self-deletion is that `selfDeletedAt` equals `deletedAt` only in the latter, so a
+   take-down after an earlier, restored self-deletion cannot be undone either.
+3. **Scheduled purge** (every 6 hours): accounts deactivated more than 29 days ago, by either path,
+   are hard-deleted, one transaction per account. 29 days, so it ends within the promised 30.
    - The avatar is removed from object storage and playback sessions are revoked in Redis. Everything
      else goes through the database cascades.
-   - The audit row records the purge without personal data.
 4. **Admin "delete now"**: the same purge, right away and after a confirmation. It needs the new
    permission `users:purge`, which is granted to the admin role only (not to moderators).
 5. **What survives a purge:**
@@ -75,7 +76,7 @@ Related workspaces may share a PR, as the owner allowed; PR Scope is then expect
      acceptance retention.
    - Audit retention job in `infra/observability`.
    - Admin `DELETE /admin/users/:id/permanent` (`users:purge`).
-   - Self-delete `DELETE /me/account` and `POST /auth/restore-account` in `users-auth`.
+   - Self-delete `POST /auth/account/delete` and `POST /auth/account/restore` in `users-auth`.
    - Acceptance logging and regenerated contracts.
 2. **PR 2, admin**: the "Delete now" action on the user detail page behind `users:purge`, with
    confirmation and i18n (en, uk).
