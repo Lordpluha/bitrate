@@ -161,7 +161,7 @@ GitHub, so editing it by hand on the server works only until the next deploy ove
 
 | Kind | Stored as | Holds |
 |---|---|---|
-| Secret | **environment** secret | `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, both OAuth client secrets, `METRICS_TOKEN`, `GRAFANA_ADMIN_PASSWORD`, `LOGS_S3_ACCESS_KEY`, `LOGS_S3_SECRET_KEY` (monitoring, ADR-0082), `SENTRY_DSN`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (object store: SeaweedFS per ADR-0050, or the R2 application token per ADR-0072), `BACKUP_S3_ACCESS_KEY`, `BACKUP_S3_SECRET_KEY`, `RESTIC_PASSWORD` (off-site backups, ADR-0072), `DEPLOY_SSH_KEY` |
+| Secret | **environment** secret | `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, both OAuth client secrets, `METRICS_TOKEN`, `GRAFANA_ADMIN_PASSWORD`, `GRAFANA_TUNNEL_TOKEN`, `LOGS_S3_ACCESS_KEY`, `LOGS_S3_SECRET_KEY` (monitoring, ADR-0082), `SENTRY_DSN`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (object store: SeaweedFS per ADR-0050, or the R2 application token per ADR-0072), `BACKUP_S3_ACCESS_KEY`, `BACKUP_S3_SECRET_KEY`, `RESTIC_PASSWORD` (off-site backups, ADR-0072), `DEPLOY_SSH_KEY` |
 | Configuration | **environment** variable | hosts, ports, token lifetimes, cookie names, `S3_BUCKET` (optional), `S3_ENDPOINT` and `S3_REGION` (optional; unset keeps the in-stack SeaweedFS, set to the R2 endpoint and `auto` for Cloudflare R2), `BACKUP_S3_ENDPOINT` and `BACKUP_S3_BUCKET` (backups; bucket defaults to `bitrate-backups`), `AUDIO_PROCESSING_WORKER_ENABLED` (optional, `true` or `false`; unset means `true`, see the [worker rollout runbook](./worker-rollout-runbook.md)), both OAuth client ids, `DEPLOY_HOST`, `DEPLOY_USER` |
 
 `NEXT_PUBLIC_*` belong in the variable column on purpose: they are compiled into a client bundle
@@ -1274,8 +1274,9 @@ One-time setup:
    `echo 'fs.inotify.max_user_instances = 1024' > /etc/sysctl.d/60-bitrate-inotify.conf && sysctl --system`
 4. **Cloudflare Access**: a self-hosted application for `metrics.bitrate.me` with the same policy as
    `admin.bitrate.me`. Create it before the next step, or Grafana's login page is public meanwhile.
-5. **Cloudflare tunnel** (the one serving `admin.bitrate.me`), after the deploy: public hostname
-   `metrics.bitrate.me`, service `http://grafana.monitoring.svc.cluster.local:3000`.
+5. **Cloudflare tunnel** of its own, not the one serving `admin.bitrate.me`: public hostname
+   `metrics.bitrate.me`, service `http://grafana.monitoring.svc.cluster.local:3000`. Put its token in
+   the GitHub secret `GRAFANA_TUNNEL_TOKEN`.
 
 `GRAFANA_ADMIN_PASSWORD` applies to an empty Grafana volume only; change the password later in
 Grafana. To remove monitoring: delete the tunnel hostname, then

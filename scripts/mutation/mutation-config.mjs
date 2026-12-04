@@ -35,6 +35,8 @@ export const mutationConfig = ({ mutate = ['src/**/*.ts'], ignorePatterns = [], 
   coverageAnalysis: 'perTest',
   // Two processes keep a developer machine usable; a CI runner has four cores to itself.
   concurrency: process.env.CI ? 4 : 2,
+  // A mutant that loops forever may also allocate forever; only its own process should die.
+  testRunnerNodeArgs: ['--max-old-space-size=2048'],
   reporters: ['clear-text'],
   clearTextReporter: { logTests: false, reportTests: false },
   incrementalFile: 'reports/mutation/incremental.json',
