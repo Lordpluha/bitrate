@@ -28,3 +28,4 @@ axum = { version = "0.8", default-features = false, features = ["http1", "tokio"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
 tokio = { version = "1", features = ["net", "rt-multi-thread", "macros"] }
 futures-util = { version = "0.3", default-features = false }
+tauri-plugin-updater = "2"
