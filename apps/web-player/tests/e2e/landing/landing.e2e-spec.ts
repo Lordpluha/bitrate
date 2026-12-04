@@ -43,6 +43,51 @@ test.describe('landing page', () => {
     ).toHaveCount(0)
   })
 
+  test('a localised URL keeps its language over the saved one', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('bitrate-settings', '{"language":"en"}')
+    })
+    await skipIntro(page)
+    await page.goto('/pl')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
+    await expect(
+      page.locator('#hero').getByRole('heading', { level: 1 }),
+    ).toContainText('Twoja muzyka')
+
+    await page.getByRole('button', { name: /^PL,/ }).click()
+    await page.getByRole('menuitemradio', { name: /Українська/ }).click()
+    await expect(page).toHaveURL(/\/uk(#.*)?$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'uk')
+  })
+
+  test('changing the scene does not cancel a language switch on its way', async ({
+    page,
+  }) => {
+    let answer = () => {}
+    const held = new Promise<void>((resolve) => {
+      answer = resolve
+    })
+    await page.route(/\/uk\?_rsc=/, async (route) => {
+      await held
+      await route.continue()
+    })
+    await page.setViewportSize(SCENE_WINDOW)
+    await skipIntro(page)
+    await page.goto('/pl')
+    await engineReady(page)
+
+    await page.getByRole('button', { name: /^PL,/ }).click()
+    await page.getByRole('menuitemradio', { name: /Українська/ }).click()
+    await expect(page.getByRole('menuitemradio')).toHaveCount(0)
+    await page.locator('[data-scene-dot]').nth(1).click()
+    await expect(page).toHaveURL(/#loop$/)
+    answer()
+
+    await expect(page).toHaveURL(/\/uk(#.*)?$/)
+  })
+
   test('a guest is offered an account, never sent into the player', async ({
     page,
   }) => {

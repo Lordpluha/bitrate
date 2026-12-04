@@ -23,6 +23,8 @@ describe('public crawler metadata', () => {
     expect(paths).toEqual(
       expect.arrayContaining([
         '/',
+        '/pl',
+        '/uk',
         '/legal/terms',
         '/artist/Luma%20Vale',
         '/album/al1',

@@ -1,5 +1,5 @@
 import { LEGAL_DOCUMENTS } from '@shared/legal'
-import { ROUTES } from '@shared/routes'
+import { LANDING_PATHS, ROUTES } from '@shared/routes'
 import { toAbsoluteUrl } from '@shared/seo'
 
 export const dynamic = 'force-static'
@@ -28,7 +28,7 @@ export const GET = () =>
 
 ## Pages
 
-- [Home](${toAbsoluteUrl(ROUTES.landing)}): what Bitrate offers, with answers to common questions
+- [Home](${toAbsoluteUrl(ROUTES.landing)}): what Bitrate offers, with answers to common questions. Also in [Polish](${toAbsoluteUrl(LANDING_PATHS.pl)}) and [Ukrainian](${toAbsoluteUrl(LANDING_PATHS.uk)})
 - [Sitemap](${toAbsoluteUrl('/sitemap.xml')}): every public artist and release
 - [Sign up](${toAbsoluteUrl(ROUTES.auth.registration)}): create a free listener account
 
