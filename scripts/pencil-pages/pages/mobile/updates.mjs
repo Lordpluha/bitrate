@@ -10,7 +10,7 @@ const card = (text, action, extra) =>
   Panel(
     [
       Tx('H4', TITLE),
-      Tx('Muted', text),
+      Tx('Muted', text, { wrap: true }),
       extra,
       action &&
         Row({ name: 'Actions', gap: 8, alignItems: 'center' }, [
@@ -31,7 +31,7 @@ const profile = (name, text, button, title) =>
         { name: 'Updates', gap: 10, width: 'fill_container' },
         [
           title && Tx('H4', title),
-          text && Tx('Muted', text),
+          text && Tx('Muted', text, { wrap: true }),
           Button(button, title ? 'default' : 'secondary', { width: 'fill_container' }),
         ].filter(Boolean),
       ),
