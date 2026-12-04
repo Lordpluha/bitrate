@@ -7,6 +7,7 @@ import { search } from './search'
 import { settings } from './settings'
 import { shell } from './shell'
 import { social } from './social'
+import { updates } from './updates'
 
 export const pl: Messages = {
   auth,
@@ -17,4 +18,5 @@ export const pl: Messages = {
   settings,
   shell,
   social,
+  updates,
 }

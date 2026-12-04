@@ -20,6 +20,11 @@
       "desktop": {
         "schemes": ["bitrate"]
       }
+    },
+    "updater": {
+      "endpoints": ["https://github.com/Lordpluha/bitrate/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY2QzgxNDBBMUE0ODRCMEUKUldRT1MwZ2FDaFRJWnBCZzZmdWRLZ1B6aTI0dnpnRFcvN3ZuOGFocDRQSElha3pOWmRyTm9sencK",
+      "requireSignedVersion": true
     }
   },
   "bundle": {

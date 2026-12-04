@@ -98,6 +98,20 @@ cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
 cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
 ```
 
+## In-app updates
+
+Installed apps read `latest.json` from the newest GitHub Release at launch and every six hours.
+A newer version is offered in a card; it downloads only after **Update** and installs on
+**Restart**. `src-tauri/src/updates` does the work, `src/features/app-update` shows it. `.deb` and
+`.rpm` installs ask for the administrator's password. `tauri dev` never offers an update.
+
+- **Signing.** Packages are signed with the `TAURI_SIGNING_PRIVATE_KEY` secret and checked against
+  `plugins.updater.pubkey` in `tauri.conf.json`. Losing the private key means installed apps can
+  no longer update; keep a backup outside GitHub.
+- **Publishing.** `release_apps_reusable.yml` attaches the packages, then writes `latest.json` with
+  `scripts/write-update-manifest.mjs` once every platform has been built. It fails if one is
+  missing or signed for another version.
+
 ## Deep links
 
 | Link | Opens |
@@ -115,5 +129,7 @@ Anything else is ignored.
 - **Google/Facebook sign-in** does not complete inside the app yet: the provider's page opens
   in the system browser, whose cookies the app cannot see. Email + password and 2FA work.
   Finishing OAuth needs an API hand-off (a one-time code returned to `bitrate://auth/...`).
+- Versions released before in-app updates cannot update themselves: install a newer one once by
+  hand.
 - No offline mode or downloads yet (not started on any surface).
 - Release builds are unsigned; signing and notarisation are the maintainer's to set up.

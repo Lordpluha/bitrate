@@ -31,3 +31,4 @@ jobs:
       android-keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       android-key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
       android-key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      tauri-signing-private-key: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
