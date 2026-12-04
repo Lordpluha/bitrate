@@ -21,7 +21,7 @@
     icon="lucideX"
     [label]="'account.kpi.deactivated' | transloco"
     [value]="stats()?.takenDown ?? null"
-    [sub]="stats() === null ? null : ('account.kpi.deactivatedSub' | transloco)"
+    [sub]="stats() === null ? null : ('users.kpi.deactivatedSub' | transloco)"
     [loading]="statsLoading()"
   />
 </app-metric-strip>

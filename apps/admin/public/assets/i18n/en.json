@@ -168,7 +168,8 @@
         "restore": "Couldn’t restore {label}.",
         "revokeSessions": "Couldn’t revoke sessions for {label}.",
         "takeDown": "Couldn’t take down {label}.",
-        "unhide": "Couldn’t unhide {label}."
+        "unhide": "Couldn’t unhide {label}.",
+        "purge": "Couldn’t delete {label}."
       }
     },
     "audio": {
@@ -272,14 +273,15 @@
       "items": "{count, plural, one {# listener} other {# listeners}}",
       "deactivate": "Deactivate",
       "deactivateConfirm": "Deactivate listeners",
-      "deactivateConsequence": "Sets a deletion date and signs each listener out. Playlists and history are kept."
+      "deactivateConsequence": "Sets a deletion date and signs each listener out. After 29 days the accounts are deleted forever."
     },
     "eyebrow": "Accounts · Listeners",
     "title": "Listeners",
     "subtitle": "Listener accounts: who they are, whether they confirmed their email, how they use Bitrate.",
     "kpi": {
       "listeners": "Listeners",
-      "listenersSub": "Active accounts"
+      "listenersSub": "Active accounts",
+      "deactivatedSub": "Deleted forever after 29 days"
     },
     "search": "Search username or email",
     "filter": {
@@ -414,7 +416,8 @@
       "open": "Open its page",
       "siblings": "Other reports on this subject",
       "siblingsMeta": "{count, plural, one {# more} other {# more}}",
-      "siblingReport": "Report"
+      "siblingReport": "Report",
+      "reporterDeleted": "Deleted account"
     },
     "notFound": {
       "title": "Report not found",
@@ -1299,6 +1302,14 @@
     },
     "error": {
       "load": "Couldn’t load this listener"
+    },
+    "action": {
+      "purge": "Delete forever"
+    },
+    "confirm": {
+      "deactivate": "Deactivate {name}? This signs them out and blocks sign-in. After 29 days the account is deleted forever.",
+      "purge": "Delete {name} and all their data forever? This cannot be undone.",
+      "purgeAction": "Yes, delete forever"
     }
   },
   "audit": {

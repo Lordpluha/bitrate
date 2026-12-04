@@ -25,7 +25,7 @@ export class AccountDeletionService {
       select: { password: true, username: true },
     })
     const confirmed = account.password
-      ? !!password && (await this.token.verifyPassword(password, account.password))
+      ? await this.token.verifyPassword(password ?? '', account.password)
       : username === account.username
     /* 400, not 401: the session is fine, and clients answer a 401 by signing the user out. */
     if (!confirmed) throw new BadRequestException(ACCOUNT_DELETION_ERRORS.NOT_CONFIRMED)

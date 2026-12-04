@@ -1,4 +1,5 @@
 ---
+'@bitrate/admin': minor
 '@bitrate/api': minor
 '@bitrate/contracts': minor
 ---
