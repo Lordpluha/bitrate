@@ -37,6 +37,48 @@ When this file and one of those sources disagree, the source wins and this file 
 `apps/mobile` and `apps/desktop` are still starters. The commitment applies when product
 screens start landing there, not retroactively to the scaffold.
 
+## EU law and standards
+
+Current as of 4 December 2026. WCAG 2.2 AA is also the web baseline of the current European
+standard, **EN 301 549 v4.1.1**, so the commitment above is the right target for the EU.
+
+| Law | Who it applies to |
+|---|---|
+| **European Accessibility Act** (EAA, 2019/882), since 28 June 2025 | Businesses selling to consumers in the EU: e-commerce (including online subscriptions), banking, e-books, transport, telecoms, access to video services |
+| **Web Accessibility Directive** (2016/2102) | Public sector websites and apps |
+
+- Microenterprises providing services are exempt from the EAA: fewer than 10 employees **and**
+  turnover or balance sheet of up to €2 million.
+- Companies outside the EU are also covered if they sell to consumers in the EU.
+- Penalties and enforcement vary by country, so check the national law (for example, BFSG in
+  Germany).
+
+| EN 301 549 | WCAG | Status |
+|---|---|---|
+| v3.2.1 | 2.1 AA | Officially referenced for the public sector |
+| v4.1.1 | 2.2 AA | Published in September 2026, also covers the EAA |
+
+v4.1.1 gives a presumption of conformity only once its reference is published in the Official
+Journal. That was expected by the end of 2026 and is not confirmed yet: check
+[EUR-Lex](https://eur-lex.europa.eu/). WCAG 2.2 AA keeps everything in 2.1 AA except the
+obsolete criterion 4.1.1 Parsing.
+
+EU requirements beyond WCAG:
+
+- **Mobile apps:** support for screen readers and system accessibility settings.
+- **Video:** captions, audio description and accessible controls for both.
+- **Support and documentation:** accessible too.
+- **Accessibility information:** the EAA requires a description of how the service meets the
+  requirements, for example in the terms and conditions.
+
+Sources for the EN 301 549 versions:
+[Pivotal Accessibility](https://www.pivotalaccessibility.com/2026/09/en-301-549-v4-1-1-is-published-what-it-means-for-digital-accessibility/),
+[AccessibilityTeam.eu](https://accessibilityteam.eu/guidance/en-301-549-v4-1-1-kiedy-obowiazuje),
+[sitebrunch](https://www.sitebrunch.com/en/facts/en-301-549),
+[Mickael Gomes](https://mickael-gomes.com/watch/rgaa-5-and-en-301-549-v4-1-1).
+The scope of the EAA and the requirements beyond WCAG have not been checked against primary
+sources. This section is not legal advice.
+
 ## Support matrix
 
 Changes to a flow are checked with at least one row from each group before the flow is

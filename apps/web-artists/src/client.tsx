@@ -2,6 +2,7 @@
 import './instrument.client'
 
 import * as Sentry from '@sentry/tanstackstart-react'
+import { clientLocale, loadCatalog } from '@shared/i18n'
 import { isNotFound, isRedirect } from '@tanstack/react-router'
 import { StartClient } from '@tanstack/react-start/client'
 import { type ErrorInfo, StrictMode, startTransition } from 'react'
@@ -25,16 +26,32 @@ const reportCaughtError: CaughtErrorHandler = (error, errorInfo) => {
 }
 
 /** Start's default client entry, plus React's error hooks wired to Sentry. */
-startTransition(() => {
-  hydrateRoot(
-    document,
-    <StrictMode>
-      <StartClient />
-    </StrictMode>,
-    {
-      onCaughtError: reportCaughtError,
-      onUncaughtError: reportToSentry,
-      onRecoverableError: reportToSentry,
-    },
-  )
-})
+const hydrate = () =>
+  startTransition(() => {
+    hydrateRoot(
+      document,
+      <StrictMode>
+        <StartClient />
+      </StrictMode>,
+      {
+        onCaughtError: reportCaughtError,
+        onUncaughtError: reportToSentry,
+        onRecoverableError: reportToSentry,
+      },
+    )
+  })
+
+/**
+ * The server rendered in this language, and hydration does not rerun the root loader, so its
+ * messages must be here first. If they cannot load, the page still hydrates, in English.
+ */
+const start = async () => {
+  try {
+    await loadCatalog(clientLocale())
+  } catch (error) {
+    Sentry.captureException(error)
+  }
+  hydrate()
+}
+
+void start()
