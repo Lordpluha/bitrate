@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { checkForUpdate, downloadUpdate, installUpdate } from '@/shared/native/updateCommands'
 
-export type UpdateStatus =
+type UpdateStatus =
   | 'idle'
   | 'checking'
   | 'up-to-date'
@@ -14,7 +14,7 @@ export type UpdateStatus =
   | 'install-failed'
 
 /** `manual` checks answer in Settings; `background` ones speak up only for a new version. */
-export type UpdateCheck = 'manual' | 'background'
+type UpdateCheck = 'manual' | 'background'
 
 export type UpdateState = {
   status: UpdateStatus
