@@ -1,7 +1,7 @@
 import type { ApiPaths } from '@bitrate/contracts'
 import createClient from 'openapi-fetch'
 
-import { createAuthRefreshMiddleware } from './auth-refresh-middleware'
+import { createAuthRefreshFetch } from './auth-refresh-fetch'
 import { API_BASE_URL } from './config'
 import { refreshSession } from './refresh-session'
 import { sessionEvents } from './session-events'
@@ -14,12 +14,9 @@ export const api = createClient<ApiPaths>({
   baseUrl: API_BASE_URL,
   credentials: 'include',
   headers: { 'Content-Type': 'application/json' },
-})
-
-api.use(
-  createAuthRefreshMiddleware({
+  fetch: createAuthRefreshFetch({
+    send: (request) => fetch(request),
     refresh: refreshSession,
-    retry: (request) => fetch(request),
     onExpired: sessionEvents.emitExpired,
   }),
-)
+})
