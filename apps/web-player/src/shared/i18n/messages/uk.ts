@@ -41,6 +41,24 @@ export const uk = {
   'nav.main': 'Головна навігація',
   'nav.search': 'Пошук',
   'settings.account': 'Обліковий запис',
+  'settings.deleteAccount.open': 'Видалити',
+  'settings.deleteAccount.action': 'Видалити акаунт',
+  'settings.deleteAccount.title': 'Видалити ваш акаунт?',
+  'settings.deleteAccount.consequence':
+    'Ви одразу вийдете на всіх пристроях, а плейлисти, вподобання та історію буде видалено протягом 30 днів. До того часу увійдіть, щоб зберегти акаунт.',
+  'settings.deleteAccount.confirm':
+    'Пароль або імʼя користувача, якщо ви входите лише через Google чи Facebook',
+  'settings.deleteAccount.refused':
+    'Не збігається. Перевірте пароль або імʼя користувача.',
+  'settings.deleteAccount.failed':
+    'Акаунт не видалено. Спробуйте ще раз за мить.',
+  'settings.deleteAccount.deleting': 'Видалення...',
+  'auth.login.deleting': 'Цей акаунт видаляється',
+  'auth.login.deleting.password':
+    'Ви ще можете зберегти його разом з усім вмістом.',
+  'auth.login.deleting.social':
+    'Щоб зберегти його, увійдіть ще раз через той самий акаунт Google або Facebook.',
+  'auth.login.deleting.keep': 'Зберегти акаунт і увійти',
   'settings.account.edit': 'Змінити способи входу',
   'settings.audio': 'Якість аудіо',
   'settings.audio.quality': 'Якість трансляції',

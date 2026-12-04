@@ -23,6 +23,13 @@ export const useLoginForm = () => {
     },
     meta: { suppressErrorToast: true },
   })
+  /** Signs in and cancels the deletion in one step. */
+  const restore = useMutation('post', '/api/v1/auth/account/restore', {
+    onSuccess: (data) => {
+      router.push(getLoginDestination(data))
+    },
+    meta: { suppressErrorToast: true },
+  })
   const form = useForm<LoginFormData>({
     defaultValues: { acceptLegal: false, email: '', password: '' },
     mode: 'onChange',
@@ -42,14 +49,30 @@ export const useLoginForm = () => {
     }
   }
 
+  const keepAccount: SubmitHandler<LoginFormData> = async ({
+    email,
+    password,
+  }) => {
+    try {
+      await restore.mutateAsync({ body: { email, password } })
+    } catch {
+      /** Shown in the form's alert, like a failed sign-in. */
+    }
+  }
+
   return {
     failure: getSignInFailure({
       oauthError: searchParams.get('error'),
-      submitError: mutation.error,
+      /** Whichever the listener tried last. */
+      submitError:
+        restore.submittedAt > mutation.submittedAt
+          ? restore.error
+          : mutation.error,
       t,
     }),
     form,
-    isSubmitting: mutation.isPending,
+    isSubmitting: mutation.isPending || restore.isPending,
+    keepAccount,
     onSubmit,
   }
 }
