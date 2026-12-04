@@ -17,6 +17,8 @@ export type OAuthFailureReason =
   | 'account_exists'
   /** The matching account was deleted. */
   | 'account_unavailable'
+  /** Its owner deleted the account and may still cancel that. */
+  | 'deletion_pending'
 
 /**
  * A social sign-in that failed for a reason the user can act on. The OAuth controllers turn it

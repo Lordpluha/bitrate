@@ -7,9 +7,9 @@ export class AdminModerationReportEntity implements ModerationReport {
   @ApiProperty()
   id: string
 
-  /** The reporter id value. */
-  @ApiProperty()
-  reporterId: string
+  /** Who filed the report; null once that account was deleted. */
+  @ApiProperty({ type: String, nullable: true })
+  reporterId: string | null
 
   /** The reported entity's type. */
   @ApiProperty()

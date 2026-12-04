@@ -41,6 +41,8 @@ const redirectOf = (path: string, cookies: Record<string, string> = {}) => {
 describe('a visitor without a session', () => {
   it.each([
     '/',
+    '/pl',
+    '/uk',
     '/auth/login',
     '/auth/login/2fa',
     '/auth/registration',

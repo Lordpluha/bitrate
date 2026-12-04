@@ -69,7 +69,9 @@
       <div>
         <app-kv-row [label]="'report.tile.reason' | transloco">{{ r.reason }}</app-kv-row>
         <app-kv-row [label]="'report.tile.reporter' | transloco">
-          <span class="font-mono">{{ shortId(r.reporterId) }}</span>
+          <span class="font-mono">{{
+            r.reporterId ? shortId(r.reporterId) : ('report.tile.reporterDeleted' | transloco)
+          }}</span>
         </app-kv-row>
         <app-kv-row [label]="'report.tile.filed' | transloco">
           {{ r.createdAt | localizedDate: 'dd.MM.yyyy HH:mm' }}

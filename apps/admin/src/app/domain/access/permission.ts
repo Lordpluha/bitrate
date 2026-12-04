@@ -24,6 +24,7 @@ export type Permission =
   | 'users:read'
   | 'users:delete'
   | 'users:restore'
+  | 'users:purge'
   | 'users:revoke-sessions'
   | 'users:export'
   | 'audit:read'
@@ -66,6 +67,7 @@ export const PERMISSIONS = coveringTuple<Permission>()([
   'users:read',
   'users:delete',
   'users:restore',
+  'users:purge',
   'users:revoke-sessions',
   'users:export',
   'audit:read',

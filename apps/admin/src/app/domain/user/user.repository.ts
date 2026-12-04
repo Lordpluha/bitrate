@@ -15,6 +15,8 @@ export abstract class UserRepository {
   /** Deactivates every id independently; a row that fails does not stop the others. */
   abstract deactivateMany(ids: readonly string[]): Promise<BatchResult>
   abstract restore(input: TakeDownInput): Promise<void>
+  /** Deletes the account and its data for good. */
+  abstract purge(input: TakeDownInput): Promise<void>
   /** @returns How many sessions were revoked. */
   abstract revokeSessions(input: TakeDownInput): Promise<number>
   /** Newest first. */

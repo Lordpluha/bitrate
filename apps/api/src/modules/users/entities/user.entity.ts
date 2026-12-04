@@ -59,6 +59,10 @@ export class UserEntity implements User {
   @ApiProperty({ nullable: true })
   deletedAt: Date | null
 
+  /** Equals `deletedAt` when the owner deleted the account; signing in may still cancel that. */
+  @ApiProperty({ type: Date, nullable: true })
+  selfDeletedAt: Date | null
+
   /** Transactional-email locale, set at registration from Accept-Language. */
   @ApiProperty()
   locale: string

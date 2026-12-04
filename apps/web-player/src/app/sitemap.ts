@@ -1,7 +1,7 @@
 import { listPublicAlbums } from '@entities/Album/api/server'
 import { listPublicArtists } from '@entities/Artist/api/server'
 import { LEGAL_DOCUMENTS } from '@shared/legal'
-import { ROUTES } from '@shared/routes'
+import { LANDING_PATHS, ROUTES } from '@shared/routes'
 import { toAbsoluteUrl } from '@shared/seo'
 import type { MetadataRoute } from 'next'
 import { connection } from 'next/server'
@@ -21,8 +21,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listPublicAlbums({ maxItems: MAX_PER_KIND }),
   ])
 
+  const landingLanguages = {
+    en: toAbsoluteUrl(LANDING_PATHS.en),
+    pl: toAbsoluteUrl(LANDING_PATHS.pl),
+    uk: toAbsoluteUrl(LANDING_PATHS.uk),
+    'x-default': toAbsoluteUrl(LANDING_PATHS.en),
+  }
+
   return [
-    { url: toAbsoluteUrl(ROUTES.landing) },
+    ...Object.values(LANDING_PATHS).map((path) => ({
+      alternates: { languages: landingLanguages },
+      url: toAbsoluteUrl(path),
+    })),
     ...LEGAL_DOCUMENTS.filter(({ draft }) => !draft).map(({ slug }) => ({
       url: toAbsoluteUrl(ROUTES.legal(slug)),
     })),

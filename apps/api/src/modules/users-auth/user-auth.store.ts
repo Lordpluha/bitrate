@@ -16,8 +16,15 @@ export class UserAuthStore implements AccountAuthStore<User, UserSessionClient> 
     private readonly usersPrivate: UsersPrivateService,
   ) {}
 
-  findByEmail(email: string) {
-    return this.usersPrivate.getByEmail(email)
+  /**
+   * Also finds an account its owner deleted, so its password is checked under the same lockout;
+   * `resolvePendingDeletion` decides what such a sign-in may do.
+   */
+  async findByEmail(email: string) {
+    return (
+      (await this.usersPrivate.getByEmail(email)) ??
+      (await this.usersPrivate.getSelfDeletedByEmail(email))
+    )
   }
 
   findForTwoFactorLogin(id: string) {

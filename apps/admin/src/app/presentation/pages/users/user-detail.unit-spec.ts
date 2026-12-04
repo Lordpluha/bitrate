@@ -1,10 +1,11 @@
 import { provideZonelessChangeDetection } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { provideRouter } from '@angular/router'
+import { provideRouter, Router } from '@angular/router'
 import { SessionStore } from '@application/session'
 import {
   DeactivateUserUseCase,
   GetUserUseCase,
+  PurgeUserUseCase,
   ListListeningHistoryUseCase,
   RestoreUserUseCase,
   RevokeUserSessionsUseCase,
@@ -47,6 +48,7 @@ const getUser = vi.fn<() => Promise<UserDetail>>()
 const deactivate = vi.fn<() => Promise<void>>()
 const restore = vi.fn<() => Promise<void>>()
 const revokeSessions = vi.fn<() => Promise<number>>()
+const purge = vi.fn<() => Promise<void>>()
 
 function create(): void {
   TestBed.resetTestingModule()
@@ -58,6 +60,7 @@ function create(): void {
       { provide: GetUserUseCase, useValue: { execute: getUser } },
       { provide: DeactivateUserUseCase, useValue: { execute: deactivate } },
       { provide: RestoreUserUseCase, useValue: { execute: restore } },
+      { provide: PurgeUserUseCase, useValue: { execute: purge } },
       { provide: RevokeUserSessionsUseCase, useValue: { execute: revokeSessions } },
       {
         provide: ListListeningHistoryUseCase,
@@ -77,6 +80,7 @@ describe('UserDetailPage', () => {
     deactivate.mockReset()
     restore.mockReset()
     revokeSessions.mockReset()
+    purge.mockReset()
   })
 
   it('renders the counts grid once loaded', async () => {
@@ -159,6 +163,30 @@ describe('UserDetailPage', () => {
 
     expect(deactivate).toHaveBeenCalledWith(expect.objectContaining({ reason: 'rights claim' }))
     expect(getUser).toHaveBeenCalledTimes(2)
+  })
+
+  it('deletes a listener for good only after a confirmation, then leaves the page', async () => {
+    getUser.mockResolvedValue(detail())
+    purge.mockResolvedValue(undefined)
+    create()
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true)
+
+    const fixture = TestBed.createComponent(UserDetailPage)
+    await fixture.whenStable()
+    const host = fixture.nativeElement as HTMLElement
+    const press = async (label: string) => {
+      Array.from(host.querySelectorAll('button'))
+        .find((b) => b.textContent?.includes(label))
+        ?.click()
+      await fixture.whenStable()
+    }
+
+    await press('Delete forever')
+    expect(purge).not.toHaveBeenCalled()
+
+    await press('Yes, delete forever')
+    expect(purge).toHaveBeenCalledWith({ id: detail().id, reason: undefined })
+    expect(navigate).toHaveBeenCalledWith('/users')
   })
 
   it('reloads and reports a stale-state message on a 409', async () => {

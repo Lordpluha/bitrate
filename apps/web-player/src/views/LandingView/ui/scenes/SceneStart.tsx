@@ -74,7 +74,7 @@ export const SceneStart = ({ signedIn }: SceneProps) => {
             <a
               aria-label={c('chrome.home')}
               className={lc('f-brand')}
-              href={ROUTES.landingScene('hero')}
+              href="#hero"
             >
               <svg aria-hidden="true" viewBox="371 117 795 775">
                 <use fill="url(#bm)" href="#bitrate-logo" />

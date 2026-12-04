@@ -24,6 +24,10 @@ class StubUserRepository extends UserRepository {
     throw new Error('not used')
   }
 
+  override purge(): Promise<void> {
+    throw new Error('not used')
+  }
+
   override restore(): Promise<void> {
     throw new Error('not used by this use case')
   }
