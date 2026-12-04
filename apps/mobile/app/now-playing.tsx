@@ -14,6 +14,8 @@ import { useI18n } from '@/hooks/use-i18n'
 import { useEngineProgress } from '@/lib/player/engine/use-engine-progress'
 import { usePlayerStore } from '@/lib/player/player-store'
 
+export { RouteError as ErrorBoundary } from '@/components/route-error'
+
 const MAX_COVER = 360
 
 /** Full-screen player (modal): artwork, title, seek bar, transport and playback problems. */
