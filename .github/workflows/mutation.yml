@@ -1,0 +1,53 @@
+name: "[monorepo] Mutation Tests"
+
+# A pull request mutates only the lines it changes; a push to develop mutates every workspace it
+# touched; a manual run measures the whole repository from scratch. See ADR-0082.
+#
+# The pull request trigger has no path filter so that "Mutation Score" always reports and can be
+# a required check.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [develop]
+  push:
+    branches: [develop]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+  workflow_dispatch:
+
+# Develop runs never cancel each other here: a later push may touch other workspaces. The jobs of
+# one workspace replace each other instead, in the reusable workflow.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    # Back-merges and release branches carry changes their own pull requests already tested.
+    if: >-
+      github.event_name == 'pull_request'
+      && !startsWith(github.head_ref, 'release/')
+      && !startsWith(github.head_ref, 'backmerge/')
+      && !startsWith(github.head_ref, 'changeset-release/')
+      && !startsWith(github.head_ref, 'dependabot/')
+    uses: $/.github/workflows/mutation_reusable.yml
+    with:
+      mode: lines
+      # The checkout is the merge commit, whose first parent is the base branch.
+      base-ref: HEAD^1
+      timeout-minutes: 60
+      max-parallel: 6
+
+  develop:
+    if: github.event_name != 'pull_request'
+    uses: $/.github/workflows/mutation_reusable.yml
+    with:
+      mode: ${{ github.event_name == 'push' && 'workspace' || 'all' }}
+      base-ref: ${{ github.event.before }}
+      timeout-minutes: 350
+      # The account runs 20 jobs at once; pull request checks and deploys need the rest.
+      max-parallel: 6

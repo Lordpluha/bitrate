@@ -1,0 +1,20 @@
+import { resolve } from 'node:path'
+import { mutationConfig } from '../../scripts/mutation/mutation-config.mjs'
+import jestUnit from './test/jest-unit.json' with { type: 'json' }
+
+export default mutationConfig({
+  testRunner: 'jest',
+  jest: {
+    configFile: 'test/jest-unit.json',
+    config: {
+      moduleNameMapper: {
+        ...jestUnit.moduleNameMapper,
+        // Stryker runs a copy of this app one level deeper, where the relative path is wrong.
+        '^@bitrate/support-core$': resolve(
+          import.meta.dirname,
+          '../../packages/support-core/src/index.ts',
+        ),
+      },
+    },
+  },
+})

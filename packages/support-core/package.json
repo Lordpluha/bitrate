@@ -41,6 +41,7 @@
     "generate-types": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:unit": "vitest run --reporter=verbose",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "format": "biome format --write"
   },
   "dependencies": {

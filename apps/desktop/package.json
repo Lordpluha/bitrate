@@ -9,6 +9,7 @@
     "generate-types": "tsc -b tsconfig.check-types.json",
     "check-types": "tsc -b tsconfig.check-types.json",
     "test": "vitest run",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "preview": "vite preview",
     "tauri": "tauri"
   },

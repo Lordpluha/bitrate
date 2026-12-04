@@ -46,6 +46,7 @@
     "test:unit": "vitest run --project=unit --reporter=verbose",
     "test:node": "vitest run --project=node --reporter=verbose",
     "test:browser": "vitest run --project=browser --project=native --reporter=verbose",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "storybook": "storybook dev -p 6007",
     "storybook:build": "storybook build"
   },
