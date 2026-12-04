@@ -211,9 +211,9 @@ overrides:
   katex@<0.18.2: ^0.18.2
   ws@7: ^7.5.14
   ws@8: ^8.23.0
-  websocket-driver: ^0.8.2
   vite@8: 8.3.5
   launch-editor: ^2.14.2
+  websocket-driver: ^0.8.2
   seroval: ^1.6.12
   seroval-plugins: ^1.6.12
   minimatch@9: ^11.0.7
@@ -228,7 +228,7 @@ overrides:
   '@tanstack/react-query-devtools': 5.108.4
 
 patchedDependencies:
-  react-native-track-player@4.1.2: 2884eccf360045cf4a6988bcaf2ab479a20f9d4ffc44f0fbb71da0d8c49c9911
+  react-native-track-player@4.1.2: deb3d6c6623f8c364254dda00f98e1f02befba7602ba3f8ef7d411587af42d2d
 
 importers:
 
@@ -840,7 +840,7 @@ importers:
         version: 4.30.1(react-native@0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
       react-native-track-player:
         specifier: ^4.1.2
-        version: 4.1.2(patch_hash=2884eccf360045cf4a6988bcaf2ab479a20f9d4ffc44f0fbb71da0d8c49c9911)(react-native@0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
+        version: 4.1.2(patch_hash=deb3d6c6623f8c364254dda00f98e1f02befba7602ba3f8ef7d411587af42d2d)(react-native@0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
       react-native-web:
         specifier: ~0.21.4
         version: 0.21.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -19380,8 +19380,8 @@ packages:
   tar-stream@3.2.2:
     resolution: {integrity: sha512-+8NeqHRjQWH9nYlwo2gamAMImZCVzI4UoEgDpWorBt9OEfppiZn+uSkskzQKPWIZyji/C8fpWO7u69G0DX0tbg==}
 
-  tar@7.5.22:
-    resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   tdigest@0.1.3:
@@ -26813,7 +26813,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.5
-      tar: 7.5.22
+      tar: 7.5.24
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -40841,7 +40841,7 @@ snapshots:
       react-native: 0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2)
       warn-once: 0.1.1
 
-  react-native-track-player@4.1.2(patch_hash=2884eccf360045cf4a6988bcaf2ab479a20f9d4ffc44f0fbb71da0d8c49c9911)(react-native@0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
+  react-native-track-player@4.1.2(patch_hash=deb3d6c6623f8c364254dda00f98e1f02befba7602ba3f8ef7d411587af42d2d)(react-native@0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-native: 0.88.1(@babel/core@7.29.7(supports-color@10.2.2))(@react-native/metro-config@0.87.1(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2)
@@ -42691,7 +42691,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@7.5.22:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0

@@ -7,11 +7,11 @@ import { renditionUrl } from './renditionUrl'
 const REJECTED_TOKEN = new Set([401, 403])
 
 const request = async (
-  { trackId, bitrate, range, signal }: BitratePlayerFetchRangeInput,
+  { trackId, bitrate, range, signal, encrypted }: BitratePlayerFetchRangeInput,
   renew: boolean,
 ) => {
   const { token } = await getPlaySession(trackId, renew)
-  return fetch(renditionUrl(trackId, bitrate, token), {
+  return fetch(renditionUrl(trackId, bitrate, token, encrypted), {
     credentials: 'include',
     headers: { Range: `bytes=${range[0]}-${range[1]}` },
     signal,
