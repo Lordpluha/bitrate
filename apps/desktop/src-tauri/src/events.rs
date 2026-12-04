@@ -7,6 +7,7 @@ use crate::config::MAIN_WINDOW;
 
 const PLAYBACK_EVENT: &str = "bitrate://playback";
 const NAVIGATE_EVENT: &str = "bitrate://navigate";
+const UPDATE_PROGRESS_EVENT: &str = "bitrate://update-progress";
 
 /// A tray playback command; serialised as the renderer's `PlaybackCommand`.
 #[derive(Clone, Copy, Debug, serde::Serialize)]
@@ -21,6 +22,13 @@ pub enum PlaybackCommand {
 pub fn emit_playback(app: &AppHandle, command: PlaybackCommand) {
     if let Err(error) = app.emit_to(MAIN_WINDOW, PLAYBACK_EVENT, command) {
         eprintln!("bitrate: could not send playback command: {error}");
+    }
+}
+
+/// Reports how much of an update has downloaded, in whole percents.
+pub fn emit_update_progress(app: &AppHandle, percent: u8) {
+    if let Err(error) = app.emit_to(MAIN_WINDOW, UPDATE_PROGRESS_EVENT, percent) {
+        eprintln!("bitrate: could not send update progress: {error}");
     }
 }
 

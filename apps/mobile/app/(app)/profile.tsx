@@ -2,6 +2,7 @@ import Constants from 'expo-constants'
 import { StyleSheet, View } from 'react-native'
 
 import { PreferenceSection } from '@/components/profile/preference-section'
+import { UpdateSection } from '@/components/profile/update-section'
 import { ScreenHeader } from '@/components/screen-header'
 import { ThemedText } from '@/components/themed-text'
 import { Artwork } from '@/components/ui/artwork'
@@ -51,6 +52,7 @@ export default function ProfileScreen() {
       </View>
       <PreferenceSection onChange={setTheme} options={themeOptions} title={t('profile.theme')} value={theme} />
       <PreferenceSection onChange={setLocale} options={localeOptions} title={t('profile.language')} value={locale} />
+      <UpdateSection />
       <Button label={t('profile.logOut')} loading={logOut.isPending} onPress={() => logOut.mutate()} variant="destructive" />
       <ThemedText style={styles.version} tone="textMuted" variant="caption">
         {t('profile.version', { version: Constants.expoConfig?.version ?? '—' })}

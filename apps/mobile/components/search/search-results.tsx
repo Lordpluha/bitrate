@@ -4,7 +4,7 @@ import { SectionHeader } from '@/components/ui/section-header'
 import { spacing } from '@/constants/theme'
 import { useI18n } from '@/hooks/use-i18n'
 import { useSearchResultPress } from '@/hooks/use-search-result-press'
-import type { SearchResponse } from '@/lib/catalog/search-query'
+import type { SearchResponse } from '@/lib/catalog/fetch-search'
 import { usePlayerStore } from '@/lib/player/player-store'
 
 import { RESULT_LOOK } from './result-look'

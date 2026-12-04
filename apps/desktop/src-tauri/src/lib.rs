@@ -1,11 +1,12 @@
-//! Bitrate desktop: a native window around the web-player renderer, with a tray, a single
-//! instance, remembered window state and `bitrate://` links.
+//! Bitrate desktop: a native window around its own renderer, with a tray, a single instance,
+//! remembered window state, `bitrate://` links and in-app updates.
 
 mod config;
 mod deep_link;
 mod events;
 mod server;
 mod tray;
+mod updates;
 mod window;
 
 use tauri::{App, AppHandle, RunEvent};
@@ -23,6 +24,14 @@ pub fn run() {
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(updates::PendingUpdate::default())
+        .invoke_handler(tauri::generate_handler![
+            updates::app_version,
+            updates::check_for_update,
+            updates::download_update,
+            updates::install_update,
+        ])
         .setup(setup)
         .build(tauri::generate_context!())
         .expect("error while building the Bitrate desktop app")

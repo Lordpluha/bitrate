@@ -32,6 +32,11 @@ on:
         required: false
       android-key-password:
         required: false
+      tauri-signing-private-key:
+        description: >-
+          Signs the desktop update packages. Without it the installers are still built, but
+          installed apps are not offered this release.
+        required: false
 
 permissions: {}
 
@@ -104,12 +109,26 @@ jobs:
 
       # tauri.conf.json carries its own version, which the release does not bump. The tag is
       # the product version, so it is what the installer and the About box must say.
+      # BITRATE_API_URL is compiled into the loopback proxy; without it the app would call
+      # localhost:3000 and show "Bitrate could not be reached".
       - name: Build the installers
         env:
           TAG: ${{ inputs.tag }}
+          BITRATE_API_URL: ${{ vars.DESKTOP_API_URL || 'https://api.bitrate.me' }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.tauri-signing-private-key }}
         run: |
           version="${TAG#v}"
-          pnpm --filter @bitrate/desktop run tauri build --config "{\"version\":\"${version}\"}"
+          # Update packages need the signing key, and a tree that knows how to update itself
+          # (release_apps.yml can rebuild a tag from before in-app updates).
+          updates=true
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY}" ]; then
+            echo "::warning::No Tauri signing key: installed apps will not be offered ${TAG}."
+            updates=false
+          elif ! grep -q '"updater"' apps/desktop/src-tauri/tauri.conf.json; then
+            updates=false
+          fi
+          pnpm --filter @bitrate/desktop run tauri build \
+            --config "{\"version\":\"${version}\",\"bundle\":{\"createUpdaterArtifacts\":${updates}}}"
 
       - name: Attach to the Release
         env:
@@ -124,8 +143,46 @@ jobs:
             echo "::error::tauri build produced no installer under ${bundle}"
             exit 1
           fi
+          # In-app updates: the macOS package and every signature. The installers above are the
+          # packages for Linux and Windows.
+          files+=("${bundle}"/macos/*.app.tar.gz "${bundle}"/*/*.sig)
           printf 'Attaching %s\n' "${files[@]}"
           gh release upload "${TAG}" "${files[@]}" --clobber --repo "${GITHUB_REPOSITORY}"
+
+  # Installed apps read latest.json from the newest Release. It is written only once every
+  # platform is attached, so no one is offered an update that does not exist for them yet.
+  update-manifest:
+    name: Desktop update manifest
+    needs: desktop
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Publish latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          signed="$(gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" --json assets \
+            --jq '[.assets[].name | select(endswith(".sig"))] | length')"
+          if [ "${signed}" -eq 0 ]; then
+            echo "::warning::${TAG} has no signed update packages, so there is no latest.json."
+            exit 0
+          fi
+          gh release download "${TAG}" --repo "${GITHUB_REPOSITORY}" --pattern '*.sig' \
+            --dir "${RUNNER_TEMP}/signatures"
+          node apps/desktop/scripts/write-update-manifest.mjs \
+            "${TAG}" "${RUNNER_TEMP}/signatures" "${RUNNER_TEMP}/latest.json"
+          gh release upload "${TAG}" "${RUNNER_TEMP}/latest.json" --clobber \
+            --repo "${GITHUB_REPOSITORY}"
 
   android:
     name: Android APK
@@ -185,6 +242,7 @@ jobs:
         env:
           EXPO_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
           EXPO_PUBLIC_WEB_PLAYER_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          EXPO_PUBLIC_UPDATE_MANIFEST_URL: ${{ github.server_url }}/${{ github.repository }}/releases/latest/download/latest-android.json
         run: |
           : "${EXPO_PUBLIC_API_URL:?repository variable NEXT_PUBLIC_API_URL is not set}"
           : "${EXPO_PUBLIC_WEB_PLAYER_URL:?repository variable NEXT_PUBLIC_SITE_URL is not set}"
@@ -223,3 +281,22 @@ jobs:
           TAG: ${{ inputs.tag }}
           APK: ${{ steps.sign.outputs.apk }}
         run: gh release upload "${TAG}" "${APK}" --clobber --repo "${GITHUB_REPOSITORY}"
+
+      # Installed apps read latest-android.json from the newest Release. A debug-signed APK is never
+      # offered: anyone can sign with that key.
+      - name: Publish latest-android.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          APK: ${{ steps.sign.outputs.apk }}
+        run: |
+          if [[ "${APK}" == *-debug-signed.apk ]]; then
+            echo "::warning::No Android keystore secret: installed apps will not be offered ${TAG}."
+            exit 0
+          fi
+          releases="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases"
+          jq -n --arg version "${TAG#v}" --arg notes "${releases}/tag/${TAG}" \
+            --arg url "${releases}/download/${TAG}/$(basename "${APK}")" \
+            '{version: $version, url: $url, notes: $notes}' > "${RUNNER_TEMP}/latest-android.json"
+          gh release upload "${TAG}" "${RUNNER_TEMP}/latest-android.json" --clobber \
+            --repo "${GITHUB_REPOSITORY}"

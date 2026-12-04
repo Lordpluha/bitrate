@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar'
 import { useEffect } from 'react'
 
 import { SessionErrorScreen } from '@/components/session-error-screen'
+import { UpdateBanner } from '@/components/updates/update-banner'
 import { useNavigationTheme } from '@/hooks/use-navigation-theme'
 import { usePlayerEngine } from '@/hooks/use-player-engine'
 import { useSession } from '@/hooks/use-session'
@@ -52,6 +53,7 @@ export function AppNavigator() {
           </Stack.Protected>
         </Stack>
       )}
+      <UpdateBanner />
       <StatusBar style={isDark ? 'light' : 'dark'} />
     </ThemeProvider>
   )
