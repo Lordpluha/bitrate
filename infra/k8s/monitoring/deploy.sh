@@ -11,7 +11,7 @@ export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/config}"
 env_value() { { grep -E "^$1=" "$ENV_FILE" || true; } | tail -1 | cut -d= -f2-; }
 
 missing=()
-for name in METRICS_TOKEN GRAFANA_ADMIN_PASSWORD LOGS_S3_ENDPOINT LOGS_S3_ACCESS_KEY LOGS_S3_SECRET_KEY; do
+for name in METRICS_TOKEN GRAFANA_ADMIN_PASSWORD GRAFANA_TUNNEL_TOKEN LOGS_S3_ENDPOINT LOGS_S3_ACCESS_KEY LOGS_S3_SECRET_KEY; do
   [ -n "$(env_value "$name")" ] || missing+=("$name")
 done
 if [ ${#missing[@]} -gt 0 ]; then
@@ -41,7 +41,7 @@ SQL
 
 bucket="$(env_value LOGS_S3_BUCKET)"
 {
-  grep -E '^(METRICS_TOKEN|GRAFANA_ADMIN_PASSWORD|REDIS_PASSWORD|LOGS_S3_(ENDPOINT|ACCESS_KEY|SECRET_KEY))=' "$ENV_FILE"
+  grep -E '^(METRICS_TOKEN|GRAFANA_ADMIN_PASSWORD|GRAFANA_TUNNEL_TOKEN|REDIS_PASSWORD|LOGS_S3_(ENDPOINT|ACCESS_KEY|SECRET_KEY))=' "$ENV_FILE"
   echo "LOGS_S3_BUCKET=${bucket:-bitrate-logs}"
   echo "GRAFANA_URL=https://metrics.$(env_value DOMAIN)"
   echo "METRICS_DB_PASSWORD=$db_password"
