@@ -1,4 +1,5 @@
 export type { TranslationKey } from './messages/en'
+export { loadCatalog } from './model/catalogs'
 export type { I18n, Translate } from './model/createI18n'
 export { createI18n, messageKey } from './model/createI18n'
 export { getRequestLocale } from './model/getRequestLocale'

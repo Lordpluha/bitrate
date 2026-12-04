@@ -2,7 +2,7 @@ import { SupportChatWidget } from '@features/support-chat'
 import { QueryClientProvider } from '@shared/api/reactQueryClient'
 import { SITE_DESCRIPTION, SITE_NAME } from '@shared/constants'
 import { AuthProvider } from '@shared/hooks'
-import { getRequestLocale, I18nProvider } from '@shared/i18n'
+import { getRequestLocale, I18nProvider, loadCatalog } from '@shared/i18n'
 import { WorkspaceThemeProvider } from '@shared/theme/WorkspaceThemeProvider'
 import { WorkspaceThemeScript } from '@shared/theme/WorkspaceThemeScript'
 import { RouteProgress } from '@shared/ui/Loading'
@@ -18,7 +18,11 @@ import appCss from '../global.css?url'
 
 export const Route = createRootRoute({
   // A loader, not beforeLoad: its result is dehydrated, so hydration reuses the server's locale.
-  loader: () => ({ locale: getRequestLocale() }),
+  loader: async () => {
+    const locale = getRequestLocale()
+    await loadCatalog(locale)
+    return { locale }
+  },
   // The provider owns the locale after the first render; the picker updates it in place.
   shouldReload: false,
   head: () => ({

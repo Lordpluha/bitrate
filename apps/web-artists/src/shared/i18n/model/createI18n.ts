@@ -1,14 +1,6 @@
-import {
-  en,
-  type Messages,
-  type PluralBase,
-  type TranslationKey,
-} from '../messages/en'
-import { pl } from '../messages/pl'
-import { uk } from '../messages/uk'
+import { en, type PluralBase, type TranslationKey } from '../messages/en'
+import { catalogFor } from './catalogs'
 import type { Locale, TranslationValues } from './locale'
-
-const catalogs: Record<Locale, Messages> = { en, pl, uk }
 
 /** Looks a key up in the active catalog and fills its `{placeholders}`. */
 export type Translate = (
@@ -65,7 +57,7 @@ type CreateI18nInput = {
 
 /** Builds the translator for one locale; missing keys fall back to English. */
 export const createI18n = ({ locale }: CreateI18nInput): I18n => {
-  const messages = catalogs[locale]
+  const messages = catalogFor(locale)
   const pluralRules = new Intl.PluralRules(locale)
   const numberFormat = new Intl.NumberFormat(locale)
 
