@@ -22,6 +22,8 @@ Vitest builder) and is too large to mutate in full on every pull request.
 4. **A push to `develop` mutates each touched workspace as a whole**, reusing earlier results
    through Stryker's incremental mode. There is no scheduled run; a manual run of the workflow
    measures everything from scratch.
+   Workspaces split into several jobs skip static mutants there (module-level code, which reruns
+   every spec); pull requests still test them.
 5. **Only logic is mutated**: no JSX, copy or class names (string literals), barrels, types, DTOs,
    generated code, or code whose behavior belongs to browser, integration or E2E specs.
 
