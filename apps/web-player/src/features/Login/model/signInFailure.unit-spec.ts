@@ -104,4 +104,14 @@ describe('getSignInFailure', () => {
       })
     },
   )
+
+  it('does not offer to keep an account after any other failure', () => {
+    expect(
+      getSignInFailure({
+        oauthError: null,
+        submitError: { code: 'errors.auth.invalid_credentials' },
+        t: (key) => key,
+      }),
+    ).not.toHaveProperty('keepAccount')
+  })
 })
