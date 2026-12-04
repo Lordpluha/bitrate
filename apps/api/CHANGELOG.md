@@ -1,5 +1,16 @@
 # @bitrate/api
 
+## 4.1.0
+
+### Minor Changes
+
+- 8a79315: The Privacy Policy described deleting a listener account in the app, and everyone was asked to accept the new version once.
+- 7502a5d: Deleted listener accounts were now really deleted: 29 days after deactivation the account and its data were removed for good, while moderation reports, audit rows and proof of accepted documents stayed without a link to the person. Listeners could delete their own account and cancel that by signing in again, operators with `users:purge` could delete one at once, and audit rows were removed after 12 months.
+
+### Patch Changes
+
+- 25b08c7: The support assistant's knowledge index is now also checked every 15 minutes, not only when the API starts, so an index lost with a recreated Qdrant pod is rebuilt within minutes instead of at the next deploy. An unchanged index costs one alias lookup per check.
+
 ## 4.0.2
 
 ### Patch Changes

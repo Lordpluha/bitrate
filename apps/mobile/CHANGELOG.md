@@ -1,5 +1,21 @@
 # @bitrate/mobile
 
+## 2.2.0
+
+### Minor Changes
+
+- 01efebd: The Android app offers new versions itself: it downloads the update after you press **Update** and opens Android's installer. Profile can check for updates by hand.
+
+### Patch Changes
+
+- d3865eb: The Android app no longer closes right after it starts: the native audio player module could not
+  load under React Native's New Architecture. Requests to the API work on a phone, where every
+  response used to be rejected, and release builds talk to the production API instead of localhost.
+- 14c3587: Choosing a search filter such as Tracks or Albums no longer closes the mobile app. If a screen
+  does fail, the app now shows a message with a retry button instead of closing.
+- Updated dependencies [7502a5d]
+  - @bitrate/contracts@4.1.0
+
 ## 2.1.1
 
 ### Patch Changes
