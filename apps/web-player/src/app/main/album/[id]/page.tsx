@@ -1,4 +1,5 @@
 import { AlbumServerApi } from '@entities/Album/api/server'
+import { ROUTES } from '@shared/routes'
 import { buildEntityMetadata } from '@shared/utils/entityMetadata'
 import { getAlbumCoverUrl } from '@shared/utils/mediaUrl'
 import { AlbumPage } from '@views/Album'
@@ -14,7 +15,7 @@ export const generateMetadata = async ({
     title: album?.title ?? 'Album',
     description: album?.description ?? 'Listen to this album.',
     image: album ? getAlbumCoverUrl(album.cover) : undefined,
-    path: `/main/album/${id}`,
+    path: ROUTES.publicAlbum(id),
   })
 }
 

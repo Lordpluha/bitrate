@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 
+/** A page without a cover of its own is shared with the site's card. */
+const DEFAULT_IMAGE = '/opengraph-image.png'
+
 type EntityMetadataInput = {
   description: string
   image?: string
@@ -23,12 +26,13 @@ export const buildEntityMetadata = ({
     title,
     description,
     url: path,
-    images: image ? [{ url: image, alt: title }] : undefined,
+    images: [{ url: image ?? DEFAULT_IMAGE, alt: title }],
   },
   twitter: {
-    card: image ? 'summary_large_image' : 'summary',
+    /** Covers are square; the large card would crop them. */
+    card: image ? 'summary' : 'summary_large_image',
     title,
     description,
-    images: image ? [image] : undefined,
+    images: [image ?? DEFAULT_IMAGE],
   },
 })
