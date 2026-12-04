@@ -6,11 +6,11 @@ sidebar_position: 2
 
 Deploying Bitrate to a single Linux server.
 
-Production runs `infra/docker-compose.prod.yaml` over SSH. A single-node k3s path is prepared in
-`infra/k8s/` ([ADR-0081](../architecture/0081-single-node-k3s-production.md)) and switched on by the
-`DEPLOY_RUNTIME` variable (`compose` by default, `k8s` after the cutover described in
-[Kubernetes (k3s) cutover](#kubernetes-k3s-cutover)). Until that cutover, Compose is what serves
-production. Earlier revisions of this page also described Elastic Beanstalk, Cloud Run and Azure
+Production has run on single-node k3s since 2026-12-01
+([ADR-0081](../architecture/0081-single-node-k3s-production.md), manifests in `infra/k8s/`). The
+`DEPLOY_RUNTIME` variable of the `production` environment selects the path: it is set to `k8s`;
+unset, it means `compose`. The Compose stack described below remains the rollback path, see
+[Kubernetes (k3s) cutover](#kubernetes-k3s-cutover). Earlier revisions of this page also described Elastic Beanstalk, Cloud Run and Azure
 Container Instances; none of them had configuration in the repository, so they were removed.
 
 ## What you are deploying

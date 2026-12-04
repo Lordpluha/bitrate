@@ -104,9 +104,12 @@ jobs:
 
       # tauri.conf.json carries its own version, which the release does not bump. The tag is
       # the product version, so it is what the installer and the About box must say.
+      # BITRATE_API_URL is compiled into the loopback proxy; without it the app would call
+      # localhost:3000 and show "Bitrate could not be reached".
       - name: Build the installers
         env:
           TAG: ${{ inputs.tag }}
+          BITRATE_API_URL: ${{ vars.DESKTOP_API_URL || 'https://api.bitrate.me' }}
         run: |
           version="${TAG#v}"
           pnpm --filter @bitrate/desktop run tauri build --config "{\"version\":\"${version}\"}"

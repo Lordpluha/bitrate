@@ -1,8 +1,8 @@
 # Kubernetes (k3s / k3d)
 
 The whole stack as Kubernetes manifests: a local [k3d](https://k3d.io) cluster built from the
-production Dockerfiles, and the production overlay for single-node k3s. Production still runs
-`infra/docker-compose.prod.yaml` until the cutover.
+production Dockerfiles, and the production overlay for single-node k3s, which has served
+production since 2026-12-01. `infra/docker-compose.prod.yaml` is the rollback path.
 
 ```
 infra/k8s/
