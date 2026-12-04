@@ -35,7 +35,7 @@ export const mutationConfig = ({ mutate = ['src/**/*.ts'], ignorePatterns = [], 
   coverageAnalysis: 'perTest',
   // Two processes keep a developer machine usable; a CI runner has four cores to itself.
   concurrency: process.env.CI ? 4 : 2,
-  reporters: ['clear-text', 'json'],
+  reporters: ['clear-text'],
   clearTextReporter: { logTests: false, reportTests: false },
   incrementalFile: 'reports/mutation/incremental.json',
   ...options,

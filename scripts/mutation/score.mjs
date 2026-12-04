@@ -1,30 +1,28 @@
 #!/usr/bin/env node
 /**
- * Final verdict of a CI run: merges the Stryker reports under a directory by workspace and fails
- * when any workspace is below the minimum. `node scripts/mutation/score.mjs <reports-dir>`
- *
- * Expects `<reports-dir>/<workspace slug>[-<shard>]/mutation.json`, the artifacts' layout.
+ * Final verdict of a CI run: merges the results run.mjs wrote by workspace and fails when any of
+ * them is below the minimum, or when there are none. `node scripts/mutation/score.mjs <directory>`
  */
 import { globSync, readFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { describeVerdict } from './describe-verdict.mjs'
 import { judgeScore } from './judge-score.mjs'
 
-const [reportsDir] = process.argv.slice(2)
-const mutants = new Map()
+const [directory] = process.argv.slice(2)
+const results = globSync(join(directory, '**/result.json'))
+  .map((path) => JSON.parse(readFileSync(path, 'utf8')))
+  .sort((a, b) => a.workspace.localeCompare(b.workspace))
 
-for (const path of globSync(join(reportsDir, '*/mutation.json')).sort()) {
-  const workspace = basename(dirname(path)).replace(/-\d+$/, '')
-  const { files } = JSON.parse(readFileSync(path, 'utf8'))
-  const found = Object.values(files).flatMap((file) => file.mutants)
-  mutants.set(workspace, [...(mutants.get(workspace) ?? []), ...found])
+const verdicts = [...Map.groupBy(results, ({ workspace }) => workspace)].map(
+  ([workspace, shards]) => [workspace, judgeScore(shards.flatMap(({ mutants }) => mutants))],
+)
+
+console.log('| Workspace | Mutation score |\n|---|---|')
+for (const [workspace, verdict] of verdicts) {
+  console.log(`| ${workspace} | ${describeVerdict(verdict)} |`)
 }
 
-const verdicts = [...mutants].map(([workspace, found]) => [workspace, judgeScore(found)])
-const rows = verdicts.map(
-  ([workspace, verdict]) => `| ${workspace} | ${describeVerdict(verdict)} |`,
-)
-const summary = ['| Workspace | Mutation score |', '|---|---|', ...rows, ''].join('\n')
-
-console.log(summary)
-if (verdicts.some(([, { outcome }]) => outcome === 'failed')) process.exitCode = 1
+if (verdicts.length === 0) console.error('No mutation results found.')
+if (verdicts.length === 0 || verdicts.some(([, { outcome }]) => outcome === 'failed')) {
+  process.exitCode = 1
+}
