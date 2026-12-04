@@ -113,7 +113,12 @@
       ]
     },
     "apps/mobile": {
-      "entry": ["**/*.{ios,android,web}.{ts,tsx}", "**/*.unit-spec.{ts,tsx}", "jest.setup.ts", "jest.mutation-setup.ts"],
+      "entry": [
+        "**/*.{ios,android,web}.{ts,tsx}",
+        "**/*.unit-spec.{ts,tsx}",
+        "jest.setup.ts",
+        "jest.mutation-setup.ts"
+      ],
       "ignoreBinaries": ["eas"],
       "ignoreDependencies": ["expo-updates"]
     },

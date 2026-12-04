@@ -151,4 +151,6 @@ jobs:
           path: mutation-reports
 
       - name: Check the 80% minimum
-        run: node scripts/mutation/score.mjs mutation-reports
+        # `shell: bash` turns on pipefail, so the verdict survives the pipe.
+        shell: bash
+        run: node scripts/mutation/score.mjs mutation-reports | tee -a "$GITHUB_STEP_SUMMARY"

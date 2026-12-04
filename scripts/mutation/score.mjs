@@ -5,7 +5,7 @@
  *
  * Expects `<reports-dir>/<workspace slug>[-<shard>]/mutation.json`, the artifacts' layout.
  */
-import { appendFileSync, globSync, readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { describeVerdict } from './describe-verdict.mjs'
 import { judgeScore } from './judge-score.mjs'
@@ -27,5 +27,4 @@ const rows = verdicts.map(
 const summary = ['| Workspace | Mutation score |', '|---|---|', ...rows, ''].join('\n')
 
 console.log(summary)
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary)
 if (verdicts.some(([, { outcome }]) => outcome === 'failed')) process.exitCode = 1
