@@ -1,11 +1,11 @@
 import { type EnvironmentProviders, importProvidersFrom } from '@angular/core'
-import { TranslocoTestingModule } from '@jsverse/transloco'
-import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat'
+import { IcuTranspiler } from '@infrastructure/i18n'
+import { provideTranslocoTranspiler, TranslocoTestingModule } from '@jsverse/transloco'
 import en from '../../public/assets/i18n/en.json'
 import uk from '../../public/assets/i18n/uk.json'
 
 /**
- * Transloco for a spec, with the console's real dictionaries and the same ICU messageformat
+ * Transloco for a spec, with the console's real dictionaries and the same ICU
  * transpiler the app uses — so a screen's spec asserts the copy an operator actually reads
  * (plurals included) instead of a hand-made fixture that can drift from en.json.
  *
@@ -20,6 +20,6 @@ export function provideTestTransloco(lang: 'en' | 'uk' = 'en'): EnvironmentProvi
         preloadLangs: true,
       }),
     ),
-    provideTranslocoMessageformat(),
+    provideTranslocoTranspiler(IcuTranspiler),
   ]
 }
