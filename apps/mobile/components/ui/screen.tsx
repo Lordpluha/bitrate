@@ -6,7 +6,7 @@ import { spacing } from '@/constants/theme'
 import { useTheme } from '@/hooks/use-theme'
 
 /** Room the floating island needs at the bottom of a tab screen. */
-const ISLAND_CLEARANCE = 66 + 18 + spacing['4']
+export const ISLAND_CLEARANCE = 66 + 18 + spacing['4']
 
 type ScreenProps = {
   children: ReactNode

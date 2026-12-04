@@ -1,34 +1,25 @@
 import { SESSION_COOKIE_NAMES } from '@bitrate/contracts'
-import { ROUTES } from '@shared/routes'
+import {
+  isProtectedRoute,
+  ROUTES,
+  toPlayerCatalogPath,
+  toPublicCatalogPath,
+} from '@shared/routes'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-const publicRoutes = [
-  ROUTES.auth.login,
-  ROUTES.auth.twoFactorLogin,
-  ROUTES.auth.registration,
-  ROUTES.auth.forgotPassword,
-  ROUTES.auth.resetPassword(),
-  ROUTES.auth.verifyEmail(),
-  ROUTES.landing,
-  /** The documents linked from sign-up must be readable before an account exists. */
-  ROUTES.terms,
-  ROUTES.privacy,
-  ROUTES.community,
-  ROUTES.complaints,
-  ROUTES.copyright,
-  '/login',
-  '/login/2fa',
-  '/offline',
-] as const
-
-export const isPublicRoute = (pathname: string) =>
-  publicRoutes.some((route) => pathname === route)
+/** Same query string, so campaign parameters on a shared link survive the redirect. */
+const redirectKeepingQuery = (request: NextRequest, pathname: string) =>
+  NextResponse.redirect(
+    new URL(`${pathname}${request.nextUrl.search}`, request.url),
+  )
 
 /**
  * Route guard for the web player.
- * Visitors without any session cookie are sent to login; everyone else passes
- * through. Signed-in users are intentionally *not* redirected away from the auth
+ * Only the player needs a session. Without any session cookie an artist or album opens on its
+ * public page and the rest of the player leads to login; everything outside the player is
+ * public, so an unknown URL is a real 404. With a session, the public page opens in the player.
+ * Signed-in users are intentionally *not* redirected away from the auth
  * pages — doing so loops forever once the access token expires but the cookie
  * is still present.
  */
@@ -39,7 +30,12 @@ export function proxy(request: NextRequest) {
   const refreshToken = request.cookies.get(SESSION_COOKIE_NAMES.user.refresh)
   const hasRecoverableSession = Boolean(accessToken || refreshToken)
 
-  if (!hasRecoverableSession && !isPublicRoute(pathname)) {
+  const twin = hasRecoverableSession
+    ? toPlayerCatalogPath(pathname)
+    : toPublicCatalogPath(pathname)
+  if (twin) return redirectKeepingQuery(request, twin)
+
+  if (!hasRecoverableSession && isProtectedRoute(pathname)) {
     return NextResponse.redirect(new URL(ROUTES.auth.login, request.url))
   }
 

@@ -56,7 +56,7 @@ apps/mobile/
   components/     screen parts; components/ui/ for primitives
   hooks/          use-*.ts
   constants/      theme.ts + tokens.gen.ts
-  lib/            logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/
+  lib/            logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/, updates/
   scripts/tokens/ design-token bridge generator
 ```
 
