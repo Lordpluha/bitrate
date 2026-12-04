@@ -45,7 +45,8 @@
   ],
   "scripts": {
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:mutation": "node ../../scripts/mutation/run.mjs"
   },
   "devDependencies": {
     "vitest": "^5.0.3"

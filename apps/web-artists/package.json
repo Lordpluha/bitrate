@@ -19,7 +19,8 @@
     "test:e2e": "playwright test --config=tests/configs/playwright.e2e.config.ts",
     "test:e2e:dashboard": "playwright test --config=tests/configs/playwright.e2e.config.ts --project=dashboard-chromium --project=dashboard-mobile-chrome",
     "test:screenshot": "playwright test --config=tests/configs/playwright.screenshot.config.ts",
-    "test:screenshot:update": "playwright test --config=tests/configs/playwright.screenshot.config.ts --update-snapshots"
+    "test:screenshot:update": "playwright test --config=tests/configs/playwright.screenshot.config.ts --update-snapshots",
+    "test:mutation": "node ../../scripts/mutation/run.mjs"
   },
   "dependencies": {
     "@bitrate/player": "workspace:*",

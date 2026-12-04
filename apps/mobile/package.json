@@ -21,6 +21,7 @@
     "build": "pnpm export",
     "check-types": "tsc --noEmit",
     "test:unit": "jest --maxWorkers=2",
+    "test:mutation": "node ../../scripts/mutation/run.mjs",
     "tokens": "tsx scripts/tokens/generate-tokens.ts",
     "tokens:check": "tsx scripts/tokens/generate-tokens.ts --check"
   },
