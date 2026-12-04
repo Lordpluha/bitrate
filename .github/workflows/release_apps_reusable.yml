@@ -242,6 +242,7 @@ jobs:
         env:
           EXPO_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
           EXPO_PUBLIC_WEB_PLAYER_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          EXPO_PUBLIC_UPDATE_MANIFEST_URL: ${{ github.server_url }}/${{ github.repository }}/releases/latest/download/latest-android.json
         run: |
           : "${EXPO_PUBLIC_API_URL:?repository variable NEXT_PUBLIC_API_URL is not set}"
           : "${EXPO_PUBLIC_WEB_PLAYER_URL:?repository variable NEXT_PUBLIC_SITE_URL is not set}"
@@ -280,3 +281,22 @@ jobs:
           TAG: ${{ inputs.tag }}
           APK: ${{ steps.sign.outputs.apk }}
         run: gh release upload "${TAG}" "${APK}" --clobber --repo "${GITHUB_REPOSITORY}"
+
+      # Installed apps read latest-android.json from the newest Release. A debug-signed APK is never
+      # offered: anyone can sign with that key.
+      - name: Publish latest-android.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          APK: ${{ steps.sign.outputs.apk }}
+        run: |
+          if [[ "${APK}" == *-debug-signed.apk ]]; then
+            echo "::warning::No Android keystore secret: installed apps will not be offered ${TAG}."
+            exit 0
+          fi
+          releases="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases"
+          jq -n --arg version "${TAG#v}" --arg notes "${releases}/tag/${TAG}" \
+            --arg url "${releases}/download/${TAG}/$(basename "${APK}")" \
+            '{version: $version, url: $url, notes: $notes}' > "${RUNNER_TEMP}/latest-android.json"
+          gh release upload "${TAG}" "${RUNNER_TEMP}/latest-android.json" --clobber \
+            --repo "${GITHUB_REPOSITORY}"
