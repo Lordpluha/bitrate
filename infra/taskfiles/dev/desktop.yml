@@ -1,0 +1,22 @@
+# Desktop. Included by the root Taskfile.yml as `desktop:`.
+version: '3'
+
+tasks:
+  up:
+    desc: Start desktop Vite dev server in Docker (UI only, no Tauri)
+    cmds:
+      - cmd: '{{.DC_DEV}} --profile desktop up -d desktop'
+      - task: :_url
+        vars: { LABEL: Desktop, SERVICE: desktop, PORT: '1420', PROFILE: desktop }
+
+  # Same caveat as mobile:down — scope the teardown to the one service.
+  down:
+    desc: Stop and remove the desktop service only
+    cmds:
+      - cmd: '{{.DC_DEV}} --profile desktop stop desktop'
+      - cmd: '{{.DC_DEV}} --profile desktop rm -f desktop'
+
+  logs:
+    desc: Tail desktop service logs
+    cmds:
+      - cmd: '{{.DC_DEV}} logs -f desktop'

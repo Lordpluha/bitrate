@@ -1,5 +1,17 @@
 # @bitrate/api
 
+## 4.0.2
+
+### Patch Changes
+
+- ca03389: Upgraded `nestjs-zod` to 5.6.0 and served the OpenAPI document through its `cleanupOpenApiDoc`, replacing the local 5.5.0 patch for zod's `type: [x, "null"]` shorthand (BenLorantfy/nestjs-zod#473). The generated contracts keep every type; nullable fields regain the `uuid`, `date-time` and `uri` formats the patch dropped.
+
+## 4.0.1
+
+### Patch Changes
+
+- 1437420: Pinned two transitive dependencies to their patched releases: `engine.io` 6.6.13 (GHSA-v775-f652-7rv6, a denial of service through an unhandled upgrade error), pulled in through NestJS's socket.io platform, and `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, command injection on Windows), pulled in through Docusaurus.
+
 ## 4.0.0
 
 ### Major Changes

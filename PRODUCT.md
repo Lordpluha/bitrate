@@ -7,9 +7,10 @@
 adaptive
 
 Web is the mature surface today (`apps/web-player`, `apps/web-artists`). The Expo app
-(`apps/mobile`, roadmap v0.5.0) and the Tauri app (`apps/desktop`, roadmap v1.2.0) are
-scaffolded but unstarted. `adaptive` is a decision about where this product is going: the
-mobile surface is expected to read as native on each OS rather than inherit web
+(`apps/mobile`, roadmap v0.5.0) is an MVP (auth, tabs, now playing) still being built out;
+the Tauri app (`apps/desktop`, roadmap v1.2.0) is a native player with its own renderer,
+drawn from web-player's designs, with a tray, deep links and a single instance. `adaptive` is
+a decision about where this product is going: the mobile surface is expected to read as native on each OS rather than inherit web
 conventions, so native platform guidance applies to its design work when it begins.
 
 ## Users
@@ -26,14 +27,17 @@ OAuth, and account model, separate from listener accounts.
 
 Artists are primary by decision
 ([ADR-0032](apps/docs/docs/architecture/0032-artist-first.md)), and the workspace is still
-thin behind that decision: promotion, artwork and track editing, review feedback and delivery
-to external stores are labelled "coming soon" in the UI, and no store integration is connected.
+thin behind that decision. AI-assisted promotion posts and a release countdown exist
+([ADR-0076](apps/docs/docs/architecture/0076-ai-provider-boundary.md)), and rejected
+releases show the reviewer's reason; paid promotion campaigns, the artist support center and
+delivery to external stores are still labelled "coming soon" in the UI, and no store
+integration is connected.
 Treat the existing artist surface as a first version, not as settled convention.
 
 **Listeners — the supporting surface, and the mature one.** People who want to play music:
 browse, search, build and manage playlists, like tracks/albums/playlists, follow artists, and
 return to what they were recently playing. Served by `apps/web-player` (Next.js, port 3001),
-later by the mobile and desktop apps. This is where nearly all the product that exists lives,
+and increasingly by the desktop app and the mobile MVP. This is where nearly all the product that exists lives,
 and it stays the reference for how this product looks and behaves. Under the artist-first
 decision it exists to make an artist's page worth linking to — it is not where new investment
 goes, but it is not deprecated either.
@@ -74,8 +78,9 @@ this question to be answered first, not assumed.
 - **Sessions are long and re-entrant.** People return to the same library, the same recents,
   the same liked songs. Continuity across visits matters more than first-run impact.
 - **The catalog is real audio.** Tracks are uploaded, processed through a BullMQ pipeline,
-  and streamed as CMAF fragments over byte ranges at 128/192/320 kbps, with HLS retained as the
-  fallback for tracks encoded before CMAF (ADR-0020). Cover art, avatars, and audio are served as
+  and streamed as CMAF AAC fragments over byte ranges at 128/192/320 kbps — the only stored
+  format; HLS and Opus are gone (ADR-0065). Every play opens a short-lived play session
+  (ADR-0067). Cover art, avatars, and audio are served as
   real media, not placeholders — `mediaUrl` helpers resolve and fall back on them.
 - **Two account worlds, one catalog.** Listener accounts and artist accounts are distinct
   (separate auth, separate apps). An artist page a listener browses is the public face of an
@@ -99,26 +104,35 @@ this question to be answered first, not assumed.
   Songs pages, queue, recents, public profiles, friends via requests, activity feed,
   notifications, charts, listening stats, settings with privacy and an audio
   quality cap.
+- A personalised recommendations feed on home, built from playback signals and a taste profile
+  stored in pgvector ([ADR-0080](apps/docs/docs/architecture/0080-pgvector-in-postgres.md)),
+  with "not interested" exclusions.
+- Bitrate Connect without handoff: the listener's signed-in devices are listed and the queue
+  and position sync, so playback resumes where it stopped; handing playback to another device
+  is not built yet.
+- A support assistant chat in the listener and artist apps, served by one API-hosted core
+  ([ADR-0074](apps/docs/docs/architecture/0074-support-assistant-core-and-channels.md)).
 - Artist workspace (see Users) and the operator panel (see Users).
 
-**Built but incomplete.** Lyrics are plain text with no timing. Playback runs on web-player's
-own engine; the redesign and the move onto `@bitrate/player` are planned (Player V2), and that
-package is used only by the admin panel today. Treat "the API supports it" as a reason a
+**Built but incomplete.** Lyrics are plain text with no timing. Playback runs through the
+`@bitrate/player` custom element (ADR-0039, ADR-0064), embedded by web-player, the artists
+portal, the admin panel and the desktop app; the player redesign (Player V2) is still planned. Treat "the API supports it" as a reason a
 surface is worth designing, not as evidence it already works.
 
-**Not started:** mobile app beyond scaffolding, desktop app beyond scaffolding, artist
+**Not started:** mobile app beyond its MVP, artist
 verification, monetization/subscriptions, delivery to external stores, gapless playback,
-equalizer, offline mode, recommendations.
+equalizer, offline mode, Jam (listening together).
 
 **Out of scope:** podcasts and audiobooks. Bitrate is music-only; spoken word, if ever built,
 is a separate product, possibly under another brand
 ([ADR-0066](apps/docs/docs/architecture/0066-music-only-product-boundary.md)).
 
 **Technical constraints that bind design work:**
-- Web UI is Next.js App Router with Feature-Sliced Design; imports flow
+- Web UI uses Feature-Sliced Design (web-player on Next.js App Router, web-artists on
+  TanStack Start); imports flow
   `app → views → widgets → features → entities → shared`.
 - All design values are hand-written Tailwind v4 `@theme` layers in
-  `packages/ui-react/src/styles/` — there is no generator and no `tokens.json`, see
+  `packages/tailwind/src/` — there is no generator and no `tokens.json`, see
   ADR-0023. Hardcoded color, spacing, radius, shadow, breakpoint, and
   z-index values are not permitted — a missing role gets a named token, not an arbitrary
   utility.
@@ -130,7 +144,7 @@ is a separate product, possibly under another brand
   `apps/web-player` has its own provider with en/uk/pl catalogues, but most screens are still
   hard-coded English and the server always renders English (moving to `next-intl` is planned);
   `apps/admin` runs Transloco with only navigation and login translated; `apps/web-artists`
-  has no i18n runtime. Do not describe the product as localized.
+  has its own provider with en/uk/pl catalogues. Do not describe the product as localized.
 
 **Terminology:** *track*, *album*, *playlist*, *artist*, *liked songs*, *library*,
 *recents*. Listener-facing routes live under `/main` and listener auth under `/auth`; the
@@ -166,7 +180,7 @@ Author: Vladyslav Tesliuk (github.com/Lordpluha). MIT licensed.
 - Documentation site — https://docs.bitrate.me
 - Live API at https://api.bitrate.me with the Swagger contract at `/swagger`; generated types in
   `@bitrate/contracts`
-- Icon set and design tokens in `packages/ui-react/` (icons, palette, themes, typography)
+- Icon set in `packages/ui-react/`; design tokens (palette, themes, typography) in `packages/tailwind/`
 - Seeded development data with genuinely downloaded audio files and cover images
   (`apps/api/src/infra/seeds/`) — usable as realistic content in comps, though the artist
   and user names are Faker-generated, not real people
@@ -177,7 +191,7 @@ Author: Vladyslav Tesliuk (github.com/Lordpluha). MIT licensed.
 - No users, no listener numbers, no play counts, no artist roster
 - No testimonials, reviews, press, case studies, or named customers
 - No pricing, no subscription tiers, no monetization (roadmap "Future 2027+")
-- No product name, logo, or brand identity
+- No finalised logo or mark (the name and brand primary are settled — see Brand Commitments)
 - No app-store presence
 - No company, team, or founding story
 
@@ -213,7 +227,7 @@ concepts, previews, or planned directions, but must not present them as currentl
   rejects, regenerates, and reorders them before a playlist is created. AI supports the decision
   rather than appearing as a generic badge or replacing listener taste.
 - Playlist versioning, smart folders and tags, deeper search and listening statistics, a first-
-  class local library, friend taste histories, and cross-platform queues.
+  class local library, friend taste histories, and Bitrate Connect handoff between devices.
 - More experimental directions: an influence graph for exploring artist connections, timestamped
   comments, demo/remaster/draft track versions, discovery filters such as “unknown artists”, and
   Jam — listening together with real-time queue control.
@@ -246,6 +260,6 @@ regressions are treated like failing tests. The full contract lives in
 
 No audience-specific accessibility need beyond this standard has been established. Note that
 a music product has an obvious one worth confirming later: the platform has no captions,
-transcripts, or lyrics surface, so audio content is currently unavailable to deaf and
-hard-of-hearing users. Lyrics are on the roadmap (v0.9.0, unstarted) and are not currently
+transcripts, or timed lyrics, so audio content is currently unavailable to deaf and
+hard-of-hearing users. Plain-text lyrics exist; timed lyrics are on the roadmap (v0.9.0) and are not currently
 framed as an accessibility commitment.

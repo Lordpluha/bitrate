@@ -9,6 +9,7 @@ import { SwaggerModule } from '@nestjs/swagger'
 import cookieParser from 'cookie-parser'
 import helmet from 'helmet'
 import { Logger as PinoLogger } from 'nestjs-pino'
+import { createOpenApiDocument } from './openapi-document'
 import { buildSwaggerConfig, type SwaggerServers } from './swagger-config'
 
 /** Production origins listed in Swagger when the environment names none. */
@@ -91,7 +92,7 @@ export async function bootstrapHttp(rootModule: Type, surface: ApiSurface): Prom
   app.enableShutdownHooks()
 
   const config = buildSwaggerConfig(surface, settings.servers)
-  const documentFactory = () => SwaggerModule.createDocument(app, config)
+  const documentFactory = () => createOpenApiDocument({ app, config })
   SwaggerModule.setup('swagger', app, documentFactory, {
     jsonDocumentUrl: 'swagger/json',
     customSiteTitle: config.info.title,

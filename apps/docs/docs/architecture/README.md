@@ -48,10 +48,14 @@ how to apply it day to day.
 | [0040](./0040-context-and-delegation-budget.md) | Scoped instructions, task-based delegation and routine Sonnet defaults |
 | [0041](./0041-grill-me-before-large-tasks.md) | Required grill-me interview and confirmed plan before large tasks |
 | [0042](./0042-hooks-and-on-demand-workflows.md) | One-operation hook approvals, scoped formatting and on-demand verification/review/TDD |
+| [0043](./0043-admin-server-load-metrics.md) | Server/API load metrics in the admin panel (superseded by ADR-0044) |
+| [0044](./0044-observability-stack-prometheus-grafana.md) | Prometheus + Grafana observability stack, preprod-only (proposed) |
 | [0045](./0045-scoped-instructions-and-bounded-execution.md) | Scoped rules, canonical specs and serialized verification |
+| [0046](./0046-loki-log-aggregation.md) | Loki log aggregation, added to the ADR-0044 observability stack |
+| [0047](./0047-tailwind-tokens-into-own-package.md) | Design-token CSS moves out of ui-react into `packages/tailwind` |
 | [0048](./0048-pnpm-12-and-explicit-build-policy.md) | pnpm 12.7.0, settings in `pnpm-workspace.yaml`, explicit `allowBuilds` policy |
 | [0049](./0049-transcode-worker-process-boundary.md) | Transcode worker process boundary, provider list and `ConvertAudioJob` contract |
-| [0050](./0050-seaweedfs-object-storage-for-audio.md) | SeaweedFS single-node internal object storage for audio; spike results; accepted no-backup risk |
+| [0050](./0050-seaweedfs-object-storage-for-audio.md) | SeaweedFS single-node internal object storage for audio; spike results; accepted no-backup risk (production superseded by ADR-0072) |
 | [0051](./0051-operator-panel-resource-coverage.md) | Operator panel resource coverage: ranked pages, take-down and restore convention, session revocation, MODERATOR template rule |
 | [0052](./0052-artist-release-workspace-foundation.md) | Artist release workspace, credits and splits; single-owner MVP boundary |
 | [0053](./0053-private-artist-music-catalogue.md) | Private artist recordings, owner-constrained release links and database-backed Music catalogue |
@@ -76,11 +80,12 @@ how to apply it day to day.
 | [0072](./0072-cloudflare-r2-production-storage-and-backups.md) | Production audio in Cloudflare R2; off-site backups (database every 6 h, audio daily) to a second R2 bucket with a separate token |
 | [0074](./0074-support-assistant-core-and-channels.md) | One framework-free support assistant core hosted by the API; web over SSE, messengers through webhook adapters and the worker; provider-agnostic models |
 | [0075](./0075-qdrant-for-support-knowledge.md) | The support knowledge index lives in Qdrant as rebuildable derived data; recommendation vectors stay in pgvector |
-| [0076](./0076-ai-provider-boundary.md) | AI promotion calls models through the AI SDK as in ADR-0074, routed by task from configuration, providers under a DPA with no training, every call accounted in `AiUsage` |
+| [0076](./0076-ai-provider-boundary.md) | AI promotion calls models through the AI SDK as in ADR-0074, routed by task from configuration, providers under a DPA with no training, every call accounted in `AiUsage` (proposed) |
 | [0077](./0077-cmaf-content-encryption.md) | CMAF `cbcs` encryption with one key per track, released only against a live play session; clear-key first, multi-DRM later |
 | [0078](./0078-listener-wide-playback-pacing.md) | A listener-wide bucket of two real-time streams across tracks, per-user session throttling, and pacing in memory while Redis is down |
 | [0079](./0079-rendition-caching-and-abuse-signals.md) | Rendition bytes are `no-store`; distinct tracks per listener in 10 minutes are reported at 40 and refused at 120 |
 | [0080](./0080-pgvector-in-postgres.md) | Recommendation vectors live in the existing PostgreSQL through pgvector, on our own alpine image; no separate vector store |
+| [0081](./0081-single-node-k3s-production.md) | Production on single-node k3s: kustomize overlays, the compose nginx as edge, Secrets from the GitHub environment, SSH deploys switched by `DEPLOY_RUNTIME` |
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.

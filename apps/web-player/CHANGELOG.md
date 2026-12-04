@@ -1,5 +1,15 @@
 # @bitrate/web-player
 
+## 1.9.1
+
+### Patch Changes
+
+- b4b2d9a: Fixed the player header's Log in and Sign up for visitors without a session: they now open the designed full-screen login and registration pages instead of the old sign-in and sign-up dialogs, whose white card left the consent text invisible. The unused dialogs were removed.
+- c2b643e: Fixed the landing demo's "Night Signal" track turning up in the real player: going from the landing straight into the app, or logging in, no longer restores the demo track. The landing demo now plays in a player store of its own and never touches the listener's player or saved session.
+- Updated dependencies [ff9249c]
+  - @bitrate/ui-react@1.4.1
+  - @bitrate/player@2.1.1
+
 ## 1.9.0
 
 ### Minor Changes

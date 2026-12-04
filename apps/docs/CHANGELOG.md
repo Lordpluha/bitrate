@@ -1,5 +1,17 @@
 # @bitrate/docs
 
+## 1.2.2
+
+### Patch Changes
+
+- 3657eeb: The deployment guide now covers proxying public hosts through Cloudflare, which production nginx supports by restoring client addresses from `CF-Connecting-IP` for Cloudflare's own ranges only, and the production k3s cutover runbook gained the checks the live cutover needed.
+
+## 1.2.1
+
+### Patch Changes
+
+- 1437420: Pinned two transitive dependencies to their patched releases: `engine.io` 6.6.13 (GHSA-v775-f652-7rv6, a denial of service through an unhandled upgrade error), pulled in through NestJS's socket.io platform, and `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, command injection on Windows), pulled in through Docusaurus.
+
 ## 1.2.0
 
 ### Minor Changes

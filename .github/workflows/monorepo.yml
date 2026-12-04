@@ -18,6 +18,7 @@ on:
       - '.knip.json'
       - 'tsconfig*.json'
       - 'Taskfile.yml'
+      - 'infra/taskfiles/**'
       - 'lefthook.yml'
       - 'commitlint.config.js'
       - '.npmrc'

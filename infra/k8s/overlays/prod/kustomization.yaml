@@ -1,0 +1,173 @@
+# Production on single-node k3s (ADR-0072 storage, SLO 99.5%). Adds to base: the GHCR images at the
+# release tag, the nginx edge with the compose stack's own configuration (infra/nginx), the
+# Cloudflare tunnel for the operator panel, docs and storybook, a password and a volume for Redis,
+# and the production environment of the apps. The `bitrate-env` and `backup-env` Secrets are not
+# generated here: the deploy workflow renders them from the GitHub environment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bitrate
+
+resources:
+  - ../../base
+  - ../../../nginx
+  - edge.yaml
+  - cloudflared.yaml
+  - static-sites.yaml
+  - redis-volume.yaml
+
+patches:
+  # The production environment the compose stack set inline (infra/docker-compose.prod.yaml,
+  # x-api-env); everything else comes from the `bitrate-env` Secret the deploy renders.
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: api
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api
+                env:
+                  # Exactly one proxy hop (the nginx edge) sits in front of the API.
+                  - { name: TRUST_PROXY_HOPS, value: "1" }
+                  - { name: S3_FORCE_PATH_STYLE, value: "true" }
+                  - { name: QDRANT_URL, value: http://qdrant:6333 }
+      ---
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: worker
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: worker
+                env:
+                  # Exactly one proxy hop (the nginx edge) sits in front of the API.
+                  - { name: TRUST_PROXY_HOPS, value: "1" }
+                  - { name: S3_FORCE_PATH_STYLE, value: "true" }
+                  - { name: QDRANT_URL, value: http://qdrant:6333 }
+      ---
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: admin-api
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: admin-api
+                env:
+                  # Exactly one proxy hop (the nginx edge) sits in front of the API.
+                  - { name: TRUST_PROXY_HOPS, value: "1" }
+                  - { name: S3_FORCE_PATH_STYLE, value: "true" }
+                  - { name: QDRANT_URL, value: http://qdrant:6333 }
+      ---
+      # Server-side rendering needs the public origins at runtime too; they are baked into the image
+      # at build time as well, from the same values.
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: web-player
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: web-player
+                env:
+                  - name: NEXT_PUBLIC_API_URL
+                    valueFrom: { secretKeyRef: { name: bitrate-env, key: NEXT_PUBLIC_API_URL } }
+                  - name: NEXT_PUBLIC_SITE_URL
+                    valueFrom: { secretKeyRef: { name: bitrate-env, key: NEXT_PUBLIC_SITE_URL } }
+      ---
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: web-artists
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: web-artists
+                env:
+                  - name: VITE_API_URL
+                    valueFrom: { secretKeyRef: { name: bitrate-env, key: NEXT_PUBLIC_API_URL } }
+                  - name: VITE_PLAYER_URL
+                    valueFrom: { secretKeyRef: { name: bitrate-env, key: NEXT_PUBLIC_SITE_URL } }
+  # Production Redis requires the password the apps already read from the Secret, and keeps its data
+  # (BullMQ queues, sessions) on a volume across restarts, as the compose stack did.
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: redis
+        namespace: bitrate
+      spec:
+        template:
+          spec:
+            containers:
+              - name: redis
+                command: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)"]
+                env:
+                  - name: REDIS_PASSWORD
+                    valueFrom: { secretKeyRef: { name: bitrate-env, key: REDIS_PASSWORD } }
+                  # Lets the readiness probe's `redis-cli ping` authenticate.
+                  - name: REDISCLI_AUTH
+                    valueFrom: { secretKeyRef: { name: bitrate-env, key: REDIS_PASSWORD } }
+            volumes:
+              - name: data
+                emptyDir: null
+                persistentVolumeClaim: { claimName: redis-data }
+  # Room for the production database. A StatefulSet's claim template is fixed once the volume exists:
+  # growing it later means resizing the PVC itself.
+  - patch: |-
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: postgres
+        namespace: bitrate
+      spec:
+        volumeClaimTemplates:
+          - metadata:
+              name: data
+            spec:
+              accessModes: ["ReadWriteOnce"]
+              resources:
+                requests:
+                  storage: 20Gi
+  # Production media lives in Cloudflare R2 (ADR-0072): the audio backup reads it with the R2 client
+  # settings, then writes the backup bucket.
+  - patch: |-
+      apiVersion: batch/v1
+      kind: CronJob
+      metadata:
+        name: backup-audio
+        namespace: bitrate
+      spec:
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: backup
+                    env:
+                      - { name: BACKUP_SOURCE_PROVIDER, value: Cloudflare }
+
+# One release tag for every first-party image. The deploy sets it; the value here is the release
+# this file was last checked against.
+images:
+  - { name: bitrate/api, newName: ghcr.io/lordpluha/bitrate/api, newTag: v3.0.0 }
+  - { name: bitrate/web-player, newName: ghcr.io/lordpluha/bitrate/web-player, newTag: v3.0.0 }
+  - { name: bitrate/web-artists, newName: ghcr.io/lordpluha/bitrate/web-artists, newTag: v3.0.0 }
+  - { name: bitrate/admin, newName: ghcr.io/lordpluha/bitrate/admin, newTag: v3.0.0 }
+  - { name: bitrate/docs, newName: ghcr.io/lordpluha/bitrate/docs, newTag: v3.0.0 }
+  - { name: bitrate/storybook, newName: ghcr.io/lordpluha/bitrate/storybook, newTag: v3.0.0 }
+  # Built by postgres_image.yml and pinned on purpose: an alpine (musl) image, so the existing
+  # data keeps its text collation (ADR-0080). Never swap in a Debian pgvector image.
+  - { name: bitrate/postgres, newName: ghcr.io/lordpluha/bitrate/postgres, newTag: 16-pgvector0.8.7 }

@@ -5,6 +5,8 @@
 # See apps/docs/docs/infrastructure/deployment.md for how to issue them the first time.
 
 include /etc/nginx/snippets/upstreams.conf;
+# Client addresses behind Cloudflare's proxy; trusted from Cloudflare's ranges only.
+include /etc/nginx/snippets/cloudflare-real-ip.conf;
 
 # HTTP: serves the ACME challenge, sends everything else to HTTPS.
 server {
@@ -155,7 +157,7 @@ server {
 
     add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
-    set $static_upstream http://docs:8080;
+    set $static_upstream http://docs${svc_suffix}:8080;
     include /etc/nginx/snippets/static-site-routes.conf;
 }
 
@@ -178,6 +180,6 @@ server {
 
     add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
-    set $static_upstream http://storybook:8080;
+    set $static_upstream http://storybook${svc_suffix}:8080;
     include /etc/nginx/snippets/static-site-routes.conf;
 }

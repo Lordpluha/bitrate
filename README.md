@@ -2,7 +2,7 @@
 
 **All-in-one for musicians.** A [Turborepo](https://turborepo.com) + [pnpm](https://pnpm.io)
 monorepo holding the listener app, the artists portal, the admin panel, the API and the shared
-design system, plus mobile and desktop shells that are scaffolded but not yet built out.
+design system, plus the mobile app (Expo) and the native desktop app (Tauri), both still maturing.
 
 Everything beyond this page lives at **[docs.bitrate.me](https://docs.bitrate.me)** — start with
 [Introduction](https://docs.bitrate.me/docs/getting-started/introduction) for the map, or
@@ -17,7 +17,7 @@ Everything beyond this page lives at **[docs.bitrate.me](https://docs.bitrate.me
 
 ## Live sites
 
-Five sites on one VPS behind one [nginx](https://nginx.org), all served from images CI builds —
+Six sites on one VPS behind one [nginx](https://nginx.org), all served from images CI builds —
 see [Deployment](apps/docs/docs/infrastructure/deployment.md).
 
 | Site | URL |
@@ -27,6 +27,7 @@ see [Deployment](apps/docs/docs/infrastructure/deployment.md).
 | API | <https://api.bitrate.me> · [Swagger](https://api.bitrate.me/swagger) |
 | Documentation | <https://docs.bitrate.me> |
 | Component workshop | <https://ui.bitrate.me> |
+| Admin panel | <https://admin.bitrate.me> (operators only, through Cloudflare Tunnel) |
 
 ## How to start
 
@@ -239,12 +240,12 @@ reason that is easy to get wrong, the reason is in the linked rule rather than r
 
 ### Backend — `apps/api`
 
-- **Runtime:** [NestJS](https://nestjs.com) 11 on [Node.js](https://nodejs.org) 24,
+- **Runtime:** [NestJS](https://nestjs.com) 12 on [Node.js](https://nodejs.org) 24,
   [TypeScript](https://www.typescriptlang.org) 6.
 - **Database:** [PostgreSQL](https://www.postgresql.org) 16 through [Prisma](https://www.prisma.io) 7,
   whose datasource lives in `prisma.config.ts` rather than in the schema.
 - **Queues and cache:** [Redis](https://redis.io) 7 via [ioredis](https://github.com/redis/ioredis),
-  backing both [BullMQ](https://bullmq.io) 5 job queues and the
+  backing both [BullMQ](https://bullmq.io) 6 job queues and the
   [throttler](https://github.com/nestjs/throttler)'s storage.
 - **Real-time:** [Socket.IO](https://socket.io) 4 — single-instance only until a
   [Redis adapter](https://socket.io/docs/v4/redis-adapter/) is added.
@@ -258,7 +259,7 @@ reason that is easy to get wrong, the reason is in the linked rule rather than r
   [music-metadata](https://github.com/Borewit/music-metadata), [Helmet](https://helmetjs.github.io)
   sets the security headers.
 - **Observability:** errors and traces go to [Sentry](https://sentry.io)
-  ([`@sentry/nestjs`](https://docs.sentry.io/platforms/javascript/guides/nestjs/) 10 with the
+  ([`@sentry/nestjs`](https://docs.sentry.io/platforms/javascript/guides/nestjs/) 11 with the
   profiling integration), sampled at 10% in production. Metrics and the optional
   [Prometheus](https://prometheus.io)/[Grafana](https://grafana.com) stack are documented in
   [the observability guide](infra/observability/README.md).
@@ -281,7 +282,7 @@ reason that is easy to get wrong, the reason is in the linked rule rather than r
 - **Styling:** [Tailwind CSS](https://tailwindcss.com) v4 configured entirely in CSS
   [`@theme`](https://tailwindcss.com/docs/theme) layers — there is no `tailwind.config.js`.
 - **Animation:** [Motion](https://motion.dev).
-- **Tests:** [Vitest](https://vitest.dev) 4 and [Playwright](https://playwright.dev) 1.60.
+- **Tests:** [Vitest](https://vitest.dev) 5 and [Playwright](https://playwright.dev) 1.64.
 
 ### Admin — `apps/admin`
 
@@ -305,15 +306,17 @@ built with [Vite](https://vite.dev) 8; a framework-free contract that any host a
 
 ### Mobile — `apps/mobile`
 
-[React Native](https://reactnative.dev) 0.86 on [Expo](https://expo.dev) SDK 57 with
-[Expo Router](https://docs.expo.dev/router/introduction/) 6 and
-[Reanimated](https://docs.swmansion.com/react-native-reanimated/) 4. Scaffolded, not started; the
-web conventions above deliberately do not apply there.
+[React Native](https://reactnative.dev) 0.88 on [Expo](https://expo.dev) SDK 58 with
+[Expo Router](https://docs.expo.dev/router/introduction/) 58 and
+[Reanimated](https://docs.swmansion.com/react-native-reanimated/) 4. An MVP app (auth, tabs, now
+playing); the web conventions above deliberately do not apply there. See
+[apps/mobile/README.md](apps/mobile/README.md).
 
 ### Desktop — `apps/desktop`
 
-[Tauri](https://v2.tauri.app) 2 shell around a [React](https://react.dev) 19 renderer built by
-[Vite](https://vite.dev) 8. Also scaffolded rather than built out.
+[Tauri](https://v2.tauri.app) 2 shell around its own [React](https://react.dev) 19 renderer built by
+[Vite](https://vite.dev) 8, with a tray, deep links and single-instance support. See
+[apps/desktop/README.md](apps/desktop/README.md).
 
 ### Documentation — `apps/docs`
 
@@ -327,7 +330,9 @@ web conventions above deliberately do not apply there.
 | Package | Purpose |
 |---|---|
 | `@bitrate/contracts` | [OpenAPI](https://www.openapis.org) types generated from the running API |
-| `@bitrate/ui-react` | Components and design tokens |
+| `@bitrate/ui-react` | Components |
+| `@bitrate/tailwind` | Hand-written Tailwind v4 theme tokens |
+| `@bitrate/support-core` | Framework-free support-assistant core |
 | `@bitrate/player` | Embeddable audio player custom element |
 | `@bitrate/svgr`, `@bitrate/vite-svgr` | [SVG](https://developer.mozilla.org/docs/Web/SVG) sources compiled to React components at build time with [SVGR](https://react-svgr.com) |
 | `@bitrate/converter`, `@bitrate/ncs-parser` | Media utilities |
@@ -335,16 +340,21 @@ web conventions above deliberately do not apply there.
 ### Tooling and delivery
 
 - **Monorepo:** [Turborepo](https://turborepo.com) over [pnpm](https://pnpm.io) 12 workspaces.
-- **Code quality:** [Biome](https://biomejs.dev) for lint and format,
+- **Code quality:** [Biome](https://biomejs.dev) for lint and format (the API also runs
+  [oxlint](https://oxc.rs) JS plugins from `apps/api/oxlint/`; admin, mobile and `packages/player` use ESLint),
   [Lefthook](https://github.com/evilmartians/lefthook) for git hooks,
   [Changesets](https://github.com/changesets/changesets) for versioning.
-- **CI/CD:** [GitHub Actions](https://github.com/features/actions) builds five
-  [Docker](https://www.docker.com) images per release and pushes them to
+- **CI/CD:** [GitHub Actions](https://github.com/features/actions) builds six
+  [Docker](https://www.docker.com) images per release (api, web-player, web-artists, admin, docs,
+  storybook) and pushes them to
   [GHCR](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry);
   production pulls those images rather than building, behind a required-reviewer gate.
-- **Runtime:** [Docker Compose](https://docs.docker.com/compose/) runs the stack, `Taskfile.yml`
-  ([Task](https://taskfile.dev)) is the only interface to it. [nginx](https://nginx.org)
-  terminates TLS for all six hostnames.
+- **Runtime:** single-node [k3s](https://k3s.io) runs production
+  ([ADR-0081](apps/docs/docs/architecture/0081-single-node-k3s-production.md), manifests in
+  `infra/k8s/`) and [Docker Compose](https://docs.docker.com/compose/) runs local development;
+  `Taskfile.yml` ([Task](https://taskfile.dev)) is the only interface to both. [nginx](https://nginx.org)
+  terminates TLS for every production hostname. Production object storage is Cloudflare R2
+  ([ADR-0072](apps/docs/docs/architecture/0072-cloudflare-r2-production-storage-and-backups.md)).
 
 ## Sponsorship
 

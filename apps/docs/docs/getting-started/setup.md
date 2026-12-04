@@ -323,7 +323,7 @@ source $HOME/.cargo/env
 pnpm --filter @bitrate/desktop tauri dev
 
 # UI only in Docker (no Tauri backend)
-docker compose --profile desktop up -d desktop
+task desktop:up
 # Open http://localhost:1420
 ```
 

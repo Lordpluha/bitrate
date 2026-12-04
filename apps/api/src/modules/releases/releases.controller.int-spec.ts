@@ -12,13 +12,14 @@ import {
   VersioningType,
 } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import { DocumentBuilder } from '@nestjs/swagger'
 import { Test } from '@nestjs/testing'
 import type { Prisma } from '@prisma/client'
 import { prismaMock, resetPrismaMock } from '@test/mocks'
 import type { Request } from 'express'
 import { mockDeep, mockReset } from 'jest-mock-extended'
 import request from 'supertest'
+import { createOpenApiDocument } from '../../openapi-document'
 import { buildArtist } from '../artists/__tests__/fixtures/artists.fixtures'
 import { ReleasesModule } from './releases.module'
 
@@ -313,7 +314,7 @@ describe('Release drafts (HTTP)', () => {
   })
 
   it('documents contributor detail and edits without changing the existing addition schema', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     const path = document.paths['/api/v1/artists/me/releases/{id}/contributors/{contributorId}']
     expect(path?.get?.responses['200']).toBeDefined()
     expect(path?.patch?.requestBody).toBeDefined()
@@ -329,10 +330,10 @@ describe('Release drafts (HTTP)', () => {
   })
 
   it('documents a nullable transformed field as a nullable string, not an array', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     const schema = document.components?.schemas?.UpdateReleaseTrackDto
     expect(schema).toMatchObject({
-      properties: { isrc: { anyOf: [{ type: 'string' }, { type: 'null' }] } },
+      properties: { isrc: { type: 'string', nullable: true } },
     })
     expect(schema).not.toMatchObject({ properties: { isrc: { type: 'array' } } })
   })
@@ -388,7 +389,7 @@ describe('Release drafts (HTTP)', () => {
   )
 
   it('documents contributor writes and their response in Swagger', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     expect(
       document.paths['/api/v1/artists/me/releases/{id}/contributors']?.post?.requestBody,
     ).toBeDefined()
@@ -546,7 +547,7 @@ describe('Release drafts (HTTP)', () => {
   })
 
   it('documents nested workspace metadata in the generated Swagger schema', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     const operation = document.paths['/api/v1/artists/me/releases/{id}/workspace']?.get
     expect(operation?.responses['200']).toMatchObject({
       content: {
@@ -863,7 +864,7 @@ describe('Release drafts (HTTP)', () => {
   })
 
   it('documents draft deletion and its failure responses in Swagger', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     const operation = document.paths['/api/v1/artists/me/releases/{id}']?.delete
     expect(operation?.responses).toHaveProperty('204')
     expect(operation?.responses).toHaveProperty('404')
@@ -872,7 +873,7 @@ describe('Release drafts (HTTP)', () => {
   })
 
   it('documents the edit version and conflict response without exposing ownership or status input', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     expect(document.paths['/api/v1/artists/me/releases/{id}']?.get?.responses).toHaveProperty('200')
     expect(document.paths['/api/v1/artists/me/releases/{id}']?.patch?.responses).toHaveProperty(
       '409',
@@ -1076,7 +1077,7 @@ describe('Release drafts (HTTP)', () => {
   })
 
   it('publishes usable draft input and paginated response schemas in Swagger', () => {
-    const document = SwaggerModule.createDocument(app, new DocumentBuilder().build())
+    const document = createOpenApiDocument({ app, config: new DocumentBuilder().build() })
     expect(document).toMatchObject({
       paths: {
         '/api/v1/artists/me/releases': {

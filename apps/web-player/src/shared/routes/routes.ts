@@ -41,6 +41,10 @@ export const ROUTES = {
    * payloads, track rows that carry just `artistId`). The page redirects it to `artist`.
    */
   artistById: (id: string) => `/main/artist/${encodeURIComponent(id)}`,
+  /** An artist's page for visitors without a session, and the one search engines index. */
+  publicArtist: (username: string) => `/artist/${encodeURIComponent(username)}`,
+  /** An album's page for visitors without a session, and the one search engines index. */
+  publicAlbum: (id: string) => `/album/${id}`,
   /** A listener's public profile by username. */
   user: (username: string) => `/main/user/${encodeURIComponent(username)}`,
   /** A listener's public profile by id, only where the username is not at hand; redirects to `user`. */

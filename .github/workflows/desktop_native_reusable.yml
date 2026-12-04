@@ -60,7 +60,17 @@ jobs:
       - name: Install desktop dependencies
         run: pnpm install --frozen-lockfile --filter @bitrate/desktop...
 
+      # The renderer imports @bitrate/ui-react and @bitrate/player from their built dist.
+      - name: Build workspace dependencies
+        # bash on every runner: Windows' default shell would mangle the `^` in the filter.
+        shell: bash
+        run: pnpm exec turbo run build --filter='@bitrate/desktop^...'
+
       - name: Build desktop app (native)
+        # Compiled into the loopback proxy (src-tauri/src/config.rs); without it the app would
+        # call localhost:3000. `vars.DESKTOP_API_URL` overrides it, as ADMIN_API_URL does.
+        env:
+          BITRATE_API_URL: ${{ vars.DESKTOP_API_URL || 'https://api.bitrate.me' }}
         run: pnpm --filter @bitrate/desktop run tauri build
 
       - name: Upload native artifacts

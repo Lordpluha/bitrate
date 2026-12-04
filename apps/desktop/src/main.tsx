@@ -1,9 +1,27 @@
+import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App'
+import { createRoot } from 'react-dom/client'
+import { AppProviders } from './app/providers/AppProviders'
+import { router } from './app/router/router'
+import { UpdateBanner } from './features/app-update/ui/UpdateBanner'
+import { NativeBridge } from './native/NativeBridge'
+import { applyTheme } from './shared/theme/applyTheme'
+import { useThemeStore } from './shared/theme/useThemeStore'
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+import './app/styles/global.css'
+
+/* The stored theme, before the first paint (the persist middleware rehydrates synchronously). */
+applyTheme(useThemeStore.getState().theme)
+
+const root = document.getElementById('root')
+if (!root) throw new Error('index.html is missing the #root element')
+
+createRoot(root).render(
   <StrictMode>
-    <App />
+    <AppProviders>
+      <NativeBridge />
+      <RouterProvider router={router} />
+      <UpdateBanner />
+    </AppProviders>
   </StrictMode>,
 )

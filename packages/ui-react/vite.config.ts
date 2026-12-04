@@ -1,4 +1,4 @@
-import { resolve } from 'node:path'
+import { isAbsolute, resolve } from 'node:path'
 import { svgrPlugin } from '@bitrate/vite-svgr'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -24,6 +24,7 @@ export default defineConfig({
         '**/*.snapshot-spec.*',
         '**/*.unit-spec.*',
         '**/*.int-spec.*',
+        '**/*.a11y-spec.*',
       ],
       outDirs: 'dist/types',
       tsconfigPath: './tsconfig.build.json',
@@ -53,8 +54,10 @@ export default defineConfig({
       entry: resolve(import.meta.dirname, 'src/index.ts'),
     },
     rollupOptions: {
+      /* Only bare package specifiers are external. `isAbsolute` keeps this package's own
+         resolved files in the bundle on Windows too, where they start with `D:\`, not `/`. */
       external: (id) =>
-        !id.startsWith('.') && !id.startsWith('/') && !id.startsWith('\0') && !id.startsWith('@/'),
+        !id.startsWith('.') && !isAbsolute(id) && !id.startsWith('\0') && !id.startsWith('@/'),
       output: [
         {
           format: 'es',

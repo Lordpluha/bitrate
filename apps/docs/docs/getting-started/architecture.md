@@ -16,11 +16,14 @@ bitrate/
 │   ├── web-artists/  # Artists web app (TanStack Start)
 │   ├── mobile/       # Mobile app (React Native + Expo)
 │   ├── desktop/      # Desktop app (Tauri 2 + React)
+│   ├── admin/        # Operator admin panel (Angular)
 │   └── docs/         # Documentation (Docusaurus 3)
 │
 ├── packages/         # Shared packages (@bitrate/ namespace)
 │   ├── ui-react/         # React 19 component library (Tailwind v4, shadcn/ui, Storybook)
-│   │                     #   also owns the design tokens: hand-written @theme layers
+│   ├── tailwind/         # Design-token CSS (@theme layers) shared by every web surface (ADR-0047)
+│   ├── player/           # <bitrate-player> custom element, Svelte 5 (ADR-0039, ADR-0063)
+│   ├── support-core/     # Framework-free support-assistant core (ADR-0074)
 │   ├── contracts/        # OpenAPI TypeScript types (auto-generated from Swagger)
 │   ├── vite-svgr/        # Vite plugin — SVG generation integrated into Vite build
 │   ├── svgr/             # SVG → typed React component converter
@@ -31,10 +34,15 @@ bitrate/
 │   ├── docker-compose.dev.yaml      # Dev: infra by default, apps with --profile apps
 │   ├── docker-compose.prod.yaml     # Production
 │   ├── nginx/           # Nginx configuration
+│   ├── k8s/             # Single-node k3s manifests (production, ADR-0081)
+│   ├── taskfiles/       # go-task namespaces (dev, prod, k8s)
+│   ├── observability/   # Prometheus, Grafana, Loki, Alloy
+│   ├── backup/          # Postgres + audio backup jobs
+│   ├── postgres/        # Postgres 16 + pgvector image
 │   └── docker-monitor.sh # health/resource/db reporting — see `task monitor:*`
 │
 ├── scripts/           # Cross-platform helper scripts (Node.js)
-├── Taskfile.yml       # Cross-platform task runner (go-task)
+├── Taskfile.yml       # Root task runner (go-task); namespaces in infra/taskfiles/
 ├── CLAUDE.md          # AI assistant guide for this codebase
 └── .changeset/        # Changesets versioning config
 ```
@@ -138,20 +146,25 @@ sequenceDiagram
 sequenceDiagram
     participant Client
     participant API
+    participant Worker
     participant Storage
-    participant FFmpeg
 
     Client->>API: POST /tracks/upload
     API->>Storage: Save original file
-    API->>FFmpeg: Convert to Opus
-    FFmpeg-->>Storage: Save converted file
-    API->>DB: Create track record
+    API->>Worker: Enqueue transcode job
+    Worker->>Storage: Save CMAF AAC rendition
     API-->>Client: Track metadata
 
-    Client->>API: GET /tracks/:id/stream
-    API->>Storage: Fetch audio file
-    Storage-->>Client: Audio stream (206 Partial Content)
+    Client->>API: POST /tracks/:id/play-sessions
+    API-->>Client: Manifest + playback token
+    Client->>API: GET /tracks/:id/cmaf/:bitrate?t=token (Range)
+    API->>Storage: Fetch byte range
+    API-->>Client: 206 Partial Content
 ```
+
+CMAF AAC is the only stored format ([ADR-0065](../architecture/0065-single-cmaf-aac-delivery-format.md));
+each play gets a token ([ADR-0067](../architecture/0067-playback-sessions.md)). Details live in
+[Audio streaming](../applications/audio-streaming.md).
 
 ## 📦 Package Dependencies
 
@@ -159,25 +172,40 @@ sequenceDiagram
 
 ```mermaid
 graph TD
-    A[apps/web-player] --> B[packages/ui-react]
-    C[apps/mobile] --> B
-    D[apps/desktop] --> B
-    A --> E[packages/contracts]
-    C --> E
-    D --> E
-    F[apps/api] --> E
-    J[packages/vite-svgr] --> B
-    K[packages/svgr] --> J
+    WP[apps/web-player] --> UI[packages/ui-react]
+    WA[apps/web-artists] --> UI
+    D[apps/desktop] --> UI
+    WP --> C[packages/contracts]
+    WA --> C
+    AD[apps/admin] --> C
+    M[apps/mobile] --> C
+    D --> C
+    WP --> P[packages/player]
+    WA --> P
+    AD --> P
+    D --> P
+    P --> CV[packages/converter]
+    API[apps/api] --> CV
+    API --> N[packages/ncs-parser]
+    API --> S[packages/support-core]
+    WP --> S
+    WA --> S
+    UI --> T[packages/tailwind]
+    UI --> VS[packages/vite-svgr]
+    VS --> SV[packages/svgr]
 ```
 
 ### Package Relationships
 
 | Package | Depends On | Used By |
 |---------|-----------|---------|
-| `@bitrate/ui-react` | `@bitrate/tailwind` | web-player, mobile, desktop |
-| `@bitrate/tailwind` | — | ui-react, web-player, web-artists, admin |
-| `@bitrate/contracts` | — | api, web-player, mobile, desktop |
-| `@bitrate/converter` | — | api |
+| `@bitrate/ui-react` | `@bitrate/tailwind`, `@bitrate/vite-svgr` | web-player, web-artists, desktop |
+| `@bitrate/tailwind` | — | ui-react, web-player, web-artists, admin, desktop |
+| `@bitrate/contracts` | — | web-player, web-artists, admin, mobile, desktop |
+| `@bitrate/player` | `@bitrate/converter` | web-player, web-artists, admin, desktop |
+| `@bitrate/support-core` | — | api, web-player, web-artists |
+| `@bitrate/converter` | — | api, player |
+| `@bitrate/ncs-parser` | — | api |
 | `@bitrate/vite-svgr` | `@bitrate/svgr` | ui-react (build-time SVG generation) |
 | `@bitrate/svgr` | — | vite-svgr |
 
@@ -257,11 +285,9 @@ graph LR
 
 ### Container Services (`docker-compose.prod.yaml`)
 
-- **nginx** — Reverse proxy (ports 80/443)
-- **api** — NestJS backend (port 3000)
-- **web** — Next.js web-player (port 3001)
-- **postgres** — Primary database (port 5432)
-- **redis** — Session store & cache (port 6379)
+The production stack runs nginx, postgres, redis, qdrant, the object store, backups, api, worker,
+admin-api, web-player, web-artists, admin, cloudflared, docs and storybook. The full list, with what
+each service does, is in [Deployment — What you are deploying](/docs/infrastructure/deployment#what-you-are-deploying).
 
 ## ⚡ Performance Optimizations
 
@@ -294,7 +320,7 @@ graph LR
 - **OAuth 2.0** — Google, Facebook, Discord
 
 ### Data Protection
-- **Password hashing** — SHA-3
+- **Password hashing** — Argon2
 - **SQL injection protection** — Prisma parameterized queries
 - **XSS protection** — React automatic escaping + CSP
 - **CSRF protection** — Token-based validation
@@ -336,16 +362,10 @@ pnpm changeset          # describe change, select bump type
 pnpm changeset:version  # apply changesets → bump versions + CHANGELOG
 ```
 
-Releasing runs on `master`, not `develop`. Today `release.yml` is triggered by a push to `master`,
-consumes the pending changesets, bumps every changed workspace, writes its `CHANGELOG.md`, tags each
-bump, and creates one release tag; it then publishes a GitHub Release, dispatches the five image
-builds at that tag, and dispatches the deploy, which waits for one manual approval.
-
-That is being reworked. [ADR-0029](../architecture/0029-release-pr-merged-by-a-human.md) **proposes**
-cutting a release branch from `develop` into a pull request against `master`, so that a human's
-merge is what triggers the build and deploy, and tagging each release with the product's semantic
-version derived from the changesets it consumes. It is a proposal, not yet implemented — see
-[Deployment](/docs/infrastructure/deployment) for both the current and the proposed procedures.
+Releasing is driven by a pull request a human merges ([ADR-0029](../architecture/0029-release-pr-merged-by-a-human.md)).
+The Cut Release workflow derives the version from the pending changesets and opens a release PR from
+`develop` into `master`. Merging it starts the publish run: tag, GitHub Release, five images, then the
+deploy, which waits for one manual approval. See [Deployment, section 7](/docs/infrastructure/deployment).
 
 ---
 

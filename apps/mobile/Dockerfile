@@ -78,6 +78,10 @@ COPY . .
 
 WORKDIR /app/apps/mobile
 
+# Адреса вшиваются в бандл при сборке
+ARG EXPO_PUBLIC_API_URL
+ARG EXPO_PUBLIC_WEB_PLAYER_URL
+
 # Экспорт статического веб-приложения
 RUN pnpm run export
 

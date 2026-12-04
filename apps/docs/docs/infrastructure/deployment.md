@@ -4,16 +4,18 @@ sidebar_position: 2
 
 # Deployment
 
-Deploying Bitrate to a single Linux server with Docker Compose.
+Deploying Bitrate to a single Linux server.
 
-This is the only deployment path the repository actually supports. Earlier revisions of this
-page also described Elastic Beanstalk, Cloud Run, Azure Container Instances, and Kubernetes;
-none of them had configuration in the repository, so the instructions could not work. They
-were removed rather than left as an untested promise.
+Production has run on single-node k3s since 2026-12-01
+([ADR-0081](../architecture/0081-single-node-k3s-production.md), manifests in `infra/k8s/`). The
+`DEPLOY_RUNTIME` variable of the `production` environment selects the path: it is set to `k8s`;
+unset, it means `compose`. The Compose stack described below remains the rollback path, see
+[Kubernetes (k3s) cutover](#kubernetes-k3s-cutover). Earlier revisions of this page also described Elastic Beanstalk, Cloud Run and Azure
+Container Instances; none of them had configuration in the repository, so they were removed.
 
 ## What you are deploying
 
-`infra/docker-compose.prod.yaml` runs eight containers behind one nginx, the only one that
+`infra/docker-compose.prod.yaml` runs the application containers behind one nginx, the only one that
 publishes ports:
 
 | Container | Role | Host it serves |
@@ -21,12 +23,18 @@ publishes ports:
 | `nginx` | TLS termination and routing | all of them — 80, 443 |
 | `web-player` | Next.js, port 3001 | the apex, and `www` by redirect |
 | `web-artists` | TanStack Start, port 3002 | `artists.` |
+| `admin` | Angular admin panel; calls `/api/v1/admin/` on its own origin, which nginx forwards to `admin-api` | `admin.` (through the Cloudflare tunnel only) |
 | `api` | NestJS, port 3000 | `api.` |
+| `admin-api` | The `api` image running `main.admin.js`, port 3007 | — (reached through `admin.`) |
 | `worker` | The `api` image running the audio-transcode consumer (`main.worker.js`); no HTTP port | — |
 | `docs` | Docusaurus build on nginx, port 8080 | `docs.` |
 | `storybook` | Storybook build on nginx, port 8080 | `ui.` |
-| `postgres` | PostgreSQL 16 | — |
+| `postgres` | PostgreSQL 16 with pgvector | — |
 | `redis` | Redis 7 | — |
+| `qdrant` | Vector database | — |
+| `seaweedfs` | Object store kept as the rollback copy; production audio lives in Cloudflare R2 since v3.0.0 ([ADR-0072](../architecture/0072-cloudflare-r2-production-storage-and-backups.md)) | — |
+| `backup` | Scheduled Postgres and audio backups, weekly restore check | — |
+| `cloudflared` | Cloudflare tunnel; the only way in to `admin.` | — |
 
 One host, one application; there are no path routes between them. Both frontends request their
 build output from `/_next/`, so serving them under paths on a single host made the portal's assets
@@ -284,6 +292,14 @@ If the domain sits behind a proxy such as Cloudflare, set these names to DNS-onl
 name terminates TLS at the edge under the proxy's own certificate, so the origin's never reaches
 the visitor and the HTTP-01 challenge is answered by whatever the proxy decides to forward.
 
+Once the certificate exists, a public host can be switched to Cloudflare's proxy (orange cloud).
+nginx restores the visitor's address from `CF-Connecting-IP`, trusted only from Cloudflare's own
+ranges (`infra/nginx/snippets/cloudflare-real-ip.conf`); without that the per-address rate
+limits would put every visitor behind one Cloudflare edge into a single bucket. With the proxy on,
+set SSL/TLS to **Full (strict)**, because Flexible sends plain HTTP, which nginx redirects back to
+HTTPS in a loop. Keep Bot Fight Mode off for `api.<domain>`: its JavaScript challenge breaks the
+mobile and desktop apps' API calls. If Cloudflare changes its ranges, update the snippet.
+
 The operator panel is not on that list on purpose. `admin.<domain>` is served only through the
 Cloudflare tunnel (the `cloudflared` service), so Cloudflare Access sits in front of the panel
 and of `admin-api`. In the Zero Trust dashboard the tunnel's public hostname `admin.<domain>`
@@ -398,11 +414,15 @@ environment; a partial set fails the deploy preflight, none at all deploys with 
 Restore procedures (database and audio): [infra/k8s/backup/README.md](https://github.com/Lordpluha/bitrate/blob/develop/infra/k8s/backup/README.md);
 on the compose stack run the same commands against `bitrate-postgres-prod` with `docker exec`.
 
-Before the R2 cutover the audio source is the in-stack SeaweedFS, which the service also backs
-up. A snapshot of a volume with a running Postgres is not a consistent backup, so volume
+Production audio lives in Cloudflare R2 since v3.0.0; the in-stack SeaweedFS is the rollback
+copy, which the service also backs up. A snapshot of a volume with a running Postgres is not a consistent backup, so volume
 snapshots are a second line of defence, not a substitute.
 
 ### Object storage cutover to R2
+
+> Done for production in v3.0.0 (2026-11-30). SeaweedFS stays in `docker-compose.prod.yaml` only as
+> the rollback target until a later release removes it. The steps below are kept as the record and
+> for rebuilding a server.
 
 Moves production audio from SeaweedFS to R2 (ADR-0072). Production keeps serving from SeaweedFS
 until the last step; the only downtime is between `final` and the redeploy (minutes).
@@ -431,7 +451,7 @@ switch back into SeaweedFS; then unset `S3_ENDPOINT` / `S3_REGION`, restore the 
 ### One-off: copy the retired `api_storage` volume into the bucket
 
 The API no longer writes to, or serves from, a local storage directory: every upload and every
-seeded file is an object in SeaweedFS, and public images are streamed back through the API at the
+seeded file is an object in the bucket (Cloudflare R2 in production, SeaweedFS locally; ADR-0050, ADR-0072), and public images are streamed back through the API at the
 same `/static/<folder>/<file>` URLs (ADR-0050). The `api_storage` volume is gone from
 `infra/docker-compose.prod.yaml`. Anything still inside it has to be copied into the bucket
 **before** the deploy that removes it, because the old container is the last place it is mounted.
@@ -1101,6 +1121,134 @@ docker exec <api-container> node -e '
 ```
 
 Use 2587 (STARTTLS) or 2465 (implicit TLS). `SMTP_PORT` drives which one the API negotiates.
+
+## Kubernetes (k3s) cutover
+
+Moves production from the compose stack to single-node k3s on the same server
+([ADR-0081](../architecture/0081-single-node-k3s-production.md)). The manifests are
+`infra/k8s/overlays/prod`; `infra/k8s/README.md` explains them. Downtime: the database dump,
+restore and first rollout, typically 10–20 minutes. Audio needs no move: it is already in R2.
+
+Production ran this cutover on 2026-12-01 at v3.1.1; the steps below are the ones that worked,
+including the checks that live run added.
+
+**Before the window**
+
+1. The release containing `infra/k8s/deploy.sh` is deployed, so the scripts are on the server.
+2. If `ufw` is active (`sudo ufw status`), allow the cluster's internal networks. Its default
+   `deny (incoming)` also drops pod-to-pod traffic, so k3s installs cleanly but pods never reach
+   CoreDNS or each other. Nothing new is exposed to the internet, and the API port 6443 stays
+   closed: `kubectl` runs on the server.
+   ```bash
+   sudo ufw allow from 10.42.0.0/16 to any comment 'k3s pods'
+   sudo ufw allow from 10.43.0.0/16 to any comment 'k3s services'
+   ```
+3. Install k3s, as root, any time before the window (it waits harmlessly for ports 80/443).
+   k3s's own `kubectl` reads the root-only `/etc/rancher/k3s/k3s.yaml` unless `KUBECONFIG` is
+   set, so point the deploy user's shell at its copy once; `deploy.sh` and the deploy workflow
+   set it themselves.
+   ```bash
+   sudo bash ~/bitrate/infra/k8s/install-k3s.sh bitrate
+   echo 'export KUBECONFIG=$HOME/.kube/config' >> ~/.bashrc && source ~/.bashrc
+   kubectl get nodes                                    # Ready
+   kubectl run dnstest --rm -it --restart=Never --image=busybox:1.37 -- \
+     nslookup kubernetes.default.svc.cluster.local      # Address: 10.43.0.1
+   ```
+4. Render the manifests and pre-pull every image they use, so the window does not wait for
+   downloads. The list comes from the render, with the same tag substitution as `deploy.sh`:
+   ```bash
+   cd ~/bitrate
+   TAG=$(grep '^IMAGE_TAG=' .env | cut -d= -f2)
+   kubectl kustomize infra/k8s/overlays/prod \
+     | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook)):[^[:space:]\"']+#\1:${TAG}#g" \
+     > /tmp/bitrate-k8s.yaml && echo "render ok ($TAG)"
+   grep -oE 'image: *[^ ]+' /tmp/bitrate-k8s.yaml | awk '{print $2}' | tr -d '"' | sort -u > /tmp/bitrate-images.txt
+   while read -r img; do echo "== $img"; sudo k3s crictl pull "$img" >/dev/null && echo ok || echo FAILED; done < /tmp/bitrate-images.txt
+   ```
+5. Make the certbot renewal script's nginx reload work in both runtimes. Cron has neither the
+   deploy user's `PATH` nor `KUBECONFIG`, so both are explicit; certbot itself still runs as a
+   Docker container and writes to the same host paths the edge pod mounts.
+   ```bash
+   docker exec bitrate-nginx-prod nginx -s reload 2>/dev/null \
+     || KUBECONFIG="$HOME/.kube/config" /usr/local/bin/kubectl -n bitrate exec deploy/nginx -- nginx -s reload 2>/dev/null \
+     || true
+   ```
+6. Check for future premieres. The cluster's Redis starts empty; scheduled jobs re-register at
+   boot and the API re-queues premieres whose time has passed, but a premiere still ahead loses
+   its delayed job. If this prints anything but `0`, move the Redis data as well or plan around
+   those releases:
+   ```bash
+   docker exec bitrate-postgres-prod sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "SELECT count(*) FROM \"Release\" WHERE status = '"'"'SCHEDULED'"'"' AND \"scheduledAt\" > now() AND \"deletedAt\" IS NULL"'
+   ```
+
+**In the window**, from `~/bitrate`:
+
+1. Stop the writers, but leave the worker running so it drains the queues. Repeat the check
+   until every queue shows `wait=0 active=0`, then stop the worker: queued jobs do not move to
+   the cluster's Redis.
+   ```bash
+   DC="docker compose --env-file .env -f infra/docker-compose.prod.yaml"
+   $DC stop api admin-api
+   docker exec bitrate-redis-prod sh -c 'for q in audio-processing release-publishing notifications promotion support-knowledge support-telegram; do printf "%-20s wait=%s active=%s\n" $q "$(redis-cli --no-auth-warning -a "$REDIS_PASSWORD" LLEN bull:$q:wait)" "$(redis-cli --no-auth-warning -a "$REDIS_PASSWORD" LLEN bull:$q:active)"; done'
+   $DC stop worker
+   ```
+2. Dump the database and check the dump **before** `down`. While compose is still up, an empty or
+   truncated dump costs nothing: `$DC start api admin-api worker` and the site is back.
+   ```bash
+   docker exec bitrate-postgres-prod sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/cutover.dump
+   ls -lh ~/cutover.dump
+   docker exec -i bitrate-postgres-prod pg_restore -l < ~/cutover.dump | grep -c "TABLE DATA"   # one per table
+   ```
+3. Switch. `--data` starts only Postgres (Redis and Qdrant are Deployments and come up with the
+   apps); restore once `postgres-0` is `1/1 Running`.
+   ```bash
+   $DC down                                            # frees 80/443; volumes stay for the rollback
+   bash infra/k8s/deploy.sh --data
+   kubectl -n bitrate exec -i postgres-0 -- sh -c \
+     'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner --exit-on-error' < ~/cutover.dump
+   kubectl -n bitrate exec postgres-0 -- sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "SELECT count(*) FROM _prisma_migrations"'
+   bash infra/k8s/deploy.sh                            # migrations (none pending), then every app
+   ```
+
+The dump must be restored whole before the full deploy: the migration Job refuses a database that
+has tables but no `_prisma_migrations` (Prisma P3005), and stops before touching the apps.
+
+**Verify**
+
+- `kubectl -n bitrate get pods` — all Running (cloudflared included); `migrate` is Completed.
+- The public hosts load; an old track plays; an upload is processed; the operator panel opens
+  through the tunnel.
+- Client addresses survive: after a few requests, `kubectl -n bitrate logs deploy/nginx --tail=20`
+  shows public IPs, not `10.42.x.x`. If it shows cluster addresses, stop and roll back: the API's
+  rate limits and audit log depend on them. The `ssl_stapling ignored` warning at startup is
+  harmless: Let's Encrypt certificates no longer carry an OCSP responder.
+- `kubectl -n bitrate exec deploy/nginx -- nginx -s reload` succeeds, so certificate renewals
+  reach nginx.
+- Backups now run as CronJobs; run one instead of waiting for the schedule. It prints only the
+  latest snapshot; the cluster continues the compose stack's retention chain (`--host bitrate`).
+  ```bash
+  kubectl -n bitrate create job backup-postgres-manual --from=cronjob/backup-postgres
+  kubectl -n bitrate wait --for=condition=complete job/backup-postgres-manual --timeout=10m
+  kubectl -n bitrate logs job/backup-postgres-manual | tail -5
+  ```
+
+**Switch the pipeline**: set the `production` environment variable `DEPLOY_RUNTIME=k8s`, then
+`gh workflow run deploy.yml --ref master -f mode=redeploy -f image-tag=<tag>`. The run's preflight
+prints `k3s is ready`, the deploy step `... to k8s.` and it ends with "Deployed". From then on every
+release deploys to the cluster.
+
+**Rollback** (the compose stack and its volumes are untouched):
+
+```bash
+kubectl -n bitrate exec postgres-0 -- sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > ~/rollback.dump   # only if k3s took writes
+sudo /usr/local/bin/k3s-killall.sh                    # stops every pod, frees 80/443
+docker compose --env-file .env -f infra/docker-compose.prod.yaml up -d
+# writes made on k3s: pg_restore --clean ~/rollback.dump into bitrate-postgres-prod
+```
+
+Set `DEPLOY_RUNTIME=compose` (or delete it). The certbot reload line needs no change: it tries
+compose first. After a stable week, `docker compose ... down -v` removes the compose volumes for
+good.
 
 ## Monitoring
 

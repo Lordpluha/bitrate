@@ -61,7 +61,7 @@ app/                  — expo-router routes (a file is a route)
 components/           — screen parts; components/ui/ holds the primitives
 constants/            — theme.ts + tokens.gen.ts (bridged design tokens)
 hooks/                — use-*.ts React hooks
-lib/                  — logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/
+lib/                  — logic without UI: api/, auth/, catalog/, player/, i18n/, preferences/, updates/
 scripts/tokens/       — the design-token bridge generator
 ```
 
@@ -69,7 +69,7 @@ scripts/tokens/       — the design-token bridge generator
 
 | Concern | Choice |
 |---|---|
-| API | `lib/api/client.ts` — one openapi-fetch client typed by `@bitrate/contracts`; a middleware refreshes the session on 401 once and replays the request. Untyped responses are validated with zod in `lib/catalog/schemas`. |
+| API | `lib/api/client.ts` — one openapi-fetch client typed by `@bitrate/contracts`; its `fetch` refreshes the session on 401 once and replays the request (no openapi-fetch middleware that returns a response: it rejects the native `fetch` class). Untyped responses are validated with zod in `lib/catalog/schemas`. |
 | Session | The API's httpOnly cookies live in the platform cookie store (`credentials: include`); the app never reads a token. `GET /auth/me` answers "signed in?"; `Stack.Protected` routes `(app)` / `(auth)`. |
 | State | Server data in TanStack Query (`lib/*/…-query.ts`); the player queue and UI preferences in Zustand. |
 | Tokens | `pnpm tokens` regenerates `constants/tokens.gen.ts` from `packages/tailwind/src` (Dark default, Light, Dim). `pnpm tokens:check` fails on drift (CI runs it). Read colours with `useTheme()`. |
@@ -79,8 +79,10 @@ scripts/tokens/       — the design-token bridge generator
 
 ## Environment
 
-Copy `.env.example` to `.env`. `EXPO_PUBLIC_API_URL` defaults to `http://localhost:3000`; an
-Android emulator needs `http://10.0.2.2:3000`, a phone your machine's LAN address.
+Copy `.env.example` to `.env`; both addresses are required and have no defaults. For
+`EXPO_PUBLIC_API_URL` an Android emulator needs `http://10.0.2.2:3000`, a phone your machine's LAN
+address. CI and release builds take them from the repository variables `NEXT_PUBLIC_API_URL` and
+`NEXT_PUBLIC_SITE_URL`.
 
 ## Development build (required for playback)
 
@@ -88,6 +90,20 @@ Android emulator needs `http://10.0.2.2:3000`, a phone your machine's LAN addres
 development client once (`pnpm build:dev:android` / `pnpm build:dev:ios`, or `npx expo run:android`
 with a local SDK) and start Metro with `pnpm start`. The web build (`pnpm web`) plays through an
 `<audio>` element and needs no native build.
+
+## In-app updates (Android)
+
+The APK from a GitHub Release updates itself, like the desktop app. It reads `latest-android.json`
+from the newest Release at launch, and on returning to the app after six hours, and offers a newer
+version in a card. It downloads only after **Update**; **Install** opens Android's own installer.
+Profile has a manual check. `lib/updates/` does the work, `components/updates/` shows it.
+Development, store, iOS and web builds never offer an update.
+
+- **Signing.** Android installs an update only if it is signed with the same key as the installed
+  app. The key is in the four `ANDROID_*` secrets; losing it means everyone has to uninstall first.
+  Keep a backup outside GitHub.
+- **Publishing.** `release_apps_reusable.yml` writes `latest-android.json` after attaching the APK.
+  Without the secrets the APK is debug-signed and is not offered.
 
 ## EAS Build
 

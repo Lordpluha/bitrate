@@ -38,14 +38,14 @@ Whether a milestone belongs on the roadmap at all is decided in
 
 ## v0.3.0-music-engine
 - [x] Audio upload & processing pipeline (BullMQ)
-- [x] HLS streaming (128 / 192 / 320 kbps Opus)
+- [x] HLS streaming (128 / 192 / 320 kbps Opus) — superseded: one CMAF AAC format over HTTP Range ([ADR-0065](../architecture/0065-single-cmaf-aac-delivery-format.md))
 - [x] Track & Album CRUD
 - [x] File storage (static serving)
 - [ ] Media player — play / pause / seek / next / prev
 - [ ] Volume control & progress bar
 - [ ] Queue management
 - [ ] Shuffle & repeat modes
-- [ ] HLS quality switching
+- [ ] Quality switching (adaptive bitrate over CMAF renditions)
 - [ ] Playlist & album playback
 
 ---
@@ -244,7 +244,7 @@ Delivered by [ADR-0024](../architecture/0024-rebrand-to-bitrate.md).
 ### Social
 - [ ] Collaborative playlists
 - [ ] Comments & reactions on tracks / albums
-- [ ] Real-time listening sessions
+- [ ] Jam (listen together)
 - [ ] Share functionality
 
 ### Content
@@ -270,7 +270,7 @@ Podcasts and audiobooks are out of scope for Bitrate — see
 - [ ] Microservices migration — deliberately not planned; only the transcode worker is split out (`v0.7.4`), see [Tech roadmap](../strategy/tech-roadmap.md)
 - [ ] CDN for audio & static assets
 - [ ] Database sharding & read replicas
-- [ ] Auto-scaling & 99.99% uptime
+- [ ] Auto-scaling (the availability target is 99.5%, [ADR-0081](../architecture/0081-single-node-k3s-production.md))
 - [ ] Multi-language support (EN, UA, ES, FR)
 
 ---

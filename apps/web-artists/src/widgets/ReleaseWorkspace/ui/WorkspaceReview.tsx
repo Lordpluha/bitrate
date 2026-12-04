@@ -1,7 +1,7 @@
 import type { ReleaseWorkspace } from '@entities/release'
 import { useI18n } from '@shared/i18n'
 import { formatDateTimeUtc } from '@shared/lib/date'
-import { MarkdownText } from '@shared/ui'
+import { MarkdownText } from '@shared/ui/MarkdownText'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 
 interface WorkspaceReviewProps {
