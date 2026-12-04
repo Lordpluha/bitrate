@@ -63,6 +63,7 @@ const LandingContent = ({
   onModeChange,
 }: LandingContentProps) => {
   const c = useLandingCopy()
+  const { locale } = useI18n()
   const root = useRef<HTMLDivElement>(null)
   /* the latest callback without remounting the engine when the parent re-renders */
   const modeChange = useRef(onModeChange)
@@ -88,7 +89,8 @@ const LandingContent = ({
   }, [c])
 
   return (
-    <div className={lc('landing')} ref={root}>
+    /* `<html lang>` is English until hydration; this is right in the server HTML too */
+    <div className={lc('landing')} lang={locale} ref={root}>
       <LandingIcons />
       <canvas className={lc('#stage')} id="stage" />
       <div aria-hidden="true" className={lc('cursor-glow')} />

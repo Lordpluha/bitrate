@@ -43,6 +43,25 @@ test.describe('landing page', () => {
     ).toHaveCount(0)
   })
 
+  test('a localised URL keeps its language over the saved one', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('bitrate-settings', '{"language":"en"}')
+    })
+    await skipIntro(page)
+    await page.goto('/pl')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
+    await expect(
+      page.locator('#hero').getByRole('heading', { level: 1 }),
+    ).toContainText('Twoja muzyka')
+
+    await page.getByRole('button', { name: /^PL,/ }).click()
+    await page.getByRole('menuitemradio', { name: /Українська/ }).click()
+    await expect(page).toHaveURL(/\/uk(#.*)?$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'uk')
+  })
+
   test('a guest is offered an account, never sent into the player', async ({
     page,
   }) => {

@@ -5,7 +5,7 @@ import { useSettingsStore } from '@entities/Settings'
 import { Theme, Themes, Z_INDEX_CLASS } from '@shared/constants'
 import { useTheme } from '@shared/contexts'
 import { localeLabels, useI18n } from '@shared/i18n'
-import { ROUTES } from '@shared/routes'
+import { LANDING_PATHS, ROUTES } from '@shared/routes'
 import { menuItemClassName, menuPanelClassName } from '@shared/ui'
 import { Check, ChevronDown, Globe } from 'lucide-react'
 import Link from 'next/link'
@@ -42,11 +42,7 @@ export const LandingHeader = ({ signedIn }: LandingHeaderProps) => {
     localeLabels.find(({ value }) => value === locale)?.label ?? locale
   return (
     <header className={lc('top')}>
-      <a
-        aria-label={c('chrome.home')}
-        className={lc('brand')}
-        href={ROUTES.landingScene('hero')}
-      >
+      <a aria-label={c('chrome.home')} className={lc('brand')} href="#hero">
         <svg
           aria-hidden="true"
           className={lc('mark')}
@@ -58,7 +54,7 @@ export const LandingHeader = ({ signedIn }: LandingHeaderProps) => {
       </a>
       <nav aria-label={c('chrome.nav')} className={lc('nav')}>
         {NAV.map(({ scene, label }) => (
-          <a href={ROUTES.landingScene(scene)} key={scene}>
+          <a href={`#${scene}`} key={scene}>
             {c(label)}
           </a>
         ))}
@@ -98,13 +94,15 @@ export const LandingHeader = ({ signedIn }: LandingHeaderProps) => {
           >
             <div aria-label={c('chrome.language')} role="menu">
               {localeLabels.map(({ label, value }) => (
-                <button
+                <Link
                   aria-checked={value === locale}
                   className={cn(
                     menuItemClassName,
                     'justify-between',
                     value === locale && 'text-accent [&_svg]:text-accent',
                   )}
+                  href={LANDING_PATHS[value]}
+                  hrefLang={value}
                   key={value}
                   lang={value}
                   onClick={() => {
@@ -112,7 +110,6 @@ export const LandingHeader = ({ signedIn }: LandingHeaderProps) => {
                     setLangOpen(false)
                   }}
                   role="menuitemradio"
-                  type="button"
                 >
                   {label}
                   {value === locale ? (
@@ -122,7 +119,7 @@ export const LandingHeader = ({ signedIn }: LandingHeaderProps) => {
                       {value.toUpperCase()}
                     </span>
                   )}
-                </button>
+                </Link>
               ))}
             </div>
           </PopoverContent>
