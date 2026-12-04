@@ -1,0 +1,117 @@
+# Production alert rules. A query returns a value only while something is wrong, so "no data" is the
+# healthy state.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: production
+    folder: Alerts
+    interval: 1m
+    rules:
+      - uid: service-down
+        title: Service down
+        condition: A
+        for: 3m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "{{ $labels.service }} is down."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                label_replace(absent(up{job="bitrate-api"} == 1), "service", "API", "", "")
+                or label_replace(absent(up{job="bitrate-admin-api"} == 1), "service", "Admin API", "", "")
+                or label_replace(absent(up{job="bitrate-worker"} == 1), "service", "Audio processing worker", "", "")
+      - uid: api-errors
+        title: API errors
+        condition: A
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "The API is failing: more than 2% of requests ended in a 5xx error in the last 10 minutes."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                sum(increase(bitrate_api_http_requests_total{status=~"5.."}[10m])) > 10
+                and sum(increase(bitrate_api_http_requests_total{status=~"5.."}[10m]))
+                  / sum(increase(bitrate_api_http_requests_total[10m])) > 0.02
+      - uid: api-slow
+        title: API slow
+        condition: A
+        for: 10m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "The API is slow: 5% of requests take longer than 2 seconds."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                histogram_quantile(0.95, sum by (le) (rate(bitrate_api_http_request_duration_seconds_bucket{job="bitrate-api"}[10m]))) > 2
+      - uid: audio-queue-stuck
+        title: Audio queue stuck
+        condition: A
+        for: 15m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Audio processing is stuck: tracks are waiting, but none has finished in 30 minutes."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                sum(bitrate_worker_queue_jobs{queue="audio-processing", state="waiting"}) > 0
+                unless sum(increase(bitrate_worker_jobs_total[30m])) > 0
+      - uid: disk-low
+        title: Disk almost full
+        condition: A
+        for: 10m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "The server's disk is almost full: less than 15% is free."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15) * 0 + 1
+      - uid: memory-low
+        title: Memory low
+        condition: A
+        for: 10m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "The server is low on memory: less than 10% is available."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10) * 0 + 1

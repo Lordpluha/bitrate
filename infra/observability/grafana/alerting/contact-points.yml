@@ -1,0 +1,38 @@
+# Production alerts go to the staff Telegram group only (ADR-0082).
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: staff-telegram
+    receivers:
+      - uid: staff-telegram
+        type: telegram
+        settings:
+          bottoken: $TELEGRAM_STAFF_BOT_TOKEN
+          chatid: $TELEGRAM_STAFF_CHAT_ID
+          parse_mode: None
+          disable_web_page_preview: true
+          message: '{{ template "staff" . }}'
+
+policies:
+  - orgId: 1
+    receiver: staff-telegram
+    group_by: [alertname]
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 12h
+
+templates:
+  - orgId: 1
+    name: staff
+    # DatasourceError is Grafana failing to run the rules: their own summaries would mislead.
+    template: |
+      {{ define "staff" -}}
+      {{ if eq .GroupLabels.alertname "DatasourceError" -}}
+      {{ if eq .Status "firing" }}🔴 Grafana cannot read the metrics, so alerts do not work.{{ else }}🟢 Grafana reads the metrics again.{{ end }}
+      {{ else -}}
+      {{ range .Alerts }}{{ if eq .Status "firing" }}🔴{{ else }}🟢 Resolved:{{ end }} {{ .Annotations.summary }}
+      {{ end -}}
+      {{ end -}}
+      {{ .ExternalURL }}
+      {{- end }}

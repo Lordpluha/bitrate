@@ -32,7 +32,7 @@ chmod 700 "$WORK"
 echo "== Secrets"
 kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 # Monitoring's own credentials stay out of the app pods.
-grep -vE '^(GRAFANA_|LOGS_S3_)' "$ENV_FILE" > "$WORK/app.env"
+grep -vE '^(GRAFANA_|LOGS_S3_|TELEGRAM_STAFF_)' "$ENV_FILE" > "$WORK/app.env"
 kubectl -n "$NS" create secret generic bitrate-env --from-env-file="$WORK/app.env" \
   --dry-run=client -o yaml | kubectl apply -f -
 # The backup CronJobs get only the backup settings, never the app's credentials.
