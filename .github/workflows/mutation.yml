@@ -27,13 +27,7 @@ permissions:
 
 jobs:
   pull-request:
-    # Back-merges and release branches carry changes their own pull requests already tested.
-    if: >-
-      github.event_name == 'pull_request'
-      && !startsWith(github.head_ref, 'release/')
-      && !startsWith(github.head_ref, 'backmerge/')
-      && !startsWith(github.head_ref, 'changeset-release/')
-      && !startsWith(github.head_ref, 'dependabot/')
+    if: github.event_name == 'pull_request'
     uses: $/.github/workflows/mutation_reusable.yml
     with:
       mode: lines
