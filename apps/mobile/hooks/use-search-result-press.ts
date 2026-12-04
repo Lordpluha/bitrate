@@ -1,5 +1,6 @@
 import { usePlayCard } from '@/hooks/use-play-card'
-import type { SearchResponse, SearchResult } from '@/lib/catalog/search-query'
+import type { SearchResponse } from '@/lib/catalog/fetch-search'
+import type { SearchResult } from '@/lib/catalog/search-query'
 import { searchResultToTrack } from '@/lib/catalog/search-result-to-track'
 import { usePlayerStore } from '@/lib/player/player-store'
 
