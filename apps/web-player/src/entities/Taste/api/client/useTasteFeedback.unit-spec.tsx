@@ -21,9 +21,9 @@ const Probe = (input: TasteFeedback) => {
   )
 }
 
-const send = async (input: TasteFeedback) => {
+const send = async (input: TasteFeedback, queryClient = new QueryClient()) => {
   const view = render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={queryClient}>
       <Probe {...input} />
     </QueryClientProvider>,
   )
@@ -51,6 +51,22 @@ describe('useTasteFeedback', () => {
 
     await waitFor(() => expect(api.DELETE).toHaveBeenCalledWith(path, init))
     expect(success).toHaveBeenCalledTimes(1)
+  })
+
+  it('reloads only the recommendations', async () => {
+    const queryClient = new QueryClient()
+    const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
+
+    await send(
+      { feedback: 'notInterested', id: 't1', kind: 'tracks' },
+      queryClient,
+    )
+
+    await waitFor(() =>
+      expect(invalidate).toHaveBeenCalledWith({
+        queryKey: ['discovery', 'feed'],
+      }),
+    )
   })
 
   it('leaves a playlist out of the taste profile', async () => {
