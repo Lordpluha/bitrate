@@ -28,7 +28,7 @@ import { useLoginForm } from '../model/useLoginForm'
 export const LoginForm = () => {
   const { t } = useI18n()
   useAuthenticatedRedirect()
-  const { failure, form, isSubmitting, onSubmit } = useLoginForm()
+  const { failure, form, isSubmitting, keepAccount, onSubmit } = useLoginForm()
 
   return (
     <>
@@ -39,6 +39,16 @@ export const LoginForm = () => {
 
       {failure ? (
         <AuthAlert title={failure.title}>{failure.message}</AuthAlert>
+      ) : null}
+      {failure?.keepAccount === 'password' ? (
+        <Button
+          className={AUTH_BUTTON_CLASS}
+          disabled={isSubmitting}
+          onClick={form.handleSubmit(keepAccount)}
+          variant="outline"
+        >
+          {t('auth.login.deleting.keep')}
+        </Button>
       ) : null}
 
       <Form {...form}>
@@ -106,7 +116,10 @@ export const LoginForm = () => {
       </Form>
 
       <AuthOrDivider />
-      <OAuthButtons accepted={form.watch('acceptLegal')} />
+      <OAuthButtons
+        accepted={form.watch('acceptLegal')}
+        restoreAccount={failure?.keepAccount === 'social'}
+      />
       <AuthFooterLink
         href={ROUTES.auth.registration}
         lead={t('auth.login.noAccount')}

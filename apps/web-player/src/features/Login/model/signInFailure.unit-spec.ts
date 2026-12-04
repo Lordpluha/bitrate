@@ -85,4 +85,23 @@ describe('getSignInFailure', () => {
       })?.message,
     ).toBe('Invalid email or password')
   })
+
+  it.each([
+    [
+      'password',
+      {
+        oauthError: null,
+        submitError: { code: 'errors.auth.account_deletion_pending' },
+      },
+    ],
+    ['social', { oauthError: 'oauth_deletion_pending', submitError: null }],
+  ])(
+    'offers to keep an account its owner deleted (%s)',
+    (keepAccount, attempt) => {
+      expect(getSignInFailure({ ...attempt, t: (key) => key })).toMatchObject({
+        keepAccount,
+        title: 'auth.login.deleting',
+      })
+    },
+  )
 })

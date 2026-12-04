@@ -10,6 +10,8 @@ type GetSignInFailureInput = {
 }
 
 type SignInFailure = {
+  /** How the listener can keep an account they deleted, when that is why the sign-in stopped. */
+  keepAccount?: 'password' | 'social'
   message: string
   title: string
 }
@@ -29,12 +31,27 @@ const OAUTH_FAILURE_MESSAGES: Partial<Record<string, TranslationKey>> = {
   oauth_unavailable: 'auth.login.failed.oauthUnavailable',
 }
 
+const DELETION_PENDING = 'errors.auth.account_deletion_pending'
+
+const isDeletionPending = (error: unknown) =>
+  typeof error === 'object' &&
+  error !== null &&
+  'code' in error &&
+  error.code === DELETION_PENDING
+
 /** What the sign-in alert says, or null when nothing failed. The latest attempt wins. */
 export const getSignInFailure = ({
   oauthError,
   submitError,
   t,
 }: GetSignInFailureInput): SignInFailure | null => {
+  if (isDeletionPending(submitError)) {
+    return {
+      keepAccount: 'password',
+      message: t('auth.login.deleting.password'),
+      title: t('auth.login.deleting'),
+    }
+  }
   if (submitError) {
     return {
       message: getApiErrorMessage(
@@ -42,6 +59,13 @@ export const getSignInFailure = ({
         t('auth.login.failed.credentials'),
       ),
       title: t('auth.login.failed'),
+    }
+  }
+  if (oauthError === 'oauth_deletion_pending') {
+    return {
+      keepAccount: 'social',
+      message: t('auth.login.deleting.social'),
+      title: t('auth.login.deleting'),
     }
   }
   if (!oauthError) return null

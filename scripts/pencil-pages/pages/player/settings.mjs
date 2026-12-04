@@ -27,7 +27,24 @@ import { pageTitle } from './shared.mjs'
 
 /* Preferences as bento tiles: each section is a self-contained tile (future: user-arranged); device-only
    settings are badged, because they live in this browser only (see the inventory in the design notes) */
-const settingsTiles = (mobile, { twoFaOn, sessionsError } = {}) => {
+const deleteAccount = (step) =>
+  step
+    ? Col({ name: 'Delete Account', padding: [12, 0, 0, 0], gap: 12, width: 'fill_container' }, [
+        Tx('Body Strong', 'Delete your account?'),
+        Tx(
+          'Muted',
+          'You are signed out everywhere now, and your playlists, likes and history are deleted within 30 days. Until then, log in to keep the account.',
+          { wrap: true },
+        ),
+        Input('Password, or your username if you only use Google or Facebook', '••••••••'),
+        step === 'error' && FieldError('That does not match. Check your password or username.'),
+        Row({ gap: 10 }, [
+          Button(step === 'busy' ? 'Deleting...' : 'Delete account', 'destructive'),
+          Button('Cancel', 'outline'),
+        ]),
+      ])
+    : SettingRow('Delete account', null, Button('Delete', 'outline'))
+const settingsTiles = (mobile, { twoFaOn, sessionsError, deleting } = {}) => {
   const sel = (v) => Select(null, v, mobile ? 150 : 200)
   const tile = (t, rows, device) =>
     Panel(
@@ -44,6 +61,7 @@ const settingsTiles = (mobile, { twoFaOn, sessionsError } = {}) => {
     account: tile('Account', [
       SettingRow('Edit login methods', null, Button('Edit', 'outline', { icon: 'external-link' })),
       SettingRow('Email address', 'maya@example.com', Badge('Verified', 'secondary')),
+      deleteAccount(deleting),
     ]),
     sessions: tile(
       'Active sessions',
@@ -255,6 +273,17 @@ export const settingsPages = {
         '2FA enabled',
         () => settingsDesktop('2FA on', { twoFaOn: true }),
         () => settingsMobile('2FA on', { twoFaOn: true }),
+      ),
+      ...[
+        ['Delete account', 'ask'],
+        ['Deleting account', 'busy'],
+        ['Delete account · wrong password', 'error'],
+      ].map(([label, deleting]) =>
+        state(
+          label,
+          () => settingsDesktop(label, { deleting }),
+          () => settingsMobile(label, { deleting }),
+        ),
       ),
       state(
         'Sessions error',

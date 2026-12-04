@@ -32,11 +32,16 @@ const SoonBadge = () => {
 
 type ProviderTileProps = {
   isUnlocked: boolean
+  restoreAccount: boolean
   provider: SocialProvider
 }
 
 /** A compact provider: a link once usable, otherwise its name (and "Soon" when not built yet). */
-const ProviderTile = ({ isUnlocked, provider }: ProviderTileProps) => {
+const ProviderTile = ({
+  isUnlocked,
+  provider,
+  restoreAccount,
+}: ProviderTileProps) => {
   const { t } = useI18n()
   const continueLabel = t('auth.oauth.continueWith', {
     provider: provider.label,
@@ -71,7 +76,10 @@ const ProviderTile = ({ isUnlocked, provider }: ProviderTileProps) => {
     <a
       aria-label={continueLabel}
       className={cn(tileClass, 'transition-colors hover:bg-muted')}
-      href={getOAuthUrl(provider.activeProvider, { acceptLegal: true })}
+      href={getOAuthUrl(provider.activeProvider, {
+        acceptLegal: true,
+        restoreAccount,
+      })}
     >
       {provider.label}
     </a>
@@ -84,13 +92,18 @@ type OAuthButtonsProps = {
    * is no such checkbox (sign-in): the buttons then bring one of their own.
    */
   accepted?: boolean
+  /** Cancels a deletion the listener asked for earlier. */
+  restoreAccount?: boolean
 }
 
 /**
  * Social sign-in. A provider can create an account for a new user, so the providers stay
  * locked until the Terms of Use, Community Guidelines and Privacy Policy are accepted.
  */
-export const OAuthButtons = ({ accepted }: OAuthButtonsProps) => {
+export const OAuthButtons = ({
+  accepted,
+  restoreAccount = false,
+}: OAuthButtonsProps) => {
   const { locale, t } = useI18n()
   const [ownAccepted, setOwnAccepted] = useState(false)
   const [isMoreOpen, setIsMoreOpen] = useState(false)
@@ -105,7 +118,10 @@ export const OAuthButtons = ({ accepted }: OAuthButtonsProps) => {
   }).format(LIVE_LABELS)
   const googleUrl =
     GOOGLE?.activeProvider &&
-    getOAuthUrl(GOOGLE.activeProvider, { acceptLegal: true })
+    getOAuthUrl(GOOGLE.activeProvider, {
+      acceptLegal: true,
+      restoreAccount,
+    })
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -144,6 +160,7 @@ export const OAuthButtons = ({ accepted }: OAuthButtonsProps) => {
             isUnlocked={isUnlocked}
             key={provider.id}
             provider={provider}
+            restoreAccount={restoreAccount}
           />
         ))}
       </div>
@@ -179,6 +196,7 @@ export const OAuthButtons = ({ accepted }: OAuthButtonsProps) => {
                 isUnlocked={isUnlocked}
                 key={provider.id}
                 provider={provider}
+                restoreAccount={restoreAccount}
               />
             ))}
           </div>
