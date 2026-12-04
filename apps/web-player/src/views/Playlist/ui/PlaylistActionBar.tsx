@@ -2,6 +2,7 @@
 
 import { List, MoreHorizontal } from 'lucide-react'
 import { useState } from 'react'
+import { useTasteFeedback } from '@/entities/Taste'
 import { ReportDialog } from '@/features/Report'
 import { useI18n } from '@/shared/i18n'
 import type {
@@ -40,6 +41,7 @@ export const PlaylistActionBar = ({
   view,
 }: PlaylistActionBarProps) => {
   const { t } = useI18n()
+  const giveFeedback = useTasteFeedback()
   const menus = usePlaylistActionMenus()
   const [isReportOpen, setIsReportOpen] = useState(false)
 
@@ -74,6 +76,14 @@ export const PlaylistActionBar = ({
                 onEdit={() => {
                   onEdit()
                   menus.closeMoreMenu()
+                }}
+                onExcludeFromTaste={() => {
+                  menus.closeMoreMenu()
+                  giveFeedback({
+                    feedback: 'exclusion',
+                    id: details.id,
+                    kind: 'playlists',
+                  })
                 }}
                 onReport={() => {
                   menus.closeMoreMenu()
