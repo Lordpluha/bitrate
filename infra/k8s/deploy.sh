@@ -31,7 +31,9 @@ chmod 700 "$WORK"
 
 echo "== Secrets"
 kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
-kubectl -n "$NS" create secret generic bitrate-env --from-env-file="$ENV_FILE" \
+# Monitoring's own credentials stay out of the app pods.
+grep -vE '^(GRAFANA_|LOGS_S3_)' "$ENV_FILE" > "$WORK/app.env"
+kubectl -n "$NS" create secret generic bitrate-env --from-env-file="$WORK/app.env" \
   --dry-run=client -o yaml | kubectl apply -f -
 # The backup CronJobs get only the backup settings, never the app's credentials.
 if [ -n "$(env_value RESTIC_PASSWORD)" ]; then
@@ -111,3 +113,8 @@ for deploy in $(kubectl -n "$NS" get deployment -o name); do
 done
 kubectl -n "$NS" get pods
 echo "Deployed $IMAGE_TAG."
+
+echo "== Monitoring"
+# Never fails the deploy: the apps above are already live.
+timeout 300 bash infra/k8s/monitoring/deploy.sh \
+  || echo "::warning::Monitoring did not deploy; the apps are fine. On the server: bash infra/k8s/monitoring/deploy.sh"
