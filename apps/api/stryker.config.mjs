@@ -13,6 +13,12 @@ export default mutationConfig({
   jest: {
     configFile: 'test/jest-unit.json',
     config: {
+      // These compare the API with files outside it, which a sandbox copy does not have.
+      testPathIgnorePatterns: [
+        '/node_modules/',
+        'session-cookies\\.unit-spec',
+        'operational-env\\.unit-spec',
+      ],
       moduleNameMapper: {
         ...jestUnit.moduleNameMapper,
         // Stryker runs a copy of this app one level deeper, where the relative path is wrong.

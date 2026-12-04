@@ -1,0 +1,33 @@
+name: "[temporary] Mutation Smoke"
+
+on:
+  push:
+    branches: [fix/mutation-api-runs]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke api ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/8, 7/8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup-node-pnpm
+      - run: pnpm exec turbo run build --filter="{./apps/api}^..."
+      - name: Run mutation tests
+        working-directory: apps/api
+        env:
+          SHARD: ${{ matrix.shard }}
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
+          SHADOW_DATABASE_URL: postgresql://test:test@localhost:5432/test_shadow
+        run: |
+          (while sleep 10; do free -m | sed -n 2p; done) &
+          pnpm test:mutation --report-only --shard "$SHARD"
