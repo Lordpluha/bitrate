@@ -34,7 +34,7 @@ bitrate/
 │   ├── docker-compose.dev.yaml      # Dev: infra by default, apps with --profile apps
 │   ├── docker-compose.prod.yaml     # Production
 │   ├── nginx/           # Nginx configuration
-│   ├── k8s/             # Single-node k3s manifests (ADR-0081; cutover pending)
+│   ├── k8s/             # Single-node k3s manifests (production, ADR-0081)
 │   ├── taskfiles/       # go-task namespaces (dev, prod, k8s)
 │   ├── observability/   # Prometheus, Grafana, Loki, Alloy
 │   ├── backup/          # Postgres + audio backup jobs
