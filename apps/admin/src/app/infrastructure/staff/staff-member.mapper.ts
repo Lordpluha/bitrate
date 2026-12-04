@@ -26,6 +26,7 @@ const TO_DOMAIN_PERMISSION = {
   'users:read': 'users:read',
   'users:delete': 'users:delete',
   'users:restore': 'users:restore',
+  'users:purge': 'users:purge',
   'users:revoke-sessions': 'users:revoke-sessions',
   'users:export': 'users:export',
   'audit:read': 'audit:read',

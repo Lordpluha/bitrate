@@ -118,6 +118,7 @@ const ROUTE_PERMISSIONS: Record<string, Permission> = {
   'AdminUsersController.listListeningHistory': 'users:read',
   'AdminUsersController.remove': 'users:delete',
   'AdminUsersController.deactivateMany': 'users:delete',
+  'AdminUserPurgeController.purge': 'users:purge',
   'AdminUsersController.restore': 'users:restore',
   'AdminUsersController.revokeSessions': 'users:revoke-sessions',
 }
@@ -184,6 +185,7 @@ describe('operator surface access control', () => {
       'AdminStaffController',
       'AdminSupportController',
       'AdminTracksController',
+      'AdminUserPurgeController',
       'AdminUsersController',
     ])
   })

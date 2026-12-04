@@ -1,3 +1,4 @@
+import { AuditRetentionModule } from '@infra/observability/audit-retention/audit-retention.module'
 import { StorageModule } from '@infra/storage/storage.module'
 import { AlbumsModule } from '@modules/albums/albums.module'
 import { ArtistProfileModule } from '@modules/artist-profile'
@@ -17,6 +18,7 @@ import { ReleasePublishingModule, ReleasesModule } from '@modules/releases'
 import { SearchModule } from '@modules/search/search.module'
 import { SupportChatModule, SupportKnowledgeModule, SupportTelegramModule } from '@modules/support'
 import { TracksModule } from '@modules/tracks/tracks.module'
+import { AccountRetentionModule } from '@modules/users/account-purge/account-retention.module'
 import { UsersModule } from '@modules/users/users.module'
 import { UsersAuthModule } from '@modules/users-auth/users-auth.module'
 import { Module } from '@nestjs/common'
@@ -30,6 +32,8 @@ import { AppCoreModule } from './app-core.module'
     UsersAuthModule,
     ArtistsModule,
     UsersModule,
+    AccountRetentionModule,
+    AuditRetentionModule,
     TracksModule,
     PlaylistsModule,
     AlbumsModule,

@@ -37,7 +37,7 @@ type ContractReport = Pick<
 
 export const reportDto = z.object({
   id: z.uuid(),
-  reporterId: z.uuid(),
+  reporterId: z.uuid().nullable(),
   entityType: z.string(),
   entityId: z.uuid(),
   reason: z.string(),
@@ -99,7 +99,7 @@ type ContractReportDetail = Pick<
 
 export const reportDetailDto = z.object({
   id: z.uuid(),
-  reporterId: z.uuid(),
+  reporterId: z.uuid().nullable(),
   entityType: z.string(),
   entityId: z.uuid(),
   reason: z.string(),

@@ -28,6 +28,7 @@ const wirePermissionDto = contractEnum<WirePermission>()([
   'users:read',
   'users:delete',
   'users:restore',
+  'users:purge',
   'users:revoke-sessions',
   'users:export',
   'audit:read',

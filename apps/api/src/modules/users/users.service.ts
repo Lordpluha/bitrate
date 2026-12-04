@@ -1,27 +1,19 @@
-import { isLegalAcceptanceCurrent, LEGAL_VERSION } from '@common/legal'
+import { isLegalAcceptanceCurrent } from '@common/legal'
 import { normalizePagination } from '@common/pagination'
 import { PrismaService } from '@infra/prisma/prisma.service'
-import {
-  type PublicImageFolder,
-  removePublicImage,
-  storePublicImage,
-} from '@infra/storage/public-images'
+import { removePublicImage, storePublicImage } from '@infra/storage/public-images'
 import { STORAGE_SERVICE } from '@infra/storage/storage.constants'
 import type { StorageService } from '@infra/storage/storage.types'
 import { Inject, Injectable, NotFoundException } from '@nestjs/common'
 import type { Prisma } from '@prisma/client'
+import { AVATAR_FOLDER, AVATAR_PATH_PREFIX, storedAvatarName } from './avatar-path'
+import { currentLegalAcceptance } from './current-legal-acceptance'
 import type { UserEntity } from './entities'
 import { USER_ERRORS } from './errors/user.errors'
 import { PUBLIC_USER_SELECT, SELF_USER_SELECT } from './orm'
 
 /** Largest avatar accepted, in bytes. */
 export const MAX_AVATAR_BYTES = 5 * 1024 * 1024
-
-/** Where avatars live in storage; the first part of their public `/static/...` URL. */
-const AVATAR_FOLDER = 'users/avatars' satisfies PublicImageFolder
-
-/** The URL prefix of avatars this service stored; anything else is not ours to delete. */
-const AVATAR_PATH_PREFIX = `/static/${AVATAR_FOLDER}/`
 
 @Injectable()
 export class UsersService {
@@ -62,16 +54,19 @@ export class UsersService {
   async acceptLegal(id: UserEntity['id']) {
     const user = await this.prisma.user.update({
       where: { id },
-      data: { legalVersion: LEGAL_VERSION, legalAcceptedAt: new Date() },
+      data: currentLegalAcceptance(),
       select: SELF_USER_SELECT,
     })
     return { ...user, legalAcceptanceRequired: !isLegalAcceptanceCurrent(user.legalVersion) }
   }
 
-  /** Runs the get by email operation. Filters `deletedAt` — see `findById`. */
+  /**
+   * Who holds an email, for registration. Deleted accounts count: the address stays theirs until
+   * the purge, and the unique column would reject it anyway.
+   */
   async getByEmail(email: UserEntity['email']) {
     return await this.prisma.user.findFirst({
-      where: { email: { equals: email, mode: 'insensitive' }, deletedAt: null },
+      where: { email: { equals: email, mode: 'insensitive' } },
       select: { id: true },
     })
   }
@@ -114,7 +109,7 @@ export class UsersService {
     return { data, total, page: pagination.page, limit: pagination.limit }
   }
 
-  async create(data: Prisma.UserUncheckedCreateInput) {
+  async create(data: Prisma.UserCreateInput) {
     return await this.prisma.user.create({
       data,
       select: { id: true, email: true, username: true },
@@ -152,10 +147,7 @@ export class UsersService {
       await removePublicImage(this.storage, AVATAR_FOLDER, name)
       throw error
     }
-    const previousName = previous?.avatar?.startsWith(AVATAR_PATH_PREFIX)
-      ? previous.avatar.slice(AVATAR_PATH_PREFIX.length)
-      : null
-    await removePublicImage(this.storage, AVATAR_FOLDER, previousName)
+    await removePublicImage(this.storage, AVATAR_FOLDER, storedAvatarName(previous?.avatar))
     return updated
   }
 }

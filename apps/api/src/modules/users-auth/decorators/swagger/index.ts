@@ -1,3 +1,5 @@
+export * from './AccountDelete.decorator'
+export * from './AccountRestore.decorator'
 export * from './AuthForgotPassword.decorator'
 export * from './AuthGetSessions.decorator'
 export * from './AuthLegalAccept.decorator'

@@ -1,7 +1,14 @@
 import { ActionNotAllowedError, ResourceWriteError } from '@domain/shared'
 
 type ResourceWriteAction =
-  'deactivate' | 'hide' | 'reprocess' | 'restore' | 'revoke sessions for' | 'take down' | 'unhide'
+  | 'deactivate'
+  | 'hide'
+  | 'purge'
+  | 'reprocess'
+  | 'restore'
+  | 'revoke sessions for'
+  | 'take down'
+  | 'unhide'
 
 /**
  * What kind of write refused the request, for the two `ResourceWriteError` reasons whose wording
@@ -43,6 +50,7 @@ const NOT_REFUSED_KEY: Record<ResourceKind, string> = {
 const FAILED_KEY: Record<ResourceWriteAction, string> = {
   deactivate: 'ui.write.failed.deactivate',
   hide: 'ui.write.failed.hide',
+  purge: 'ui.write.failed.purge',
   reprocess: 'ui.write.failed.reprocess',
   restore: 'ui.write.failed.restore',
   'revoke sessions for': 'ui.write.failed.revokeSessions',
