@@ -4,6 +4,12 @@ import jestUnit from './test/jest-unit.json' with { type: 'json' }
 
 export default mutationConfig({
   testRunner: 'jest',
+  // Routing and API descriptions belong to the integration and E2E specs; seeders have none.
+  mutate: [
+    'src/**/*.ts',
+    '!**/*.{controller,controllers,decorator,entity,swagger,seeder,fixtures,template}.ts',
+    '!src/main*.ts',
+  ],
   jest: {
     configFile: 'test/jest-unit.json',
     config: {

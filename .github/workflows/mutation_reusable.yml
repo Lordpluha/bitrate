@@ -103,6 +103,9 @@ jobs:
           BASE_REF: ${{ inputs.base-ref }}
           SHARD: ${{ matrix.shard }}
           NG_APP_API_URL: https://api.bitrate.me
+          # Only names a database for `prisma generate`; unit specs never connect.
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
+          SHADOW_DATABASE_URL: postgresql://test:test@localhost:5432/test_shadow
         run: |
           if [ "$MODE" = lines ]; then
             pnpm test:mutation --report-only --changed "$BASE_REF"
