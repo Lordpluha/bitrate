@@ -1,6 +1,5 @@
-# Reachable only through the Cloudflare tunnel (network-policies.yaml), behind Cloudflare Access.
-# The tunnel's public hostname metrics.<domain> points at
-# http://grafana.monitoring.svc.cluster.local:3000.
+# Reachable only through its own Cloudflare tunnel (cloudflared.yaml, network-policies.yaml), behind
+# Cloudflare Access.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
