@@ -1,8 +1,9 @@
 'use client'
 
 import { cn } from '@bitrate/ui-react'
-import { Flag, Link2, MoreHorizontal } from 'lucide-react'
+import { Ban, Flag, Link2, MoreHorizontal } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useTasteFeedback } from '@/entities/Taste'
 import { ReportDialog } from '@/features/Report'
 import { showApiErrorToast, showApiSuccessToast } from '@/shared/api/feedback'
 import { Z_INDEX_CLASS } from '@/shared/constants'
@@ -21,6 +22,7 @@ export const ArtistMoreMenu = ({
   artistName,
 }: ArtistMoreMenuProps) => {
   const { t } = useI18n()
+  const giveFeedback = useTasteFeedback()
   const [isOpen, setIsOpen] = useState(false)
   const [isReportOpen, setIsReportOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -84,6 +86,18 @@ export const ArtistMoreMenu = ({
             icon={<Link2 size={17} />}
             label={t('artist.copyLink')}
             onClick={() => void copyLink()}
+          />
+          <MenuItem
+            icon={<Ban size={17} />}
+            label={t('taste.notInterested')}
+            onClick={() => {
+              setIsOpen(false)
+              giveFeedback({
+                feedback: 'notInterested',
+                id: artistId,
+                kind: 'artists',
+              })
+            }}
           />
           <MenuItem
             icon={<Flag size={17} />}

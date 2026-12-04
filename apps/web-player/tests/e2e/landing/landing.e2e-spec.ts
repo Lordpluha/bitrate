@@ -20,6 +20,20 @@ const skipIntro = async (page: Page) => {
     sessionStorage.setItem('bitrate-landing-intro', '1')
   })
 }
+/**
+ * Leaves the 3D scene out. CI draws it on the processor, which holds back a page change for seconds.
+ */
+const withoutWebGL = async (page: Page) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        if (type === 'webgl' || type === 'webgl2') return null
+        return Reflect.apply(original, this, [type, ...rest])
+      },
+    })
+  })
+}
 const activeScene = (page: Page) => page.locator('.landing .scene.is-active')
 /** The engine is mounted once the dots reflect its state and the page is locked to scenes. */
 const engineReady = (page: Page) =>
@@ -49,6 +63,7 @@ test.describe('landing page', () => {
     await page.addInitScript(() => {
       localStorage.setItem('bitrate-settings', '{"language":"en"}')
     })
+    await withoutWebGL(page)
     await skipIntro(page)
     await page.goto('/pl')
     await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
@@ -60,6 +75,33 @@ test.describe('landing page', () => {
     await page.getByRole('menuitemradio', { name: /Українська/ }).click()
     await expect(page).toHaveURL(/\/uk(#.*)?$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'uk')
+  })
+
+  test('changing the scene does not cancel a language switch on its way', async ({
+    page,
+  }) => {
+    let answer = () => {}
+    const held = new Promise<void>((resolve) => {
+      answer = resolve
+    })
+    await page.route(/\/uk\?_rsc=/, async (route) => {
+      await held
+      await route.continue()
+    })
+    await page.setViewportSize(SCENE_WINDOW)
+    await withoutWebGL(page)
+    await skipIntro(page)
+    await page.goto('/pl')
+    await engineReady(page)
+
+    await page.getByRole('button', { name: /^PL,/ }).click()
+    await page.getByRole('menuitemradio', { name: /Українська/ }).click()
+    await expect(page.getByRole('menuitemradio')).toHaveCount(0)
+    await page.locator('[data-scene-dot]').nth(1).click()
+    await expect(page).toHaveURL(/#loop$/)
+    answer()
+
+    await expect(page).toHaveURL(/\/uk(#.*)?$/)
   })
 
   test('a guest is offered an account, never sent into the player', async ({
@@ -262,15 +304,7 @@ test.describe('landing without WebGL', () => {
     page.on('console', (m) => {
       if (m.type() === 'error') errors.push(m.text())
     })
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext
-      Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-        value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-          if (type === 'webgl' || type === 'webgl2') return null
-          return Reflect.apply(original, this, [type, ...rest])
-        },
-      })
-    })
+    await withoutWebGL(page)
     await skipIntro(page)
     await page.goto('/#partners')
     await engineReady(page)

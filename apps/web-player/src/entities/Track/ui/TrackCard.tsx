@@ -142,6 +142,7 @@ export const TrackCard = ({
             onPlay={() => handlePlayTrack(track)}
             onRemove={removable ? () => onRemoveTrack?.(track.id) : undefined}
             position={contextMenu.position}
+            trackId={track.id}
           />
         ) : null}
       </div>
