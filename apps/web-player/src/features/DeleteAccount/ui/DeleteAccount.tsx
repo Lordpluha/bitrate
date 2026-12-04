@@ -19,7 +19,12 @@ export const DeleteAccount = () => {
       <p className="text-sm font-semibold text-foreground">
         {t('settings.deleteAccount.action')}
       </p>
-      <Button onClick={() => setIsConfirming(true)} variant="outline">
+      <Button
+        className="px-4 text-sm font-medium"
+        onClick={() => setIsConfirming(true)}
+        size="sm"
+        variant="outline"
+      >
         {t('settings.deleteAccount.open')}
       </Button>
     </div>
