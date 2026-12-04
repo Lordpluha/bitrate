@@ -1,3 +1,5 @@
+export * from './catalogTwins'
+export * from './isProtectedRoute'
 export * from './navigation'
 export * from './profileSegment'
 export * from './routes'
