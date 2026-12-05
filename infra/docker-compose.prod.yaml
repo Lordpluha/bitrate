@@ -99,7 +99,8 @@ x-api-env: &api-env
   TELEGRAM_BOT_TOKEN:
   TELEGRAM_WEBHOOK_SECRET:
   # AI promotion (ADR-0076). Off unless the deploy renders PROMOTION_AI_ENABLED=true; each
-  # artist also needs Artist.promotionEnabled. Mistral is the fallback provider.
+  # artist also needs Artist.promotionEnabled. MISTRAL_API_KEY is only needed if a
+  # PROMOTION_MODEL_* names a mistral: model; by default there is no fallback.
   PROMOTION_AI_ENABLED: ${PROMOTION_AI_ENABLED:-false}
   PROMOTION_AI_MONTHLY_LIMIT_USD:
   MISTRAL_API_KEY:
