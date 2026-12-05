@@ -16,8 +16,7 @@ Spotify.
 - **Not included:**
   - plans and pricing (a separate task with Bitrate's own plans);
   - switching the whole app to Unbounded and Inter (separate);
-  - per-service health and uptime history (needs an API status endpoint first);
-  - a real AI assistant backend.
+  - per-service health and uptime history (needs an API status endpoint first).
 
 ## Observable behavior and contracts
 
@@ -41,7 +40,7 @@ Spotify.
   - Desktop moves between scenes with the wheel, ↑/↓, PageUp/PageDown, Space, Home/End, the side
     dots and the header links. The URL hash follows the scene, and a deep link (`/#library`)
     opens that scene.
-  - Phones and touch screens swipe vertically between scenes. The assistant chat, the status
+  - Phones and touch screens swipe vertically between scenes. The support chat, the status
     panel, the physics fields (partner spheres, team pit) and inputs keep their own native
     scrolling and dragging.
 - **Motion.**
@@ -74,8 +73,12 @@ Spotify.
   - Before the first answer → "Checking…".
   - The panel shows one row ("Bitrate") with the state and the time of the last check. There is
     no service list and no uptime bars.
+- **Support chat.** The landing has no demo assistant. It renders the app's real support chat
+  ([ADR-0074](../architecture/0074-support-assistant-core-and-channels.md)) itself, so on phones
+  its button sits above the scene bar and hides on scenes where it would cover a block; the
+  app-wide button stays off `/`. When the support service does not answer, the chat says it is
+  temporarily unavailable. The chat ships only in builds with `SUPPORT_CHAT_ENABLED=true`.
 - **Demo features** stay and are labelled as demo where they show data:
-  - the assistant with canned answers;
   - team bubbles with GitHub links;
   - partner placeholder marks.
 - **Accessibility.** Each scene is a labelled region and the counter and dots are buttons with

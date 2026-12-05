@@ -43,9 +43,9 @@ export const PHONE: readonly LandingRule[] = [
     'm-bar-next',
     'grid place-items-center w-[48px] h-[48px] p-0 shrink-0 text-foreground bg-card bg-none border border-solid border-border rounded-[12px] [&_.i]:[transform:rotate(90deg)] [html:not(.has-cursor)_&]:cursor-pointer',
   ],
-  /* the assistant sits above the bar, smaller */
+  /* the support chat button sits above the bar, smaller */
   [
-    'ai-fab',
+    'support-fab',
     'max-[820px]:bottom-[calc(env(safe-area-inset-bottom,0px)_+_84px)]! max-[820px]:w-[46px]! max-[820px]:h-[46px]!',
   ],
   /* the theme swatches get a thumb-sized target */
@@ -53,9 +53,9 @@ export const PHONE: readonly LandingRule[] = [
     'themes',
     'max-[560px]:[&_button]:w-[36px]! max-[560px]:[&_button]:h-[36px]! max-[560px]:[&_button::before]:inset-[10px]!',
   ],
-  /* the assistant would cover a scene's block: on phones it shows only where the bar does not */
+  /* the support chat button would cover a scene's block: on phones it shows only where the bar does not */
   [
-    'ai-fab',
+    'support-fab',
     'max-[820px]:[.landing[data-scene]:not([data-scene=hero]):not([data-scene=cta])_&]:hidden!',
   ],
   /* generic phone helpers: leave something out, or set a column of buttons as a row */
