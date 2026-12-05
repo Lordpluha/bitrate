@@ -95,7 +95,11 @@ export class SupportAgent {
           yield { type: 'done', outcome: 'handed-off', grounded: false, usage }
           return
         }
-        for (const hit of outcome.hits) citations.set(hit.chunkId, toCitation(hit))
+        /** One source per document: its first chunk found stands for the rest. */
+        for (const hit of outcome.hits) {
+          const document = hit.url ?? hit.title
+          if (!citations.has(document)) citations.set(document, toCitation(hit))
+        }
         const { id: toolCallId, name: toolName } = call
         messages.push({ role: 'tool', toolCallId, toolName, content: outcome.content })
       }
