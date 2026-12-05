@@ -78,6 +78,11 @@ env:
   BUILD_VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN || 'https://2a00fbe7db2f0b8ac693e0f1f865334b@o4512027079213056.ingest.de.sentry.io/4512474689044560' }}
   BUILD_VITE_SENTRY_ENVIRONMENT: ${{ vars.VITE_SENTRY_ENVIRONMENT || 'production' }}
 
+  # Support assistant chat (ADR-0074). The widget is inlined at build time like the values above,
+  # so turning it on needs a new image: set the repository variable SUPPORT_CHAT_ENABLED to `true`
+  # and rebuild. Off by default; the API also needs ANTHROPIC_API_KEY for the chat to answer.
+  BUILD_SUPPORT_CHAT_ENABLED: ${{ vars.SUPPORT_CHAT_ENABLED || 'false' }}
+
 jobs:
   web-artists-checks:
     name: Web Artists Build and Docker
@@ -173,6 +178,7 @@ jobs:
             VITE_PLAYER_URL=${{ env.BUILD_NEXT_PUBLIC_SITE_URL }}
             VITE_SENTRY_DSN=${{ env.BUILD_VITE_SENTRY_DSN }}
             VITE_SENTRY_ENVIRONMENT=${{ env.BUILD_VITE_SENTRY_ENVIRONMENT }}
+            VITE_SUPPORT_CHAT_ENABLED=${{ env.BUILD_SUPPORT_CHAT_ENABLED }}
             SENTRY_RELEASE=${{ github.sha }}
           target: production
 

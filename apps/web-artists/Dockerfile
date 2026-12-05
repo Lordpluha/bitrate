@@ -75,6 +75,9 @@ ARG VITE_SENTRY_ENVIRONMENT
 ENV VITE_SENTRY_ENVIRONMENT=${VITE_SENTRY_ENVIRONMENT}
 ARG SENTRY_RELEASE
 ENV SENTRY_RELEASE=${SENTRY_RELEASE}
+# Support assistant chat: inlined at build time, off unless the build passes `true`.
+ARG VITE_SUPPORT_CHAT_ENABLED=false
+ENV VITE_SUPPORT_CHAT_ENABLED=${VITE_SUPPORT_CHAT_ENABLED}
 ENV NODE_ENV=production
 # This stage produces the deployable artifact, so vite.config.ts refuses to build unless
 # VITE_API_URL and VITE_PLAYER_URL are real public HTTPS origins. Without it a missing build arg
