@@ -443,6 +443,12 @@ web-artists also links into the player, so it bakes the player origin as `VITE_P
 by `vars.NEXT_PUBLIC_SITE_URL` (default `https://bitrate.me`), the variable web-player builds
 `NEXT_PUBLIC_SITE_URL` from.
 
+The support assistant chat is a build-time switch too. **One** repository variable,
+`vars.SUPPORT_CHAT_ENABLED` (default `false`), becomes `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED` in
+web-player and `VITE_SUPPORT_CHAT_ENABLED` in web-artists. To turn the chat on or off, set it and
+rebuild both images through a release; the API also needs `ANTHROPIC_API_KEY` for the chat to
+answer instead of handing every conversation to an operator.
+
 The image scan runs on exactly the image these build args produced, in the same job, so there is
 no second mapping to keep in sync.
 
