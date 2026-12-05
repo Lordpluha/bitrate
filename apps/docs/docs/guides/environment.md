@@ -133,7 +133,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `SUPPORT_MONTHLY_BUDGET_USD` | ассистент поддержки | `10` | Месячный бюджет на модели в долларах. Когда он исчерпан, новые диалоги сразу уходят оператору |
 | `PROMOTION_AI_ENABLED` | AI | `false` | Включает AI-продвижение (ADR-0076). Пока выключено, генерация недоступна, а ключи не нужны |
 | `PROMOTION_MODEL_PLAN` · `_COPY` · `_TRANSLATE` · `_CHECK` | AI | см. `.env.example` | Модель задачи в формате `provider:model`; разрешены только `anthropic` и `mistral` |
-| `PROMOTION_MODEL_*_FALLBACK` | AI | см. `.env.example` | Резервная модель задачи; пустая строка — без резерва |
+| `PROMOTION_MODEL_*_FALLBACK` | AI | см. `.env.example` | Резервная модель задачи; пустая строка — без резерва. По умолчанию пусто: продвижение работает только на Anthropic |
 | `PROMOTION_AI_MONTHLY_LIMIT_USD` | AI | `2` | Месячный лимит расходов на AI для одного артиста, в долларах |
 
 Имена кук сессии через окружение не настраиваются. Все куки живут на общем `COOKIE_DOMAIN`,
@@ -377,13 +377,13 @@ DEV_MAIL_LOG_TOKENS=false
 # AI promotion (ADR-0076) — off until enabled; when on, every task's model must have a key
 PROMOTION_AI_ENABLED=false
 PROMOTION_MODEL_PLAN="anthropic:claude-sonnet-5-5"
-PROMOTION_MODEL_PLAN_FALLBACK="mistral:mistral-large-4"
+PROMOTION_MODEL_PLAN_FALLBACK=""
 PROMOTION_MODEL_COPY="anthropic:claude-sonnet-5-5"
-PROMOTION_MODEL_COPY_FALLBACK="mistral:mistral-large-4"
+PROMOTION_MODEL_COPY_FALLBACK=""
 PROMOTION_MODEL_TRANSLATE="anthropic:claude-haiku-5-5"
-PROMOTION_MODEL_TRANSLATE_FALLBACK="mistral:mistral-small-4"
+PROMOTION_MODEL_TRANSLATE_FALLBACK=""
 PROMOTION_MODEL_CHECK="anthropic:claude-haiku-5-5"
-PROMOTION_MODEL_CHECK_FALLBACK="mistral:mistral-small-4"
+PROMOTION_MODEL_CHECK_FALLBACK=""
 # monthly AI allowance per artist, in US dollars
 PROMOTION_AI_MONTHLY_LIMIT_USD=2
 
@@ -426,7 +426,8 @@ PROMOTION_AI_MONTHLY_LIMIT_USD=2
 #SMTP_USER=
 #SMTP_PASS=
 # AI promotion — a key for every provider a PROMOTION_MODEL_* names once PROMOTION_AI_ENABLED=true
-# (ANTHROPIC_API_KEY above is shared with the support assistant)
+# (ANTHROPIC_API_KEY above is shared with the support assistant). Mistral is opt-in: set this
+# only if a PROMOTION_MODEL_* names a mistral: model
 #MISTRAL_API_KEY=
 ```
 

@@ -15,11 +15,14 @@ release notification also need the artist's flag.
 ## 1. Before the first artist
 
 1. **Owner decisions still open** (spec, plan step 2):
-   - switch on Mistral's training opt-out for the API key that goes into production;
-   - add the enabled AI providers to the privacy policy's processor table (section 6), with the
-     countries where they process data: Anthropic, PBC (USA, Standard Contractual Clauses) and,
-     if the fallback is kept, Mistral AI (EU). The policy has three copies (`apps/docs` and both
-     apps' `src/shared/legal/documents.ts`); change them together and bump the legal version.
+   - add Anthropic, PBC (USA, Standard Contractual Clauses) to the privacy policy's processor
+     table (section 6) as the AI promotion processor. The policy has three copies (`apps/docs`
+     and both apps' `src/shared/legal/documents.ts`); change them together and bump the legal
+     version.
+
+   Promotion runs on Anthropic only: on 2026-12-05 the owner dropped the Mistral fallback, so
+   every `PROMOTION_MODEL_*_FALLBACK` defaults to empty and no Mistral key is needed. When
+   Anthropic fails, the request fails and the artist retries later.
 2. **Eval** (plan step 3) is optional for an owner-only start but required before beta artists:
    it decides the model defaults. Its budget needs the owner's approval.
 3. Set the production secrets and variables (Settings → Environments → `production`):
@@ -27,7 +30,6 @@ release notification also need the artist's flag.
    | Name | Kind | Value |
    |---|---|---|
    | `ANTHROPIC_API_KEY` | secret | Anthropic API key (shared with the support assistant) |
-   | `MISTRAL_API_KEY` | secret | Mistral key with training opt-out; leave unset to run without the fallback only if the routes are changed to `PROMOTION_MODEL_*_FALLBACK=` |
    | `PROMOTION_AI_MONTHLY_LIMIT_USD` | variable | Optional; default `2` (Free plan ceiling, spec D-5.5) |
    | `PROMOTION_AI_ENABLED` | variable | `true` |
 
@@ -38,10 +40,10 @@ release notification also need the artist's flag.
 
 ## 2. Turn it on for one artist
 
-On the server, from `~/bitrate`:
+Production runs on k3s (namespace `bitrate`, StatefulSet `postgres`). On the server:
 
 ```bash
-docker compose --env-file .env -f infra/docker-compose.prod.yaml exec postgres \
+kubectl -n bitrate exec -it postgres-0 -- \
   sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'
 ```
 
@@ -56,7 +58,7 @@ The change takes effect on the artist's next request; no restart is needed.
 ## 3. Watch
 
 - **Spend:** `SELECT "artistId", sum("costMicroUsd") / 1e6 AS usd FROM "AiUsage" WHERE "createdAt" >= date_trunc('month', now()) GROUP BY 1 ORDER BY 2 DESC;`
-- **Failing models:** `SELECT model, outcome, count(*) FROM "AiUsage" WHERE "createdAt" > now() - interval '1 day' GROUP BY 1, 2;` — many `FAILED` means the provider is down (the fallback takes over); `REJECTED_UNGROUNDED` means the prompt or model invents facts.
+- **Failing models:** `SELECT model, outcome, count(*) FROM "AiUsage" WHERE "createdAt" > now() - interval '1 day' GROUP BY 1, 2;` — many `FAILED` means Anthropic is down (there is no fallback by default); `REJECTED_UNGROUNDED` means the prompt or model invents facts.
 - **Approval rate (Stage 5 gate):** `SELECT name, count(*) FROM "PromotionEvent" WHERE name LIKE 'promotion.step.%' GROUP BY 1;`
 - Sentry project `api` for job failures of the `promotion` queue.
 
