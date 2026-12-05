@@ -219,7 +219,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: '**Effective date:** 4 December 2026. **Last updated:** 4 December 2026.',
+            text: '**Effective date:** 5 December 2026. **Last updated:** 5 December 2026.',
           },
           {
             kind: 'paragraph',
@@ -306,6 +306,11 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
                 'Support conversations: the messages you send to the support assistant or our team on the website or in Telegram, the channel and your Telegram chat id, your language, and, if you are signed in on the website, the link to your account',
                 'Answer your support questions, and hand them to a person when the assistant cannot help (section 11)',
                 'Legitimate interest in helping users (6(1)(f)); contract (6(1)(b)) when the question is about your account',
+              ],
+              [
+                'AI promotion, if you are an artist and it is enabled for you: the promotion profile you fill in (goal, channels, weekly hours, audience countries and description, words and example posts that describe how you write), the plans and post drafts generated for your releases and your edits to them, and a record of each AI request (task, model, tokens, cost, outcome)',
+                "Write promotion plans and posts for your releases, and keep AI costs within your plan's limit (section 11)",
+                'Contract (6(1)(b))',
               ],
             ],
           },
@@ -412,11 +417,16 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
                 'Help-centre articles and the support message used to search them',
                 'USA, Standard Contractual Clauses',
               ],
+              [
+                'Anthropic, PBC (AI promotion for artists)',
+                'Your artist name and profile description, your promotion profile, the details of the release being promoted (title, type, release date, track titles, genres, countries) and the posts to translate or check. Text you write with contact details in it is refused, so they are never sent',
+                'USA, Standard Contractual Clauses',
+              ],
             ],
           },
           {
             kind: 'paragraph',
-            text: 'Anthropic and OpenAI process support data only to provide their service to us and may not use it to train their models.',
+            text: 'Anthropic and OpenAI process support and promotion data only to provide their service to us and may not use it to train their models.',
           },
           {
             kind: 'paragraph',
@@ -449,6 +459,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
               '**Audit logs, including IP addresses:** 12 months.',
               '**Moderation records and reports:** 3 years after the case is closed.',
               '**Support conversations:** 90 days after the last message, or sooner when a conversation linked to your account is deleted with the account.',
+              '**AI promotion data:** while your artist account exists, and deleted with it.',
               '**Records of the document versions you accepted:** while your account exists and for 3 years after, to prove acceptance.',
             ],
           },
@@ -494,6 +505,10 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
           {
             kind: 'paragraph',
             text: 'Answers from the support assistant are written automatically by an AI model. They are information only: they have no legal effect on you, can be wrong, and never change your account. You can ask for a person at any time, and the assistant hands the conversation to our team when it cannot help.',
+          },
+          {
+            kind: 'paragraph',
+            text: 'Promotion plans and posts for artists are written automatically by an AI model. They are suggestions only: they have no legal effect on you, can be wrong, and you decide what to use, edit or publish.',
           },
         ],
       },

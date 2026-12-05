@@ -11,7 +11,7 @@ The apps hold their own copy in `src/shared/legal/documents.ts`; change all thre
 other legal sources; it says nothing about the policy's status.
 :::
 
-**Effective date:** 4 December 2026. **Last updated:** 4 December 2026.
+**Effective date:** 5 December 2026. **Last updated:** 5 December 2026.
 
 This policy explains what personal data Bitrate collects when you use the listener app at bitrate.me and the artist portal at artists.bitrate.me, why we collect it, who we share it with, how long we keep it and what rights you have.
 
@@ -38,6 +38,7 @@ Bitrate is for people aged **16 or over**. We do not knowingly collect data from
 | Reports you file, and reports filed about you | Moderation and legal compliance | Legal obligation (6(1)(c)); legitimate interest |
 | Records of the Terms of Use and Community Guidelines version you accepted, the Privacy Policy version shown to you, and when | Prove consent and contractual acceptance | Legal obligation; legitimate interest |
 | Support conversations: the messages you send to the support assistant or our team on the website or in Telegram, the channel and your Telegram chat id, your language, and, if you are signed in on the website, the link to your account | Answer your support questions, and hand them to a person when the assistant cannot help (section 11) | Legitimate interest in helping users (6(1)(f)); contract (6(1)(b)) when the question is about your account |
+| AI promotion, if you are an artist and it is enabled for you: the promotion profile you fill in (goal, channels, weekly hours, audience countries and description, words and example posts that describe how you write), the plans and post drafts generated for your releases and your edits to them, and a record of each AI request (task, model, tokens, cost, outcome) | Write promotion plans and posts for your releases, and keep AI costs within your plan's limit (section 11) | Contract (6(1)(b)) |
 
 Where we rely on legitimate interest you may object (section 9).
 
@@ -75,8 +76,9 @@ We use service providers (processors) under data processing agreements:
 | Meta Platforms Ireland Ltd (if you use Facebook sign-in) | Sign-in identity | Ireland (EU); Meta Platforms, Inc. under the EU–US Data Privacy Framework |
 | Anthropic, PBC (support assistant) | The messages you send to the support assistant and the help-centre text found for them, to write an answer | USA, Standard Contractual Clauses |
 | OpenAI, L.L.C. (help-centre search) | Help-centre articles and the support message used to search them | USA, Standard Contractual Clauses |
+| Anthropic, PBC (AI promotion for artists) | Your artist name and profile description, your promotion profile, the details of the release being promoted (title, type, release date, track titles, genres, countries) and the posts to translate or check. Text you write with contact details in it is refused, so they are never sent | USA, Standard Contractual Clauses |
 
-Anthropic and OpenAI process support data only to provide their service to us and may not use it to train their models.
+Anthropic and OpenAI process support and promotion data only to provide their service to us and may not use it to train their models.
 
 If you write to Bitrate in Telegram, Telegram carries the messages between you and us under its own privacy policy: you chose that channel, and Telegram is not our processor. We receive your chat id, your language and the messages you send.
 
@@ -93,6 +95,7 @@ Our database and file storage stay in the EU. Some providers in section 6 are ba
 - **Audit logs, including IP addresses:** 12 months.
 - **Moderation records and reports:** 3 years after the case is closed.
 - **Support conversations:** 90 days after the last message, or sooner when a conversation linked to your account is deleted with the account.
+- **AI promotion data:** while your artist account exists, and deleted with it.
 - **Records of the document versions you accepted:** while your account exists and for 3 years after, to prove acceptance.
 
 ## 9. Your rights
@@ -114,6 +117,8 @@ We use technical and organisational measures including hashed passwords, optiona
 We do not make decisions that produce legal effects on you based solely on automated processing.
 
 Answers from the support assistant are written automatically by an AI model. They are information only: they have no legal effect on you, can be wrong, and never change your account. You can ask for a person at any time, and the assistant hands the conversation to our team when it cannot help.
+
+Promotion plans and posts for artists are written automatically by an AI model. They are suggestions only: they have no legal effect on you, can be wrong, and you decide what to use, edit or publish.
 
 ## 12. Changes
 
