@@ -1293,8 +1293,8 @@ cap Docker's json-file driver grows until the disk is full.
 
 `[platform] Release Monitoring` (`monitoring.yml`) checks production from outside every 15 minutes: the
 public endpoints from the README's "Live sites" must answer, and each TLS certificate must have at
-least 14 days left. An outage opens one "Production monitoring is failing" issue labelled `infra` and
-messages the staff Telegram group; the first healthy run closes the issue and says so there. The admin
+least 14 days left. An outage sends one message to the staff Telegram group, and recovery another;
+nothing about it is posted in the public repository. The admin
 API is checked only if the repository secrets `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` hold
 a Cloudflare Access service token.
 
