@@ -33,10 +33,10 @@ export const mutationConfig = ({ mutate = ['src/**/*.ts'], ignorePatterns = [], 
   // Copy and class names: their mutants survive by design and bury the useful ones.
   mutator: { excludedMutations: ['StringLiteral'] },
   coverageAnalysis: 'perTest',
-  // Two processes keep a developer machine usable; a CI runner has four cores to itself.
-  concurrency: process.env.CI ? 4 : 2,
+  // Two processes keep a developer machine usable; a CI runner has memory for three.
+  concurrency: process.env.CI ? 3 : 2,
   // A mutant that loops forever may also allocate forever; only its own process should die.
-  testRunnerNodeArgs: ['--max-old-space-size=2048'],
+  testRunnerNodeArgs: ['--max-old-space-size=3072'],
   reporters: ['clear-text'],
   clearTextReporter: { logTests: false, reportTests: false },
   incrementalFile: 'reports/mutation/incremental.json',

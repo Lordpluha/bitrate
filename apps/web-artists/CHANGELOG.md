@@ -1,5 +1,12 @@
 # @bitrate/web-artists
 
+## 1.9.2
+
+### Patch Changes
+
+- 9c93c1c: Made the first load lighter. The artist portal now fetches only the active language's text, and loads session recording, the legal texts and the Markdown renderer when they are needed. The operator panel no longer ships a message compiler.
+- 8a79315: The Privacy Policy described deleting a listener account in the app, and everyone was asked to accept the new version once.
+
 ## 1.9.1
 
 ### Patch Changes

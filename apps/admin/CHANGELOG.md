@@ -1,5 +1,15 @@
 # @bitrate/admin
 
+## 0.9.0
+
+### Minor Changes
+
+- 7502a5d: Deleted listener accounts were now really deleted: 29 days after deactivation the account and its data were removed for good, while moderation reports, audit rows and proof of accepted documents stayed without a link to the person. Listeners could delete their own account and cancel that by signing in again, operators with `users:purge` could delete one at once, and audit rows were removed after 12 months.
+
+### Patch Changes
+
+- 9c93c1c: Made the first load lighter. The artist portal now fetches only the active language's text, and loads session recording, the legal texts and the Markdown renderer when they are needed. The operator panel no longer ships a message compiler.
+
 ## 0.8.1
 
 ### Patch Changes

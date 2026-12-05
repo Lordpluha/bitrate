@@ -1,5 +1,19 @@
 # @bitrate/desktop
 
+## 1.2.0
+
+### Minor Changes
+
+- ab6ad32: Added in-app updates to the desktop app: it checks for a new version at launch and every six hours, offers it in a card, downloads it only after the listener agrees, and restarts into it. Settings shows the installed version and can check on demand. Updates are signed, and work for AppImage, `.deb`, `.rpm`, Windows and macOS installs.
+
+### Patch Changes
+
+- f4674d6: Fixed installed desktop apps showing "Bitrate could not be reached" at sign-in: release builds now talk to the production API instead of `localhost:3000`, and setting `BITRATE_API_URL` when launching the app points it at another API without rebuilding.
+- cc86322: The desktop app asked the API for a track's encrypted audio without saying so, and got a 404 or the
+  wrong bytes; it now requested the encrypted rendition explicitly (ADR-0077).
+- Updated dependencies [7502a5d]
+  - @bitrate/contracts@4.1.0
+
 ## 1.1.1
 
 ### Patch Changes

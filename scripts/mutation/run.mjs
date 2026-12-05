@@ -51,9 +51,15 @@ const mutate = values.changed
     })
   : listShard()
 
+// A static mutant (module-level code) reruns every spec. In a workspace large enough to be split
+// that takes most of the time, so there only pull requests test them.
+const ignoreStatic = !values.changed && !values.shard.endsWith('/1')
+
 if (mutate.length === 0) console.log('Nothing to mutate.')
 const mutants =
-  mutate.length === 0 ? [] : await runStryker({ mutate, incremental: values.incremental }, config)
+  mutate.length === 0
+    ? []
+    : await runStryker({ mutate, incremental: values.incremental, ignoreStatic }, config)
 
 const verdict = judgeScore(mutants)
 console.log(`Mutation score: ${describeVerdict(verdict)}`)

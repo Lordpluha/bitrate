@@ -1,5 +1,19 @@
 # @bitrate/web-player
 
+## 1.10.0
+
+### Minor Changes
+
+- d2e14f6: Listeners could delete their own account in the settings, and keep it by logging in again before it was gone.
+- fe1d4db: Artists and releases got public pages that open without an account and that search engines can index; a shared player link led a signed-out visitor there instead of to login. The landing page, the sitemap and `robots.txt` carried complete search metadata, `llms.txt` described the site to AI assistants, and an unknown URL answered 404 instead of redirecting to login.
+- 23f45d1: The landing page got Polish and Ukrainian versions with their own addresses, `/pl` and `/uk`, so search engines can list it in each language. The language switcher opened the matching address.
+- 9195cb5: Listeners could mark a track or an artist "Not interested" and leave a track or a playlist out of their taste.
+
+### Patch Changes
+
+- 801caf5: Changing the language on the landing page did nothing when the page moved to another scene before the new language loaded.
+- 8a79315: The Privacy Policy described deleting a listener account in the app, and everyone was asked to accept the new version once.
+
 ## 1.9.1
 
 ### Patch Changes
