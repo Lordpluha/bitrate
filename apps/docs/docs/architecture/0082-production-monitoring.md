@@ -28,7 +28,7 @@ single-node k3s (ADR-0081) with about 5 GB of memory free, and its audio and bac
 6. **Least privilege**: the Postgres exporter signs in with a `pg_monitor` role, Alloy may only read
    pod logs, and Prometheus may read kubelet metrics but not use `nodes/proxy`.
 
-Alerts, to a staff Telegram bot, follow in a separate change.
+Grafana's alerts go to a staff Telegram group only, through a bot of its own.
 
 ## Consequences
 
