@@ -31,6 +31,7 @@ function EnabledSupportChat() {
       error: t('support.status.error'),
       limited: t('support.status.limited'),
       offline: t('support.status.offline'),
+      unavailable: t('support.status.unavailable'),
     },
   }
   return (

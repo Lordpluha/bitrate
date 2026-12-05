@@ -107,28 +107,6 @@ export const pl: LandingCatalog = {
   'status.checked': 'Sprawdzono o {time}',
   'status.never': 'Jeszcze nie sprawdzono',
   'status.toggle': 'Pokaż stan systemu',
-  'assistant.open': 'Otwórz asystenta Bitrate',
-  'assistant.close': 'Zamknij asystenta',
-  'assistant.title': 'Asystent Bitrate',
-  'assistant.status': 'Demo · gotowe odpowiedzi',
-  'assistant.welcome': 'Cześć, jestem asystentem Bitrate',
-  'assistant.welcome_hint':
-    'Zapytaj o odtwarzacz, portal dla artystów albo o to, jak działa Bitrate.',
-  'assistant.placeholder': 'Zapytaj o Bitrate…',
-  'assistant.message': 'Wiadomość',
-  'assistant.send': 'Wyślij',
-  'assistant.thinking': 'Myślę…',
-  'assistant.q1': 'Czym jest Bitrate?',
-  'assistant.q2': 'Jak działają Jamy?',
-  'assistant.q3': 'Czy to za darmo?',
-  'assistant.a_what':
-    'Bitrate to odtwarzacz muzyki w przeglądarce z portalem, w którym artyści wydają i rozwijają swoją muzykę.',
-  'assistant.a_jam':
-    'Zacznij Jam od tego, czego słuchasz: znajomi dołączają i wszyscy słyszą tę samą sekundę wspólnej kolejki.',
-  'assistant.a_free':
-    'Słuchanie w przeglądarce jest darmowe. Plany z dodatkami pojawią się później.',
-  'assistant.a_default':
-    'To asystent demo z kilkoma przygotowanymi odpowiedziami. Zapytaj, czym jest Bitrate, jak działają Jamy albo czy to za darmo.',
   'team.role_author': 'Autor',
   'team.role_contributor': 'Współtwórca',
   'team.bio_author': 'Autor i opiekun Bitrate.',
@@ -160,8 +138,6 @@ export const pl: LandingCatalog = {
   'scene.partners': 'Partnerzy',
   'scene.team': 'Zespół',
   'scene.cta': 'Start',
-  'assistant.disclaimer':
-    'Odpowiedzi demonstracyjne. Nie podawaj haseł ani danych płatniczych.',
   'chrome.github_aria': 'Bitrate na GitHubie (otwiera się w nowej karcie)',
   'chrome.language': 'Język',
   'chrome.open_player': 'Otwórz odtwarzacz',

@@ -15,6 +15,8 @@ export type ChatStatus =
   | 'error'
   | 'limited'
   | 'offline'
+  /** The support service did not answer; the chat says it is temporarily unavailable. */
+  | 'unavailable'
 
 export interface SupportChatState {
   messages: ChatMessage[]

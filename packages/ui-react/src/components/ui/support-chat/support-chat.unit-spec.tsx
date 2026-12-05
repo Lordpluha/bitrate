@@ -18,6 +18,7 @@ const labels: SupportChatLabels = {
     error: 'Something went wrong. Try again.',
     limited: 'Too many messages. Wait a moment.',
     offline: 'You are offline.',
+    unavailable: 'The chat is temporarily unavailable. Try again later.',
   },
 }
 
@@ -76,11 +77,34 @@ describe('SupportChat', () => {
   it.each([
     ['waiting_operator', 'An operator will reply here.'],
     ['limited', 'Too many messages. Wait a moment.'],
+    ['unavailable', 'The chat is temporarily unavailable. Try again later.'],
   ] as const)('tells the user when the status is %s', (status, text) => {
     render(
       <SupportChat defaultOpen labels={labels} status={status} messages={[]} onSend={() => {}} />,
     )
 
     expect(screen.getByRole('status')).toHaveTextContent(text)
+  })
+
+  it('lets the user try again when the chat is temporarily unavailable', () => {
+    render(
+      <SupportChat
+        defaultOpen
+        labels={labels}
+        status="unavailable"
+        messages={[]}
+        onSend={() => {}}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled()
+  })
+
+  it('marks its panel so pages with their own gestures leave it scrollable', () => {
+    render(
+      <SupportChat defaultOpen labels={labels} status="idle" messages={[]} onSend={() => {}} />,
+    )
+
+    expect(screen.getByText('How can we help?').closest('[data-support-chat]')).not.toBeNull()
   })
 })

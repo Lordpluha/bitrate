@@ -12,7 +12,4 @@ export const LATE: readonly LandingRule[] = [
     'motion-reduce:relative motion-reduce:visible motion-reduce:h-[100vh] motion-reduce:min-h-[640px]',
   ],
   ['intro', 'motion-reduce:hidden'],
-  ['ai-title', '[font-size:14px]'],
-  ['ai-fab-x', '[font-size:18px]'],
-  ['ai-fab-spark', '[.ai-fab_&:is(svg)]:w-[22px] [.ai-fab_&:is(svg)]:h-[22px]'],
 ]
