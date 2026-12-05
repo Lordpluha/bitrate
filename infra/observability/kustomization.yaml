@@ -18,6 +18,10 @@ configMapGenerator:
     files:
       - grafana/provisioning/datasources/loki.yml
       - grafana/provisioning/datasources/prometheus.yml
+  - name: grafana-alerting
+    files:
+      - grafana/alerting/contact-points.yml
+      - grafana/alerting/rules.yml
   - name: grafana-dashboard-provider
     files:
       - grafana/provisioning/dashboards/dashboards.yml

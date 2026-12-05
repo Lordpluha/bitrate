@@ -6,7 +6,9 @@ name: "[platform] Release Monitoring"
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '*/15 * * * *'
+    # Also checks the dependencies (monitoring_reusable.yml).
+    - cron: '7 */6 * * *'
   push:
     branches: [develop, master]
     paths:
@@ -18,17 +20,20 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}-${{ github.event.schedule }}
   cancel-in-progress: true
 
 permissions:
+  actions: read
   contents: read
   issues: write
 
 jobs:
   monitoring:
     uses: $/.github/workflows/monitoring_reusable.yml
-    # Repository secrets only: the health probe needs just the Cloudflare Access service token.
+    # Repository secrets: this job has no environment.
     secrets:
       CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
       CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+      TELEGRAM_STAFF_BOT_TOKEN: ${{ secrets.TELEGRAM_STAFF_BOT_TOKEN }}
+      TELEGRAM_STAFF_CHAT_ID: ${{ secrets.TELEGRAM_STAFF_CHAT_ID }}

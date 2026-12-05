@@ -218,7 +218,7 @@ Agreed with the product owner in the planning interview (2026-11-10 to 2026-11-1
 | D-2 | v1 = AI Release Plan + AI Social Posts. A&R, Marketing strategy and Campaigns come later |
 | D-3 | Advisory only, with approve / edit / reject per item. No external actions, no spending |
 | D-4 | Bitrate-internal channels plus export of copy for external ones. No social OAuth |
-| D-5 | Provider-agnostic model access with routing by task. Claude is the default provider and Mistral the fallback. On 2026-11-23 the owner chose to use the Vercel AI SDK, as ADR-0074 does, instead of a separate `AiProvider` interface |
+| D-5 | Provider-agnostic model access with routing by task. Claude is the default provider and Mistral the fallback. On 2026-11-23 the owner chose to use the Vercel AI SDK, as ADR-0074 does, instead of a separate `AiProvider` interface. On 2026-12-05 the owner dropped the Mistral fallback for launch: every `PROMOTION_MODEL_*_FALLBACK` defaults to empty and Mistral stays opt-in by configuration |
 | D-5.2 | Run an eval bake-off (Sonnet 5.5, Mistral Large 4, `gpt-6.1-sol`) before locking models. Its budget, a few dollars, is approved separately before the run |
 | D-5.3 | Translation behind a `Translator` interface: LLM by default, DeepL as an alternative |
 | D-5.4 | A DPA (with SCCs for transfers outside the EU), no training on data and data minimisation are hard requirements; EU-region processing is preferred, not required. Revised on 2026-11-23 from "EU processing only", after due diligence showed that this would need Vertex AI for Claude |

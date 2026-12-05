@@ -151,13 +151,13 @@ export const envSchema = z
     MISTRAL_API_KEY: z.string().min(1).optional(),
     /** `provider:model` per task; an empty fallback means none. Defaults come from the spec. */
     PROMOTION_MODEL_PLAN: z.string().default('anthropic:claude-sonnet-5-5'),
-    PROMOTION_MODEL_PLAN_FALLBACK: z.string().default('mistral:mistral-large-4'),
+    PROMOTION_MODEL_PLAN_FALLBACK: z.string().default(''),
     PROMOTION_MODEL_COPY: z.string().default('anthropic:claude-sonnet-5-5'),
-    PROMOTION_MODEL_COPY_FALLBACK: z.string().default('mistral:mistral-large-4'),
+    PROMOTION_MODEL_COPY_FALLBACK: z.string().default(''),
     PROMOTION_MODEL_TRANSLATE: z.string().default('anthropic:claude-haiku-5-5'),
-    PROMOTION_MODEL_TRANSLATE_FALLBACK: z.string().default('mistral:mistral-small-4'),
+    PROMOTION_MODEL_TRANSLATE_FALLBACK: z.string().default(''),
     PROMOTION_MODEL_CHECK: z.string().default('anthropic:claude-haiku-5-5'),
-    PROMOTION_MODEL_CHECK_FALLBACK: z.string().default('mistral:mistral-small-4'),
+    PROMOTION_MODEL_CHECK_FALLBACK: z.string().default(''),
     /** Monthly AI allowance per artist in US dollars (Free plan; spec D-5.5). */
     PROMOTION_AI_MONTHLY_LIMIT_USD: z.coerce.number().positive().max(1_000).default(2),
 

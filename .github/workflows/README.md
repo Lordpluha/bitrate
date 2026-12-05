@@ -377,7 +377,7 @@ SmartScreen warn on first launch.
   image at most once.
 
 ### Monitoring
-- monitoring.yml — production health, TLS and dependency checks every six hours (also on push and workflow_dispatch); a failed scheduled run opens or updates an `infra` issue.
+- monitoring.yml — production health and TLS checks every 15 minutes, dependencies every six hours (also on push and workflow_dispatch); the staff Telegram group gets one message when an outage starts and one when it ends.
 - monitoring_reusable.yml — monitoring orchestration reusable workflow.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 

@@ -44,4 +44,4 @@ jobs:
       base-ref: ${{ github.event.before }}
       timeout-minutes: 350
       # The account runs 20 jobs at once; pull request checks and deploys need the rest.
-      max-parallel: 6
+      max-parallel: 3

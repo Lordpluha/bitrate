@@ -40,10 +40,16 @@ GRANT pg_monitor TO metrics;
 SQL
 
 bucket="$(env_value LOGS_S3_BUCKET)"
+bot_token="$(env_value TELEGRAM_STAFF_BOT_TOKEN)"
+chat_id="$(env_value TELEGRAM_STAFF_CHAT_ID)"
+[ -n "$bot_token" ] && [ -n "$chat_id" ] || echo "TELEGRAM_STAFF_BOT_TOKEN or TELEGRAM_STAFF_CHAT_ID is not set: alerts will not be delivered"
 {
   grep -E '^(METRICS_TOKEN|GRAFANA_ADMIN_PASSWORD|GRAFANA_TUNNEL_TOKEN|REDIS_PASSWORD|LOGS_S3_(ENDPOINT|ACCESS_KEY|SECRET_KEY))=' "$ENV_FILE"
   echo "LOGS_S3_BUCKET=${bucket:-bitrate-logs}"
   echo "GRAFANA_URL=https://metrics.$(env_value DOMAIN)"
+  # Grafana does not start with an empty Telegram contact point.
+  echo "TELEGRAM_STAFF_BOT_TOKEN=${bot_token:-unset}"
+  echo "TELEGRAM_STAFF_CHAT_ID=${chat_id:-0}"
   echo "METRICS_DB_PASSWORD=$db_password"
   echo "METRICS_DB_URI=postgres.bitrate.svc.cluster.local:5432/$(env_value POSTGRES_DB)?sslmode=disable"
 } > "$WORK/monitoring.env"
