@@ -7,8 +7,13 @@ on:
         required: false
       CF_ACCESS_CLIENT_SECRET:
         required: false
+      TELEGRAM_STAFF_BOT_TOKEN:
+        required: false
+      TELEGRAM_STAFF_CHAT_ID:
+        required: false
 
 permissions:
+  actions: read
   contents: read
   issues: write
 
@@ -23,35 +28,65 @@ jobs:
     uses: $/.github/workflows/monitoring_ssl_reusable.yml
 
   dependencies:
+    if: ${{ github.event.schedule != '*/15 * * * *' }}
     uses: $/.github/workflows/monitoring_dependency_reusable.yml
     with:
       branch-name: develop
 
-  # A red scheduled run nobody looks at is not monitoring. Open one issue per outage and comment
-  # on it while it lasts; it is closed by hand once the cause is fixed.
+  # Outages are reported to the staff Telegram group only, never in this public repository: one
+  # message when the checks start failing and one when they pass again, judged against the previous
+  # scheduled run.
   alert:
-    name: Open or update the outage issue
+    name: Report an outage or its end
     needs: [health, ssl]
-    if: ${{ failure() && github.event_name == 'schedule' }}
+    if: ${{ !cancelled() && github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      issues: write
+      actions: read
     steps:
-      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      - id: outage
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') }}
         with:
           script: |
-            const title = '🚨 Production monitoring is failing'
-            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
-            const body = `The scheduled health/SSL check failed: ${run}`
-            const open = await github.paginate(github.rest.issues.listForRepo, {
+            const failed = process.env.FAILED === 'true'
+            const checks = /^monitoring \/ (health|ssl) \//
+            const { data: current } = await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: context.runId })
+            const { data: runs } = await github.rest.actions.listWorkflowRuns({
               ...context.repo,
-              state: 'open',
-              labels: 'infra',
+              workflow_id: current.workflow_id,
+              event: 'schedule',
+              status: 'completed',
+              per_page: 20,
             })
-            const existing = open.find((issue) => issue.title === title)
-            if (existing) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: existing.number, body })
-            } else {
-              await github.rest.issues.create({ ...context.repo, title, body, labels: ['infra'] })
+            const previous = runs.workflow_runs.find((run) => run.id !== context.runId && run.conclusion !== 'cancelled')
+            let wasFailing = false
+            if (previous) {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+                ...context.repo,
+                run_id: previous.id,
+              })
+              wasFailing = jobs.some((job) => checks.test(job.name) && job.conclusion === 'failure')
             }
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            if (failed && !wasFailing) {
+              core.setOutput('message', `🔴 The outside check of the Bitrate sites failed.\n${run}`)
+            } else if (!failed && wasFailing) {
+              core.setOutput('message', '🟢 The outside check of the Bitrate sites passes again.')
+            }
+
+      - name: Tell the staff Telegram group
+        if: ${{ steps.outage.outputs.message != '' }}
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_STAFF_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_STAFF_CHAT_ID }}
+          MESSAGE: ${{ steps.outage.outputs.message }}
+        run: |
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
+            echo "::warning title=No Telegram message::set TELEGRAM_STAFF_BOT_TOKEN and TELEGRAM_STAFF_CHAT_ID"
+            exit 0
+          fi
+          curl -sS --fail-with-body --retry 3 -o /dev/null "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$CHAT_ID" --data-urlencode "text=$MESSAGE"

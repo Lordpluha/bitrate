@@ -61,6 +61,10 @@ spec:
               valueFrom: { secretKeyRef: { name: monitoring-env, key: GRAFANA_ADMIN_PASSWORD } }
             - name: GF_SERVER_ROOT_URL
               valueFrom: { secretKeyRef: { name: monitoring-env, key: GRAFANA_URL } }
+            - name: TELEGRAM_STAFF_BOT_TOKEN
+              valueFrom: { secretKeyRef: { name: monitoring-env, key: TELEGRAM_STAFF_BOT_TOKEN } }
+            - name: TELEGRAM_STAFF_CHAT_ID
+              valueFrom: { secretKeyRef: { name: monitoring-env, key: TELEGRAM_STAFF_CHAT_ID } }
             - { name: GF_SECURITY_COOKIE_SECURE, value: "true" }
             - { name: GF_USERS_ALLOW_SIGN_UP, value: "false" }
             - { name: GF_ANALYTICS_REPORTING_ENABLED, value: "false" }
@@ -78,6 +82,7 @@ spec:
             - { name: data, mountPath: /var/lib/grafana }
             - { name: tmp, mountPath: /tmp }
             - { name: datasources, mountPath: /etc/grafana/provisioning/datasources }
+            - { name: alerting, mountPath: /etc/grafana/provisioning/alerting }
             - { name: provider, mountPath: /etc/grafana/provisioning/dashboards }
             - { name: dashboards, mountPath: /var/lib/grafana/dashboards/bitrate }
             - { name: dashboard-node, mountPath: /var/lib/grafana/dashboards/node }
@@ -85,6 +90,7 @@ spec:
         - { name: data, persistentVolumeClaim: { claimName: grafana-data } }
         - { name: tmp, emptyDir: {} }
         - { name: datasources, configMap: { name: grafana-datasources } }
+        - { name: alerting, configMap: { name: grafana-alerting } }
         - { name: provider, configMap: { name: grafana-dashboard-provider } }
         - { name: dashboards, configMap: { name: grafana-dashboards } }
         - { name: dashboard-node, configMap: { name: grafana-dashboard-node } }

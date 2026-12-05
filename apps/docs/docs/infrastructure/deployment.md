@@ -1278,6 +1278,11 @@ One-time setup:
    `metrics.bitrate.me`, service `http://grafana.monitoring.svc.cluster.local:3000`. Put its token in
    the GitHub secret `GRAFANA_TUNNEL_TOKEN`.
 
+6. **Telegram alerts**: create a staff bot with @BotFather, add it to the staff group, and save its token
+   and the group's ID as the *repository* secrets `TELEGRAM_STAFF_BOT_TOKEN` and
+   `TELEGRAM_STAFF_CHAT_ID`. Without them everything else works, but no alert is delivered. The rules
+   are in `infra/observability/grafana/alerting/rules.yml`.
+
 `GRAFANA_ADMIN_PASSWORD` applies to an empty Grafana volume only; change the password later in
 Grafana. To remove monitoring: delete the tunnel hostname, then
 `kubectl delete -k infra/k8s/monitoring`. The app data is not touched; the metrics history is
@@ -1286,11 +1291,12 @@ deleted, the logs stay in R2.
 Container logs are capped at 10 MB × 3 files per service in the production compose. Without that
 cap Docker's json-file driver grows until the disk is full.
 
-`[platform] Release Monitoring` (`monitoring.yml`) runs every six hours. It requests the public
-endpoints from the README's "Live sites" — the API's `/api/v1/health/ready` and the web player,
-artists portal, docs and component workshop front pages — and checks each TLS certificate has at
-least 14 days left. It needs no secret. A failed scheduled run opens, or comments on, one
-"Production monitoring is failing" issue labelled `infra`; close it once the cause is fixed.
+`[platform] Release Monitoring` (`monitoring.yml`) checks production from outside every 15 minutes: the
+public endpoints from the README's "Live sites" must answer, and each TLS certificate must have at
+least 14 days left. An outage sends one message to the staff Telegram group, and recovery another;
+nothing about it is posted in the public repository. The admin
+API is checked only if the repository secrets `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` hold
+a Cloudflare Access service token.
 
 ## Security checklist
 
