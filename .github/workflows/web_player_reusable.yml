@@ -87,6 +87,11 @@ env:
   BUILD_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN || 'https://7f786b1079e711e574f5d0c90bf02ae7@o4512027079213056.ingest.de.sentry.io/4512039180632144' }}
   BUILD_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT || 'production' }}
 
+  # Support assistant chat (ADR-0074). The widget is inlined at build time like the values above,
+  # so turning it on needs a new image: set the repository variable SUPPORT_CHAT_ENABLED to `true`
+  # and rebuild. Off by default; the API also needs ANTHROPIC_API_KEY for the chat to answer.
+  BUILD_SUPPORT_CHAT_ENABLED: ${{ vars.SUPPORT_CHAT_ENABLED || 'false' }}
+
 jobs:
   web-player-checks:
     name: Web Player Build and Docker
@@ -200,6 +205,7 @@ jobs:
             NEXT_PUBLIC_SITE_URL=${{ env.BUILD_NEXT_PUBLIC_SITE_URL }}
             NEXT_PUBLIC_SENTRY_DSN=${{ env.BUILD_NEXT_PUBLIC_SENTRY_DSN }}
             NEXT_PUBLIC_SENTRY_ENVIRONMENT=${{ env.BUILD_NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+            NEXT_PUBLIC_SUPPORT_CHAT_ENABLED=${{ env.BUILD_SUPPORT_CHAT_ENABLED }}
             SENTRY_RELEASE=${{ github.sha }}
           target: production
 
