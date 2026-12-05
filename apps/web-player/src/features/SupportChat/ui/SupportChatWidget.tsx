@@ -10,17 +10,39 @@ import { useSupportChat } from '../model/useSupportChat'
 /** Off until launch: the Privacy Policy must name the model providers first (#572). */
 const enabled = process.env.NEXT_PUBLIC_SUPPORT_CHAT_ENABLED === 'true'
 
+/** Input of {@link SupportChatWidget}. */
+export interface SupportChatWidgetProps {
+  /**
+   * Set by the landing, which renders the chat itself so its phone rules can lift the button
+   * above the scene bar; the app-wide widget then stays off the landing.
+   */
+  onLanding?: boolean
+  /** Extra classes for the round button, merged over its default placement. */
+  triggerClassName?: string
+}
+
 /**
  * The support assistant on every page outside the player (ADR-0074): inside `/main` the button
  * would cover the player bar, so the design docks it everywhere else.
  */
-export function SupportChatWidget() {
+export function SupportChatWidget({
+  onLanding = false,
+  triggerClassName,
+}: SupportChatWidgetProps) {
   const pathname = usePathname()
-  if (!enabled || pathname.startsWith(ROUTES.main)) return null
-  return <EnabledSupportChat />
+  if (!enabled) return null
+  if (
+    !onLanding &&
+    (pathname.startsWith(ROUTES.main) || pathname === ROUTES.landing)
+  ) {
+    return null
+  }
+  return <EnabledSupportChat triggerClassName={triggerClassName} />
 }
 
-function EnabledSupportChat() {
+function EnabledSupportChat({
+  triggerClassName,
+}: Pick<SupportChatWidgetProps, 'triggerClassName'>) {
   const { t, locale } = useI18n()
   const { user } = useAuth()
   const chat = useSupportChat({ locale, owner: user?.id ?? 'guest' })
@@ -39,6 +61,7 @@ function EnabledSupportChat() {
       error: t('support.status.error'),
       limited: t('support.status.limited'),
       offline: t('support.status.offline'),
+      unavailable: t('support.status.unavailable'),
     },
   }
   return (
@@ -50,6 +73,7 @@ function EnabledSupportChat() {
       }}
       onSend={(text) => void chat.send(text)}
       status={chat.status}
+      triggerClassName={triggerClassName}
     />
   )
 }

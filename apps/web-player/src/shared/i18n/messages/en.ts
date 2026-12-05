@@ -693,6 +693,8 @@ export const en = {
   'support.status.error': 'Something went wrong. Try again.',
   'support.status.limited': 'Too many messages. Wait a moment and try again.',
   'support.status.offline': 'You are offline. Check your connection.',
+  'support.status.unavailable':
+    'The chat is temporarily unavailable. Try again later.',
 } as const
 
 export type TranslationKey = keyof typeof en

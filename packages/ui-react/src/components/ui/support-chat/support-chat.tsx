@@ -1,5 +1,6 @@
 import { MessageCircle, Send, X } from 'lucide-react'
 import { type FormEvent, type KeyboardEvent, useState } from 'react'
+import { cn } from '@/lib/utils'
 import { Button } from '../button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '../empty'
 import { Popover, PopoverContent, PopoverTrigger } from '../popover'
@@ -16,6 +17,7 @@ export type SupportChatStatus =
   | 'error'
   | 'limited'
   | 'offline'
+  | 'unavailable'
 
 /** Every text the widget shows; the app passes them translated. */
 export interface SupportChatLabels {
@@ -28,7 +30,7 @@ export interface SupportChatLabels {
   emptyDescription: string
   sources: string
   operator: string
-  status: Record<'waiting_operator' | 'error' | 'limited' | 'offline', string>
+  status: Record<'waiting_operator' | 'error' | 'limited' | 'offline' | 'unavailable', string>
 }
 
 export interface SupportChatProps {
@@ -38,6 +40,8 @@ export interface SupportChatProps {
   onSend: (text: string) => void
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
+  /** Extra classes for the round button, merged over its default bottom-right placement. */
+  triggerClassName?: string
 }
 
 const BUSY: readonly SupportChatStatus[] = ['sending', 'streaming', 'offline']
@@ -53,6 +57,7 @@ export function SupportChat({
   onSend,
   defaultOpen,
   onOpenChange,
+  triggerClassName,
 }: SupportChatProps) {
   const [draft, setDraft] = useState('')
   const busy = BUSY.includes(status)
@@ -75,7 +80,10 @@ export function SupportChat({
       <PopoverTrigger asChild>
         <Button
           aria-label={labels.open}
-          className="fixed right-4 bottom-4 z-50 size-12 rounded-full shadow-lg"
+          className={cn(
+            'fixed right-4 bottom-4 z-50 size-12 rounded-full shadow-lg',
+            triggerClassName,
+          )}
           size="icon"
           variant="primary"
         >
@@ -85,6 +93,7 @@ export function SupportChat({
       <PopoverContent
         align="end"
         className="flex h-[min(32rem,80vh)] w-[min(24rem,calc(100vw-2rem))] flex-col gap-3 p-3"
+        data-support-chat=""
         sideOffset={8}
       >
         <header className="flex items-center justify-between">

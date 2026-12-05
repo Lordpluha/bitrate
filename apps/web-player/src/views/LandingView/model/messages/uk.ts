@@ -106,28 +106,6 @@ export const uk: LandingCatalog = {
   'status.checked': 'Перевірено о {time}',
   'status.never': 'Ще не перевірено',
   'status.toggle': 'Показати стан системи',
-  'assistant.open': 'Відкрити асистента Bitrate',
-  'assistant.close': 'Закрити асистента',
-  'assistant.title': 'Асистент Bitrate',
-  'assistant.status': 'Демо · заготовлені відповіді',
-  'assistant.welcome': 'Привіт, я асистент Bitrate',
-  'assistant.welcome_hint':
-    'Запитайте про плеєр, портал для артистів або про те, як працює Bitrate.',
-  'assistant.placeholder': 'Запитайте про Bitrate…',
-  'assistant.message': 'Повідомлення',
-  'assistant.send': 'Надіслати',
-  'assistant.thinking': 'Думаю…',
-  'assistant.q1': 'Що таке Bitrate?',
-  'assistant.q2': 'Як працюють Jam?',
-  'assistant.q3': 'Це безкоштовно?',
-  'assistant.a_what':
-    'Bitrate — це музичний плеєр у браузері з порталом, де артисти випускають і розвивають свою музику.',
-  'assistant.a_jam':
-    'Запустіть Jam з того, що слухаєте: друзі приєднуються, і всі чують ту саму секунду спільної черги.',
-  'assistant.a_free':
-    "Слухати в браузері безкоштовно. Плани з додатковими можливостями з'являться пізніше.",
-  'assistant.a_default':
-    'Це демоасистент із кількома заготовленими відповідями. Спробуйте запитати, що таке Bitrate, як працюють Jam або чи це безкоштовно.',
   'team.role_author': 'Автор',
   'team.role_contributor': "Контриб'ютор",
   'team.bio_author': 'Автор і мейнтейнер Bitrate.',
@@ -159,8 +137,6 @@ export const uk: LandingCatalog = {
   'scene.partners': 'Партнери',
   'scene.team': 'Команда',
   'scene.cta': 'Старт',
-  'assistant.disclaimer':
-    'Демовідповіді. Не діліться паролями чи платіжними даними.',
   'chrome.github_aria': 'Bitrate на GitHub (відкриється в новій вкладці)',
   'chrome.language': 'Мова',
   'chrome.open_player': 'Відкрити плеєр',
