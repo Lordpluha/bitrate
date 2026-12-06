@@ -18,6 +18,10 @@ on:
         required: false
         default: false
         type: boolean
+    secrets:
+      codecov-token:
+        description: Codecov upload token for the README coverage badge. Without it the upload is skipped.
+        required: false
 
 permissions:
   contents: read
@@ -75,7 +79,16 @@ jobs:
         uses: $/.github/actions/setup-node-pnpm
 
       - name: Run unit tests
-        run: pnpm --filter @bitrate/ui-react run test:unit
+        run: pnpm --filter @bitrate/ui-react run test:unit --coverage --coverage.reporter=lcov
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.codecov-token }}
+          files: packages/ui-react/coverage/lcov.info
+          flags: ui-react
+          disable_search: true
+          fail_ci_if_error: false
 
   integration:
     if: ${{ always() && inputs.run-tests && (!inputs.run-biome || needs.biome.result == 'success') }}
