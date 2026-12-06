@@ -1,15 +1,13 @@
 'use client'
 
-import { Button, cn } from '@bitrate/ui-react'
+import { Button, type Checkbox, cn } from '@bitrate/ui-react'
 import { getOAuthUrl } from '@features/Auth/api/oauth'
-import {
-  type SocialProvider,
-  socialProviders,
-} from '@features/Auth/model/oauthProviders'
+import { socialProviders } from '@features/Auth/model/oauthProviders'
 import { useI18n } from '@shared/i18n'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import { useId, useState } from 'react'
+import { type ComponentRef, useId, useRef, useState } from 'react'
 import { AUTH_BUTTON_CLASS } from './authStyles'
+import { ProviderTile } from './ProviderTile'
 import { SocialLegalConsent } from './SocialLegalConsent'
 
 /** Shown up front; the rest of the providers wait behind "More options". */
@@ -20,93 +18,36 @@ const LIVE_LABELS = socialProviders
   .filter((provider) => provider.activeProvider)
   .map((provider) => provider.label)
 
-const SoonBadge = () => {
-  const { t } = useI18n()
-
-  return (
-    <span className="rounded-full bg-secondary px-2 py-0.5 text-xs leading-4 font-semibold text-secondary-foreground">
-      {t('auth.oauth.soon')}
-    </span>
-  )
-}
-
-type ProviderTileProps = {
-  isUnlocked: boolean
-  restoreAccount: boolean
-  provider: SocialProvider
-}
-
-/** A compact provider: a link once usable, otherwise its name (and "Soon" when not built yet). */
-const ProviderTile = ({
-  isUnlocked,
-  provider,
-  restoreAccount,
-}: ProviderTileProps) => {
-  const { t } = useI18n()
-  const continueLabel = t('auth.oauth.continueWith', {
-    provider: provider.label,
-  })
-  const tileClass =
-    'flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border text-xs leading-[1.25] font-semibold text-foreground'
-
-  if (!provider.activeProvider) {
-    return (
-      <span className={tileClass}>
-        <span className="truncate">{provider.label}</span>
-        <SoonBadge />
-        <span className="sr-only">: {t('auth.oauth.notAvailable')}</span>
-      </span>
-    )
-  }
-
-  if (!isUnlocked) {
-    return (
-      <button
-        aria-label={continueLabel}
-        className={cn(tileClass, 'cursor-not-allowed')}
-        disabled
-        type="button"
-      >
-        {provider.label}
-      </button>
-    )
-  }
-
-  return (
-    <a
-      aria-label={continueLabel}
-      className={cn(tileClass, 'transition-colors hover:bg-muted')}
-      href={getOAuthUrl(provider.activeProvider, {
-        acceptLegal: true,
-        restoreAccount,
-      })}
-    >
-      {provider.label}
-    </a>
-  )
-}
-
 type OAuthButtonsProps = {
   /**
    * Whether the surrounding form's own "I accept" checkbox is ticked. Leave it out where there
    * is no such checkbox (sign-in): the buttons then bring one of their own.
    */
   accepted?: boolean
+  /**
+   * Called when a provider is used before the form's checkbox is ticked, so the form can show
+   * its "acceptance is required" error. Not needed when the buttons bring their own checkbox.
+   */
+  onConsentMissing?: () => void
   /** Cancels a deletion the listener asked for earlier. */
   restoreAccount?: boolean
 }
 
 /**
- * Social sign-in. A provider can create an account for a new user, so the providers stay
- * locked until the Terms of Use, Community Guidelines and Privacy Policy are accepted.
+ * Social sign-in. A provider can create an account for a new user, so the providers only lead
+ * on once the Terms of Use, Community Guidelines and Privacy Policy are accepted. Before that
+ * they stay clickable and say that acceptance is required, instead of looking broken.
  */
 export const OAuthButtons = ({
   accepted,
+  onConsentMissing,
   restoreAccount = false,
 }: OAuthButtonsProps) => {
   const { locale, t } = useI18n()
   const [ownAccepted, setOwnAccepted] = useState(false)
+  const [isConsentErrorShown, setIsConsentErrorShown] = useState(false)
   const [isMoreOpen, setIsMoreOpen] = useState(false)
+  const consentRef = useRef<ComponentRef<typeof Checkbox>>(null)
   const moreId = useId()
   const hasOwnCheckbox = accepted === undefined
   const isUnlocked = accepted ?? ownAccepted
@@ -123,13 +64,31 @@ export const OAuthButtons = ({
       restoreAccount,
     })
 
+  const explainConsentRequired = () => {
+    if (!hasOwnCheckbox) {
+      onConsentMissing?.()
+      return
+    }
+    setIsConsentErrorShown(true)
+    consentRef.current?.focus()
+  }
+
+  const changeOwnAccepted = (checked: boolean) => {
+    setOwnAccepted(checked)
+    if (checked) setIsConsentErrorShown(false)
+  }
+
   return (
     <div className="flex flex-col gap-2.5">
       {hasOwnCheckbox ? (
         <SocialLegalConsent
           checked={ownAccepted}
+          error={
+            isConsentErrorShown ? t('validation.legal.required') : undefined
+          }
           id="social-accept-legal"
-          onCheckedChange={setOwnAccepted}
+          onCheckedChange={changeOwnAccepted}
+          ref={consentRef}
         />
       ) : null}
 
@@ -144,8 +103,8 @@ export const OAuthButtons = ({
           </Button>
         ) : (
           <Button
-            className={cn(AUTH_BUTTON_CLASS, 'px-4 disabled:opacity-100')}
-            disabled
+            className={cn(AUTH_BUTTON_CLASS, 'px-4')}
+            onClick={explainConsentRequired}
             type="button"
             variant="outline"
           >
@@ -159,6 +118,7 @@ export const OAuthButtons = ({
           <ProviderTile
             isUnlocked={isUnlocked}
             key={provider.id}
+            onLocked={explainConsentRequired}
             provider={provider}
             restoreAccount={restoreAccount}
           />
@@ -195,6 +155,7 @@ export const OAuthButtons = ({
               <ProviderTile
                 isUnlocked={isUnlocked}
                 key={provider.id}
+                onLocked={explainConsentRequired}
                 provider={provider}
                 restoreAccount={restoreAccount}
               />
