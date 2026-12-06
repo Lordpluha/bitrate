@@ -13,7 +13,9 @@ const makePrisma = (affinities: ReturnType<typeof listen>[]) => {
   }
   const prisma = {
     $queryRaw: jest.fn(async () => affinities),
-    $transaction: jest.fn(async (work: (client: typeof tx) => Promise<void>) => work(tx)),
+    $transaction: jest.fn(async (work: (client: typeof tx) => Promise<void>, _options?: unknown) =>
+      work(tx),
+    ),
   }
   return { prisma: prisma as unknown as PrismaService, tx }
 }
@@ -52,5 +54,22 @@ describe('TrackSimilarityService.rebuild', () => {
     expect(stored).toBe(0)
     expect(tx.trackSimilarity.deleteMany).toHaveBeenCalledWith({})
     expect(tx.trackSimilarity.createMany).not.toHaveBeenCalled()
+  })
+
+  it('inserts in batches of 5000 inside one transaction with a long timeout', async () => {
+    const tracks = Array.from({ length: 102 }, (_, i) => `t${String(i).padStart(3, '0')}`)
+    const { prisma, tx } = makePrisma(
+      ['u1', 'u2'].flatMap((user) => tracks.map((track) => listen(user, track))),
+    )
+
+    const stored = await new TrackSimilarityService(prisma).rebuild(now)
+
+    expect(stored).toBe(102 * 50)
+    expect(
+      tx.trackSimilarity.createMany.mock.calls.map(
+        ([args]) => (args as { data: unknown[] }).data.length,
+      ),
+    ).toEqual([5000, 100])
+    expect(prisma.$transaction).toHaveBeenCalledWith(expect.any(Function), { timeout: 600_000 })
   })
 })

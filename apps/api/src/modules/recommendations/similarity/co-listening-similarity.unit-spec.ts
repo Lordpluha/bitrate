@@ -64,4 +64,40 @@ describe('computeTrackSimilarity', () => {
   it('returns nothing without listening', () => {
     expect(computeTrackSimilarity([])).toEqual([])
   })
+
+  it('scores a pair by the cosine of unequal affinities, damped by shared listeners', () => {
+    const rows = computeTrackSimilarity([
+      { userId: 'u1', trackId: 'a', affinity: 1 },
+      { userId: 'u1', trackId: 'b', affinity: 2 },
+      { userId: 'u2', trackId: 'a', affinity: 2 },
+      { userId: 'u2', trackId: 'b', affinity: 1 },
+      { userId: 'u3', trackId: 'a', affinity: 3 },
+    ])
+
+    const cosine = (1 * 2 + 2 * 1) / Math.sqrt((1 + 4 + 9) * (4 + 1))
+    expect(rows[0]?.score).toBeCloseTo(cosine * (2 / (2 + SIMILARITY_PARAMS.shrinkage)))
+  })
+
+  it('counts a pair once whatever order a listener played the tracks in', () => {
+    const rows = computeTrackSimilarity([
+      { userId: 'u1', trackId: 'a', affinity: 1 },
+      { userId: 'u1', trackId: 'b', affinity: 1 },
+      { userId: 'u2', trackId: 'b', affinity: 1 },
+      { userId: 'u2', trackId: 'a', affinity: 1 },
+    ])
+
+    expect(rows.map(({ trackId, coListeners }) => [trackId, coListeners])).toEqual([
+      ['a', 2],
+      ['b', 2],
+    ])
+  })
+
+  it('keeps the closest neighbour when the cut drops the rest, whatever the input order', () => {
+    const rows = computeTrackSimilarity(
+      [...listened(['u5', 'u6'], ['a', 'c']), ...listened(['u1', 'u2', 'u3', 'u4'], ['a', 'b'])],
+      { ...SIMILARITY_PARAMS, maxNeighbours: 1 },
+    )
+
+    expect(neighboursOf(rows, 'a')).toEqual(['b'])
+  })
 })

@@ -18,4 +18,4 @@ export const SIMILARITY_PARAMS = {
   maxNeighbours: 50,
 } as const
 
-export type SimilarityParams = typeof SIMILARITY_PARAMS
+export type SimilarityParams = { readonly [K in keyof typeof SIMILARITY_PARAMS]: number }

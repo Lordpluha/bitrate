@@ -1,4 +1,5 @@
 import { describe, expect, it, jest } from '@jest/globals'
+import { Logger } from '@nestjs/common'
 import type { Job, Queue } from 'bullmq'
 import {
   TRACK_SIMILARITY_CRON,
@@ -22,7 +23,10 @@ describe('TrackSimilarityConsumer', () => {
     expect(queue.upsertJobScheduler).toHaveBeenCalledWith(
       TRACK_SIMILARITY_SCHEDULER_ID,
       { pattern: TRACK_SIMILARITY_CRON, tz: 'UTC' },
-      expect.objectContaining({ name: TRACK_SIMILARITY_JOB }),
+      {
+        name: TRACK_SIMILARITY_JOB,
+        opts: { removeOnComplete: 30, removeOnFail: 100 },
+      },
     )
   })
 
@@ -38,6 +42,7 @@ describe('TrackSimilarityConsumer', () => {
   })
 
   it('ignores jobs it does not know', async () => {
+    const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined)
     const similarity = makeSimilarity()
 
     await new TrackSimilarityConsumer(similarity, makeQueue()).process({
@@ -46,5 +51,6 @@ describe('TrackSimilarityConsumer', () => {
     } as Job)
 
     expect(similarity.rebuild).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('something-else'))
   })
 })
