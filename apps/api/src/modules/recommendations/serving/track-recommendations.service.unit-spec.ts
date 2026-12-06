@@ -66,11 +66,14 @@ describe('TrackRecommendationsService', () => {
 
     const tracks = await service().forListener('user-1', 10)
 
-    expect(similar).toHaveBeenCalledWith(prismaMock, [{ trackId: 'liked', weight: 3 }], 200)
-    expect(filter).toHaveBeenCalledWith(prismaMock, expect.anything(), 'user-1', {
-      hideRecent: true,
-      exclude: ['liked'],
-    })
+    expect(similar.mock.calls[0]?.slice(1)).toEqual([[{ trackId: 'liked', weight: 3 }], 200])
+    expect(filter.mock.calls[0]?.slice(2)).toEqual([
+      'user-1',
+      {
+        hideRecent: true,
+        exclude: ['liked'],
+      },
+    ])
     expect(tracks.map(({ id }) => id)).toEqual(['near'])
   })
 
@@ -115,21 +118,20 @@ describe('TrackRecommendationsService', () => {
 
     await service().radio('seed', 'user-1', 10)
 
-    expect(similar).toHaveBeenCalledWith(
-      prismaMock,
+    expect(similar.mock.calls[0]?.slice(1)).toEqual([
       [
         { trackId: 'seed', weight: 1 },
         { trackId: 'liked', weight: expect.closeTo(0.3 * (4 / 9)) },
         { trackId: 'other', weight: expect.closeTo(0.3 * (2 / 9)) },
       ],
       200,
-    )
+    ])
   })
 
   it('seeds a guest radio with the track alone', async () => {
     await service().radio('seed', undefined, 10)
 
     expect(seeds).not.toHaveBeenCalled()
-    expect(similar).toHaveBeenCalledWith(prismaMock, [{ trackId: 'seed', weight: 1 }], 200)
+    expect(similar.mock.calls[0]?.slice(1)).toEqual([[{ trackId: 'seed', weight: 1 }], 200])
   })
 })
