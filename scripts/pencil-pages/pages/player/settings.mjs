@@ -24,6 +24,7 @@ import {
 } from '../../ui.mjs'
 import { Switch as NotificationSwitch } from '../../pages-notifications.mjs'
 import { pageTitle } from './shared.mjs'
+import { autoplayRow, tasteRows, tasteSavedToast } from './settings-taste.mjs'
 
 /* Preferences as bento tiles: each section is a self-contained tile (future: user-arranged); device-only
    settings are badged, because they live in this browser only (see the inventory in the design notes) */
@@ -44,7 +45,7 @@ const deleteAccount = (step) =>
         ]),
       ])
     : SettingRow('Delete account', null, Button('Delete', 'outline'))
-const settingsTiles = (mobile, { twoFaOn, sessionsError, deleting } = {}) => {
+const settingsTiles = (mobile, { twoFaOn, sessionsError, deleting, taste } = {}) => {
   const sel = (v) => Select(null, v, mobile ? 150 : 200)
   const tile = (t, rows, device) =>
     Panel(
@@ -77,6 +78,7 @@ const settingsTiles = (mobile, { twoFaOn, sessionsError, deleting } = {}) => {
       Tx('Muted', 'One mode at a time.', { wrap: true }),
       Row({ padding: [8, 0, 0, 0], width: 'fill_container' }, [NotificationSwitch('app')]),
     ]),
+    taste: tile('Your taste', tasteRows(taste)),
     plan: tile('Your plan', [
       SettingRow('Free', 'Your subscription is active.', Badge('Active', 'secondary')),
     ]),
@@ -126,6 +128,7 @@ const settingsTiles = (mobile, { twoFaOn, sessionsError, deleting } = {}) => {
       true,
     ),
     playback: tile('Playback', [
+      autoplayRow(),
       Col({ padding: [10, 0, 0, 0], width: 'fill_container', gap: 10 }, [
         Tx('Body Strong', 'Equalizer'),
         R('Equalizer'),
@@ -202,7 +205,7 @@ const settingsTiles = (mobile, { twoFaOn, sessionsError, deleting } = {}) => {
     ),
   }
 }
-const BENTO_L = ['account', 'plan', 'audio', 'library', 'display', 'videos', 'twofa']
+const BENTO_L = ['account', 'taste', 'plan', 'audio', 'library', 'display', 'videos', 'twofa']
 const BENTO_R = [
   'profile',
   'notifications',
@@ -219,6 +222,7 @@ const settingsDesktop = (name, o) => {
     name,
     [
       pageTitle('Settings', IconBtn('search')),
+      o?.toast && Row({ width: 'fill_container', justifyContent: 'end' }, [tasteSavedToast(false)]),
       Row({ name: 'Bento', width: 'fill_container', gap: 20, alignItems: 'start' }, [
         Col(
           { name: 'Column A', width: 'fill_container', gap: 20 },
@@ -230,18 +234,18 @@ const settingsDesktop = (name, o) => {
         ),
       ]),
     ],
-    { library: false, height: 2560 },
+    { library: false, height: 2720 },
   )
 }
 const settingsMobile = (name, o) => {
   const t = settingsTiles(true, o)
   return Mobile(
     name,
-    [...BENTO_L, ...BENTO_R].map((k) => t[k]),
+    [o?.toast && tasteSavedToast(true), ...[...BENTO_L, ...BENTO_R].map((k) => t[k])],
     {
       mini: false,
       header: MHeader('Settings', { actions: ['search'] }),
-      height: 4300,
+      height: 4520,
     },
   )
 }
@@ -284,6 +288,16 @@ export const settingsPages = {
           () => settingsDesktop(label, { deleting }),
           () => settingsMobile(label, { deleting }),
         ),
+      ),
+      state(
+        'Your taste · not set',
+        () => settingsDesktop('Taste not set', { taste: 'SKIPPED' }),
+        () => settingsMobile('Taste not set', { taste: 'SKIPPED' }),
+      ),
+      state(
+        'Your taste · saved',
+        () => settingsDesktop('Taste saved', { toast: true }),
+        () => settingsMobile('Taste saved', { toast: true }),
       ),
       state(
         'Sessions error',
