@@ -7,6 +7,7 @@ import type { Candidate, CandidateSource } from './candidate'
 import { loadCatalogueCandidates } from './candidates/catalogue-candidates'
 import { loadFollowedArtistCandidates } from './candidates/followed-artist-candidates'
 import { loadFriendsCandidates } from './candidates/friends-candidates'
+import { loadPickedGenreCandidates } from './candidates/picked-genre-candidates'
 import { loadSimilarCandidates } from './candidates/similar-candidates'
 import { loadTasteSeeds } from './candidates/taste-seeds'
 import { EMPTY_FILTER } from './filter-candidates'
@@ -16,6 +17,7 @@ import { TrackRecommendationsService } from './track-recommendations.service'
 jest.mock('./candidates/catalogue-candidates')
 jest.mock('./candidates/followed-artist-candidates')
 jest.mock('./candidates/friends-candidates')
+jest.mock('./candidates/picked-genre-candidates')
 jest.mock('./candidates/similar-candidates')
 jest.mock('./candidates/taste-seeds')
 jest.mock('./load-serving-filter')
@@ -56,6 +58,7 @@ describe('TrackRecommendationsService', () => {
     filter.mockResolvedValue(EMPTY_FILTER)
     jest.mocked(loadFollowedArtistCandidates).mockResolvedValue([])
     jest.mocked(loadFriendsCandidates).mockResolvedValue([])
+    jest.mocked(loadPickedGenreCandidates).mockResolvedValue([])
     prismaMock.track.findFirst.mockResolvedValue({ id: 'seed' } as never)
     publishEverything()
   })
@@ -133,5 +136,23 @@ describe('TrackRecommendationsService', () => {
 
     expect(seeds).not.toHaveBeenCalled()
     expect(similar.mock.calls[0]?.slice(1)).toEqual([[{ trackId: 'seed', weight: 1 }], 200])
+  })
+
+  it('offers a new listener tracks from the genres they picked', async () => {
+    jest.mocked(loadPickedGenreCandidates).mockResolvedValue([
+      {
+        ...candidate('rock-hit', 'PICKED_GENRE'),
+        reason: { kind: 'PICKED_GENRE', genreId: 'rock' },
+      },
+    ])
+
+    const [track] = await service().forListener('new-listener', 10)
+
+    expect(track).toEqual(
+      expect.objectContaining({
+        id: 'rock-hit',
+        reason: { kind: 'PICKED_GENRE', genreId: 'rock' },
+      }),
+    )
   })
 })

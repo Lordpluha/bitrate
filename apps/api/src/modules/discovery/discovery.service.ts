@@ -6,6 +6,7 @@ import { PrismaService } from '@infra/prisma/prisma.service'
 import { PUBLIC_ALBUM_WHERE } from '@modules/albums/orm'
 import { PUBLIC_ARTIST_SELECT } from '@modules/artists/orm'
 import { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine'
+import { FEED_TRACKS, feedKey } from '@modules/recommendations/serving/recommendation-cache-keys'
 import { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import { PUBLIC_TRACK_SQL, PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
@@ -83,8 +84,8 @@ export class DiscoveryService {
       ? !(await readUserSettings(this.prisma, userId)).explicitContent
       : false
     const engine = userId && this.coListening.enabled ? 'co-listening' : 'genre'
-    const key = `${engine}:${userId ?? 'anonymous'}:${hideExplicit ? 'clean' : 'all'}`
-    return this.cache.wrap(NS.RECOMMENDATIONS, `feed:${key}`, TTL.SHORT, async () => {
+    const key = feedKey(engine, userId ?? 'anonymous', hideExplicit)
+    return this.cache.wrap(NS.RECOMMENDATIONS, key, TTL.SHORT, async () => {
       const [preferredGenreIds, hidden] =
         userId && engine === 'genre'
           ? await Promise.all([
@@ -105,7 +106,7 @@ export class DiscoveryService {
       const [recommendedTracks, newReleases, popularPlaylists, onRepeat] = await Promise.all([
         /* co-listening tracks carry a `reason` each (docs/specs/recommendations.md, stage 2) */
         userId && engine === 'co-listening'
-          ? this.coListening.personalTracks(userId, 20)
+          ? this.coListening.personalTracks(userId, FEED_TRACKS)
           : this.prisma.track.findMany({
               where: trackWhere,
               orderBy: [{ popularity: 'desc' }, { playCount: 'desc' }],

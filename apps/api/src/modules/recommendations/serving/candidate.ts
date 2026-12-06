@@ -1,10 +1,17 @@
 /** Where a recommended track came from. */
-export type CandidateSource = 'SIMILAR' | 'FOLLOWED_ARTIST' | 'FRIENDS' | 'FRESH' | 'POPULAR'
+export type CandidateSource =
+  | 'SIMILAR'
+  | 'FOLLOWED_ARTIST'
+  | 'PICKED_GENRE'
+  | 'FRIENDS'
+  | 'FRESH'
+  | 'POPULAR'
 
 /** Why a track is recommended; the client turns it into "Because you played …" and the like. */
 export type RecommendationReason =
   | { kind: 'SIMILAR_TO_TRACK'; trackId: string }
   | { kind: 'FOLLOWED_ARTIST'; artistId: string }
+  | { kind: 'PICKED_GENRE'; genreId: string }
   | { kind: 'FRIENDS_LISTENING'; friends: number }
   | { kind: 'NEW_RELEASE' }
   | { kind: 'POPULAR' }

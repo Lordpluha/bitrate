@@ -9,6 +9,7 @@ import type { Candidate } from './candidate'
 import { loadCatalogueCandidates } from './candidates/catalogue-candidates'
 import { loadFollowedArtistCandidates } from './candidates/followed-artist-candidates'
 import { loadFriendsCandidates } from './candidates/friends-candidates'
+import { loadPickedGenreCandidates } from './candidates/picked-genre-candidates'
 import { loadSimilarCandidates } from './candidates/similar-candidates'
 import { loadTasteSeeds } from './candidates/taste-seeds'
 import { filterCandidates, type ServingFilter } from './filter-candidates'
@@ -16,6 +17,7 @@ import { hydrateRecommendations, type RecommendedTrack } from './hydrate-recomme
 import { loadServingFilter } from './load-serving-filter'
 import { mergeCandidates } from './merge-candidates'
 import { rankCandidates } from './rank-candidates'
+import { personalListKey } from './recommendation-cache-keys'
 import { SERVING_PARAMS } from './serving-params'
 
 /** Weight of the listener's own taste next to the seed when a radio is personalised. */
@@ -38,14 +40,15 @@ export class TrackRecommendationsService {
   forListener(userId: string, limit: number): Promise<RecommendedTrack[]> {
     return this.cache.wrap(
       NS.RECOMMENDATIONS,
-      `co-listening:${userId}:${limit}`,
+      personalListKey(userId, limit),
       TTL.MEDIUM,
       async () => {
         const n = SERVING_PARAMS.perSourceLimit
         const seeds = await loadTasteSeeds(this.prisma, userId)
-        const [similar, followed, friends, fresh, popular, filter] = await Promise.all([
+        const [similar, followed, picked, friends, fresh, popular, filter] = await Promise.all([
           loadSimilarCandidates(this.prisma, seeds, n),
           loadFollowedArtistCandidates(this.prisma, userId, n),
+          loadPickedGenreCandidates(this.prisma, userId, n),
           loadFriendsCandidates(this.prisma, userId, n),
           loadCatalogueCandidates(this.prisma, 'FRESH', n),
           loadCatalogueCandidates(this.prisma, 'POPULAR', n),
@@ -54,10 +57,14 @@ export class TrackRecommendationsService {
             exclude: seeds.map(({ trackId }) => trackId),
           }),
         ])
-        return this.serve([...similar, ...followed, ...friends, ...fresh, ...popular], filter, {
-          limit,
-          explore: true,
-        })
+        return this.serve(
+          [...similar, ...followed, ...picked, ...friends, ...fresh, ...popular],
+          filter,
+          {
+            limit,
+            explore: true,
+          },
+        )
       },
     )
   }
