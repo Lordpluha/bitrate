@@ -32,6 +32,10 @@ export class RecommendationReasonEntity {
   @ApiPropertyOptional({ format: 'uuid' })
   genreId?: string
 
+  /** The name `trackId`, `artistId` or `genreId` points at, for "Why this?". */
+  @ApiPropertyOptional()
+  label?: string
+
   /** `FRIENDS_LISTENING`: how many friends played it lately. */
   @ApiPropertyOptional()
   friends?: number

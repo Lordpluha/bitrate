@@ -61,6 +61,8 @@ describe('TrackRecommendationsService', () => {
     jest.mocked(loadPickedGenreCandidates).mockResolvedValue([])
     prismaMock.track.findFirst.mockResolvedValue({ id: 'seed' } as never)
     publishEverything()
+    prismaMock.artist.findMany.mockResolvedValue([])
+    prismaMock.genre.findMany.mockResolvedValue([])
   })
 
   it("starts a listener's list from their taste and hides those seed tracks", async () => {
