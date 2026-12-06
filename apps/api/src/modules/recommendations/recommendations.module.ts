@@ -15,7 +15,7 @@ import {
   PLAYBACK_EVENTS_RETENTION_QUEUE,
   PlaybackEventsRetentionConsumer,
 } from './playback-events/playback-events-retention.consumer'
-import { CoListeningEngine } from './serving/co-listening-engine'
+import { CoListeningEngine } from './serving/co-listening-engine.service'
 import { RecommendationsController } from './serving/recommendations.controller'
 import { SimilarArtistsService } from './serving/similar-artists.service'
 import { TrackRecommendationsService } from './serving/track-recommendations.service'

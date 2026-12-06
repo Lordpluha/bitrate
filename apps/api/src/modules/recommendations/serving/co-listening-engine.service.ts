@@ -1,8 +1,8 @@
 import type { AppConfig } from '@common/config'
 import { Injectable } from '@nestjs/common'
-import type { ConfigService } from '@nestjs/config'
-import type { SimilarArtistsService } from './similar-artists.service'
-import type { TrackRecommendationsService } from './track-recommendations.service'
+import { ConfigService } from '@nestjs/config'
+import { SimilarArtistsService } from './similar-artists.service'
+import { TrackRecommendationsService } from './track-recommendations.service'
 
 /**
  * The switch between the stage-1 genre feed and co-listening recommendations
