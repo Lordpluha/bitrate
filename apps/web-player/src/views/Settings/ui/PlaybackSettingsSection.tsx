@@ -45,7 +45,7 @@ export const PlaybackSettingsSection = () => {
         >
           <Link
             className="rounded-full px-4 py-1.5 text-sm font-semibold text-foreground ring-1 ring-border hover:bg-background-elevated"
-            href={ROUTES.tastePicker}
+            href={`${ROUTES.tastePicker}?from=settings`}
           >
             {t('settings.playback.taste.edit')}
           </Link>

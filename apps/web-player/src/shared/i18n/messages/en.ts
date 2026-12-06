@@ -218,6 +218,12 @@ export const en = {
   'radio.autoplay': 'Autoplay · similar to what you played',
   'radio.failed': "Couldn't start the radio. Try again in a moment.",
   'similar.title': 'Similar tracks',
+  'picker.artists.none': 'No artists match these genres yet.',
+  'picker.cancel': 'Cancel',
+  'picker.loading': 'Loading genres and artists',
+  'picker.saveChanges': 'Save changes',
+  'picker.picked':
+    '{genres} of {maxGenres} genres · {artists} of {maxArtists} artists',
   'picker.title': 'What do you like?',
   'picker.subtitle':
     'Pick a few genres and artists. You can change this later in settings.',

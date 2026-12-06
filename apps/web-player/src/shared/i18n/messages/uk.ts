@@ -221,6 +221,12 @@ export const uk = {
   'radio.autoplay': 'Автовідтворення · схоже на те, що грало',
   'radio.failed': 'Не вдалося запустити радіо. Спробуйте за мить.',
   'similar.title': 'Схожі треки',
+  'picker.artists.none': 'Поки немає виконавців у цих жанрах.',
+  'picker.cancel': 'Скасувати',
+  'picker.loading': 'Завантаження жанрів і виконавців',
+  'picker.saveChanges': 'Зберегти зміни',
+  'picker.picked':
+    '{genres} з {maxGenres} жанрів · {artists} з {maxArtists} виконавців',
   'picker.title': 'Що вам подобається?',
   'picker.subtitle':
     'Оберіть кілька жанрів і виконавців. Це можна змінити пізніше в налаштуваннях.',

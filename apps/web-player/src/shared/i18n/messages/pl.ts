@@ -219,6 +219,12 @@ export const pl = {
   'radio.autoplay': 'Autoodtwarzanie · podobne do tego, co grało',
   'radio.failed': 'Nie udało się uruchomić radia. Spróbuj za chwilę.',
   'similar.title': 'Podobne utwory',
+  'picker.artists.none': 'Brak artystów pasujących do tych gatunków.',
+  'picker.cancel': 'Anuluj',
+  'picker.loading': 'Wczytywanie gatunków i artystów',
+  'picker.saveChanges': 'Zapisz zmiany',
+  'picker.picked':
+    '{genres} z {maxGenres} gatunków · {artists} z {maxArtists} artystów',
   'picker.title': 'Co lubisz?',
   'picker.subtitle':
     'Wybierz kilka gatunków i artystów. Możesz to później zmienić w ustawieniach.',
