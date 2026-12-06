@@ -217,6 +217,7 @@ export const en = {
   'radio.name': 'Radio · {name}',
   'radio.autoplay': 'Autoplay · similar to what you played',
   'radio.failed': "Couldn't start the radio. Try again in a moment.",
+  'similar.none': 'Nothing similar yet — keep listening.',
   'similar.title': 'Similar tracks',
   'picker.artists.none': 'No artists match these genres yet.',
   'picker.cancel': 'Cancel',

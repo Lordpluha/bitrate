@@ -218,6 +218,7 @@ export const pl = {
   'radio.name': 'Radio · {name}',
   'radio.autoplay': 'Autoodtwarzanie · podobne do tego, co grało',
   'radio.failed': 'Nie udało się uruchomić radia. Spróbuj za chwilę.',
+  'similar.none': 'Na razie nic podobnego — słuchaj dalej.',
   'similar.title': 'Podobne utwory',
   'picker.artists.none': 'Brak artystów pasujących do tych gatunków.',
   'picker.cancel': 'Anuluj',

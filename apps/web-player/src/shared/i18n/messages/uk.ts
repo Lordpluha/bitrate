@@ -220,6 +220,7 @@ export const uk = {
   'radio.name': 'Радіо · {name}',
   'radio.autoplay': 'Автовідтворення · схоже на те, що грало',
   'radio.failed': 'Не вдалося запустити радіо. Спробуйте за мить.',
+  'similar.none': 'Поки нічого схожого — слухайте далі.',
   'similar.title': 'Схожі треки',
   'picker.artists.none': 'Поки немає виконавців у цих жанрах.',
   'picker.cancel': 'Скасувати',
