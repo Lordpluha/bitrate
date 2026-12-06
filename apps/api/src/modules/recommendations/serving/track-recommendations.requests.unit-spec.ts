@@ -6,6 +6,7 @@ import type { NotInterestedService } from '../taste/not-interested.service'
 import { loadCatalogueCandidates } from './candidates/catalogue-candidates'
 import { loadFollowedArtistCandidates } from './candidates/followed-artist-candidates'
 import { loadFriendsCandidates } from './candidates/friends-candidates'
+import { loadPickedGenreCandidates } from './candidates/picked-genre-candidates'
 import { loadSimilarCandidates } from './candidates/similar-candidates'
 import { loadTasteSeeds } from './candidates/taste-seeds'
 import { EMPTY_FILTER } from './filter-candidates'
@@ -17,6 +18,7 @@ import { TrackRecommendationsService } from './track-recommendations.service'
 jest.mock('./candidates/catalogue-candidates')
 jest.mock('./candidates/followed-artist-candidates')
 jest.mock('./candidates/friends-candidates')
+jest.mock('./candidates/picked-genre-candidates')
 jest.mock('./candidates/similar-candidates')
 jest.mock('./candidates/taste-seeds')
 jest.mock('./load-serving-filter')
@@ -53,6 +55,7 @@ describe('TrackRecommendationsService requests', () => {
     jest.mocked(loadTasteSeeds).mockResolvedValue([])
     jest.mocked(loadFollowedArtistCandidates).mockResolvedValue([])
     jest.mocked(loadFriendsCandidates).mockResolvedValue([])
+    jest.mocked(loadPickedGenreCandidates).mockResolvedValue([])
     prismaMock.track.findFirst.mockResolvedValue({ id: 'seed' } as never)
     prismaMock.track.findMany.mockResolvedValue([])
   })
