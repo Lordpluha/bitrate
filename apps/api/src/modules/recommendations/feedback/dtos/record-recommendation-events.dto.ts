@@ -3,7 +3,7 @@ import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
 /** One client batch; the player flushes about every 30 s. */
-export const MAX_EVENTS_PER_BATCH = 100
+const MAX_EVENTS_PER_BATCH = 100
 
 const RecommendationEventSchema = z.strictObject({
   trackId: z.uuid().describe('The recommended track'),
