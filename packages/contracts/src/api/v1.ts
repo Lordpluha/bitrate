@@ -1790,6 +1790,46 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/recommendations/tracks/{trackId}/similar': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Tracks like this one
+     * @description Tracks the same listeners play, closest first, at most two per artist. Popular tracks fill the list while the track has few neighbours. A signed-in listener never gets tracks or artists they marked "Not interested", nor explicit tracks when turned off.
+     */
+    get: operations['RecommendationsController_similar_v1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/recommendations/tracks/{trackId}/radio': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Radio started from a track
+     * @description A batch for a station: the track's neighbours first, then the listener's own taste, with about 15% exploration picks. Each call returns a new batch; the client asks again, seeded with the last track, when the queue runs low.
+     */
+    get: operations['RecommendationsController_radio_v1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/v1/me/friends': {
     parameters: {
       query?: never
@@ -4705,6 +4745,37 @@ export interface components {
       entityId: string
       /** Format: date-time */
       createdAt: string
+    }
+    RecommendationReasonEntity: {
+      /** @enum {string} */
+      kind: 'SIMILAR_TO_TRACK' | 'FOLLOWED_ARTIST' | 'FRIENDS_LISTENING' | 'NEW_RELEASE' | 'POPULAR'
+      /**
+       * Format: uuid
+       * @description `SIMILAR_TO_TRACK`: the listener's track this one is like.
+       */
+      trackId?: string
+      /**
+       * Format: uuid
+       * @description `FOLLOWED_ARTIST`: the followed artist who released it.
+       */
+      artistId?: string
+      /** @description `FRIENDS_LISTENING`: how many friends played it lately. */
+      friends?: number
+    }
+    RecommendedTrackEntity: {
+      /** Format: uuid */
+      id: string
+      title: string
+      cover: string | null
+      /** @description Seconds. */
+      duration: number | null
+      explicit: boolean
+      /** Format: uuid */
+      artistId: string
+      artist: components['schemas']['HistoryTrackArtistEntity']
+      reason: components['schemas']['RecommendationReasonEntity']
+      /** @description A deliberately less certain pick, so the listener's taste does not narrow over time. */
+      exploration: boolean
     }
     FriendTrackArtistEntity: {
       id: string
@@ -21251,6 +21322,234 @@ export interface operations {
               | 'errors.auth.session_not_found'
           }
         }
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RecommendationsController_similar_v1: {
+    parameters: {
+      query?: {
+        /** @description 1–50, default 20 */
+        limit?: number
+      }
+      header?: never
+      path: {
+        trackId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['RecommendedTrackEntity'][]
+        }
+      }
+      /** @description No published track with this id */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RecommendationsController_radio_v1: {
+    parameters: {
+      query?: {
+        /** @description 1–100, default 50 */
+        limit?: number
+      }
+      header?: never
+      path: {
+        trackId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['RecommendedTrackEntity'][]
+        }
+      }
+      /** @description No published track with this id */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
       }
       /** @description Method not allowed */
       405: {
