@@ -15,6 +15,12 @@ on:
       - 'apps/**'
       - 'packages/**'
   workflow_dispatch:
+    inputs:
+      workspace:
+        description: Only this workspace, e.g. apps/api; empty measures every workspace
+        required: false
+        default: ''
+        type: string
 
 # Develop runs never cancel each other here: a later push may touch other workspaces. The jobs of
 # one workspace replace each other instead, in the reusable workflow.
@@ -42,6 +48,7 @@ jobs:
     with:
       mode: ${{ github.event_name == 'push' && 'workspace' || 'all' }}
       base-ref: ${{ github.event.before }}
+      workspace: ${{ inputs.workspace || '' }}
       timeout-minutes: 350
       # The account runs 20 jobs at once; pull request checks and deploys need the rest.
       max-parallel: 3
