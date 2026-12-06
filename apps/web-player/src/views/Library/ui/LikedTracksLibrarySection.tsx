@@ -2,6 +2,7 @@
 
 import { selectMusicPlayer, usePlayerStore } from '@/entities/Player'
 import { type TrackEntity, TracksList } from '@/entities/Track'
+import { useStartRadio } from '@/features/Radio'
 import { useI18n } from '@/shared/i18n'
 import { LibraryEmptyState } from '@/views/Library/ui/LibraryEmptyAware'
 
@@ -16,6 +17,7 @@ type LikedTracksLibrarySectionProps = {
 export const LikedTracksLibrarySection = ({
   tracks,
 }: LikedTracksLibrarySectionProps) => {
+  const { startRadio } = useStartRadio()
   const { t } = useI18n()
   const musicPlayer = usePlayerStore(selectMusicPlayer)
   const playPlaylist = usePlayerStore((state) => state.playPlaylist)
@@ -37,6 +39,7 @@ export const LikedTracksLibrarySection = ({
           tracks,
         })
       }
+      onStartRadio={(track) => void startRadio({ track })}
       tracks={tracks}
     />
   )

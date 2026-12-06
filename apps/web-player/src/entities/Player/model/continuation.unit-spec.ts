@@ -8,6 +8,7 @@ import {
 import {
   continuationOf,
   continuationPlaylistId,
+  continuationSeedOf,
   nextContinuation,
 } from './continuation'
 import { usePlayerStore } from './playerStore'
@@ -96,5 +97,19 @@ describe('nextContinuation', () => {
   it('does nothing without a current track', () => {
     expect(nextContinuation({ ...base, currentTrack: null })).toBeNull()
     expect(nextContinuation({ ...base, currentTrackIndex: -1 })).toBeNull()
+  })
+})
+
+describe('continuationSeedOf', () => {
+  it('reads the seed track of a station or autoplay', () => {
+    expect(continuationSeedOf({ currentPlaylistId: 'radio:t1' })).toBe('t1')
+    expect(continuationSeedOf({ currentPlaylistId: 'autoplay:t2' })).toBe('t2')
+  })
+
+  it('has no seed for an album, a playlist or nothing at all', () => {
+    expect(continuationSeedOf({ currentPlaylistId: 'album:a1' })).toBeNull()
+    expect(continuationSeedOf({ currentPlaylistId: 'p1' })).toBeNull()
+    expect(continuationSeedOf({ currentPlaylistId: null })).toBeNull()
+    expect(continuationSeedOf({ currentPlaylistId: 'radio:' })).toBeNull()
   })
 })

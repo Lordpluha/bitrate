@@ -6,6 +6,7 @@ import { useState } from 'react'
 import type { PlaylistWithTracks } from '@/entities/Playlist'
 import { selectCompactLibrary, useSettingsStore } from '@/entities/Settings'
 import { TracksList } from '@/entities/Track'
+import { useStartRadio } from '@/features/Radio'
 import { useAuth } from '@/shared/hooks'
 import { useI18n } from '@/shared/i18n'
 import { ROUTES } from '@/shared/routes'
@@ -24,6 +25,7 @@ type PlaylistContentProps = {
 }
 
 export const PlaylistContent = ({ playlist }: PlaylistContentProps) => {
+  const { startRadio } = useStartRadio()
   const { t } = useI18n()
   const { user } = useAuth()
   const [isEditing, setIsEditing] = useState(false)
@@ -81,6 +83,7 @@ export const PlaylistContent = ({ playlist }: PlaylistContentProps) => {
           isPlaybackContextActive={playback.isActive}
           onPlayTrack={playback.playTrack}
           onRemoveTrack={isOwner ? actions.removeTrack : undefined}
+          onStartRadio={(track) => void startRadio({ track })}
           removable={isOwner}
           tracks={tracks}
           viewMode={trackViewMode}

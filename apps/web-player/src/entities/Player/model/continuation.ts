@@ -19,6 +19,14 @@ export const continuationOf = ({
   return prefix === 'radio' || prefix === 'autoplay' ? prefix : null
 }
 
+/** The track a station or autoplay was seeded by, from its `currentPlaylistId`. */
+export const continuationSeedOf = ({
+  currentPlaylistId,
+}: Pick<PlayerSnapshot, 'currentPlaylistId'>): string | null => {
+  if (!continuationOf({ currentPlaylistId })) return null
+  return currentPlaylistId?.split(':').slice(1).join(':') || null
+}
+
 /** Tracks left after the current one when the next batch is fetched. */
 export const REFILL_WHEN_LEFT = 2
 

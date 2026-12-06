@@ -6,6 +6,7 @@ import { type TrackEntity, TracksList } from '@entities/Track'
 import { useI18n } from '@shared/i18n'
 import { StateMessage } from '@shared/ui'
 import { Disc3, Pause, Play } from 'lucide-react'
+import { useStartRadio } from '@/features/Radio'
 
 type AlbumTrackSectionProps = {
   albumId: string
@@ -18,6 +19,7 @@ export const AlbumTrackSection = ({
   albumTitle,
   tracks,
 }: AlbumTrackSectionProps) => {
+  const { startRadio } = useStartRadio()
   const { t } = useI18n()
   const musicPlayer = usePlayerStore(selectMusicPlayer)
   const playPlaylist = usePlayerStore((state) => state.playPlaylist)
@@ -90,6 +92,7 @@ export const AlbumTrackSection = ({
           activeTrackId={musicPlayer.currentTrack?.id}
           isPlaybackContextActive={isAlbumContext}
           onPlayTrack={playFrom}
+          onStartRadio={(track) => void startRadio({ track })}
           showDateAdded={false}
           tracks={tracks}
         />
