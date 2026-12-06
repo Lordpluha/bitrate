@@ -722,4 +722,6 @@ export const pl = {
   'support.status.limited':
     'Za dużo wiadomości. Odczekaj chwilę i spróbuj ponownie.',
   'support.status.offline': 'Brak połączenia. Sprawdź internet.',
+  'support.status.unavailable':
+    'Czat jest chwilowo niedostępny. Spróbuj później.',
 } satisfies Messages

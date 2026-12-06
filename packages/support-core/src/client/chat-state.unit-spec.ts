@@ -33,15 +33,21 @@ describe('support chat state', () => {
   })
 
   it.each([
-    [429, 'limited'],
-    [500, 'error'],
-    [undefined, 'offline'],
-  ] as const)('maps a failed request (%s) to the %s status', (status, expected) => {
-    const state = failSupportTurn(startSupportTurn(EMPTY_CHAT_STATE, 'Hi'), status)
+    [429, true, 'limited'],
+    [400, true, 'error'],
+    [500, true, 'unavailable'],
+    [503, true, 'unavailable'],
+    [undefined, true, 'unavailable'],
+    [undefined, false, 'offline'],
+  ] as const)(
+    'maps a failed request (%s, online %s) to the %s status',
+    (status, online, expected) => {
+      const state = failSupportTurn(startSupportTurn(EMPTY_CHAT_STATE, 'Hi'), status, online)
 
-    expect(state.status).toBe(expected)
-    expect(state.messages.map((message) => message.role)).toEqual(['user'])
-  })
+      expect(state.status).toBe(expected)
+      expect(state.messages.map((message) => message.role)).toEqual(['user'])
+    },
+  )
 
   it('restores a saved conversation, including the waiting state', () => {
     const state = chatStateFromView({

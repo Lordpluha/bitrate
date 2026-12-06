@@ -1,4 +1,3 @@
-import { ASSISTANT } from './rules/assistant'
 import { CHROME } from './rules/chrome'
 import { CURSOR } from './rules/cursor'
 import { DEVICES } from './rules/devices'
@@ -30,7 +29,6 @@ export const LANDING_RULES: readonly LandingRule[] = [
   ...GLITCH,
   ...PHYSICS,
   ...DEVICES,
-  ...ASSISTANT,
   ...INTRO,
   ...FOOTER_LINKS,
   ...HEALTH,
