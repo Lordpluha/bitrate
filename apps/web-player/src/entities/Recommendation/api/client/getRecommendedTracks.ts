@@ -6,7 +6,7 @@ import { clientFetchClient } from '@/shared/api/client'
 import { ensureOkResponse } from '@/shared/api/errors'
 
 /** `similar`: tracks like the seed; `radio`: a longer station seeded by it. */
-export type RecommendedTracksKind = 'radio' | 'similar'
+type RecommendedTracksKind = 'radio' | 'similar'
 
 type GetRecommendedTracksInput = {
   kind: RecommendedTracksKind

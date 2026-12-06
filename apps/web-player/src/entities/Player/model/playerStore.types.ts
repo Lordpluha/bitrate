@@ -24,7 +24,7 @@ type PlayPlaylistInput = {
 }
 
 /** Tracks that continue the current list, under a new context (radio, autoplay). */
-export type ContinuePlaylistInput = {
+type ContinuePlaylistInput = {
   currentPlaylistId: string
   currentPlaylistName: string
   tracks: PlayerTrack[]

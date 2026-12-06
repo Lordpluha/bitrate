@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { recommendationReasonSchema } from '@/shared/api/recommendationReason'
 
 /** A recommended track with the reason it was picked (`RecommendedTrackEntity`). */
-export const recommendedTrackSchema = z.looseObject({
+const recommendedTrackSchema = z.looseObject({
   artist: z.looseObject({ id: z.string(), username: z.string() }),
   artistId: z.string(),
   cover: z.string().nullable(),

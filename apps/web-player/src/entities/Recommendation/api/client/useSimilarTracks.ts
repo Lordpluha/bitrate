@@ -5,7 +5,7 @@ import { getRecommendedTracks } from '@/entities/Recommendation/api/client/getRe
 import { apiQueryKeys } from '@/shared/api/queryKeys'
 
 /** How many similar tracks the now-playing view lists. */
-export const SIMILAR_TRACKS_LIMIT = 10
+const SIMILAR_TRACKS_LIMIT = 10
 
 type UseSimilarTracksInput = { trackId: string | null }
 

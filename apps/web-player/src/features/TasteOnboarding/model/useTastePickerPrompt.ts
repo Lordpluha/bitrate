@@ -8,7 +8,7 @@ import { useAuth } from '@/shared/hooks'
 import { ROUTES } from '@/shared/routes'
 
 /** Session flag: the picker was offered, so a failed skip cannot bounce the listener back. */
-export const TASTE_PICKER_OFFERED_KEY = 'bitrate:taste-picker-offered'
+const TASTE_PICKER_OFFERED_KEY = 'bitrate:taste-picker-offered'
 
 const wasOffered = () =>
   typeof window !== 'undefined' &&

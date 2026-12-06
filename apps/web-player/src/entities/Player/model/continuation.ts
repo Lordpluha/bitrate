@@ -28,7 +28,7 @@ export const continuationSeedOf = ({
 }
 
 /** Tracks left after the current one when the next batch is fetched. */
-export const REFILL_WHEN_LEFT = 2
+const REFILL_WHEN_LEFT = 2
 
 type ContinuationInput = Pick<
   PlayerSnapshot,
