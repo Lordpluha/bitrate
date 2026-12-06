@@ -1,7 +1,7 @@
 import type { CacheService } from '@infra/cache/cache.service'
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { PUBLIC_ARTIST_SELECT } from '@modules/artists/orm'
-import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine'
+import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine.service'
 import { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import type { Prisma } from '@prisma/client'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
