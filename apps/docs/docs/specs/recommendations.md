@@ -182,7 +182,7 @@ Each stage lands as its own PR chain (one workspace per PR, producer first).
    taste exclusions and early skips), ranker, diversity, exploration and reasons; impression and
    action logging; taste picker; replaces the genre-based feed and related artists.
 
-   **Similarity.** A play counts towards the listener's affinity for the track by its taste
+   **Similarity** ([ADR-0084](../architecture/0084-co-listening-item-similarity.md)). A play counts towards the listener's affinity for the track by its taste
    weight once listened past 30 s or to the end; a skip before 30 s counts against it; plays
    left out of the taste profile do not count. Repeated plays add up with diminishing returns
    (`ln(1 + sum)`), and each listener contributes their 100 strongest tracks. Two tracks are
