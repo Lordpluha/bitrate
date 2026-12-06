@@ -107,7 +107,8 @@ describe('TrackRecommendationsService', () => {
 
   it('leaves popular tracks out once neighbours fill the list', async () => {
     similar.mockResolvedValue([candidate('n1'), candidate('n2')])
-    catalogue.mockResolvedValue([candidate('hit', 'POPULAR')])
+    /** Scored far above the neighbours, so it would lead the list if it were let in. */
+    catalogue.mockResolvedValue([{ ...candidate('hit', 'POPULAR'), score: 100 }])
 
     const tracks = await service().similarTo('seed', undefined, 2)
 
