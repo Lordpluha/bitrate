@@ -23,11 +23,19 @@ type PlayPlaylistInput = {
   tracks: PlayerTrack[]
 }
 
+/** Tracks that continue the current list, under a new context (radio, autoplay). */
+export type ContinuePlaylistInput = {
+  currentPlaylistId: string
+  currentPlaylistName: string
+  tracks: PlayerTrack[]
+}
+
 export type PlayerState = PlayerSnapshot & {
   addToQueue: (track: PlayerTrack) => void
   advanceOnTrackEnd: () => void
   changeTrack: (direction: TrackDirection) => void
   clearQueue: () => void
+  continuePlaylist: (input: ContinuePlaylistInput) => void
   cycleRepeatMode: () => void
   pause: () => void
   play: (track: PlayerTrack) => void
