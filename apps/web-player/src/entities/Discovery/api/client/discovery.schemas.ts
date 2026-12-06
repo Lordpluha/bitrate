@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { recommendationReasonSchema } from '@/shared/api/recommendationReason'
 
 const paginationSchema = z.object({
   limit: z.number(),
@@ -64,6 +65,9 @@ export const chartsSchema = paginationSchema.extend({
 })
 
 const discoveryFeedItemSchema = z.looseObject({
+  /** Co-listening engine only: a recommended track's "Why this?" (docs/specs/recommendations.md). */
+  exploration: z.boolean().optional(),
+  reason: recommendationReasonSchema.optional(),
   artist: z
     .object({
       avatar: z.string().nullable(),

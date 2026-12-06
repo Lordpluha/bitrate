@@ -17,6 +17,8 @@ export type SettingsSnapshot = {
   /** Library and display */
   compactLibrary: boolean
   nowPlayingPanel: boolean
+  /** Playback: similar tracks continue when the music ends. */
+  autoplay: boolean
   /** Keyboard: device-only, never synced to the account. */
   singleKeyShortcuts: boolean
 }

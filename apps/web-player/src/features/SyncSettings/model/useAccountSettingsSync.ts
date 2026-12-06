@@ -29,5 +29,6 @@ export const useAccountSettingsSync = () => {
     )
     setSetting('compactLibrary', settings.compactLibrary)
     setSetting('nowPlayingPanel', settings.showNowPlaying)
+    setSetting('autoplay', settings.autoplay)
   }, [hasHydrated, settings])
 }
