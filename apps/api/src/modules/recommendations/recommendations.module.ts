@@ -1,3 +1,4 @@
+import { CacheModule } from '@infra/cache/cache.module'
 import { PrismaModule } from '@infra/prisma/prisma.module'
 import { TokensModule } from '@modules/tokens/tokens.module'
 import { UsersAuthModule } from '@modules/users-auth/users-auth.module'
@@ -9,6 +10,10 @@ import {
   PLAYBACK_EVENTS_RETENTION_QUEUE,
   PlaybackEventsRetentionConsumer,
 } from './playback-events/playback-events-retention.consumer'
+import { CoListeningEngine } from './serving/co-listening-engine'
+import { RecommendationsController } from './serving/recommendations.controller'
+import { SimilarArtistsService } from './serving/similar-artists.service'
+import { TrackRecommendationsService } from './serving/track-recommendations.service'
 import {
   TRACK_SIMILARITY_QUEUE,
   TrackSimilarityConsumer,
@@ -22,17 +27,23 @@ import { TasteExclusionsService } from './taste/taste-exclusions.service'
 /**
  * The recommendation system (docs/specs/recommendations.md, ADR-0080). Stage 1: the signals —
  * finished plays, "Not interested" and taste exclusions — and their retention. Stage 2:
- * co-listening similarity, rebuilt nightly.
+ * co-listening similarity, rebuilt nightly, and the recommendations served from it.
  */
 @Module({
   imports: [
     PrismaModule,
+    CacheModule,
     UsersAuthModule,
     TokensModule,
     BullModule.registerQueue({ name: PLAYBACK_EVENTS_RETENTION_QUEUE }),
     BullModule.registerQueue({ name: TRACK_SIMILARITY_QUEUE }),
   ],
-  controllers: [PlaybackEventsController, NotInterestedController, TasteExclusionsController],
+  controllers: [
+    PlaybackEventsController,
+    NotInterestedController,
+    TasteExclusionsController,
+    RecommendationsController,
+  ],
   providers: [
     PlaybackEventsService,
     PlaybackEventsRetentionConsumer,
@@ -40,7 +51,10 @@ import { TasteExclusionsService } from './taste/taste-exclusions.service'
     TasteExclusionsService,
     TrackSimilarityService,
     TrackSimilarityConsumer,
+    TrackRecommendationsService,
+    SimilarArtistsService,
+    CoListeningEngine,
   ],
-  exports: [NotInterestedService, PlaybackEventsService],
+  exports: [NotInterestedService, PlaybackEventsService, CoListeningEngine],
 })
 export class RecommendationsModule {}

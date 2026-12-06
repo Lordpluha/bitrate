@@ -1,6 +1,7 @@
 import type { CacheService } from '@infra/cache/cache.service'
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { PUBLIC_ARTIST_SELECT } from '@modules/artists/orm'
+import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine'
 import { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import type { Prisma } from '@prisma/client'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
@@ -11,8 +12,10 @@ import { PersonalTopService } from './personal-top.service'
 describe('DiscoveryService public artist projections', () => {
   let service: DiscoveryService
   let prisma: PrismaMock
+  let engine: { enabled: boolean; personalTracks: jest.Mock; closestArtistIds: jest.Mock }
 
   beforeEach(() => {
+    engine = { enabled: false, personalTracks: jest.fn(), closestArtistIds: jest.fn() }
     resetPrismaMock()
     prisma = prismaMock
     const cache = mockDeep<CacheService>()
@@ -22,6 +25,7 @@ describe('DiscoveryService public artist projections', () => {
       cache,
       new PersonalTopService(prisma),
       new NotInterestedService(prisma),
+      engine as unknown as CoListeningEngine,
     )
   })
 
@@ -249,6 +253,65 @@ describe('DiscoveryService public artist projections', () => {
       expect(where).not.toHaveProperty('id')
       expect(where).not.toHaveProperty('artistId')
       expect(prisma.notInterested.findMany).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('with the co-listening engine on', () => {
+    beforeEach(() => {
+      engine.enabled = true
+      prisma.album.findMany.mockResolvedValue([])
+      prisma.playlist.findMany.mockResolvedValue([])
+      jest
+        .spyOn(PersonalTopService.prototype, 'getTopTracks')
+        .mockResolvedValue({ data: [] } as never)
+    })
+
+    it('fills "Made For You" with co-listening tracks and their reasons', async () => {
+      const recommended = [{ id: 't1', reason: { kind: 'POPULAR' }, exploration: false }]
+      engine.personalTracks.mockImplementation(async () => recommended)
+
+      const feed = await service.getFeed('user-1')
+
+      expect(engine.personalTracks).toHaveBeenCalledWith('user-1', 20)
+      expect(feed.sections[0]).toEqual(expect.objectContaining({ items: recommended }))
+      expect(prisma.track.findMany).not.toHaveBeenCalled()
+    })
+
+    it('keeps the genre feed for guests', async () => {
+      prisma.track.findMany.mockResolvedValue([])
+
+      await service.getFeed()
+
+      expect(engine.personalTracks).not.toHaveBeenCalled()
+      expect(prisma.track.findMany).toHaveBeenCalled()
+    })
+
+    it('lists co-listening artists first and fills the rest by genre', async () => {
+      prisma.artist.findFirst.mockResolvedValue({ genres: [] } as never)
+      engine.closestArtistIds.mockImplementation(async () => ['b', 'a'])
+      prisma.artist.findMany
+        .mockResolvedValueOnce([{ id: 'a' }, { id: 'b' }] as never)
+        .mockResolvedValueOnce([{ id: 'g' }] as never)
+
+      const related = await service.getRelatedArtists('artist-1', 3)
+
+      expect(related.map(({ id }) => id)).toEqual(['b', 'a', 'g'])
+      expect(prisma.artist.findMany).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          take: 1,
+          where: expect.objectContaining({ id: { notIn: ['artist-1', 'b', 'a'] } }),
+        }),
+      )
+    })
+
+    it('skips the genre query once co-listening fills the limit', async () => {
+      prisma.artist.findFirst.mockResolvedValue({ genres: [] } as never)
+      engine.closestArtistIds.mockImplementation(async () => ['a'])
+      prisma.artist.findMany.mockResolvedValueOnce([{ id: 'a' }] as never)
+
+      await service.getRelatedArtists('artist-1', 1)
+
+      expect(prisma.artist.findMany).toHaveBeenCalledTimes(1)
     })
   })
 })
