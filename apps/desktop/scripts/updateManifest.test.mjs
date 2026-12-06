@@ -13,6 +13,7 @@ const FILES = [
   'Bitrate-3.2.0-1.x86_64.rpm.sig',
   'Bitrate_3.2.0_x64-setup.exe.sig',
   'Bitrate_3.2.0_x64_en-US.msi.sig',
+  'Bitrate_3.2.0_arm64-setup.exe.sig',
   'Bitrate.app.tar.gz.sig',
 ]
 
@@ -29,10 +30,14 @@ describe('buildUpdateManifest', () => {
     expect(Object.keys(platforms).sort()).toEqual([
       'darwin-aarch64',
       'darwin-aarch64-app',
+      'darwin-x86_64',
+      'darwin-x86_64-app',
       'linux-x86_64',
       'linux-x86_64-appimage',
       'linux-x86_64-deb',
       'linux-x86_64-rpm',
+      'windows-aarch64',
+      'windows-aarch64-nsis',
       'windows-x86_64',
       'windows-x86_64-msi',
       'windows-x86_64-nsis',
@@ -43,8 +48,24 @@ describe('buildUpdateManifest', () => {
     })
   })
 
+  it('keeps each Windows architecture on its own installer', () => {
+    const { platforms } = buildUpdateManifest(input())
+    expect(platforms['windows-x86_64'].url).toMatch(/_x64-setup\.exe$/)
+    expect(platforms['windows-aarch64'].url).toMatch(/_arm64-setup\.exe$/)
+  })
+
+  it('serves the universal macOS package to Apple silicon and Intel alike', () => {
+    const { platforms } = buildUpdateManifest(input())
+    expect(platforms['darwin-x86_64']).toEqual(platforms['darwin-aarch64'])
+  })
+
   it('refuses a release with a missing installer', () => {
     expect(() => buildUpdateManifest(input(FILES.slice(1)))).toThrow(/AppImage/)
+  })
+
+  it('does not let the x64 installer stand in for a missing ARM64 one', () => {
+    const withoutArm = FILES.filter((name) => !name.includes('arm64'))
+    expect(() => buildUpdateManifest(input(withoutArm))).toThrow(/arm64/)
   })
 
   it('refuses signatures the app would reject: another version or none', () => {
