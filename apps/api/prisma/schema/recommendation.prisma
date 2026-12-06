@@ -104,3 +104,24 @@ model TasteExclusion {
   @@id([userId, entityType, entityId])
   @@index([userId, createdAt(sort: Desc)])
 }
+
+/// Tracks the same listeners play: each track's closest neighbours by co-listening, rebuilt
+/// nightly from playback events (docs/specs/recommendations.md, stage 2). Every pair is stored in
+/// both directions. Owned by the `recommendations` module.
+model TrackSimilarity {
+  trackId        String   @db.Uuid
+  similarTrackId String   @db.Uuid
+  /// Between 0 and 1; higher is closer.
+  score          Float    @db.Real
+  /// Listeners who play both tracks.
+  coListeners    Int
+  computedAt     DateTime @db.Timestamptz(3)
+
+  track        Track @relation("SimilarFrom", fields: [trackId], references: [id], onDelete: Cascade)
+  similarTrack Track @relation("SimilarTo", fields: [similarTrackId], references: [id], onDelete: Cascade)
+
+  @@id([trackId, similarTrackId])
+  @@index([trackId, score(sort: Desc)])
+  /// Deleting a track removes the rows naming it as a neighbour.
+  @@index([similarTrackId])
+}
