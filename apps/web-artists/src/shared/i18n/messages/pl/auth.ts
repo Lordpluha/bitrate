@@ -10,6 +10,8 @@ export const auth = {
   'auth.legal.artistAgreement': 'Umowę artysty',
   'auth.social.consent':
     'Mam co najmniej 16 lat, akceptuję {terms}, {community} i {artistAgreement} oraz przeczytałem(-am) {privacy}.',
+  'auth.social.consentRequired':
+    'Aby kontynuować, zaakceptuj Warunki korzystania, Zasady społeczności i Umowę artysty.',
   'auth.social.google': 'Kontynuuj z Google',
   'auth.social.facebook': 'Kontynuuj z Facebookiem',
   'auth.validation.emailRequired': 'Podaj adres e-mail',
