@@ -4,18 +4,43 @@ import { describe, expect, it } from 'vitest'
 import { SocialAuthButtons } from './SocialAuthButtons'
 
 const CHECKBOX = /at least 16 years old/i
+const CONSENT_REQUIRED =
+  'Accept the Terms of Use, Community Guidelines and Artist Agreement to continue.'
 
 describe('SocialAuthButtons', () => {
-  it('keeps both providers locked until the documents are accepted', () => {
-    render(<SocialAuthButtons />)
+  it.each(['Continue with Google', 'Continue with Facebook'])(
+    '%s does not leave before the documents are accepted, and says acceptance is required',
+    async (label) => {
+      const user = userEvent.setup()
+      render(<SocialAuthButtons />)
 
-    expect(screen.getByRole('checkbox', { name: CHECKBOX })).not.toBeChecked()
-    for (const label of ['Continue with Google', 'Continue with Facebook']) {
-      expect(screen.getByRole('button', { name: label })).toBeDisabled()
+      const checkbox = screen.getByRole('checkbox', { name: CHECKBOX })
+      expect(checkbox).not.toBeChecked()
       expect(
         screen.queryByRole('link', { name: label }),
       ).not.toBeInTheDocument()
-    }
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+
+      const button = screen.getByRole('button', { name: label })
+      expect(button).toBeEnabled()
+      await user.click(button)
+
+      expect(screen.getByRole('alert')).toHaveTextContent(CONSENT_REQUIRED)
+      expect(checkbox).toHaveAttribute('aria-invalid', 'true')
+      expect(checkbox).toHaveFocus()
+    },
+  )
+
+  it('drops the explanation once the box is ticked', async () => {
+    const user = userEvent.setup()
+    render(<SocialAuthButtons />)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Continue with Google' }),
+    )
+    await user.click(screen.getByRole('checkbox', { name: CHECKBOX }))
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it.each([
