@@ -1,11 +1,20 @@
 import { applyDecorators, HttpStatus } from '@nestjs/common'
-import { ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger'
+import {
+  ApiBody,
+  ApiConsumes,
+  ApiExtraModels,
+  ApiOperation,
+  ApiResponse,
+  getSchemaPath,
+} from '@nestjs/swagger'
 
 import { NativeOAuthExchangeDto } from '../../dtos'
+import { TwoFactorRequiredEntity } from '../../entities'
 
 /** Swagger for redeeming a native app's one-time social sign-in code. */
 export function NativeOAuthExchangeSwagger() {
   return applyDecorators(
+    ApiExtraModels(TwoFactorRequiredEntity),
     ApiOperation({
       summary: 'Finish a native app social sign-in',
       description:
@@ -15,7 +24,11 @@ export function NativeOAuthExchangeSwagger() {
     ApiBody({ type: NativeOAuthExchangeDto }),
     ApiResponse({
       status: HttpStatus.OK,
-      description: 'Signed in (session cookies set), or `{ requires2fa: true }`',
+      description:
+        'Signed in: session cookies set, no body. With 2FA on: `{ requires2fa: true }` and the pending-2FA cookie instead.',
+      content: {
+        'application/json': { schema: { $ref: getSchemaPath(TwoFactorRequiredEntity) } },
+      },
     }),
     ApiResponse({ status: HttpStatus.BAD_REQUEST, description: 'Malformed code or verifier' }),
     ApiResponse({
