@@ -60,23 +60,30 @@ model TrackLyrics {
   trackId   String   @id @db.Uuid
   language  String?  // BCP 47, may differ from Track.language
   text      String   @db.Text // plain text, one line per lyric line, always present
-  lines     Json?    // [{ startMs: number, text: string }], null = not synced
+  lines     Json?    // [{ startMs: number, endMs: number, text: string }], null = not synced
   source    LyricsSource // ARTIST | IMPORTED
   updatedAt DateTime @updatedAt
   updatedBy String?  @db.Uuid // artist member who saved them
 }
 ```
 
-- `lines` sorted by `startMs`, strictly increasing, inside `[0, duration)`. An empty `text`
-  entry is an instrumental break and shows the countdown (see 5).
-- A line's end is the next line's start. The last line ends at the track's end. There are
-  no explicit end times in v1, so word-level timing can later add `words` to a line without
-  a migration of the existing rows.
+- Every line has an explicit range `[startMs, endMs)`, the stretch of the track in which it is
+  sung. Ranges lie inside `[0, duration]`, last at least 300 ms, are sorted, and do not
+  overlap. `lines` holds the sung lines of `text` in order. Empty lines of `text` are stanza
+  breaks: they keep the visual spacing and get no range.
+- **A gap between two ranges is an instrumental break.** It needs no empty entry. A gap of
+  5 s or more shows the countdown (see 5).
+- Lyrics are **synced** only when every sung line has a range. Partially timed lyrics are
+  kept as a draft in the release workspace, and listeners see the plain text.
+- Word-level timing can later add `words` to a line without migrating existing rows.
 - `Track.lyrics` is migrated into `TrackLyrics.text` and then dropped in a later release
   (expand/contract).
-- **LRC import and export:** `[mm:ss.xx]` lines are parsed into `lines`. Tags
-  (`[ar:]`, `[ti:]`, `[offset:]`) are read and `offset` applied. Desktop's `parseLyrics.ts`
-  moves into a shared package and becomes the one parser.
+- **LRC import and export:** importing parses `[mm:ss.xx]` lines into starts. A line's end is
+  an empty timestamped line (`[01:12.40]` with no text) if one follows it, otherwise the next
+  line's start. The last line ends at the track's end. Tags (`[ar:]`, `[ti:]`, `[offset:]`)
+  are read and `offset` applied. Exporting writes each line at its start, plus an empty
+  timestamped line at its end when the gap after it is 1 s or more. Desktop's
+  `parseLyrics.ts` moves into a shared package and becomes the one parser.
 
 **API:**
 
@@ -91,15 +98,50 @@ model TrackLyrics {
 
 ### 2. Artist lyrics editor (`apps/web-artists`)
 
-Inside the track step of the release workspace:
+Inside the track step of the release workspace, in three steps: **Text → Sync → Preview**.
 
-1. **Text:** paste or type the lyrics, or import a `.lrc` file.
-2. **Sync:** the track plays and the artist presses Space (or taps) at the start of each line.
-   Every line can then be nudged by ±100 ms, re-tapped from any line, or have its time
-   typed. Playback can be slowed to 0.75×.
-3. **Preview:** the lyrics play back the way listeners will see them.
+**Text.** Paste or type the lyrics, or import a `.lrc` file (which also fills the ranges).
 
-Unsynced lyrics are allowed: listeners get the plain text, and there is no karaoke.
+**Sync: a vertical timeline.** The track's progress bar unfolds vertically. Time runs from top
+to bottom and the artist marks on it the stretch in which each line is sung.
+
+- **Layout.** On the left is the timeline: a time ruler, the track's waveform drawn as
+  horizontal bars, and a horizontal playhead that moves down and is auto-followed by scrolling.
+  On the right are the lyric lines, on the same time axis: a timed line sits level with its
+  range and is joined to it. Untimed lines wait in order below the last timed one. Line
+  ranges are drawn as bands over the waveform. Gaps between bands are visibly instrumental.
+- **Selecting a range.** The current line is highlighted (click a line or use ↑/↓ to choose
+  another). Dragging on the timeline from where the line starts to where it ends gives it that
+  range. Focus then moves to the next untimed line, so the whole song is marked top to bottom.
+- **Marking while listening.** Holding Space (on touch, the large **Hold** button) for as
+  long as the line is sung sets its range: press = start, release = end. This is also the
+  keyboard way to mark without dragging. Playback can be slowed to 0.75× or 0.5×.
+- **Correcting.** A band's top and bottom edges can be dragged, and the whole band can be
+  moved. Its start and end can be typed. `Alt+↑/↓` nudges the focused edge by 100 ms. Edges
+  stop at the neighbouring band: ranges never overlap. A range can be cleared, which returns
+  the line to the untimed queue.
+- **Checking.** Clicking the timeline seeks there. "Loop line" replays the selected line's
+  range. Zoom (`Ctrl`+wheel, pinch, or +/−) runs from the whole track on one screen to about
+  40 px per second.
+- **Waveform detail.** The 400-point waveform made at master upload (`audio-waveform.ts`)
+  draws the zoomed-out view. For zoomed-in views, the audio worker also stores a dense peak
+  file (50 peaks per second, one byte each, about 12 KB per 4 minutes) next to the master.
+  The editor loads it on first zoom.
+- **Phone width.** Because time runs vertically, the editor works on a phone in portrait:
+  the lines column narrows to the current line and its neighbours. On touch, a long press
+  starts a range drag, so normal scrolling still works.
+
+**Preview.** The lyrics play back exactly as listeners will see them, including the
+countdowns.
+
+Unsynced lyrics are allowed: listeners get the plain text, and there is no karaoke. Ranges are
+autosaved with the release workspace draft.
+
+**Editor states:** no master yet (sync disabled), waveform loading, dense peaks failed
+(the coarse waveform is used), all lines untimed, partially timed (count of untimed lines;
+cannot be marked synced), fully timed, LRC import failed (line number of the error), LRC
+lines longer than the track, autosave failed, read-only while a lyrics change request is
+pending.
 
 ### 3. Instrumental and audio variants
 
@@ -152,8 +194,8 @@ Decision: [ADR-0084](../architecture/0084-karaoke-audio-variants.md). In short:
 Entry points: a mic button in now playing and the player bar, shown only for karaoke-ready
 tracks, and a "Karaoke" badge on track rows.
 
-- Full-screen lyrics. The current line is large and lit, the next line is visible, and past
-  lines fade.
+- Full-screen lyrics. A line is lit only inside its range. Between ranges no line is lit and
+  the next line waits, dimmed. The next line is always visible, and past lines fade.
 - A countdown (three dots) before the first line and before every instrumental break longer
   than 5 s.
 - Vocal level as a segmented control: **Original · Guide · Off**.
@@ -181,8 +223,8 @@ Designs and the prototype come first in each stage. The Pencil `.pen` files and 
 prototypes change together.
 
 1. **Synced lyrics:** `TrackLyrics`, migration, shared LRC parser, `GET /tracks/:id/lyrics`,
-   web-artists editor, `LYRICS` change requests, synced display on web-player, desktop and
-   mobile.
+   dense peak file, the web-artists vertical timeline editor, `LYRICS` change requests,
+   synced display on web-player, desktop and mobile.
 2. **Audio variants:** `TrackFile.variant`, artist stems upload, mixing and packaging in the
    audio worker, the player's `variant`, the mobile engine.
 3. **ML fallback:** `apps/ml` worker, `karaoke-separation` queue, backfill, admin status.
@@ -193,9 +235,14 @@ part of 2.
 
 ## Acceptance criteria
 
-- [ ] An artist pastes lyrics, taps them in sync, and listeners see the current line
-      highlighted on web-player, desktop and mobile, within 100 ms of the artist's timing.
-- [ ] Importing a `.lrc` file and exporting it again gives the same timings.
+- [ ] An artist pastes lyrics and marks each line's range on the vertical timeline, by drag
+      or by holding Space, and listeners see a line lit only within its range, on web-player,
+      desktop and mobile, within 100 ms of the artist's timing.
+- [ ] Every editor action works by keyboard alone, and on a phone in portrait.
+- [ ] Ranges cannot overlap or fall outside the track. Lyrics with an untimed line cannot be
+      published as synced.
+- [ ] Exporting to `.lrc` and importing again keeps every start, and every end followed by a
+      gap of 1 s or more.
 - [ ] After publication, a lyrics edit waits for staff approval and the old lyrics stay live.
 - [ ] A track with artist stems becomes karaoke-ready without ML.
 - [ ] A track without stems becomes karaoke-ready after ML separation, with no change to its
@@ -224,8 +271,8 @@ part of 2.
 - **Storage.** Two more variants at 192 kbps, each encrypted and unencrypted, add about 1.2×
   the original's storage per karaoke-ready track. R2 has no egress fee, so the cost is
   storage only.
-- **Few synced lyrics.** Karaoke needs artists to time their lyrics. Mitigation: a fast tap
-  editor, LRC import, and a nudge in web-artists for tracks with plain lyrics. Automatic
+- **Few synced lyrics.** Karaoke needs artists to time their lyrics. Mitigation: marking ranges
+  while listening (hold Space), LRC import, and a nudge in web-artists for tracks with plain lyrics. Automatic
   line alignment from the separated vocal is a possible follow-up.
 
 ## Alternatives considered
