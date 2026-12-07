@@ -184,7 +184,7 @@ a platform — which is a security and governance commitment, not just an API su
 
 ## What is deliberately absent
 
-Video, smart-TV and car integrations, and multi-language support appear in the
+Smart-TV and car integrations, and multi-language support appear in the
 [delivery roadmap](../guides/roadmap.md) under "Future (2027+)". They are not in this backlog
 because none of them serves [the job to be done](./vision.md#the-job-to-be-done). If the
 strategy changes so that they do, add them here with the reason attached.

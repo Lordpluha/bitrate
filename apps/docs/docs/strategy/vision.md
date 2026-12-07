@@ -248,8 +248,9 @@ Concretely, and for now:
   artist's work, not to maximise time on site.
 - **Not multi-vertical.** Music only. Podcasts and audiobooks are not part of Bitrate at all;
   if they are ever built, they are separate products, possibly under another brand
-  ([ADR-0066](../architecture/0066-music-only-product-boundary.md)). No video until the music
-  case works.
+  ([ADR-0066](../architecture/0066-music-only-product-boundary.md)). Music video clips exist only
+  as attachments of a track, never as a video product
+  ([ADR-0084](../architecture/0084-music-video-clips-as-track-attachments.md)).
 
 ## The mobile question
 
