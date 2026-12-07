@@ -60,6 +60,7 @@ const trackMenu = ({ offline = false, open = 'playlist', where = 'playlist' } = 
       where === 'album'
         ? it(null, 'Go to song radio', 'radio')
         : it(null, 'Go to album', 'disc-3', '⌥B'),
+      it(offline ? 'Disabled' : null, 'Watch clip', 'clapperboard', '⌥V'),
       it(offline ? 'Disabled' : null, 'Start a Jam', 'users-round'),
       it(open === 'connect' ? 'Sub Open' : 'Sub', 'Play on… (Bitrate Connect)', 'monitor-speaker'),
       it('Sub', 'Share', 'share-2'),
@@ -173,6 +174,12 @@ const trackDrawer = ({ offline = false, where = 'playlist' } = {}) =>
       dw('Checked', 'Saved to Liked Songs', 'heart'),
       dsep(),
       dw(null, 'Go to artist', 'mic-vocal'),
+      dw(
+        offline ? 'Disabled' : null,
+        'Watch clip',
+        'clapperboard',
+        offline ? 'Needs a connection' : undefined,
+      ),
       dw(
         offline ? 'Disabled' : null,
         'Start a Jam',

@@ -117,7 +117,7 @@ function nowPlayingMobile() {
     R('Transport'),
     Row({ width: 'fill_container', justifyContent: 'space_between' }, [
       Row({ gap: 8 }, [Ic('monitor-speaker', 'Primary'), Tx('Link', 'This phone')]),
-      Row({ gap: 4 }, [IconBtn('mic-vocal'), IconBtn('list-music')]),
+      Row({ gap: 4 }, [IconBtn('clapperboard'), IconBtn('mic-vocal'), IconBtn('list-music')]),
     ]),
   ]
 }
