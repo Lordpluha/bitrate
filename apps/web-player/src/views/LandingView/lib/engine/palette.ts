@@ -77,7 +77,7 @@ export const tokenAlpha = ({
 }
 
 /** Parses `#rgb`, `#rrggbb` or `rgb()/rgba()` into 0–255 channels. */
-export const rgbOf = (color: string): Rgb => {
+const rgbOf = (color: string): Rgb => {
   const hex = color.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)?.[1]
   if (hex) {
     const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex
