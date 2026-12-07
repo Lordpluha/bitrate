@@ -7,6 +7,8 @@ export type OAuthFailureReason =
   | 'unavailable'
   /** The user backed out at the provider, so no authorization code came back. */
   | 'cancelled'
+  /** A native app started the flow without a valid PKCE challenge. */
+  | 'invalid_request'
   /** The provider did not trade the authorization code for a token. */
   | 'exchange_failed'
   /** The provider has not verified the account's email address. */

@@ -11,4 +11,6 @@ export const UNAUTHORIZED_ERRORS = {
   INVALID_OR_EXPIRED_TOKEN: 'errors.auth.invalid_or_expired_token',
   USER_NOT_FOUND: 'errors.auth.user_not_found',
   SESSION_NOT_FOUND: 'errors.auth.session_not_found',
+  /** A native app's one-time social sign-in code is unknown, used, expired or unverified. */
+  INVALID_OAUTH_CODE: 'errors.auth.invalid_oauth_code',
 } as const
