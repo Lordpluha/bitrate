@@ -824,6 +824,179 @@
                           }
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MAo1md",
+                      "name": "Bento Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "wvptl7",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Clip views",
+                          "width": 352,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "clapperboard"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Clip views"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "oo3wnH",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "gWtNfq",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / Views",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "eye"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "Views"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "1,128"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Uploaded clips watched for 30 s or half their length."
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "5A2FUJ",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / YouTube opens",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "youtube"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "YouTube opens"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "342"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Views inside YouTube are counted by YouTube."
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "nYyrLm",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Top clips",
+                          "width": 724,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "list-video"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Top clips"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "7vpybL",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "xPZEd2",
+                                  "ref": "artist:C5Ih8u",
+                                  "name": "Clip views never change play",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "content": "Clip views never change plays or listeners."
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "E4eqeN",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal · Official video",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal · Official video"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "812 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "lYvEfB",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal (Lyrics) · YouTube",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal (Lyrics) · YouTube"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "214 opens"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "wesCHs",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Afterglow — Live at Volta · Live",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Afterglow — Live at Volta · Live"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "102 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   ]
                 },
@@ -1662,6 +1835,179 @@
                                   "width": "fill_container",
                                   "textGrowth": "fixed-width",
                                   "content": "No figures are shown for services that are not connected."
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AY6UsH",
+                      "name": "Bento Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "MnJAsc",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Clip views",
+                          "width": 352,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "clapperboard"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Clip views"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "4nb13D",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "AQFUIm",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / Views",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "eye"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "Views"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "1,128"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Uploaded clips watched for 30 s or half their length."
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "zCO7m2",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / YouTube opens",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "youtube"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "YouTube opens"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "342"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Views inside YouTube are counted by YouTube."
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "JsUaJu",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Top clips",
+                          "width": 724,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "list-video"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Top clips"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "rbr914",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "7I2Y8x",
+                                  "ref": "artist:C5Ih8u",
+                                  "name": "Clip views never change play",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "content": "Clip views never change plays or listeners."
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "0zrpHz",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal · Official video",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal · Official video"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "812 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "jkuHnO",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal (Lyrics) · YouTube",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal (Lyrics) · YouTube"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "214 opens"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "mR58Eg",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Afterglow — Live at Volta · Live",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Afterglow — Live at Volta · Live"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "102 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
                                 }
                               ]
                             }
@@ -2512,6 +2858,179 @@
                           }
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QVD3kz",
+                      "name": "Bento Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "ManMMy",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Clip views",
+                          "width": 352,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "clapperboard"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Clip views"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "8u53M3",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "Ez60yh",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / Views",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "eye"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "Views"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "1,128"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Uploaded clips watched for 30 s or half their length."
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "JA9DWN",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / YouTube opens",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "youtube"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "YouTube opens"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "342"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Views inside YouTube are counted by YouTube."
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "TmDH9E",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Top clips",
+                          "width": 724,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "list-video"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Top clips"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "drhSJK",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "RkHvYb",
+                                  "ref": "artist:C5Ih8u",
+                                  "name": "Clip views never change play",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "content": "Clip views never change plays or listeners."
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "S1UnsY",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal · Official video",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal · Official video"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "812 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "TGRbIw",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal (Lyrics) · YouTube",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal (Lyrics) · YouTube"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "214 opens"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "OsRj1f",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Afterglow — Live at Volta · Live",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Afterglow — Live at Volta · Live"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "102 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   ]
                 },
@@ -3255,6 +3774,167 @@
                 {
                   "type": "ref",
                   "id": "W8MZYo",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Clip views",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "clapperboard"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Clip views"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "gTUJcX",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "iFJWFv",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / Views",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "eye"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "Views"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "1,128"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Uploaded clips watched for 30 s or half their length."
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "lNUDs2",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / YouTube opens",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "youtube"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "YouTube opens"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "342"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Views inside YouTube are counted by YouTube."
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "dmdqGZ",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Top clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "list-video"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Top clips"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "B6Fqwf",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "XX7YjT",
+                          "ref": "artist:C5Ih8u",
+                          "name": "Clip views never change play",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "content": "Clip views never change plays or listeners."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "S4Mwsc",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal · Official video",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal · Official video"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "812 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "9CaUuu",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal (Lyrics) · YouTube"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "214 opens"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "gquJec",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Afterglow — Live at Volta · Live",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Afterglow — Live at Volta · Live"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "102 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "gAFCNt",
                   "ref": "artist:PiqhAO",
                   "name": "Source: Bitrate playback by ",
                   "width": "fill_container",
@@ -3992,6 +4672,167 @@
                 {
                   "type": "ref",
                   "id": "euucTi",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Clip views",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "clapperboard"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Clip views"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "u7vwZM",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "yjJo5p",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / Views",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "eye"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "Views"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "1,128"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Uploaded clips watched for 30 s or half their length."
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "vR3qP8",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / YouTube opens",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "youtube"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "YouTube opens"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "342"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Views inside YouTube are counted by YouTube."
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "XhrVRA",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Top clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "list-video"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Top clips"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "JrlP0y",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "Dt56Av",
+                          "ref": "artist:C5Ih8u",
+                          "name": "Clip views never change play",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "content": "Clip views never change plays or listeners."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "GBPWGM",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal · Official video",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal · Official video"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "812 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "rd8lhu",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal (Lyrics) · YouTube"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "214 opens"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "ASuqOn",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Afterglow — Live at Volta · Live",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Afterglow — Live at Volta · Live"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "102 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "8t0chR",
                   "ref": "artist:PiqhAO",
                   "name": "Source: Bitrate playback by ",
                   "width": "fill_container",
@@ -4729,6 +5570,167 @@
                 {
                   "type": "ref",
                   "id": "Wxp5Ex",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Clip views",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "clapperboard"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Clip views"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "qi8bz5",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "6fFUi7",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / Views",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "eye"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "Views"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "1,128"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Uploaded clips watched for 30 s or half their length."
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "TNM2f4",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / YouTube opens",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "youtube"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "YouTube opens"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "342"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Views inside YouTube are counted by YouTube."
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "1k68EK",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Top clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "list-video"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Top clips"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "Z6n0rM",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "fbizT7",
+                          "ref": "artist:C5Ih8u",
+                          "name": "Clip views never change play",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "content": "Clip views never change plays or listeners."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "ar4jmh",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal · Official video",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal · Official video"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "812 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "d1wXO8",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal (Lyrics) · YouTube"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "214 opens"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "gyWSPR",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Afterglow — Live at Volta · Live",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Afterglow — Live at Volta · Live"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "102 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "4Fg1Rp",
                   "ref": "artist:PiqhAO",
                   "name": "Source: Bitrate playback by ",
                   "width": "fill_container",
@@ -5567,6 +6569,179 @@
                           }
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "stuDx0",
+                      "name": "Bento Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "km3eDZ",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Clip views",
+                          "width": 352,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "clapperboard"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Clip views"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "YbHAX0",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "G9cMSV",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / Views",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "eye"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "Views"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "1,128"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Uploaded clips watched for 30 s or half their length."
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "FQiG7K",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / YouTube opens",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "youtube"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "YouTube opens"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "342"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Views inside YouTube are counted by YouTube."
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "jj05AX",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Top clips",
+                          "width": 724,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "list-video"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Top clips"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "D7JbR9",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "bzrU4c",
+                                  "ref": "artist:C5Ih8u",
+                                  "name": "Clip views never change play",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "content": "Clip views never change plays or listeners."
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "mboAS0",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal · Official video",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal · Official video"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "812 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "nIFQKY",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal (Lyrics) · YouTube",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal (Lyrics) · YouTube"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "214 opens"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "sGofhi",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Afterglow — Live at Volta · Live",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Afterglow — Live at Volta · Live"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "102 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   ]
                 },
@@ -6310,6 +7485,167 @@
                 {
                   "type": "ref",
                   "id": "kW4nHw",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Clip views",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "clapperboard"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Clip views"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "wWqCoP",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "W07oVR",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / Views",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "eye"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "Views"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "1,128"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Uploaded clips watched for 30 s or half their length."
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "3MtGZE",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / YouTube opens",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "youtube"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "YouTube opens"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "342"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Views inside YouTube are counted by YouTube."
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "FPmKSd",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Top clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "list-video"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Top clips"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "lr3Rso",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "fV8rx5",
+                          "ref": "artist:C5Ih8u",
+                          "name": "Clip views never change play",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "content": "Clip views never change plays or listeners."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "azYgqA",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal · Official video",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal · Official video"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "812 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "v8cS7v",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal (Lyrics) · YouTube"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "214 opens"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "yjwugG",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Afterglow — Live at Volta · Live",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Afterglow — Live at Volta · Live"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "102 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "IAV43A",
                   "ref": "artist:PiqhAO",
                   "name": "Source: Bitrate playback by ",
                   "width": "fill_container",
@@ -7253,6 +8589,179 @@
                           }
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BvFJr3",
+                      "name": "Bento Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "HXkfAR",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Clip views",
+                          "width": 352,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "clapperboard"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Clip views"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "9LB5EW",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "rt6sgY",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / Views",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "eye"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "Views"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "1,128"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Uploaded clips watched for 30 s or half their length."
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "CaSE9T",
+                                  "ref": "artist:mb7Oe1",
+                                  "name": "Stat / YouTube opens",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:4uUZsX": {
+                                      "icon": "youtube"
+                                    },
+                                    "artist:j9lAlO": {
+                                      "content": "YouTube opens"
+                                    },
+                                    "artist:mlyW8r": {
+                                      "content": "342"
+                                    },
+                                    "artist:jaBVsL": {
+                                      "content": "Views inside YouTube are counted by YouTube."
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "KjNYnd",
+                          "ref": "artist:RmrVkN",
+                          "name": "Tile / Top clips",
+                          "width": 724,
+                          "height": 400,
+                          "descendants": {
+                            "artist:BxRdiD": {
+                              "icon": "list-video"
+                            },
+                            "artist:EZZdAr": {
+                              "content": "Top clips"
+                            },
+                            "artist:lICt0a": {
+                              "enabled": false
+                            },
+                            "artist:02kI8m": {
+                              "type": "frame",
+                              "id": "2JZk6h",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "4RDA03",
+                                  "ref": "artist:C5Ih8u",
+                                  "name": "Clip views never change play",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "content": "Clip views never change plays or listeners."
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "1VA3hu",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal · Official video",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal · Official video"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "812 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "YyNzkP",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Night Signal (Lyrics) · YouTube",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Night Signal (Lyrics) · YouTube"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "214 opens"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "PcRxxR",
+                                  "ref": "artist:8A3JLw",
+                                  "name": "KV / Afterglow — Live at Volta · Live",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "artist:uAX8Tb": {
+                                      "content": "Afterglow — Live at Volta · Live"
+                                    },
+                                    "artist:zlG4cw": {
+                                      "content": "102 views"
+                                    },
+                                    "artist:Cc68qY": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   ]
                 },
@@ -8068,6 +9577,167 @@
                 {
                   "type": "ref",
                   "id": "rQysOk",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Clip views",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "clapperboard"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Clip views"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "PVt6Dm",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "NUl3iX",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / Views",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "eye"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "Views"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "1,128"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Uploaded clips watched for 30 s or half their length."
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "YL2WWm",
+                          "ref": "artist:mb7Oe1",
+                          "name": "Stat / YouTube opens",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:4uUZsX": {
+                              "icon": "youtube"
+                            },
+                            "artist:j9lAlO": {
+                              "content": "YouTube opens"
+                            },
+                            "artist:mlyW8r": {
+                              "content": "342"
+                            },
+                            "artist:jaBVsL": {
+                              "content": "Views inside YouTube are counted by YouTube."
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "oyeIXi",
+                  "ref": "artist:RmrVkN",
+                  "name": "Tile / Top clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "artist:BxRdiD": {
+                      "icon": "list-video"
+                    },
+                    "artist:EZZdAr": {
+                      "content": "Top clips"
+                    },
+                    "artist:lICt0a": {
+                      "enabled": false
+                    },
+                    "artist:02kI8m": {
+                      "type": "frame",
+                      "id": "aWI5kl",
+                      "name": "Body",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "Cml51e",
+                          "ref": "artist:C5Ih8u",
+                          "name": "Clip views never change play",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "content": "Clip views never change plays or listeners."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "rsjJpa",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal · Official video",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal · Official video"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "812 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "IrNodT",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Night Signal (Lyrics) · YouTube"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "214 opens"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "HNPAY0",
+                          "ref": "artist:8A3JLw",
+                          "name": "KV / Afterglow — Live at Volta · Live",
+                          "width": "fill_container",
+                          "descendants": {
+                            "artist:uAX8Tb": {
+                              "content": "Afterglow — Live at Volta · Live"
+                            },
+                            "artist:zlG4cw": {
+                              "content": "102 views"
+                            },
+                            "artist:Cc68qY": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "brAtzE",
                   "ref": "artist:PiqhAO",
                   "name": "Source: Bitrate playback by ",
                   "width": "fill_container",
@@ -12173,6 +13843,216 @@
                           }
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nETOyW",
+                      "name": "Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "xH7T7s",
+                          "ref": "artist:MfzNHI",
+                          "name": "Edit / Clip views",
+                          "width": 352,
+                          "descendants": {
+                            "artist:F3pOYk": {
+                              "type": "frame",
+                              "id": "E0iOYu",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "wQlnPk",
+                                  "ref": "artist:RmrVkN",
+                                  "name": "Tile / Clip views",
+                                  "width": 340,
+                                  "height": 342,
+                                  "descendants": {
+                                    "artist:BxRdiD": {
+                                      "icon": "clapperboard"
+                                    },
+                                    "artist:EZZdAr": {
+                                      "content": "Clip views"
+                                    },
+                                    "artist:lICt0a": {
+                                      "enabled": false
+                                    },
+                                    "artist:02kI8m": {
+                                      "type": "frame",
+                                      "id": "w0kVey",
+                                      "name": "Body",
+                                      "layout": "vertical",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "YMigx5",
+                                          "ref": "artist:mb7Oe1",
+                                          "name": "Stat / Views",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:4uUZsX": {
+                                              "icon": "eye"
+                                            },
+                                            "artist:j9lAlO": {
+                                              "content": "Views"
+                                            },
+                                            "artist:mlyW8r": {
+                                              "content": "1,128"
+                                            },
+                                            "artist:jaBVsL": {
+                                              "content": "Uploaded clips watched for 30 s or half their length."
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "31BPun",
+                                          "ref": "artist:mb7Oe1",
+                                          "name": "Stat / YouTube opens",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:4uUZsX": {
+                                              "icon": "youtube"
+                                            },
+                                            "artist:j9lAlO": {
+                                              "content": "YouTube opens"
+                                            },
+                                            "artist:mlyW8r": {
+                                              "content": "342"
+                                            },
+                                            "artist:jaBVsL": {
+                                              "content": "Views inside YouTube are counted by YouTube."
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "uXOozo",
+                          "ref": "artist:MfzNHI",
+                          "name": "Edit / Top clips",
+                          "width": 724,
+                          "descendants": {
+                            "artist:F3pOYk": {
+                              "type": "frame",
+                              "id": "vBi4Lx",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "RHlFvf",
+                                  "ref": "artist:RmrVkN",
+                                  "name": "Tile / Top clips",
+                                  "width": 712,
+                                  "height": 342,
+                                  "descendants": {
+                                    "artist:BxRdiD": {
+                                      "icon": "list-video"
+                                    },
+                                    "artist:EZZdAr": {
+                                      "content": "Top clips"
+                                    },
+                                    "artist:lICt0a": {
+                                      "enabled": false
+                                    },
+                                    "artist:02kI8m": {
+                                      "type": "frame",
+                                      "id": "R9OOoc",
+                                      "name": "Body",
+                                      "layout": "vertical",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "RtZRTx",
+                                          "ref": "artist:C5Ih8u",
+                                          "name": "Clip views never change play",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip views never change plays or listeners."
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "4JwWkC",
+                                          "ref": "artist:8A3JLw",
+                                          "name": "KV / Night Signal · Official video",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:uAX8Tb": {
+                                              "content": "Night Signal · Official video"
+                                            },
+                                            "artist:zlG4cw": {
+                                              "content": "812 views"
+                                            },
+                                            "artist:Cc68qY": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "7zXUQH",
+                                          "ref": "artist:8A3JLw",
+                                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:uAX8Tb": {
+                                              "content": "Night Signal (Lyrics) · YouTube"
+                                            },
+                                            "artist:zlG4cw": {
+                                              "content": "214 opens"
+                                            },
+                                            "artist:Cc68qY": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "8Rz28C",
+                                          "ref": "artist:8A3JLw",
+                                          "name": "KV / Afterglow — Live at Volta · Live",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:uAX8Tb": {
+                                              "content": "Afterglow — Live at Volta · Live"
+                                            },
+                                            "artist:zlG4cw": {
+                                              "content": "102 views"
+                                            },
+                                            "artist:Cc68qY": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -13001,6 +14881,216 @@
                                               "name": "Page 1"
                                             }
                                           ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "5VKH2r",
+                      "name": "Row 3",
+                      "gap": 20,
+                      "alignItems": "start",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "dk3YaW",
+                          "ref": "artist:MfzNHI",
+                          "name": "Edit / Clip views",
+                          "width": 352,
+                          "descendants": {
+                            "artist:F3pOYk": {
+                              "type": "frame",
+                              "id": "GGgG2T",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "SSQwkX",
+                                  "ref": "artist:RmrVkN",
+                                  "name": "Tile / Clip views",
+                                  "width": 340,
+                                  "height": 342,
+                                  "descendants": {
+                                    "artist:BxRdiD": {
+                                      "icon": "clapperboard"
+                                    },
+                                    "artist:EZZdAr": {
+                                      "content": "Clip views"
+                                    },
+                                    "artist:lICt0a": {
+                                      "enabled": false
+                                    },
+                                    "artist:02kI8m": {
+                                      "type": "frame",
+                                      "id": "Awkv5e",
+                                      "name": "Body",
+                                      "layout": "vertical",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "mYFif1",
+                                          "ref": "artist:mb7Oe1",
+                                          "name": "Stat / Views",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:4uUZsX": {
+                                              "icon": "eye"
+                                            },
+                                            "artist:j9lAlO": {
+                                              "content": "Views"
+                                            },
+                                            "artist:mlyW8r": {
+                                              "content": "1,128"
+                                            },
+                                            "artist:jaBVsL": {
+                                              "content": "Uploaded clips watched for 30 s or half their length."
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "jx8hxP",
+                                          "ref": "artist:mb7Oe1",
+                                          "name": "Stat / YouTube opens",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:4uUZsX": {
+                                              "icon": "youtube"
+                                            },
+                                            "artist:j9lAlO": {
+                                              "content": "YouTube opens"
+                                            },
+                                            "artist:mlyW8r": {
+                                              "content": "342"
+                                            },
+                                            "artist:jaBVsL": {
+                                              "content": "Views inside YouTube are counted by YouTube."
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "gQSrCx",
+                          "ref": "artist:MfzNHI",
+                          "name": "Edit / Top clips",
+                          "width": 724,
+                          "descendants": {
+                            "artist:F3pOYk": {
+                              "type": "frame",
+                              "id": "F7cq9K",
+                              "name": "Body",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "JRkzpu",
+                                  "ref": "artist:RmrVkN",
+                                  "name": "Tile / Top clips",
+                                  "width": 712,
+                                  "height": 342,
+                                  "descendants": {
+                                    "artist:BxRdiD": {
+                                      "icon": "list-video"
+                                    },
+                                    "artist:EZZdAr": {
+                                      "content": "Top clips"
+                                    },
+                                    "artist:lICt0a": {
+                                      "enabled": false
+                                    },
+                                    "artist:02kI8m": {
+                                      "type": "frame",
+                                      "id": "fDGNp0",
+                                      "name": "Body",
+                                      "layout": "vertical",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "FP07Ii",
+                                          "ref": "artist:C5Ih8u",
+                                          "name": "Clip views never change play",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip views never change plays or listeners."
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "K2Is8i",
+                                          "ref": "artist:8A3JLw",
+                                          "name": "KV / Night Signal · Official video",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:uAX8Tb": {
+                                              "content": "Night Signal · Official video"
+                                            },
+                                            "artist:zlG4cw": {
+                                              "content": "812 views"
+                                            },
+                                            "artist:Cc68qY": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "HN3AzR",
+                                          "ref": "artist:8A3JLw",
+                                          "name": "KV / Night Signal (Lyrics) · YouTube",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:uAX8Tb": {
+                                              "content": "Night Signal (Lyrics) · YouTube"
+                                            },
+                                            "artist:zlG4cw": {
+                                              "content": "214 opens"
+                                            },
+                                            "artist:Cc68qY": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "CnoYW9",
+                                          "ref": "artist:8A3JLw",
+                                          "name": "KV / Afterglow — Live at Volta · Live",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "artist:uAX8Tb": {
+                                              "content": "Afterglow — Live at Volta · Live"
+                                            },
+                                            "artist:zlG4cw": {
+                                              "content": "102 views"
+                                            },
+                                            "artist:Cc68qY": {
+                                              "enabled": false
+                                            }
+                                          }
                                         }
                                       ]
                                     }

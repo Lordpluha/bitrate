@@ -3,6 +3,7 @@
 // release links inside it; "What happens next" on the right (share the Bitrate link, promotion coming
 // soon). The publish confirmation is the PublishDialog modal; link copy results are toasts.
 import { pageSpec } from '../../../artist-ws/spec.mjs'
+import { clipDialogs } from './dialogs-clips.mjs'
 import { releaseKit } from './kit.mjs'
 
 /** The release-launch page spec. */
@@ -116,7 +117,7 @@ export function releaseLaunchPage(ui, frames) {
           [next(live)],
         ),
       ],
-      { premiere: status === 'scheduled' || Boolean(o.premiere) },
+      { premiere: status === 'scheduled' || Boolean(o.premiere), clipChange: o.clipChange },
     )
   }
   const dialog = (m) => [
@@ -141,6 +142,7 @@ export function releaseLaunchPage(ui, frames) {
       { name: `Toast / ${tone}`, ...(m ? { width: 'fill_container' } : {}) },
       { text: { content: text } },
     )
+  const clips = clipDialogs(ui, k)
   const states = [
     ['Publish dialog', dialog],
     ['Premiere planned', (m) => page(m, 'approved', 'approved', { premiere: true })],
@@ -164,6 +166,15 @@ export function releaseLaunchPage(ui, frames) {
           ),
         }),
     ],
+    [
+      'Clips — propose changes',
+      (m) => [k.header(m, 'released'), k.stepper(m, 'released'), clips.propose(m)],
+    ],
+    [
+      'Clips — remove a live clip',
+      (m) => [k.header(m, 'released'), k.stepper(m, 'released'), clips.remove(m, true)],
+    ],
+    ['Clip change in review', (m) => page(m, 'released', 'released', { clipChange: true })],
     ['Taking offline', (m) => page(m, 'released', 'released', { busy: true })],
     ['Offline', (m) => page(m, 'unpublished')],
     ['Publishing again', (m) => page(m, 'unpublished', 'unpublished', { busy: true })],

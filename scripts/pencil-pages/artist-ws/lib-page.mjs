@@ -59,6 +59,11 @@ const SECTIONS = [
     'Navigation items with the active pill, the expanded and collapsed glass sidebars, the 4rem glass header, the phone header and menu, and the desktop and phone shells.',
     /^(Nav|Sidebar|Header|Mobile|Shell)/,
   ],
+  [
+    'Clips',
+    'Music video clips attached to a recording (ADR-0084): the row of the clips dialog with its status chip and actions, the preview of a checked YouTube link, and the clip card of the public artist page.',
+    /^Clip\//,
+  ],
 ]
 const cellWidth = (b) =>
   typeof b.width === 'number'
