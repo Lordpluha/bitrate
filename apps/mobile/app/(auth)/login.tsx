@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { AuthLayout } from '@/components/auth/auth-layout'
+import { SocialSignIn } from '@/components/auth/social-sign-in'
 import { FormAlert } from '@/components/ui/form-alert'
 import { ThemedText } from '@/components/themed-text'
 import { Button } from '@/components/ui/button'
@@ -96,6 +97,7 @@ export default function LoginScreen() {
         loading={login.isPending}
         onPress={submit}
       />
+      <SocialSignIn />
     </AuthLayout>
   )
 }
