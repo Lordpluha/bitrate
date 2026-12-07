@@ -829,7 +829,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -837,7 +836,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -1094,14 +1092,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LTgsOL",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "Jbwm78",
+                      "id": "n9t51i",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "DztS9t",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "1jxVis",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "fcN2rS",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "w7E9Ho",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "sEFset",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "p6WymE",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "8dM1J7",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "ddIXHg",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "yA2SUa",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "g2qvtA",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "t0aoXK",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "btcWq2",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "mCH2HU",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "rU40QT",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "sYkPP7",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "RCZSjP",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "Tda46K",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "Zh50qv",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "mAHlzi",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "wCI7jr",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "tjTXlr",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "qwGbo5",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "vpOcVU",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "qUc1Cy",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "kUwy4N",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ox4Z6M",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "EM0faD",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -1117,7 +1404,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "hJCTJp",
+                          "id": "WE7Um2",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -1125,7 +1412,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "tpHX2r",
+                              "id": "e500qY",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -1140,7 +1427,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "whCZnx",
+                              "id": "1eHkFX",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -1155,7 +1442,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "hcepN5",
+                              "id": "i11iKK",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -2011,7 +2298,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -2019,7 +2305,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -2276,14 +2561,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dxyq8D",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "X6LBH3",
+                      "id": "ZVhURW",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "rhdYz3",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "dWMxKd",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "LmA6uo",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "GHSvRL",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "Ks6SWv",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "DZUSez",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "kkHQos",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "rWZsE7",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "M54qfK",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "OPpx39",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "xHtODB",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "HI08k3",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "SEajFh",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "X8b2kS",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "YXunhx",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "nYtob0",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "lCbCka",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "zEscyv",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "w4EpGY",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "KTvIn0",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "Hny5zG",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "EXVjEF",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "HCZt9W",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "EghFkx",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "oqpPhY",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eDpdEi",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "QXJqY0",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -2299,7 +2873,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "ZHqch4",
+                          "id": "0uOgt4",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -2307,7 +2881,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "JS1raO",
+                              "id": "aD34B4",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -2322,7 +2896,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "McNG3C",
+                              "id": "Zvq4bp",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -2337,7 +2911,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "tdti5k",
+                              "id": "gC7CEK",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -3193,7 +3767,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -3201,7 +3774,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -3458,14 +4030,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pQ2ObX",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "nzFmah",
+                      "id": "zyN51W",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "L1E1TW",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "923NCX",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "H3l1Em",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "WbE7Ox",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "4uI5rv",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "9N9fag",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "eUGSLl",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "7HEjPO",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "KEWDAR",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "Wbcing",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "Dq5ln9",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "J8amIm",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "OAvRwr",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "x71zmj",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "GYswbf",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "rFGkLS",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "ni7ujU",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "Xgo5TA",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "eiAvVh",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "KzRkKk",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "xSAVbi",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "S4lbaJ",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "NTqUY1",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "oxt2PQ",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "qJDxgG",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "C8VIsu",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "UmXBa0",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -3481,7 +4342,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "p9PhSE",
+                          "id": "kHH0Kb",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -3489,7 +4350,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "bBtShu",
+                              "id": "kCMnrV",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -3504,7 +4365,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "myuIxt",
+                              "id": "flBTso",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -3519,7 +4380,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "ncRvrj",
+                              "id": "aXSViS",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -4560,6 +5421,222 @@
                   "type": "ref",
                   "id": "k7rtv8",
                   "ref": "admin:r1BU8g",
+                  "name": "Tile / Clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "admin:fP0SL9": {
+                      "icon": "play"
+                    },
+                    "admin:eRRbg8": {
+                      "content": "Clips"
+                    },
+                    "admin:h4iz4o": {
+                      "content": "2 clips · 1 open report"
+                    },
+                    "admin:Zkvo0I": {
+                      "enabled": false
+                    },
+                    "admin:GjsX0O": {
+                      "type": "frame",
+                      "id": "wAHULK",
+                      "name": "Tile Content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "0BUXCw",
+                          "name": "Table",
+                          "layout": "vertical",
+                          "gap": 0,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "CpwNk2",
+                              "ref": "admin:Ml5ZxD",
+                              "name": "Admin/Table/Head",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:SMWPoB": {
+                                  "type": "frame",
+                                  "id": "P83BMz",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "9DDRsL",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": "fill_container",
+                                      "textGrowth": "fixed-width",
+                                      "content": "Clip"
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "c6ZsMj",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "Source"
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "TbOUU0",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": 120,
+                                      "textGrowth": "fixed-width",
+                                      "content": "State"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "vNsqLF",
+                              "ref": "admin:Kr1MPX",
+                              "name": "Admin/Table/Row",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:GjhN5R": {
+                                  "type": "frame",
+                                  "id": "0e2LwG",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "qktVC7",
+                                      "ref": "admin:QI22xo",
+                                      "name": "Cell / Late Signal",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "admin:41GcmL": {
+                                          "content": "Late Signal"
+                                        },
+                                        "admin:1auMum": {
+                                          "content": "Official video"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "datssm",
+                                      "ref": "admin:P2oa0L",
+                                      "name": "Text/Body",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "Upload · 720p"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "wXUJTH",
+                                      "name": "Cell",
+                                      "width": 120,
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "yxpeje",
+                                          "ref": "admin:GVHYcN",
+                                          "name": "Pill / Live",
+                                          "descendants": {
+                                            "admin:51QQcs": {
+                                              "content": "Live"
+                                            },
+                                            "admin:YBNuVo": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "eR5ZEc",
+                              "ref": "admin:Kr1MPX",
+                              "name": "Admin/Table/Row",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:GjhN5R": {
+                                  "type": "frame",
+                                  "id": "b7UnEe",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "ntGsDz",
+                                      "ref": "admin:QI22xo",
+                                      "name": "Cell / Late Signal (Fan cut)",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "admin:41GcmL": {
+                                          "content": "Late Signal (Fan cut)"
+                                        },
+                                        "admin:1auMum": {
+                                          "content": "Other"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "qVoiWW",
+                                      "ref": "admin:P2oa0L",
+                                      "name": "Text/Body",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "YouTube"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "7ureOW",
+                                      "name": "Cell",
+                                      "width": 120,
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "t1icvK",
+                                          "ref": "admin:D6lWIC",
+                                          "name": "Pill / Taken down",
+                                          "descendants": {
+                                            "admin:ScSF1h": {
+                                              "content": "Taken down"
+                                            },
+                                            "admin:Piej5o": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "pVAnlB",
+                  "ref": "admin:r1BU8g",
                   "name": "Tile / Credits",
                   "width": "fill_container",
                   "descendants": {
@@ -4577,7 +5654,7 @@
                     },
                     "admin:GjsX0O": {
                       "type": "frame",
-                      "id": "wAHULK",
+                      "id": "3XV7lk",
                       "name": "Tile Content",
                       "layout": "vertical",
                       "gap": 10,
@@ -4585,7 +5662,7 @@
                       "children": [
                         {
                           "type": "ref",
-                          "id": "0BUXCw",
+                          "id": "Hq94l1",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Performer",
                           "width": "fill_container",
@@ -4600,7 +5677,7 @@
                         },
                         {
                           "type": "ref",
-                          "id": "5UO3c6",
+                          "id": "EVusHy",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Producer",
                           "width": "fill_container",
@@ -4615,7 +5692,7 @@
                         },
                         {
                           "type": "ref",
-                          "id": "6ffdrd",
+                          "id": "XZXfh2",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Open reports",
                           "width": "fill_container",
@@ -4861,10 +5938,37 @@
                       "ref": "admin:xGRvWf",
                       "name": "Loader / Renditions",
                       "width": "fill_container"
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "9TDIni",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "BtFgfH",
+                      "id": "5Z0nqF",
+                      "ref": "admin:xGRvWf",
+                      "name": "Loader / Clips",
+                      "width": "fill_container"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cvZhwP",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "yUlB87",
                       "ref": "admin:xGRvWf",
                       "name": "Loader / Credits",
                       "width": "fill_container"
@@ -5087,6 +6191,13 @@
                 {
                   "type": "ref",
                   "id": "5OQkb8",
+                  "ref": "admin:xGRvWf",
+                  "name": "Loader / Clips",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "ref",
+                  "id": "oquq8j",
                   "ref": "admin:xGRvWf",
                   "name": "Loader / Credits",
                   "width": "fill_container"
@@ -6876,7 +7987,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -6884,7 +7994,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -7141,14 +8250,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ATZ8Jf",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "av7j9s",
+                      "id": "aM2DJC",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "wNqKOn",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "aMxIFD",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "eqntl7",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "7Xj8e7",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "DFpbk7",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "GDxbKB",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "nGHPQQ",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "ir5q0k",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "Ha0wYC",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "dhBPq1",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "0tduOR",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "Cgb1wf",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "tjY7aD",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "IJ5HRb",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "F40ARS",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "YC1CFj",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "o9bRB4",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "UzFfiD",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "P1lQBE",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "fnkv5G",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "kbkjaZ",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "3CJqjJ",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "cbCMwE",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "B14LTB",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "7Y7Njt",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xQCmyb",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "z5ySGU",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -7164,7 +8562,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "AdYugo",
+                          "id": "jCUkcC",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -7172,7 +8570,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "408z2V",
+                              "id": "lnpM4v",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -7187,7 +8585,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "1K47yg",
+                              "id": "gFEWre",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -7202,7 +8600,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "YToQGX",
+                              "id": "j7CFws",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -8429,7 +9827,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -8437,7 +9834,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -8694,14 +10090,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PFRjkv",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "tTeEEw",
+                      "id": "ldq9Gt",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "tkJZvd",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "1BT3qX",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "V40Htt",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "KmqSUF",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "og53HM",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "lC2Ur6",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "kCs0vx",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "9549Hv",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "4f7MDi",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "WdMC4g",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "VGpzAX",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "RmweAL",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "4P0keE",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "72qUmU",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "auhnwZ",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "dU3hNZ",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "JsRBDB",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "FWuayy",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "WEe3Ja",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "Ixm1QT",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "F2ijn9",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "m7PhzR",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "tfAMFI",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "Oa1Vdq",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "E1YiMO",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "w2oRb0",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "yDDjqF",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -8717,7 +10402,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "HRK315",
+                          "id": "Sw9IZN",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -8725,7 +10410,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "ZjXySw",
+                              "id": "uCLBcE",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -8740,7 +10425,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "STvjlp",
+                              "id": "tZq56n",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -8755,7 +10440,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "ZSPbaZ",
+                              "id": "qfxlqI",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -9932,7 +11617,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -9940,7 +11624,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -10197,14 +11880,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xkm9WD",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "3wB1Ih",
+                      "id": "HbUCHa",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "do1GqD",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "9UyTM5",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "55ub8C",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "uBgKyT",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "iRBPIf",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "fQs2gI",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "elw3Ku",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "hYCabp",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "eK826V",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "8AbymG",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "3kilCE",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "R738Hb",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "KNwmIp",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "3CApPv",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "83lp9r",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "bhcH8a",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "1EDIBZ",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "7X3P8b",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "yC5MvQ",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "qNKGhR",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "l56J1S",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "i7Q5Io",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "5Ak53L",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "K62vya",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "I7l7U3",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "A6v6Yv",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "OcDGIU",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -10220,7 +12192,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "RErOsp",
+                          "id": "uzkf57",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -10228,7 +12200,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "Ln8Vt5",
+                              "id": "U1IA5t",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -10243,7 +12215,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "O56Brv",
+                              "id": "XNqk75",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -10258,7 +12230,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "vMrZ7O",
+                              "id": "gTz49Y",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -11300,6 +13272,222 @@
                   "type": "ref",
                   "id": "I0Ihoz",
                   "ref": "admin:r1BU8g",
+                  "name": "Tile / Clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "admin:fP0SL9": {
+                      "icon": "play"
+                    },
+                    "admin:eRRbg8": {
+                      "content": "Clips"
+                    },
+                    "admin:h4iz4o": {
+                      "content": "2 clips · 1 open report"
+                    },
+                    "admin:Zkvo0I": {
+                      "enabled": false
+                    },
+                    "admin:GjsX0O": {
+                      "type": "frame",
+                      "id": "SukoJW",
+                      "name": "Tile Content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "2Lem0k",
+                          "name": "Table",
+                          "layout": "vertical",
+                          "gap": 0,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "YJzHOs",
+                              "ref": "admin:Ml5ZxD",
+                              "name": "Admin/Table/Head",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:SMWPoB": {
+                                  "type": "frame",
+                                  "id": "1CMXAK",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "bedddT",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": "fill_container",
+                                      "textGrowth": "fixed-width",
+                                      "content": "Clip"
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "6TApSr",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "Source"
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "9QegJ3",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": 120,
+                                      "textGrowth": "fixed-width",
+                                      "content": "State"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "37lypN",
+                              "ref": "admin:Kr1MPX",
+                              "name": "Admin/Table/Row",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:GjhN5R": {
+                                  "type": "frame",
+                                  "id": "kBT7Pv",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "kTgo6Z",
+                                      "ref": "admin:QI22xo",
+                                      "name": "Cell / Late Signal",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "admin:41GcmL": {
+                                          "content": "Late Signal"
+                                        },
+                                        "admin:1auMum": {
+                                          "content": "Official video"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "h828aD",
+                                      "ref": "admin:P2oa0L",
+                                      "name": "Text/Body",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "Upload · 720p"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "e0kHeF",
+                                      "name": "Cell",
+                                      "width": 120,
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "y5B0fJ",
+                                          "ref": "admin:GVHYcN",
+                                          "name": "Pill / Live",
+                                          "descendants": {
+                                            "admin:51QQcs": {
+                                              "content": "Live"
+                                            },
+                                            "admin:YBNuVo": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "6EI8iS",
+                              "ref": "admin:Kr1MPX",
+                              "name": "Admin/Table/Row",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:GjhN5R": {
+                                  "type": "frame",
+                                  "id": "viGzs6",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "7lMAB7",
+                                      "ref": "admin:QI22xo",
+                                      "name": "Cell / Late Signal (Fan cut)",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "admin:41GcmL": {
+                                          "content": "Late Signal (Fan cut)"
+                                        },
+                                        "admin:1auMum": {
+                                          "content": "Other"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "0rD8m2",
+                                      "ref": "admin:P2oa0L",
+                                      "name": "Text/Body",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "YouTube"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "jSd6nM",
+                                      "name": "Cell",
+                                      "width": 120,
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "Frb1eC",
+                                          "ref": "admin:D6lWIC",
+                                          "name": "Pill / Taken down",
+                                          "descendants": {
+                                            "admin:ScSF1h": {
+                                              "content": "Taken down"
+                                            },
+                                            "admin:Piej5o": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "FirrCm",
+                  "ref": "admin:r1BU8g",
                   "name": "Tile / Credits",
                   "width": "fill_container",
                   "descendants": {
@@ -11317,7 +13505,7 @@
                     },
                     "admin:GjsX0O": {
                       "type": "frame",
-                      "id": "SukoJW",
+                      "id": "V0VUJc",
                       "name": "Tile Content",
                       "layout": "vertical",
                       "gap": 10,
@@ -11325,7 +13513,7 @@
                       "children": [
                         {
                           "type": "ref",
-                          "id": "2Lem0k",
+                          "id": "bpIF4X",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Performer",
                           "width": "fill_container",
@@ -11340,7 +13528,7 @@
                         },
                         {
                           "type": "ref",
-                          "id": "ZfrAIE",
+                          "id": "eBuxsc",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Producer",
                           "width": "fill_container",
@@ -11355,7 +13543,7 @@
                         },
                         {
                           "type": "ref",
-                          "id": "WDggco",
+                          "id": "Vu9wzf",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Open reports",
                           "width": "fill_container",
@@ -12683,7 +14871,6 @@
                   "gap": 16,
                   "alignItems": "start",
                   "width": "fill_container",
-                  "height": 266,
                   "children": [
                     {
                       "type": "ref",
@@ -12691,7 +14878,6 @@
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Renditions",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "disc-3"
@@ -12948,14 +15134,303 @@
                           ]
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pOag1Z",
+                  "name": "Tiles 4",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
                     {
                       "type": "ref",
-                      "id": "R6WH5c",
+                      "id": "jRHm13",
+                      "ref": "admin:r1BU8g",
+                      "name": "Tile / Clips",
+                      "width": "fill_container",
+                      "descendants": {
+                        "admin:fP0SL9": {
+                          "icon": "play"
+                        },
+                        "admin:eRRbg8": {
+                          "content": "Clips"
+                        },
+                        "admin:h4iz4o": {
+                          "content": "2 clips · 1 open report"
+                        },
+                        "admin:Zkvo0I": {
+                          "enabled": false
+                        },
+                        "admin:GjsX0O": {
+                          "type": "frame",
+                          "id": "RyowF7",
+                          "name": "Tile Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bTMlVS",
+                              "name": "Table",
+                              "layout": "vertical",
+                              "gap": 0,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "zFEvVO",
+                                  "ref": "admin:Ml5ZxD",
+                                  "name": "Admin/Table/Head",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:SMWPoB": {
+                                      "type": "frame",
+                                      "id": "YVX9Ql",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "GnUe77",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": "fill_container",
+                                          "textGrowth": "fixed-width",
+                                          "content": "Clip"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "vz2RKi",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Source"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "QIclMc",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Views"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "LKW4LJ",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Reports"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "oxae9c",
+                                          "ref": "admin:PiqhAO",
+                                          "name": "Text/Caption",
+                                          "width": 120,
+                                          "textGrowth": "fixed-width",
+                                          "content": "State"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "wISZCs",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "XENmdJ",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "PthV8p",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Official video"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "SjT3NW",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "Upload · 720p"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "P6drzx",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1,204"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "MUxJlG",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "0"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "Jto8WZ",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "BWH64r",
+                                              "ref": "admin:GVHYcN",
+                                              "name": "Pill / Live",
+                                              "descendants": {
+                                                "admin:51QQcs": {
+                                                  "content": "Live"
+                                                },
+                                                "admin:YBNuVo": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "z8uamI",
+                                  "ref": "admin:Kr1MPX",
+                                  "name": "Admin/Table/Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "admin:GjhN5R": {
+                                      "type": "frame",
+                                      "id": "Il8EH2",
+                                      "name": "Cells",
+                                      "gap": 12,
+                                      "alignItems": "center",
+                                      "width": "fill_container",
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "sjqzHS",
+                                          "ref": "admin:QI22xo",
+                                          "name": "Cell / Late Signal (Fan cut)",
+                                          "width": "fill_container",
+                                          "descendants": {
+                                            "admin:41GcmL": {
+                                              "content": "Late Signal (Fan cut)"
+                                            },
+                                            "admin:1auMum": {
+                                              "content": "Other"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "zZGeoP",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 130,
+                                          "textGrowth": "fixed-width",
+                                          "content": "YouTube"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "y4aADc",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "88 opens"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "vcqiMp",
+                                          "ref": "admin:P2oa0L",
+                                          "name": "Text/Body",
+                                          "width": 80,
+                                          "textGrowth": "fixed-width",
+                                          "content": "1"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "6Via0r",
+                                          "name": "Cell",
+                                          "width": 120,
+                                          "children": [
+                                            {
+                                              "type": "ref",
+                                              "id": "IS8lXy",
+                                              "ref": "admin:D6lWIC",
+                                              "name": "Pill / Taken down",
+                                              "descendants": {
+                                                "admin:ScSF1h": {
+                                                  "content": "Taken down"
+                                                },
+                                                "admin:Piej5o": {
+                                                  "enabled": false
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ID2GgV",
+                  "name": "Tiles 5",
+                  "gap": 16,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "oepKQy",
                       "ref": "admin:r1BU8g",
                       "name": "Tile / Credits",
                       "width": "fill_container",
-                      "height": "fill_container",
                       "descendants": {
                         "admin:fP0SL9": {
                           "icon": "users"
@@ -12971,7 +15446,7 @@
                         },
                         "admin:GjsX0O": {
                           "type": "frame",
-                          "id": "b5mC2c",
+                          "id": "AnMjSD",
                           "name": "Tile Content",
                           "layout": "vertical",
                           "gap": 10,
@@ -12979,7 +15454,7 @@
                           "children": [
                             {
                               "type": "ref",
-                              "id": "jN9Wih",
+                              "id": "WZsoO4",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Performer",
                               "width": "fill_container",
@@ -12994,7 +15469,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "mf0Znl",
+                              "id": "LEh20T",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Producer",
                               "width": "fill_container",
@@ -13009,7 +15484,7 @@
                             },
                             {
                               "type": "ref",
-                              "id": "34qkPv",
+                              "id": "4xQEro",
                               "ref": "admin:p0ZiD8",
                               "name": "KV / Open reports",
                               "width": "fill_container",
@@ -14076,6 +16551,222 @@
                   "type": "ref",
                   "id": "44LhD3",
                   "ref": "admin:r1BU8g",
+                  "name": "Tile / Clips",
+                  "width": "fill_container",
+                  "descendants": {
+                    "admin:fP0SL9": {
+                      "icon": "play"
+                    },
+                    "admin:eRRbg8": {
+                      "content": "Clips"
+                    },
+                    "admin:h4iz4o": {
+                      "content": "2 clips · 1 open report"
+                    },
+                    "admin:Zkvo0I": {
+                      "enabled": false
+                    },
+                    "admin:GjsX0O": {
+                      "type": "frame",
+                      "id": "qxdGd5",
+                      "name": "Tile Content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "uksEXX",
+                          "name": "Table",
+                          "layout": "vertical",
+                          "gap": 0,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "43QH0p",
+                              "ref": "admin:Ml5ZxD",
+                              "name": "Admin/Table/Head",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:SMWPoB": {
+                                  "type": "frame",
+                                  "id": "ZB3keJ",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "7XXS0C",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": "fill_container",
+                                      "textGrowth": "fixed-width",
+                                      "content": "Clip"
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "gCtF1o",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "Source"
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "jQUrLP",
+                                      "ref": "admin:PiqhAO",
+                                      "name": "Text/Caption",
+                                      "width": 120,
+                                      "textGrowth": "fixed-width",
+                                      "content": "State"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "R8U4cb",
+                              "ref": "admin:Kr1MPX",
+                              "name": "Admin/Table/Row",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:GjhN5R": {
+                                  "type": "frame",
+                                  "id": "ees31i",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "Aqn9fw",
+                                      "ref": "admin:QI22xo",
+                                      "name": "Cell / Late Signal",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "admin:41GcmL": {
+                                          "content": "Late Signal"
+                                        },
+                                        "admin:1auMum": {
+                                          "content": "Official video"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "vFFHiN",
+                                      "ref": "admin:P2oa0L",
+                                      "name": "Text/Body",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "Upload · 720p"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "cBuAWE",
+                                      "name": "Cell",
+                                      "width": 120,
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "kj3IzR",
+                                          "ref": "admin:GVHYcN",
+                                          "name": "Pill / Live",
+                                          "descendants": {
+                                            "admin:51QQcs": {
+                                              "content": "Live"
+                                            },
+                                            "admin:YBNuVo": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "can8R8",
+                              "ref": "admin:Kr1MPX",
+                              "name": "Admin/Table/Row",
+                              "width": "fill_container",
+                              "descendants": {
+                                "admin:GjhN5R": {
+                                  "type": "frame",
+                                  "id": "5J4GOx",
+                                  "name": "Cells",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "hPUOzz",
+                                      "ref": "admin:QI22xo",
+                                      "name": "Cell / Late Signal (Fan cut)",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "admin:41GcmL": {
+                                          "content": "Late Signal (Fan cut)"
+                                        },
+                                        "admin:1auMum": {
+                                          "content": "Other"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "sabTyw",
+                                      "ref": "admin:P2oa0L",
+                                      "name": "Text/Body",
+                                      "width": 130,
+                                      "textGrowth": "fixed-width",
+                                      "content": "YouTube"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "xwQOV6",
+                                      "name": "Cell",
+                                      "width": 120,
+                                      "children": [
+                                        {
+                                          "type": "ref",
+                                          "id": "NcMM2H",
+                                          "ref": "admin:D6lWIC",
+                                          "name": "Pill / Taken down",
+                                          "descendants": {
+                                            "admin:ScSF1h": {
+                                              "content": "Taken down"
+                                            },
+                                            "admin:Piej5o": {
+                                              "enabled": false
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "1cpneu",
+                  "ref": "admin:r1BU8g",
                   "name": "Tile / Credits",
                   "width": "fill_container",
                   "descendants": {
@@ -14093,7 +16784,7 @@
                     },
                     "admin:GjsX0O": {
                       "type": "frame",
-                      "id": "qxdGd5",
+                      "id": "VnbpH0",
                       "name": "Tile Content",
                       "layout": "vertical",
                       "gap": 10,
@@ -14101,7 +16792,7 @@
                       "children": [
                         {
                           "type": "ref",
-                          "id": "uksEXX",
+                          "id": "pk5e27",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Performer",
                           "width": "fill_container",
@@ -14116,7 +16807,7 @@
                         },
                         {
                           "type": "ref",
-                          "id": "puVEac",
+                          "id": "Ap9EVt",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Producer",
                           "width": "fill_container",
@@ -14131,7 +16822,7 @@
                         },
                         {
                           "type": "ref",
-                          "id": "mUVazY",
+                          "id": "B3CYLh",
                           "ref": "admin:p0ZiD8",
                           "name": "KV / Open reports",
                           "width": "fill_container",
