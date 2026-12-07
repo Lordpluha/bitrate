@@ -1,11 +1,52 @@
 # Bitrate
 
-| | |
-|---|---|
-| **CI** | [![Gates](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/monorepo.yml?branch=develop&label=gates&logo=githubactions&logoColor=white)](https://github.com/Lordpluha/bitrate/actions/workflows/monorepo.yml) [![API](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/api.yml?branch=develop&label=api&logo=nestjs)](https://github.com/Lordpluha/bitrate/actions/workflows/api.yml) [![Web player](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/web_player.yml?branch=develop&label=web-player&logo=nextdotjs)](https://github.com/Lordpluha/bitrate/actions/workflows/web_player.yml) [![Artists](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/web_artists.yml?branch=develop&label=web-artists&logo=vite&logoColor=white)](https://github.com/Lordpluha/bitrate/actions/workflows/web_artists.yml) [![Admin](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/admin.yml?branch=develop&label=admin&logo=angular)](https://github.com/Lordpluha/bitrate/actions/workflows/admin.yml) [![UI React](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/ui_react.yml?branch=develop&label=ui-react&logo=react)](https://github.com/Lordpluha/bitrate/actions/workflows/ui_react.yml) [![Player](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/player.yml?branch=develop&label=player&logo=svelte&logoColor=white)](https://github.com/Lordpluha/bitrate/actions/workflows/player.yml) |
-| **Quality** | [![Coverage](https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?logo=codecov&logoColor=white&label=coverage)](https://app.codecov.io/gh/Lordpluha/bitrate) [![API coverage](https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?flag=api&label=api%20coverage)](https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=api) [![UI coverage](https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?flag=ui-react&label=ui-react%20coverage)](https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=ui-react) [![Mutation tests](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/mutation.yml?branch=develop&label=mutation&logo=stryker)](https://github.com/Lordpluha/bitrate/actions/workflows/mutation.yml) [![Security](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/security.yml?branch=develop&label=security&logo=githubactions&logoColor=white)](https://github.com/Lordpluha/bitrate/actions/workflows/security.yml) |
-| **Health** | [![API health](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bitrate.me%2Fapi%2Fv1%2Fhealth%2Fready&query=%24.status&label=api%20health&color=brightgreen&logo=statuspage&logoColor=white)](https://api.bitrate.me/api/v1/health/ready) [![bitrate.me](https://img.shields.io/website?url=https%3A%2F%2Fbitrate.me&label=bitrate.me&up_message=online&down_message=offline)](https://bitrate.me) [![artists](https://img.shields.io/website?url=https%3A%2F%2Fartists.bitrate.me&label=artists&up_message=online&down_message=offline)](https://artists.bitrate.me) [![docs](https://img.shields.io/website?url=https%3A%2F%2Fdocs.bitrate.me&label=docs&up_message=online&down_message=offline)](https://docs.bitrate.me) [![ui](https://img.shields.io/website?url=https%3A%2F%2Fui.bitrate.me&label=storybook&up_message=online&down_message=offline)](https://ui.bitrate.me) [![Monitoring](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/monitoring.yml?label=health%20%26%20ssl&logo=letsencrypt&logoColor=white)](https://github.com/Lordpluha/bitrate/actions/workflows/monitoring.yml) [![Deploy](https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/deploy.yml?label=deploy&logo=docker&logoColor=white)](https://github.com/Lordpluha/bitrate/actions/workflows/deploy.yml) |
-| **Project** | [![Release](https://img.shields.io/github/v/release/Lordpluha/bitrate?logo=github)](https://github.com/Lordpluha/bitrate/releases/latest) [![Last commit](https://img.shields.io/github/last-commit/Lordpluha/bitrate/develop)](https://github.com/Lordpluha/bitrate/commits/develop) [![Commit activity](https://img.shields.io/github/commit-activity/m/Lordpluha/bitrate/develop)](https://github.com/Lordpluha/bitrate/pulse) [![Issues](https://img.shields.io/github/issues/Lordpluha/bitrate)](https://github.com/Lordpluha/bitrate/issues) [![PRs](https://img.shields.io/github/issues-pr/Lordpluha/bitrate)](https://github.com/Lordpluha/bitrate/pulls) [![Node](https://img.shields.io/badge/node-%E2%89%A524-5FA04E?logo=nodedotjs&logoColor=white)](package.json) [![pnpm](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)](https://pnpm.io) [![Turborepo](https://img.shields.io/badge/built%20with-Turborepo-EF4444?logo=turborepo&logoColor=white)](https://turborepo.com) [![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org) |
+<table>
+  <tr>
+    <td><b>CI</b></td>
+    <td>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/monorepo.yml"><img alt="gates" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/monorepo.yml?label=gates&amp;logo=githubactions&amp;branch=develop&amp;logoColor=white"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/api.yml"><img alt="api" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/api.yml?label=api&amp;logo=nestjs&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/web_player.yml"><img alt="web-player" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/web_player.yml?label=web-player&amp;logo=nextdotjs&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/web_artists.yml"><img alt="web-artists" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/web_artists.yml?label=web-artists&amp;logo=vite&amp;branch=develop&amp;logoColor=white"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/admin.yml"><img alt="admin" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/admin.yml?label=admin&amp;logo=angular&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/ui_react.yml"><img alt="ui-react" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/ui_react.yml?label=ui-react&amp;logo=react&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/player.yml"><img alt="player" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/player.yml?label=player&amp;logo=svelte&amp;branch=develop&amp;logoColor=white"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/docs.yml"><img alt="docs" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/docs.yml?label=docs&amp;logo=docusaurus&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/desktop.yml"><img alt="desktop" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/desktop.yml?label=desktop&amp;logo=tauri&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/mobile.yml"><img alt="mobile" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/mobile.yml?label=mobile&amp;logo=expo&amp;branch=develop"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>Quality</b></td>
+    <td>
+    <a href="https://app.codecov.io/gh/Lordpluha/bitrate"><img alt="coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=coverage&amp;logo=codecov&amp;logoColor=white"></a>
+    <a href="https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=api"><img alt="api coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=api+coverage&amp;logo=codecov&amp;logoColor=white&amp;flag=api"></a>
+    <a href="https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=ui-react"><img alt="ui-react coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=ui-react+coverage&amp;logo=codecov&amp;logoColor=white&amp;flag=ui-react"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/mutation.yml"><img alt="mutation" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/mutation.yml?label=mutation&amp;logo=stryker&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/security.yml"><img alt="security" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/security.yml?label=security&amp;logo=githubactions&amp;branch=develop&amp;logoColor=white"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>Release</b></td>
+    <td>
+    <a href="https://github.com/Lordpluha/bitrate/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/Lordpluha/bitrate?logo=github&amp;label=release"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/release_publish.yml"><img alt="publish" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/release_publish.yml?label=publish&amp;logo=github&amp;branch=master"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/release_images.yml"><img alt="images" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/release_images.yml?label=images&amp;logo=docker&amp;logoColor=white"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>Production</b></td>
+    <td>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/deploy.yml"><img alt="deploy" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/deploy.yml?label=deploy&amp;logo=docker&amp;logoColor=white"></a>
+    <a href="https://api.bitrate.me/api/v1/health/ready"><img alt="api health" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bitrate.me%2Fapi%2Fv1%2Fhealth%2Fready&amp;query=%24.status&amp;label=api+health&amp;color=brightgreen&amp;logo=nestjs"></a>
+    <a href="https://bitrate.me"><img alt="bitrate.me" src="https://img.shields.io/website?url=https%3A%2F%2Fbitrate.me&amp;label=bitrate.me&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://artists.bitrate.me"><img alt="artists" src="https://img.shields.io/website?url=https%3A%2F%2Fartists.bitrate.me&amp;label=artists&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://docs.bitrate.me"><img alt="docs" src="https://img.shields.io/website?url=https%3A%2F%2Fdocs.bitrate.me&amp;label=docs&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://ui.bitrate.me"><img alt="storybook" src="https://img.shields.io/website?url=https%3A%2F%2Fui.bitrate.me&amp;label=storybook&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/monitoring.yml"><img alt="health &amp; ssl" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/monitoring.yml?label=health+%26+ssl&amp;logo=letsencrypt&amp;logoColor=white"></a>
+    </td>
+  </tr>
+</table>
 
 **All-in-one for musicians.** A [Turborepo](https://turborepo.com) + [pnpm](https://pnpm.io)
 monorepo holding the listener app, the artists portal, the admin panel, the API and the shared
