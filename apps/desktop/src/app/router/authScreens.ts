@@ -2,6 +2,7 @@ import { createRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { ForgotPasswordScreen } from '@/screens/auth/ForgotPasswordScreen'
 import { LoginScreen } from '@/screens/auth/LoginScreen'
+import { OAuthCallbackScreen } from '@/screens/auth/OAuthCallbackScreen'
 import { RegistrationScreen } from '@/screens/auth/RegistrationScreen'
 import { ResetPasswordScreen } from '@/screens/auth/ResetPasswordScreen'
 import { TwoFactorScreen } from '@/screens/auth/TwoFactorScreen'
@@ -20,4 +21,5 @@ export const authScreens = [
   screen('/auth/forgot-password', ForgotPasswordScreen),
   screen('/auth/reset-password', ResetPasswordScreen),
   screen('/auth/verify-email', VerifyEmailScreen),
+  screen('/auth/oauth-callback', OAuthCallbackScreen),
 ]

@@ -61,8 +61,41 @@ pub fn deep_link_path(link: &Url) -> Option<String> {
         (entity, [segment]) if ENTITIES.contains(&entity) => {
             entity_segment(segment).map(|segment| format!("/main/{entity}/{segment}"))
         }
+        ("auth", ["callback"]) => sign_in_callback_path(link),
         _ => None,
     }
+}
+
+/// Longest one-time sign-in code the callback passes on; the API's codes are 43 characters.
+const MAX_SIGN_IN_CODE_LENGTH: usize = 128;
+
+/// Longest `oauth_*` error code the callback passes on.
+const MAX_SIGN_IN_ERROR_LENGTH: usize = 64;
+
+/// `/auth/oauth-callback` with only the API's `code` (base64url) or, failing that, its `error`
+/// (`snake_case`). The API ends a desktop social sign-in on `bitrate://auth/callback`; any other
+/// parameter, or a value of another shape, drops the link.
+fn sign_in_callback_path(link: &Url) -> Option<String> {
+    let value = |key: &str| {
+        link.query_pairs()
+            .find(|(name, _)| name == key)
+            .map(|(_, value)| value.into_owned())
+    };
+    if let Some(code) = value("code") {
+        let is_code = !code.is_empty()
+            && code.len() <= MAX_SIGN_IN_CODE_LENGTH
+            && code
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+        return is_code.then(|| format!("/auth/oauth-callback?code={code}"));
+    }
+    let error = value("error")?;
+    let is_error = !error.is_empty()
+        && error.len() <= MAX_SIGN_IN_ERROR_LENGTH
+        && error
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    is_error.then(|| format!("/auth/oauth-callback?error={error}"))
 }
 
 /// `/main/search`, carrying only the `q` parameter, re-encoded.
