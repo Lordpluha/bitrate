@@ -1,7 +1,7 @@
 # Track clips: behavior and implementation
 
-> Status: **draft — decisions agreed in the planning interview on 2026-12-07; plan awaiting the
-> owner's confirmation.** No implementation has started. Architecture record:
+> Status: **approved — the owner confirmed the decisions, the four clarification defaults and the
+> plan in chat on 2026-12-07 ("подтверждаю - делай").** Implementation starts with stage 1. Architecture record:
 > [ADR-0084](../architecture/0084-music-video-clips-as-track-attachments.md).
 
 ## Goal and boundaries
@@ -201,10 +201,9 @@ Decisions from the owner's answers in the planning interview, 2026-12-07:
 - **D14.** Entry points: Now Playing, context menu and track rows, album page, artist pages.
 - **D15.** The canonical spec is this file, with the ADR, in a draft PR.
 
-**Plan confirmation: pending.**
+**Plan confirmation: given by the owner in chat on 2026-12-07, including the clarification defaults below.**
 
-Clarifications needed before implementation. Each is assumed as shown unless the owner says
-otherwise:
+Clarifications, confirmed as defaults:
 
 1. **Anonymous viewers on the public artist page.** Play sessions need a listener account.
    Assumption: YouTube clips play anonymously; uploaded clips show the poster and a "Watch on
