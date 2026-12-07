@@ -31,6 +31,7 @@ describe('release recording writes', () => {
     sha256: 'a'.repeat(64),
     duration: 1,
     waveform: [],
+    embeddedGenres: [],
   }
 
   beforeEach(() => {

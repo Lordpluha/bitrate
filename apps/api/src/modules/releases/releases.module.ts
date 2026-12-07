@@ -20,6 +20,8 @@ import {
   DISTRIBUTION_ADAPTER,
   NotConnectedDistributionAdapter,
 } from './distribution/distribution-adapter'
+import { RecordingGenreSuggestionsController } from './recording-genre-suggestions.controller'
+import { RecordingGenreSuggestionsService } from './recording-genre-suggestions.service'
 import { ReleaseChangesController } from './release-changes.controller'
 import { ReleaseChangesService } from './release-changes.service'
 import { ReleaseCompilationController } from './release-compilation.controller'
@@ -54,6 +56,7 @@ import { ReleasesService } from './releases.service'
     ArtistMusicController,
     ArtistDashboardController,
     ArtistGenresController,
+    RecordingGenreSuggestionsController,
     ReleaseDeliveryController,
     DistributionController,
     ArtistSearchController,
@@ -72,6 +75,7 @@ import { ReleasesService } from './releases.service'
     ArtistMusicService,
     ArtistDashboardService,
     ArtistGenresService,
+    RecordingGenreSuggestionsService,
     ReleaseDeliveryService,
     ArtistSearchService,
     ArtistNotificationsService,

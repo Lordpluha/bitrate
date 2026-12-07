@@ -11,3 +11,17 @@ export const genreOptionSchema = z.object({
 }) satisfies z.ZodType<ApiSchemas['GenreOptionEntity']>
 
 export type GenreOption = z.infer<typeof genreOptionSchema>
+
+/** Why a genre is suggested; the API lists the strongest evidence first. */
+export const genreSuggestionSources = [
+  'FILE_TAG',
+  'RELEASE',
+  'ARTIST_HISTORY',
+] as const satisfies readonly ApiSchemas['GenreSuggestionSource'][]
+
+export const genreSuggestionSchema = z.object({
+  genre: genreOptionSchema,
+  source: z.enum(genreSuggestionSources),
+}) satisfies z.ZodType<ApiSchemas['GenreSuggestionEntity']>
+
+export type GenreSuggestion = z.infer<typeof genreSuggestionSchema>

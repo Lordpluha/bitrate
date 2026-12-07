@@ -46,6 +46,11 @@ export const media = {
   'media.genres.loadFailed':
     'Nie udało się wczytać gatunków. Zamknij to okno i spróbuj ponownie.',
   'media.genres.save': 'Zapisz gatunki',
+  'media.genres.suggested': 'Sugerowane',
+  'media.genres.suggest': 'Dodaj {genre}, {source}',
+  'media.genres.source.FILE_TAG': 'z tagów pliku',
+  'media.genres.source.RELEASE': 'użyty w tym wydaniu',
+  'media.genres.source.ARTIST_HISTORY': 'jeden z Twoich częstych gatunków',
   'media.removeTitle': 'Usuń utwór',
   'media.removeConfirm':
     'Usunąć {title} z wydania? Przesłane audio zostanie usunięte, a kod ISRC zwolniony. Tej operacji nie można cofnąć.',

@@ -2843,6 +2843,26 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/artists/me/releases/{id}/tracks/{trackId}/genre-suggestions': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Suggest genres for a recording on an owned release
+     * @description Up to three catalogue genres the recording does not have yet, strongest evidence first: the genre tag in the uploaded file, then genres of the other recordings on the release, then the genres the artist uses most. Nothing is applied; the artist picks.
+     */
+    get: operations['RecordingGenreSuggestionsController_suggest_v1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/v1/artists/me/releases/{id}/delivery': {
     parameters: {
       query?: never
@@ -5535,6 +5555,16 @@ export interface components {
       attention: components['schemas']['DashboardAttentionEntity'][]
       upcoming: components['schemas']['DashboardUpcomingEntity'][]
       tasks: components['schemas']['DashboardTasksEntity']
+    }
+    /**
+     * @description FILE_TAG: tagged in the uploaded audio file; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most
+     * @enum {string}
+     */
+    GenreSuggestionSource: 'FILE_TAG' | 'RELEASE' | 'ARTIST_HISTORY'
+    GenreSuggestionEntity: {
+      genre: components['schemas']['GenreOptionEntity']
+      /** @description FILE_TAG: tagged in the uploaded audio file; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most */
+      source: components['schemas']['GenreSuggestionSource']
     }
     DistributionPartnerEntity: {
       /** @description False until a distribution partner is connected */
@@ -30742,6 +30772,164 @@ export interface operations {
               | 'errors.auth.session_not_found'
           }
         }
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  RecordingGenreSuggestionsController_suggest_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+        trackId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['GenreSuggestionEntity'][]
+        }
+      }
+      /** @description Malformed release or recording ID */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            message?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+            /** @example Unauthorized */
+            error?: string
+            /**
+             * @description Stable machine-readable error code (the message key); omitted for untranslated legacy messages.
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            code?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+          }
+        }
+      }
+      /** @description Release or recording unavailable to this artist */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
       }
       /** @description Method not allowed */
       405: {
