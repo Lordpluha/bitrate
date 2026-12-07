@@ -9,7 +9,7 @@
       "id": "PurIc9",
       "name": "Album / Desktop / Dark",
       "width": 1440,
-      "height": 900,
+      "height": 1240,
       "clip": true,
       "layout": "vertical",
       "fill": "$ds:--background",
@@ -20,7 +20,7 @@
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
-          "height": 900,
+          "height": 1240,
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
@@ -126,30 +126,33 @@
                     {
                       "type": "ref",
                       "id": "f7pMSn",
-                      "ref": "ds:WQxBT",
+                      "ref": "ds:VIjbHb",
                       "name": "Track / Night Signal",
                       "descendants": {
-                        "ds:YSAj4": {
+                        "ds:7Df2zU": {
                           "content": "2"
                         },
-                        "ds:PptA9": {
+                        "ds:kcp4dr": {
                           "fill": {
                             "type": "image",
                             "url": "../design-system/assets/albums/album-afterglow.webp",
                             "mode": "cover"
                           }
                         },
-                        "ds:eGEfP": {
+                        "ds:9gFKn4": {
                           "content": "Night Signal"
                         },
-                        "ds:cNYVw": {
+                        "ds:YD2RYa": {
                           "content": "Nova & the Static"
                         },
-                        "ds:REBNx": {
+                        "ds:x4edvL": {
                           "content": "Afterglow"
                         },
-                        "ds:QCCe4": {
+                        "ds:AbFBVV": {
                           "enabled": false
+                        },
+                        "ds:PLXOuh": {
+                          "content": "3:56"
                         }
                       }
                     },
@@ -244,6 +247,119 @@
                       }
                     }
                   ]
+                },
+                {
+                  "type": "ref",
+                  "id": "iWFGcV",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Clips"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "TBTYAK",
+                  "name": "Card Row",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "7JMZ5M",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Afterglow",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/stage.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "OFFICIAL VIDEO"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Afterglow"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "Bitrate"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "clapperboard"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "3:51"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "ieB95z",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Afterglow (Lyrics)",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/luma-vale.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "LYRIC VIDEO"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Afterglow (Lyrics)"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "YouTube"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "youtube"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "3:44"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "nIt4Hn",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Glass Horizon — Live at Volta",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/night-signal.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "LIVE"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Glass Horizon — Live at Volta"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "Bitrate"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "clapperboard"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "5:12"
+                        }
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -271,7 +387,7 @@
       "id": "r0msRg",
       "name": "Album / Desktop / Light",
       "width": 1440,
-      "height": 900,
+      "height": 1240,
       "clip": true,
       "layout": "vertical",
       "fill": "$ds:--background",
@@ -282,7 +398,7 @@
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
-          "height": 900,
+          "height": 1240,
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
@@ -388,30 +504,33 @@
                     {
                       "type": "ref",
                       "id": "bMrdmN",
-                      "ref": "ds:WQxBT",
+                      "ref": "ds:VIjbHb",
                       "name": "Track / Night Signal",
                       "descendants": {
-                        "ds:YSAj4": {
+                        "ds:7Df2zU": {
                           "content": "2"
                         },
-                        "ds:PptA9": {
+                        "ds:kcp4dr": {
                           "fill": {
                             "type": "image",
                             "url": "../design-system/assets/albums/album-afterglow.webp",
                             "mode": "cover"
                           }
                         },
-                        "ds:eGEfP": {
+                        "ds:9gFKn4": {
                           "content": "Night Signal"
                         },
-                        "ds:cNYVw": {
+                        "ds:YD2RYa": {
                           "content": "Nova & the Static"
                         },
-                        "ds:REBNx": {
+                        "ds:x4edvL": {
                           "content": "Afterglow"
                         },
-                        "ds:QCCe4": {
+                        "ds:AbFBVV": {
                           "enabled": false
+                        },
+                        "ds:PLXOuh": {
+                          "content": "3:56"
                         }
                       }
                     },
@@ -506,6 +625,119 @@
                       }
                     }
                   ]
+                },
+                {
+                  "type": "ref",
+                  "id": "Ueveq2",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Clips"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "fvXzLQ",
+                  "name": "Card Row",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "fTX07f",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Afterglow",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/stage.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "OFFICIAL VIDEO"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Afterglow"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "Bitrate"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "clapperboard"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "3:51"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "8tL2Pn",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Afterglow (Lyrics)",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/luma-vale.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "LYRIC VIDEO"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Afterglow (Lyrics)"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "YouTube"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "youtube"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "3:44"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "dlYxFP",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Glass Horizon — Live at Volta",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/night-signal.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "LIVE"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Glass Horizon — Live at Volta"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "Bitrate"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "clapperboard"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "5:12"
+                        }
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -533,7 +765,7 @@
       "id": "Dfv5bz",
       "name": "Album / Desktop / Dim",
       "width": 1440,
-      "height": 900,
+      "height": 1240,
       "clip": true,
       "layout": "vertical",
       "fill": "$ds:--background",
@@ -544,7 +776,7 @@
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
-          "height": 900,
+          "height": 1240,
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
@@ -650,30 +882,33 @@
                     {
                       "type": "ref",
                       "id": "hTP9DN",
-                      "ref": "ds:WQxBT",
+                      "ref": "ds:VIjbHb",
                       "name": "Track / Night Signal",
                       "descendants": {
-                        "ds:YSAj4": {
+                        "ds:7Df2zU": {
                           "content": "2"
                         },
-                        "ds:PptA9": {
+                        "ds:kcp4dr": {
                           "fill": {
                             "type": "image",
                             "url": "../design-system/assets/albums/album-afterglow.webp",
                             "mode": "cover"
                           }
                         },
-                        "ds:eGEfP": {
+                        "ds:9gFKn4": {
                           "content": "Night Signal"
                         },
-                        "ds:cNYVw": {
+                        "ds:YD2RYa": {
                           "content": "Nova & the Static"
                         },
-                        "ds:REBNx": {
+                        "ds:x4edvL": {
                           "content": "Afterglow"
                         },
-                        "ds:QCCe4": {
+                        "ds:AbFBVV": {
                           "enabled": false
+                        },
+                        "ds:PLXOuh": {
+                          "content": "3:56"
                         }
                       }
                     },
@@ -768,6 +1003,119 @@
                       }
                     }
                   ]
+                },
+                {
+                  "type": "ref",
+                  "id": "aw77Gu",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Clips"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "5QmPPJ",
+                  "name": "Card Row",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "dB9Kng",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Afterglow",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/stage.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "OFFICIAL VIDEO"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Afterglow"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "Bitrate"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "clapperboard"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "3:51"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "edVnUZ",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Afterglow (Lyrics)",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/luma-vale.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "LYRIC VIDEO"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Afterglow (Lyrics)"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "YouTube"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "youtube"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "3:44"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "X2o7Cd",
+                      "ref": "ds:qJOfw4",
+                      "name": "Clip / Glass Horizon — Live at Volta",
+                      "descendants": {
+                        "ds:cxYw7D": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/night-signal.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:HsbkCg": {
+                          "content": "LIVE"
+                        },
+                        "ds:KkLmbN": {
+                          "content": "Glass Horizon — Live at Volta"
+                        },
+                        "ds:y1YIQ1": {
+                          "content": "Bitrate"
+                        },
+                        "ds:vKZ9cS": {
+                          "icon": "clapperboard"
+                        },
+                        "ds:4SzMAB": {
+                          "content": "5:12"
+                        }
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -795,7 +1143,7 @@
       "id": "5DCWQE",
       "name": "Album / Mobile / Dark",
       "width": 390,
-      "height": 844,
+      "height": 1240,
       "clip": true,
       "layout": "vertical",
       "fill": "$ds:--background",
@@ -1058,6 +1406,50 @@
                 },
                 "ds:rFh9q": {
                   "content": "Nova & the Static"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "VoXjty",
+              "ref": "ds:zVqAJC",
+              "name": "Section Header",
+              "descendants": {
+                "ds:zBZfky": {
+                  "content": "Clips"
+                },
+                "ds:uyhHlD": {
+                  "content": "Show all"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "8RVLbp",
+              "ref": "ds:qJOfw4",
+              "name": "Clip / Afterglow",
+              "descendants": {
+                "ds:cxYw7D": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/hero/stage.png",
+                    "mode": "cover"
+                  }
+                },
+                "ds:HsbkCg": {
+                  "content": "OFFICIAL VIDEO"
+                },
+                "ds:KkLmbN": {
+                  "content": "Afterglow"
+                },
+                "ds:y1YIQ1": {
+                  "content": "Bitrate"
+                },
+                "ds:vKZ9cS": {
+                  "icon": "clapperboard"
+                },
+                "ds:4SzMAB": {
+                  "content": "3:51"
                 }
               }
             }
@@ -2574,6 +2966,24 @@
                                   "name": "Context Menu/Item",
                                   "descendants": {
                                     "ds:oMAung": {
+                                      "content": "Watch clip"
+                                    },
+                                    "ds:l0zm8v": {
+                                      "icon": "clapperboard"
+                                    },
+                                    "ds:kELGtx": {
+                                      "content": "⌥V",
+                                      "enabled": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "hYCrl8",
+                                  "ref": "ds:fa3Knp",
+                                  "name": "Context Menu/Item",
+                                  "descendants": {
+                                    "ds:oMAung": {
                                       "content": "Start a Jam"
                                     },
                                     "ds:l0zm8v": {
@@ -2586,7 +2996,7 @@
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "hYCrl8",
+                                  "id": "sNBEvp",
                                   "ref": "ds:JfDXSw",
                                   "name": "Context Menu/Item Sub",
                                   "descendants": {
@@ -2600,7 +3010,7 @@
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "sNBEvp",
+                                  "id": "ttTKMk",
                                   "ref": "ds:JfDXSw",
                                   "name": "Context Menu/Item Sub",
                                   "descendants": {
@@ -2614,13 +3024,13 @@
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "ttTKMk",
+                                  "id": "wXPUYW",
                                   "ref": "ds:Hahg6D",
                                   "name": "Context Menu/Separator"
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "wXPUYW",
+                                  "id": "Bzqc0f",
                                   "ref": "ds:tT1e1f",
                                   "name": "Context Menu/Item Disabled",
                                   "descendants": {
@@ -2637,13 +3047,13 @@
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "Bzqc0f",
+                                  "id": "MGhASt",
                                   "ref": "ds:Hahg6D",
                                   "name": "Context Menu/Separator"
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "MGhASt",
+                                  "id": "NA6dDn",
                                   "ref": "ds:fa3Knp",
                                   "name": "Context Menu/Item",
                                   "descendants": {
@@ -2660,7 +3070,7 @@
                                 },
                                 {
                                   "type": "ref",
-                                  "id": "NA6dDn",
+                                  "id": "SANJFE",
                                   "ref": "ds:fa3Knp",
                                   "name": "Context Menu/Item",
                                   "descendants": {
@@ -2946,6 +3356,21 @@
                       "width": "fill_container",
                       "descendants": {
                         "ds:biy2gr": {
+                          "content": "Watch clip"
+                        },
+                        "ds:SovM2w": {
+                          "icon": "clapperboard"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Hdwbnq",
+                      "ref": "ds:IKdf4x",
+                      "name": "Drawer/Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "ds:biy2gr": {
                           "content": "Start a Jam"
                         },
                         "ds:SovM2w": {
@@ -2955,7 +3380,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "Hdwbnq",
+                      "id": "t4ArxF",
                       "ref": "ds:CHEE2R",
                       "name": "Drawer/Item Sub",
                       "width": "fill_container",
@@ -2970,7 +3395,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "t4ArxF",
+                      "id": "odcSvZ",
                       "ref": "ds:CHEE2R",
                       "name": "Drawer/Item Sub",
                       "width": "fill_container",
@@ -2985,14 +3410,14 @@
                     },
                     {
                       "type": "ref",
-                      "id": "odcSvZ",
+                      "id": "JTgeqp",
                       "ref": "ds:kPMXSM",
                       "name": "Drawer/Separator",
                       "width": "fill_container"
                     },
                     {
                       "type": "ref",
-                      "id": "JTgeqp",
+                      "id": "MLPiuA",
                       "ref": "ds:IKdf4x",
                       "name": "Drawer/Item",
                       "width": "fill_container",
@@ -3007,7 +3432,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "MLPiuA",
+                      "id": "PmiozX",
                       "ref": "ds:IKdf4x",
                       "name": "Drawer/Item",
                       "width": "fill_container",

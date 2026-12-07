@@ -5,6 +5,7 @@
 import { pageSpec } from '../../../artist-ws/spec.mjs'
 import { pageSkeleton } from '../workspace/page-skeleton.mjs'
 import { creditDialogs } from './dialogs-credits.mjs'
+import { clipDialogs } from './dialogs-clips.mjs'
 import { mediaDialogs } from './dialogs-media.mjs'
 import { draftRights } from './draft-rights.mjs'
 import { draftTiles } from './draft-tiles.mjs'
@@ -17,6 +18,7 @@ export function releaseDraftPage(ui, frames) {
   const t = { ...draftTiles(ui, k), ...draftRights(ui, k) }
   const md = mediaDialogs(ui, k)
   const cd = creditDialogs(ui, k)
+  const clips = clipDialogs(ui, k)
   const skeleton = pageSkeleton(ui)
   const halves = (m, a, b) =>
     m
@@ -75,6 +77,16 @@ export function releaseDraftPage(ui, frames) {
     ['Track ISRC', over((m) => md.isrc(m, true))],
     ['Track genres', over(md.genres)],
     ['Remove track', over(md.removeTrack)],
+    ['Track clips', over(clips.list)],
+    ['Track clips — processing failed', over((m) => clips.list(m, { failed: true }))],
+    ['Track clips — five of five', over(clips.full)],
+    ['Add clip — YouTube link', over(clips.youtube)],
+    ['Add clip — link unavailable', over((m) => clips.youtube(m, { error: true }))],
+    ['Add clip — upload', over(clips.upload)],
+    ['Add clip — dropping', over((m) => clips.upload(m, { active: true }))],
+    ['Add clip — uploading', over((m) => clips.upload(m, { progress: true }))],
+    ['Add clip — too long', over((m) => clips.upload(m, { error: true }))],
+    ['Remove clip', over(clips.remove)],
     ['Add contributor', over(cd.contributor)],
     ['Contributor needs a role', over((m) => cd.contributor(m, { error: true }))],
     ['Edit contributor — loading', over((m) => cd.contributor(m, { loading: true }))],

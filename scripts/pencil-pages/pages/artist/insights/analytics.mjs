@@ -6,6 +6,7 @@ import { pageSpec } from '../../../artist-ws/spec.mjs'
 import { bento } from '../workspace/bento.mjs'
 import { layoutCustomize } from '../workspace/customize.mjs'
 import { pageSkeleton } from '../workspace/page-skeleton.mjs'
+import { clipTiles } from './analytics-clips.mjs'
 import { analyticsTiles } from './analytics-tiles.mjs'
 
 const SUB = 'Plays and listeners on Bitrate, by UTC day.'
@@ -15,6 +16,7 @@ const ART = '../../../apps/web-artists/public/artwork/analytics/'
 export function analyticsPage(ui, frames) {
   const { W, Tx, P, Row, Col, Btn, Tabs, fill } = ui
   const t = analyticsTiles(ui)
+  const clips = clipTiles(ui)
   const grid = bento(ui)
   const skeleton = pageSkeleton(ui)
   const TILES = [
@@ -30,6 +32,13 @@ export function analyticsPage(ui, frames) {
       [
         [8, 'Top tracks', (c) => t.top(c)],
         [4, 'Other services', (c) => t.sources(c)],
+      ],
+    ],
+    [
+      5,
+      [
+        [4, 'Clip views', (c) => clips.clipViews(c)],
+        [8, 'Top clips', (c) => clips.topClips(c)],
       ],
     ],
   ]
