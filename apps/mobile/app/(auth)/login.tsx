@@ -30,7 +30,7 @@ export default function LoginScreen() {
     mutationFn: logIn,
     onSuccess: async (result) => {
       if (result.kind === 'two-factor') {
-        router.push({ pathname: '/two-factor', params: { pendingToken: result.pendingToken } })
+        router.push('/two-factor')
         return
       }
       await queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY })
