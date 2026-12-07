@@ -153,6 +153,15 @@ browse, search and recommendations pick the release up. The catalogue itself is 
 the `recording_genres` migration and edited by admins. Spec:
 [release-genres](../../../../docs/docs/specs/release-genres.md).
 
+`GET /artists/me/releases/:id/tracks/:trackId/genre-suggestions` suggests up to three
+catalogue genres the recording does not have yet, strongest evidence first: the genre tag
+written into the uploaded master (`FILE_TAG`, read with music-metadata when the master is
+stored and kept raw in `ArtistTrackDraft.embeddedGenres`), the genres of the release's other
+recordings (`RELEASE`), then the artist's most-used genres on other drafts and credited
+tracks (`ARTIST_HISTORY`). Tags match a catalogue genre by slug or name, else by their most
+specific known suffix ("Future House" → House). Nothing is applied; the workspace shows the
+suggestions as chips. Spec: [genre-suggestions](../../../../docs/docs/specs/genre-suggestions.md).
+
 ## Changes after publication
 
 `ReleaseChangesController` serves `GET|POST /artists/me/releases/:id/changes` and
