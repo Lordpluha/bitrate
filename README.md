@@ -66,7 +66,9 @@ Everything beyond this page lives at **[docs.bitrate.me](https://docs.bitrate.me
 ## Live sites
 
 Six sites on one VPS behind one [nginx](https://nginx.org), all served from images CI builds —
-see [Deployment](apps/docs/docs/infrastructure/deployment.md).
+see [Deployment](apps/docs/docs/infrastructure/deployment.md). Production metrics and logs are in
+[Grafana](https://grafana.com) at `metrics.bitrate.me`, on a Cloudflare tunnel of its own —
+see [ADR-0082](apps/docs/docs/architecture/0082-production-monitoring.md).
 
 | Site | URL |
 |---|---|
@@ -76,6 +78,7 @@ see [Deployment](apps/docs/docs/infrastructure/deployment.md).
 | Documentation | <https://docs.bitrate.me> |
 | Component workshop | <https://ui.bitrate.me> |
 | Admin panel | <https://admin.bitrate.me> (operators only, through Cloudflare Tunnel) |
+| Metrics (Grafana) | <https://metrics.bitrate.me> (operators only, through its own Cloudflare Tunnel and Access) |
 
 ## How to start
 
@@ -308,8 +311,11 @@ reason that is easy to get wrong, the reason is in the linked rule rather than r
   sets the security headers.
 - **Observability:** errors and traces go to [Sentry](https://sentry.io)
   ([`@sentry/nestjs`](https://docs.sentry.io/platforms/javascript/guides/nestjs/) 11 with the
-  profiling integration), sampled at 10% in production. Metrics and the optional
-  [Prometheus](https://prometheus.io)/[Grafana](https://grafana.com) stack are documented in
+  profiling integration), sampled at 10% in production. The API, operator API and worker expose
+  Prometheus metrics through [`@prometheus-io/client`](https://github.com/prometheus/client_js);
+  [Prometheus](https://prometheus.io), [Loki](https://grafana.com/oss/loki/) and
+  [Grafana](https://grafana.com) collect them with the pod logs, in production at
+  `metrics.bitrate.me` and locally as an optional stack — see
   [the observability guide](infra/observability/README.md).
 - **Tests:** [Jest](https://jestjs.io) 30 in three layers — unit with
   [`jest-mock-extended`](https://github.com/marchaos/jest-mock-extended), integration through

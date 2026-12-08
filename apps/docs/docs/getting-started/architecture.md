@@ -332,7 +332,8 @@ each service does, is in [Deployment — What you are deploying](/docs/infrastru
 - **Health checks** — `/health` endpoints
 - **Error tracking** — Sentry
 - **Structured logging** — nestjs-pino
-- **Metrics** — Prometheus + Grafana
+- **Metrics** — Prometheus + Grafana, logs in Loki; production Grafana at `metrics.bitrate.me`
+  behind Cloudflare Access ([ADR-0082](../architecture/0082-production-monitoring.md))
 
 ### Development Tools
 - **Swagger** — Interactive API explorer at `/swagger`

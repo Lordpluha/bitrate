@@ -26,7 +26,7 @@ can be built next.
 | **Search** | Postgres **`pg_trgm` trigram similarity** — not full-text search |
 | **Recommendations** | None. What exists is heuristic SQL over listening history |
 | **Analytics** | No event taxonomy, no product analytics, no warehouse. `PostHog` is commented out |
-| **Metrics** | Two counters in an in-process `Map`, exposed behind a token. **No Prometheus server and no Grafana exist in any compose file**, so nothing scrapes them |
+| **Metrics** | `@prometheus-io/client` in the API, operator API and transcode worker: process metrics, per-route HTTP counts and latency, playback degradation and abuse counters, worker jobs and queue depth — behind a bearer token. Production Prometheus scrapes them for Grafana at `metrics.bitrate.me`, with Loki logs and six alert rules to staff Telegram ([ADR-0082](../architecture/0082-production-monitoring.md)). Metrics live 30 days on the server's disk and are lost with it |
 | **Payments** | None. `Subscription` is a schema stub whose `provider` fields are never written |
 | **AI in the product** | None. The `.claude/` tooling is a development workflow and ships in no image |
 | **Environments** | Exactly one: `production`. There is deliberately no staging |
