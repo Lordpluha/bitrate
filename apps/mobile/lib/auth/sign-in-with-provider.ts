@@ -6,7 +6,7 @@ import { oauthStartUrl, type SocialProvider } from './oauth-start-url'
 import { readOAuthCallback } from './read-oauth-callback'
 
 /** The only redirect the API uses for native sign-ins; the app's `bitrate` scheme catches it. */
-export const NATIVE_OAUTH_REDIRECT = 'bitrate://auth/callback'
+const NATIVE_OAUTH_REDIRECT = 'bitrate://auth/callback'
 
 /** How a social sign-in ended; `failed` carries the API's `oauth_*` code. */
 export type SocialSignInResult =
