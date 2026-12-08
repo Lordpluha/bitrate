@@ -67,6 +67,40 @@ describe('UsersOAuthController for native apps', () => {
       expect(res.redirect).toHaveBeenCalledWith('https://accounts.google.test/auth')
     })
 
+    it('carries the acceptance of a native start like a web one', () => {
+      const res = makeResponse()
+
+      controller.googleAuth(res, 'true', undefined, 'native', CHALLENGE)
+
+      expect(res.cookie).toHaveBeenCalledWith('oauth_accept', 'legal', expect.anything())
+      expect(res.cookie).toHaveBeenCalledWith('oauth_state', 'state', expect.anything())
+    })
+
+    it('treats a challenge without client=native as a web start', () => {
+      const res = makeResponse()
+
+      controller.googleAuth(res, 'true', undefined, undefined, CHALLENGE)
+
+      expect(res.cookie).not.toHaveBeenCalledWith(
+        'oauth_native',
+        expect.anything(),
+        expect.anything(),
+      )
+      expect(res.clearCookie).toHaveBeenCalledWith('oauth_native', expect.anything())
+    })
+
+    it('tells the app when its provider is not configured', () => {
+      oauth.getFacebookAuthUrl.mockImplementation(() => {
+        throw new OAuthSignInError('unavailable', 'not configured')
+      })
+      const res = makeResponse()
+
+      controller.facebookAuth(res, 'true', undefined, 'native', CHALLENGE)
+
+      expect(res.redirect).toHaveBeenCalledWith(`${APP}?error=oauth_unavailable`)
+      expect(res.cookie).not.toHaveBeenCalled()
+    })
+
     it('sends an app without a valid S256 challenge back to the app with an error', () => {
       const res = makeResponse()
 

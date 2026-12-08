@@ -1,7 +1,8 @@
 import type { AppConfig } from '@common/config'
 import { LegalAcceptanceRequiredError } from '@common/legal'
 import type { MailService } from '@infra/mail/mail.service'
-import { beforeEach, describe, expect, it } from '@jest/globals'
+import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import type { OAuthProviderClient } from '@modules/auth-core'
 import type { ConfigService } from '@nestjs/config'
 import type { JwtService } from '@nestjs/jwt'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
@@ -92,6 +93,23 @@ describe('OAuthService', () => {
     expect(result).toEqual({ requires2fa: true, pendingToken: 'pending-token' })
     expect(token.generateTwoFAPendingToken).toHaveBeenCalledWith('user-2')
     expect(prisma.userSession.create).not.toHaveBeenCalled()
+  })
+
+  describe('resolveUser', () => {
+    it('finds the listener behind a provider code without opening a session', async () => {
+      const provider = Reflect.get(service, 'provider') as OAuthProviderClient
+      const exchange = jest
+        .spyOn(provider, 'exchange')
+        .mockResolvedValue({ id: 'google-20', email: 'maya@example.com', name: 'Maya' })
+      linkedAccount({ id: 'user-20', twoFactorEnabled: false })
+
+      await expect(
+        service.resolveUser('google', 'provider-code', { acceptLegal: true }),
+      ).resolves.toEqual(expect.objectContaining({ id: 'user-20', twoFactorEnabled: false }))
+      expect(exchange).toHaveBeenCalledWith('google', 'provider-code', 'auth/oauth')
+      expect(prisma.userSession.create).not.toHaveBeenCalled()
+      expect(token.generateAccessToken).not.toHaveBeenCalled()
+    })
   })
 
   describe('findOrCreateUserAndLogin', () => {

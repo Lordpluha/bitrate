@@ -40,6 +40,10 @@ describe('NativeOAuthSignInService', () => {
       refresh_token: 'rt',
     })
     expect(codes.redeem).toHaveBeenCalledWith({ code: 'code', verifier: VERIFIER })
+    expect(prisma.user.findUnique).toHaveBeenCalledWith({
+      where: { id: 'user-1' },
+      select: { id: true, username: true, twoFactorEnabled: true, deletedAt: true },
+    })
     expect(auth.signInVerified).toHaveBeenCalledWith({
       id: 'user-1',
       username: 'maya',

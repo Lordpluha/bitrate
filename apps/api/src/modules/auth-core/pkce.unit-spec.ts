@@ -28,6 +28,28 @@ describe('PKCE', () => {
     expect(isPkceChallenge(undefined)).toBe(false)
   })
 
+  it('refuses a challenge or verifier that is not a string', () => {
+    expect(isPkceChallenge(43)).toBe(false)
+    expect(isPkceChallenge({ length: 43 })).toBe(false)
+    expect(isPkceVerifier(['a'.repeat(43)])).toBe(false)
+    expect(isPkceVerifier(null)).toBe(false)
+  })
+
+  it('refuses a challenge with anything before or after it', () => {
+    expect(isPkceChallenge(`a${RFC_CHALLENGE}`)).toBe(false)
+    expect(isPkceChallenge(`${RFC_CHALLENGE}a`)).toBe(false)
+    expect(isPkceChallenge(`${RFC_CHALLENGE.slice(0, 42)}!`)).toBe(false)
+    expect(isPkceVerifier(`!${'a'.repeat(43)}`)).toBe(false)
+    expect(isPkceVerifier(`${'a'.repeat(43)}!`)).toBe(false)
+  })
+
+  it('refuses a challenge of another length instead of throwing', () => {
+    expect(pkceMatches({ verifier: RFC_VERIFIER, challenge: RFC_CHALLENGE.slice(0, 42) })).toBe(
+      false,
+    )
+    expect(pkceMatches({ verifier: RFC_VERIFIER, challenge: `${RFC_CHALLENGE}A` })).toBe(false)
+  })
+
   it('accepts a verifier of 43 to 128 unreserved characters', () => {
     expect(isPkceVerifier(RFC_VERIFIER)).toBe(true)
     expect(isPkceVerifier('a'.repeat(128))).toBe(true)
