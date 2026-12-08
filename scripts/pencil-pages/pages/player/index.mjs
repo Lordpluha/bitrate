@@ -15,6 +15,7 @@ import { libraryPages } from './library.mjs'
 import { artistProfilePages } from './artist-profile.mjs'
 import { settingsPages } from './settings.mjs'
 import { conceptsPages } from './concepts.mjs'
+import { tastePickerPages } from './taste-picker.mjs'
 
 const dock = (fn, mobile) => fn && (() => withAssistant(fn(), mobile))
 
@@ -61,6 +62,7 @@ export const pages = Object.fromEntries(
     ...artistProfilePages,
     ...settingsPages,
     ...conceptsPages,
+    ...tastePickerPages,
     loading,
     cursor,
     'mobile-island': mobileIsland,
