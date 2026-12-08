@@ -5,6 +5,7 @@ const COMMANDS: &[&str] = &[
     "check_for_update",
     "download_update",
     "install_update",
+    "start_social_sign_in",
 ];
 
 fn main() {

@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native'
 import { AuthLayout } from '@/components/auth/auth-layout'
 import { FormAlert } from '@/components/ui/form-alert'
 import { LegalConsent } from '@/components/auth/legal-consent'
+import { SocialSignIn } from '@/components/auth/social-sign-in'
 import { ThemedText } from '@/components/themed-text'
 import { Button } from '@/components/ui/button'
 import { TextField } from '@/components/ui/text-field'
@@ -103,6 +104,10 @@ export default function RegisterScreen() {
         label={signUp.isPending ? t('auth.registration.submitting') : t('auth.registration.submit')}
         loading={signUp.isPending}
         onPress={submit}
+      />
+      <SocialSignIn
+        accepted={accepted}
+        onConsentMissing={() => setErrors((current) => ({ ...current, legal: 'auth.validation.legal' }))}
       />
     </AuthLayout>
   )

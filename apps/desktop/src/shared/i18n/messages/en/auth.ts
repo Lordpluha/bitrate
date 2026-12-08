@@ -90,5 +90,26 @@ export const auth = {
     failedTitle: 'This link did not work',
     failedDescription: 'It may have expired. Send a new one below.',
   },
+  social: {
+    or: 'or',
+    google: 'Continue with Google',
+    facebook: 'Continue with Facebook',
+    waiting: 'Finish signing in in your browser. Bitrate opens again when you are done.',
+    consentRequired: 'Accept the Terms of Use and Community Guidelines to continue.',
+    callbackTitle: 'Signing you in…',
+    callbackSubtitle: 'Connecting your account to Bitrate.',
+    failedTitle: 'Sign-in failed',
+    failed: {
+      generic: 'Social sign-in did not finish. Please try again.',
+      expired: 'This sign-in expired. Start it again from the login screen.',
+      accountExists:
+        'An account with this email already exists. Log in with your password and confirm your email first.',
+      accountUnavailable: 'This account is no longer available.',
+      deletionPending: 'This account is being deleted. Log in with your password to cancel that.',
+      emailMissing: 'That account did not share a confirmed email address. Log in another way.',
+      unavailable: 'This sign-in option is not available yet. Log in another way.',
+      legal: 'Accept the Terms of Use and Community Guidelines to create an account.',
+    },
+  },
   backToLogin: 'Back to login',
 } as const
