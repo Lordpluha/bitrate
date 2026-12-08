@@ -10,7 +10,7 @@ import { ROUTES } from '@/shared/config/routes'
 export type SocialCallback = { code: string | null; error: string | null }
 
 /** Why the sign-in cannot finish: an `oauth_*` code from the API, or one of the app's own. */
-export type SocialSignInFailure = { code: string } | null
+type SocialSignInFailure = { code: string } | null
 
 class ExpiredSignIn extends Error {}
 
