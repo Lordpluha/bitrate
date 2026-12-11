@@ -8,7 +8,7 @@ export type CandidateSource =
   | 'POPULAR'
 
 /** Why a track is recommended; the client turns it into "Because you played …" and the like. */
-type RecommendationReason =
+export type RecommendationReason =
   | { kind: 'SIMILAR_TO_TRACK'; trackId: string }
   | { kind: 'FOLLOWED_ARTIST'; artistId: string }
   | { kind: 'PICKED_GENRE'; genreId: string }
