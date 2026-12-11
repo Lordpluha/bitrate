@@ -87,21 +87,21 @@ export const ShouldShowOnHover: Story = {
 
     await step('hover over trigger', async () => {
       await userEvent.hover(triggerBtn)
-      await waitFor(() => {
+      await waitFor(async () => {
         const tooltipElement = canvasElement.ownerDocument.body.querySelector(
           '[data-radix-popper-content-wrapper]',
         )
-        expect(tooltipElement).toBeVisible()
+        await expect(tooltipElement).toBeVisible()
       })
     })
 
     await step('unhover trigger', async () => {
       await userEvent.unhover(triggerBtn)
-      await waitFor(() => {
+      await waitFor(async () => {
         const tooltipElement = canvasElement.ownerDocument.body.querySelector(
           '[role="tooltip"][data-state="closed"]',
         )
-        expect(tooltipElement).toBeInTheDocument()
+        await expect(tooltipElement).toBeInTheDocument()
       })
     })
   },
