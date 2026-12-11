@@ -1,23 +1,10 @@
 import { TestBed } from '@angular/core/testing'
 import { type OverviewReportsByType, OverviewRepository } from '@domain/overview'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { StubOverviewRepository } from '@testing/overview'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { GetOverviewReportsByTypeUseCase } from './get-overview-reports-by-type.use-case'
 
-const getReportsByType = vi.fn<(days: number) => Promise<OverviewReportsByType>>()
-
-class StubOverviewRepository extends OverviewRepository {
-  override get(): Promise<never> {
-    throw new Error('not used by this use case')
-  }
-
-  override getSeries(): Promise<never> {
-    throw new Error('not used by this use case')
-  }
-
-  override getReportsByType(days: number): Promise<OverviewReportsByType> {
-    return getReportsByType(days)
-  }
-}
+let overviews: StubOverviewRepository
 
 function reportsByType(): OverviewReportsByType {
   return {
@@ -33,7 +20,7 @@ function reportsByType(): OverviewReportsByType {
 function create(): GetOverviewReportsByTypeUseCase {
   TestBed.resetTestingModule()
   TestBed.configureTestingModule({
-    providers: [{ provide: OverviewRepository, useClass: StubOverviewRepository }],
+    providers: [{ provide: OverviewRepository, useValue: overviews }],
   })
 
   return TestBed.inject(GetOverviewReportsByTypeUseCase)
@@ -41,21 +28,21 @@ function create(): GetOverviewReportsByTypeUseCase {
 
 describe('GetOverviewReportsByTypeUseCase', () => {
   beforeEach(() => {
-    getReportsByType.mockReset()
+    overviews = new StubOverviewRepository()
   })
 
   it('passes the requested window through to the repository', async () => {
     const result = reportsByType()
-    getReportsByType.mockResolvedValue(result)
+    overviews.getReportsByTypeMock.mockResolvedValue(result)
 
     const response = await create().execute(7)
 
-    expect(getReportsByType).toHaveBeenCalledWith(7)
+    expect(overviews.getReportsByTypeMock).toHaveBeenCalledWith(7)
     expect(response).toBe(result)
   })
 
   it('propagates a repository rejection instead of swallowing it', async () => {
-    getReportsByType.mockRejectedValue(new Error('network down'))
+    overviews.getReportsByTypeMock.mockRejectedValue(new Error('network down'))
 
     await expect(create().execute(30)).rejects.toThrow('network down')
   })

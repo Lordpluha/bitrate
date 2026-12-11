@@ -1,57 +1,21 @@
 import { TestBed } from '@angular/core/testing'
-import { type Album, type AlbumDetail, AlbumRepository, type ListAlbumsQuery } from '@domain/album'
-import { ActionNotAllowedError, type Page, type TakeDownInput } from '@domain/shared'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { AlbumRepository } from '@domain/album'
+import { ActionNotAllowedError } from '@domain/shared'
+import { album, StubAlbumRepository } from '@testing/album'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { RestoreAlbumUseCase } from './restore-album.use-case'
 import { TakeDownAlbumUseCase } from './take-down-album.use-case'
 
-const takeDown = vi.fn<(input: TakeDownInput) => Promise<void>>()
-const restore = vi.fn<(input: TakeDownInput) => Promise<void>>()
-
-class StubAlbumRepository extends AlbumRepository {
-  override list(_query: ListAlbumsQuery): Promise<Page<Album>> {
-    throw new Error('not used')
-  }
-
-  override getById(_id: string): Promise<AlbumDetail> {
-    throw new Error('not used')
-  }
-
-  override takeDown(input: TakeDownInput): Promise<void> {
-    return takeDown(input)
-  }
-
-  override restore(input: TakeDownInput): Promise<void> {
-    return restore(input)
-  }
-}
-
-function album(overrides: Partial<Album> = {}): Album {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Night Signal',
-    artistId: '9f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    artistUsername: 'dj-test',
-    coverUrl: null,
-    type: 'ALBUM',
-    totalTracks: 2,
-    releaseDate: null,
-    takenDownAt: null,
-    createdAt: new Date('2026-09-01T09:59:00.000Z'),
-    updatedAt: new Date('2026-09-01T09:59:00.000Z'),
-    ...overrides,
-  }
-}
-
 describe('album take-down use cases', () => {
+  let albums: StubAlbumRepository
+
   beforeEach(() => {
-    takeDown.mockReset()
-    takeDown.mockResolvedValue(undefined)
-    restore.mockReset()
-    restore.mockResolvedValue(undefined)
+    albums = new StubAlbumRepository()
+    albums.takeDownMock.mockResolvedValue(undefined)
+    albums.restoreMock.mockResolvedValue(undefined)
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
-      providers: [{ provide: AlbumRepository, useClass: StubAlbumRepository }],
+      providers: [{ provide: AlbumRepository, useValue: albums }],
     })
   })
 
@@ -61,7 +25,7 @@ describe('album take-down use cases', () => {
       reason: 'rights claim',
     })
 
-    expect(takeDown).toHaveBeenCalledWith({
+    expect(albums.takeDownMock).toHaveBeenCalledWith({
       id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
       reason: 'rights claim',
     })
@@ -73,7 +37,7 @@ describe('album take-down use cases', () => {
     await expect(TestBed.inject(TakeDownAlbumUseCase).execute({ album: already })).rejects.toThrow(
       ActionNotAllowedError,
     )
-    expect(takeDown).not.toHaveBeenCalled()
+    expect(albums.takeDownMock).not.toHaveBeenCalled()
   })
 
   it('restores a taken-down album', async () => {
@@ -82,7 +46,7 @@ describe('album take-down use cases', () => {
       reason: 'appeal upheld',
     })
 
-    expect(restore).toHaveBeenCalledWith({
+    expect(albums.restoreMock).toHaveBeenCalledWith({
       id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
       reason: 'appeal upheld',
     })
@@ -92,6 +56,6 @@ describe('album take-down use cases', () => {
     await expect(TestBed.inject(RestoreAlbumUseCase).execute({ album: album() })).rejects.toThrow(
       ActionNotAllowedError,
     )
-    expect(restore).not.toHaveBeenCalled()
+    expect(albums.restoreMock).not.toHaveBeenCalled()
   })
 })
