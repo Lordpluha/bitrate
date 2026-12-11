@@ -9,6 +9,7 @@ export const ADMIN_ARTIST_SAFE_SELECT = {
   avatar: true,
   backgroundImage: true,
   verified: true,
+  promotionEnabled: true,
   monthlyListeners: true,
   country: true,
   twoFactorEnabled: true,
