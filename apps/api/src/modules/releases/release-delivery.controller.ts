@@ -1,7 +1,17 @@
 import type { ArtistEntity } from '@modules/artists/entities'
 import { ArtistAuth } from '@modules/artists-auth/artists-auth.guard'
 import { CurrentArtist } from '@modules/artists-auth/decorators/current-artist.decorator'
-import { Body, Controller, Get, Header, Param, ParseUUIDPipe, Put, Query } from '@nestjs/common'
+import {
+  Body,
+  Controller,
+  Get,
+  Header,
+  Param,
+  ParseUUIDPipe,
+  Put,
+  Query,
+  UseInterceptors,
+} from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
 import {
@@ -15,9 +25,11 @@ import {
   type UpdateDeliveryPlanDto,
   UpdateDeliveryPlanSchema,
 } from './dtos/release-delivery.dto'
+import { SignalArtistFeedInterceptor } from './live/signal-artist-feed.interceptor'
 import { ReleaseDeliveryService } from './release-delivery.service'
 
 @ApiTags('Releases')
+@UseInterceptors(SignalArtistFeedInterceptor)
 @Controller({ path: 'artists/me/releases', version: '1' })
 export class ReleaseDeliveryController {
   constructor(private readonly delivery: ReleaseDeliveryService) {}

@@ -22,10 +22,11 @@ describe('NotificationsService.notifyReleasePublished', () => {
     prisma.album.findFirst.mockResolvedValue(album as never)
     prisma.userFollowedArtist.findMany.mockResolvedValue([{ userId: 'u1' }] as never)
     prisma.notification.findMany.mockResolvedValue([])
+    prisma.notification.createManyAndReturn.mockResolvedValue([])
   })
 
   const payloadOf = () => {
-    const call = prisma.notification.createMany.mock.calls[0]?.[0] as {
+    const call = prisma.notification.createManyAndReturn.mock.calls[0]?.[0] as {
       data: { payload: Record<string, unknown> }[]
     }
     return call.data[0]?.payload

@@ -1,7 +1,16 @@
 import type { ArtistEntity } from '@modules/artists/entities'
 import { ArtistAuth } from '@modules/artists-auth/artists-auth.guard'
 import { CurrentArtist } from '@modules/artists-auth/decorators/current-artist.decorator'
-import { Body, Controller, Header, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common'
+import {
+  Body,
+  Controller,
+  Header,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  UseInterceptors,
+} from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
 import {
@@ -11,10 +20,12 @@ import {
   UnpublishReleaseSwagger,
 } from './decorators'
 import { type ReleaseDraftVersionDto, ReleaseDraftVersionSchema } from './dtos/release-media.dto'
+import { SignalArtistFeedInterceptor } from './live/signal-artist-feed.interceptor'
 import { ReleasePublishingService } from './release-publishing.service'
 
 /** The owner's publication of an approved release on Bitrate. */
 @ApiTags('Releases')
+@UseInterceptors(SignalArtistFeedInterceptor)
 @Controller({ path: 'artists/me/releases', version: '1' })
 export class ReleasePublishingController {
   constructor(private readonly publishing: ReleasePublishingService) {}

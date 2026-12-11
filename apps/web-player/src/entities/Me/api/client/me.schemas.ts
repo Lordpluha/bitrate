@@ -20,7 +20,7 @@ export const updateMeSettingsSchema = meSettingsSchema
   .omit({ updatedAt: true, userId: true })
   .partial()
 
-const notificationSchema = z.object({
+export const notificationSchema = z.object({
   body: z.string(),
   createdAt: z.coerce.date(),
   id: z.string(),

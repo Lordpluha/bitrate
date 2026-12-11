@@ -12,6 +12,7 @@ import {
   ParseUUIDPipe,
   Post,
   UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
@@ -24,11 +25,13 @@ import {
   type SubmitReleaseChangesDto,
   SubmitReleaseChangesSchema,
 } from './dtos/release-changes.dto'
+import { SignalArtistFeedInterceptor } from './live/signal-artist-feed.interceptor'
 import { ReleaseChangesService } from './release-changes.service'
 import { ReleaseCoverInterceptor } from './release-media.interceptors'
 
 /** Changes an artist proposes to a published release; staff review each one. */
 @ApiTags('Releases')
+@UseInterceptors(SignalArtistFeedInterceptor)
 @Controller({ path: 'artists/me/releases', version: '1' })
 export class ReleaseChangesController {
   constructor(private readonly changes: ReleaseChangesService) {}

@@ -59,4 +59,5 @@ export {
   UpdateReleaseTaskSwagger,
 } from './release-tasks.swagger'
 export { ReleaseWorkspaceSwagger } from './release-workspace.swagger'
+export { StreamArtistNotificationsSwagger } from './stream-artist-notifications.swagger'
 export { DeleteReleaseSwagger, UpdateReleaseSwagger } from './update-release.swagger'

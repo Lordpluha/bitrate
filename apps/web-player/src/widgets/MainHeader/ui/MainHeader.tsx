@@ -4,6 +4,7 @@ import { useAuth } from '@shared/hooks'
 import { useI18n } from '@shared/i18n'
 import { ROUTES } from '@shared/routes'
 import { Logo } from '@shared/ui'
+import { useNotificationsLiveUpdates } from '@/entities/Me'
 import { ActivityPopover } from './ActivityPopover'
 import { AuthButtons } from './AuthButtons'
 import { HeaderSearch } from './HeaderSearch'
@@ -15,6 +16,7 @@ import { ProfileButton } from './ProfileButton'
 export const MainHeader = () => {
   const { t } = useI18n()
   const { user, isAuthenticated, isLoading } = useAuth()
+  useNotificationsLiveUpdates({ enabled: isAuthenticated && Boolean(user) })
 
   return (
     <header className="sticky left-0 right-0 top-0 z-50 h-16 shrink-0 bg-background transition-colors duration-300 xl:static xl:h-10 xl:bg-transparent">

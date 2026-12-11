@@ -2,6 +2,7 @@ import { pipeToResponse } from '@common/utils/stream'
 import { AuditContext, type AuditContextValue } from '@modules/admin/shared'
 import type { AuthenticatedStaff } from '@modules/admin-auth'
 import { AdminAuth, CurrentStaff, RequirePermission } from '@modules/admin-auth'
+import { SignalReleaseOwnerInterceptor } from '@modules/releases'
 import {
   Body,
   Controller,
@@ -15,6 +16,7 @@ import {
   Post,
   Query,
   Res,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import type { Response } from 'express'
@@ -43,6 +45,7 @@ const logger = new Logger('AdminReleasesController')
 /** Operator-facing review of artist release submissions. */
 @ApiTags('Admin Releases')
 @AdminAuth()
+@UseInterceptors(SignalReleaseOwnerInterceptor)
 @Controller({ path: 'admin/releases', version: '1' })
 export class AdminReleasesController {
   constructor(private readonly releases: AdminReleasesService) {}

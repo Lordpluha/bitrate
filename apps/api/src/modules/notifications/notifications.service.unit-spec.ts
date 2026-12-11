@@ -75,9 +75,10 @@ describe('NotificationsService', () => {
         { userId: 'u2' },
       ] as never)
       prisma.notification.findMany.mockResolvedValue([{ userId: 'u2' }] as never)
-      prisma.notification.createMany.mockResolvedValue({ count: 1 })
+      const created = [{ id: 'n1', userId: 'u1' }]
+      prisma.notification.createManyAndReturn.mockResolvedValue(created as never)
 
-      await service.notifyNewRelease({ trackId: 't1' })
+      await expect(service.notifyNewRelease({ trackId: 't1' })).resolves.toEqual(created)
 
       expect(prisma.userFollowedArtist.findMany).toHaveBeenCalledWith({
         where: { artistId: 'ar1', user: { deletedAt: null } },
@@ -91,7 +92,7 @@ describe('NotificationsService', () => {
         },
         select: { userId: true },
       })
-      expect(prisma.notification.createMany).toHaveBeenCalledWith({
+      expect(prisma.notification.createManyAndReturn).toHaveBeenCalledWith({
         data: [
           {
             userId: 'u1',
@@ -112,7 +113,7 @@ describe('NotificationsService', () => {
     it('skips a track that is not playable or was removed', async () => {
       prisma.track.findFirst.mockResolvedValue(null)
 
-      await service.notifyNewRelease({ trackId: 't1' })
+      await expect(service.notifyNewRelease({ trackId: 't1' })).resolves.toEqual([])
 
       expect(prisma.track.findFirst).toHaveBeenCalledWith({
         where: {
@@ -124,7 +125,7 @@ describe('NotificationsService', () => {
         },
         select: { id: true, title: true, artist: { select: { id: true, username: true } } },
       })
-      expect(prisma.notification.createMany).not.toHaveBeenCalled()
+      expect(prisma.notification.createManyAndReturn).not.toHaveBeenCalled()
     })
 
     it('does nothing for an artist without followers', async () => {
@@ -133,7 +134,7 @@ describe('NotificationsService', () => {
 
       await service.notifyNewRelease({ trackId: 't1' })
 
-      expect(prisma.notification.createMany).not.toHaveBeenCalled()
+      expect(prisma.notification.createManyAndReturn).not.toHaveBeenCalled()
     })
   })
 

@@ -150,6 +150,7 @@ const EXPECTED = [
   'GET /artists/me/music/counts',
   'GET /artists/me/notifications',
   'PUT /artists/me/notifications/preferences',
+  'GET /artists/me/notifications/stream',
   'GET /artists/me/profile',
   'PUT /artists/me/profile/locale',
   'GET /artists/me/search',

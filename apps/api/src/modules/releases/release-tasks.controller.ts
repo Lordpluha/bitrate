@@ -13,6 +13,7 @@ import {
   Patch,
   Post,
   Query,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
@@ -33,9 +34,11 @@ import {
   type UpdateReleaseTaskDto,
   UpdateReleaseTaskSchema,
 } from './dtos/release-task.dto'
+import { SignalArtistFeedInterceptor } from './live/signal-artist-feed.interceptor'
 import { ReleaseTasksService } from './release-tasks.service'
 
 @ApiTags('Releases')
+@UseInterceptors(SignalArtistFeedInterceptor)
 @Controller({ path: 'artists/me/releases', version: '1' })
 export class ReleaseTasksController {
   constructor(private readonly tasks: ReleaseTasksService) {}

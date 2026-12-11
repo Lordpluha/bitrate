@@ -9,7 +9,8 @@ let refreshPromise: Promise<boolean> | null = null
 const retryRequests = new WeakMap<Request, Request>()
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '')
 
-async function refreshToken(): Promise<boolean> {
+/** Renews the session cookies; concurrent callers share one request. */
+export async function refreshToken(): Promise<boolean> {
   /** A refresh is already in flight — reuse its promise. */
   if (refreshPromise !== null) {
     return refreshPromise

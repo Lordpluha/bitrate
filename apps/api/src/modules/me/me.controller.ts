@@ -1,4 +1,8 @@
 import { normalizePagination } from '@common/pagination'
+import {
+  AnnounceUnreadChangeInterceptor,
+  NotificationStreamService,
+} from '@modules/notifications/live'
 import type { UserEntity } from '@modules/users/entities'
 import { CurrentUser } from '@modules/users-auth/decorators/current-user.decorator'
 import { UserAuth } from '@modules/users-auth/users-auth.guard'
@@ -14,8 +18,12 @@ import {
   Post,
   Put,
   Query,
+  Req,
+  Res,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
+import type { Request, Response } from 'express'
 import { ZodValidationPipe } from 'nestjs-zod'
 import {
   GetDevicesSwagger,
@@ -26,6 +34,7 @@ import {
   ReadAllNotificationsSwagger,
   ReadNotificationSwagger,
   RemoveDeviceSwagger,
+  StreamNotificationsSwagger,
   UpdatePlayerSwagger,
   UpdateQueueSwagger,
   UpdateSettingsSwagger,
@@ -47,7 +56,10 @@ import { MeService } from './me.service'
 @UserAuth()
 @Controller({ path: 'me', version: '1' })
 export class MeController {
-  constructor(private readonly me: MeService) {}
+  constructor(
+    private readonly me: MeService,
+    private readonly stream: NotificationStreamService,
+  ) {}
 
   @GetSettingsSwagger()
   @Get('settings')
@@ -121,8 +133,15 @@ export class MeController {
     return this.me.getNotifications(user.id, pagination.page, pagination.limit)
   }
 
+  @StreamNotificationsSwagger()
+  @Get('notifications/stream')
+  streamNotifications(@CurrentUser() user: UserEntity, @Req() req: Request, @Res() res: Response) {
+    return this.stream.serve(user.id, req, res)
+  }
+
   @ReadNotificationSwagger()
   @HttpCode(204)
+  @UseInterceptors(AnnounceUnreadChangeInterceptor)
   @Put('notifications/:id/read')
   readNotification(@CurrentUser() user: UserEntity, @Param('id', ParseUUIDPipe) id: string) {
     return this.me.readNotification(user.id, id)
@@ -130,6 +149,7 @@ export class MeController {
 
   @ReadAllNotificationsSwagger()
   @HttpCode(204)
+  @UseInterceptors(AnnounceUnreadChangeInterceptor)
   @Put('notifications/read-all')
   readAll(@CurrentUser() user: UserEntity) {
     return this.me.readAllNotifications(user.id)

@@ -3,6 +3,7 @@ import { PUBLIC_ALBUM_WHERE } from '@modules/albums/orm'
 import { findApprovedFollowerMessage } from '@modules/promotion/follower-message'
 import { PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import { Injectable } from '@nestjs/common'
+import type { Notification } from '@prisma/client'
 import type {
   FollowNotificationJob,
   FriendAcceptedNotificationJob,
@@ -33,7 +34,8 @@ type NewReleaseMessage = {
 }
 
 /**
- * Writes notification rows for domain events. Every method is safe to run twice: it re-reads the
+ * Writes notification rows for domain events and returns the rows it created, which the consumer
+ * delivers live. Every method is safe to run twice: it re-reads the
  * current state and skips people who already have the notification, so a retried job never
  * duplicates. `title`/`body` are an English fallback; clients render from `type` + `payload`.
  */
@@ -42,17 +44,17 @@ export class NotificationsService {
   constructor(private readonly prisma: PrismaService) {}
 
   /** "X started following you" — only while the follow still exists, once per unread follow. */
-  async notifyFollow({ followerId, followingId }: FollowNotificationJob) {
+  async notifyFollow({ followerId, followingId }: FollowNotificationJob): Promise<Notification[]> {
     const follow = await this.prisma.userFollow.findUnique({
       where: { followerId_followingId: { followerId, followingId } },
       select: { followerId: true },
     })
-    if (!follow) return
+    if (!follow) return []
     const actor = await this.prisma.user.findFirst({
       where: { id: followerId, deletedAt: null },
       select: { id: true, username: true },
     })
-    if (!actor) return
+    if (!actor) return []
     const unread = await this.prisma.notification.findFirst({
       where: {
         userId: followingId,
@@ -62,8 +64,8 @@ export class NotificationsService {
       },
       select: { id: true },
     })
-    if (unread) return
-    await this.prisma.notification.create({
+    if (unread) return []
+    const row = await this.prisma.notification.create({
       data: {
         userId: followingId,
         type: 'FOLLOW',
@@ -72,15 +74,16 @@ export class NotificationsService {
         payload: { actorId: actor.id, actorUsername: actor.username },
       },
     })
+    return [row]
   }
 
   /** "X wants to be friends" — only while the request is still pending, once per request. */
-  async notifyFriendRequest({ requestId }: FriendRequestNotificationJob) {
+  async notifyFriendRequest({ requestId }: FriendRequestNotificationJob): Promise<Notification[]> {
     const request = await this.prisma.friendRequest.findFirst({
       where: { id: requestId, sender: { deletedAt: null }, receiver: { deletedAt: null } },
       select: { receiverId: true, sender: { select: { id: true, username: true } } },
     })
-    if (!request) return
+    if (!request) return []
     const already = await this.prisma.notification.findFirst({
       where: {
         userId: request.receiverId,
@@ -89,8 +92,8 @@ export class NotificationsService {
       },
       select: { id: true },
     })
-    if (already) return
-    await this.prisma.notification.create({
+    if (already) return []
+    const row = await this.prisma.notification.create({
       data: {
         userId: request.receiverId,
         type: 'FRIEND_REQUEST',
@@ -103,10 +106,14 @@ export class NotificationsService {
         },
       },
     })
+    return [row]
   }
 
   /** "X accepted your friend request" — only while they are still friends, once per unread. */
-  async notifyFriendAccepted({ accepterId, requesterId }: FriendAcceptedNotificationJob) {
+  async notifyFriendAccepted({
+    accepterId,
+    requesterId,
+  }: FriendAcceptedNotificationJob): Promise<Notification[]> {
     /* friendships are stored with the smaller id first */
     const [userAId, userBId] =
       accepterId < requesterId ? [accepterId, requesterId] : [requesterId, accepterId]
@@ -114,12 +121,12 @@ export class NotificationsService {
       where: { userAId_userBId: { userAId, userBId } },
       select: { userAId: true },
     })
-    if (!friendship) return
+    if (!friendship) return []
     const actor = await this.prisma.user.findFirst({
       where: { id: accepterId, deletedAt: null },
       select: { id: true, username: true },
     })
-    if (!actor) return
+    if (!actor) return []
     const unread = await this.prisma.notification.findFirst({
       where: {
         userId: requesterId,
@@ -129,8 +136,8 @@ export class NotificationsService {
       },
       select: { id: true },
     })
-    if (unread) return
-    await this.prisma.notification.create({
+    if (unread) return []
+    const row = await this.prisma.notification.create({
       data: {
         userId: requesterId,
         type: 'FRIEND_ACCEPTED',
@@ -139,10 +146,11 @@ export class NotificationsService {
         payload: { actorId: actor.id, actorUsername: actor.username },
       },
     })
+    return [row]
   }
 
   /** "New release from {artist}" for everyone following the track's primary artist. */
-  async notifyNewRelease({ trackId }: NewReleaseNotificationJob) {
+  async notifyNewRelease({ trackId }: NewReleaseNotificationJob): Promise<Notification[]> {
     const track = await this.prisma.track.findFirst({
       where: {
         id: trackId,
@@ -151,8 +159,8 @@ export class NotificationsService {
       },
       select: { id: true, title: true, artist: { select: { id: true, username: true } } },
     })
-    if (!track) return
-    await this.notifyFollowers(track.artist, {
+    if (!track) return []
+    return this.notifyFollowers(track.artist, {
       body: track.title,
       dedupe: 'trackId',
       payload: { trackId: track.id, trackTitle: track.title },
@@ -164,7 +172,9 @@ export class NotificationsService {
    * The payload keeps the track fields older clients link with, pointing at the first track,
    * and carries the artist's follower message only if it was approved before going live.
    */
-  async notifyReleasePublished({ albumId }: ReleasePublishedNotificationJob) {
+  async notifyReleasePublished({
+    albumId,
+  }: ReleasePublishedNotificationJob): Promise<Notification[]> {
     const album = await this.prisma.album.findFirst({
       where: { id: albumId, ...PUBLIC_ALBUM_WHERE, artist: { deletedAt: null } },
       select: {
@@ -181,9 +191,9 @@ export class NotificationsService {
       },
     })
     const first = album?.tracks[0]?.track
-    if (!(album?.publishedAt && first)) return
+    if (!(album?.publishedAt && first)) return []
     const message = await findApprovedFollowerMessage(this.prisma, album.id, album.publishedAt)
-    await this.notifyFollowers(album.artist, {
+    return this.notifyFollowers(album.artist, {
       body: album.title,
       dedupe: 'albumId',
       payload: {
@@ -200,14 +210,17 @@ export class NotificationsService {
   }
 
   /** Writes the "New release" row for each follower of `artist` who does not have it yet. */
-  private async notifyFollowers(artist: ReleasingArtist, message: NewReleaseMessage) {
+  private async notifyFollowers(
+    artist: ReleasingArtist,
+    message: NewReleaseMessage,
+  ): Promise<Notification[]> {
     const followers = await this.prisma.userFollowedArtist.findMany({
       where: { artistId: artist.id, user: { deletedAt: null } },
       select: { userId: true },
     })
-    if (!followers.length) return
+    if (!followers.length) return []
     const key = message.payload[message.dedupe]
-    if (!key) return
+    if (!key) return []
     const already = await this.prisma.notification.findMany({
       where: {
         type: 'NEW_RELEASE',
@@ -226,8 +239,11 @@ export class NotificationsService {
         body: message.body,
         payload: { ...message.payload, artistId: artist.id, artistName: artist.username },
       }))
+    const created: Notification[] = []
     for (let i = 0; i < rows.length; i += FAN_OUT_CHUNK) {
-      await this.prisma.notification.createMany({ data: rows.slice(i, i + FAN_OUT_CHUNK) })
+      const chunk = rows.slice(i, i + FAN_OUT_CHUNK)
+      created.push(...(await this.prisma.notification.createManyAndReturn({ data: chunk })))
     }
+    return created
   }
 }

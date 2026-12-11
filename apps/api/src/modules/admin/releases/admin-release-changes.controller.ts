@@ -1,6 +1,7 @@
 import { AuditContext, type AuditContextValue } from '@modules/admin/shared'
 import type { AuthenticatedStaff } from '@modules/admin-auth'
 import { AdminAuth, CurrentStaff, RequirePermission } from '@modules/admin-auth'
+import { SignalChangeRequestOwnerInterceptor } from '@modules/releases'
 import {
   Body,
   Controller,
@@ -11,6 +12,7 @@ import {
   ParseUUIDPipe,
   Post,
   Query,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
@@ -31,6 +33,7 @@ import {
 /** Operator review of changes artists propose to published releases. */
 @ApiTags('Admin Releases')
 @AdminAuth()
+@UseInterceptors(SignalChangeRequestOwnerInterceptor)
 @Controller({ path: 'admin/release-changes', version: '1' })
 export class AdminReleaseChangesController {
   constructor(private readonly releases: AdminReleasesService) {}

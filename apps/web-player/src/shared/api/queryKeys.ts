@@ -66,6 +66,7 @@ export const apiQueryKeys = {
   },
   me: {
     all: ['me'] as const,
+    notificationsAll: ['me', 'notifications'] as const,
     notifications: (page: number, limit: number) =>
       ['me', 'notifications', { page, limit }] as const,
     playerDevices: ['me', 'player', 'devices'] as const,

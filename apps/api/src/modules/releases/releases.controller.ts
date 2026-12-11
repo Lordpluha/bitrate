@@ -14,6 +14,7 @@ import {
   Post,
   Put,
   Query,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiExtraModels, ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
@@ -70,12 +71,14 @@ import {
 } from './dtos/update-release-track.dto'
 import { ReleaseEntity } from './entities/release.entity'
 import { ReleaseBlockerEntity } from './entities/release-workspace.entity'
+import { SignalArtistFeedInterceptor } from './live/signal-artist-feed.interceptor'
 import { ReleaseCreditsService } from './release-credits.service'
 import { ReleaseDeletionService } from './release-deletion.service'
 import { ReleasesService } from './releases.service'
 
 @ApiTags('Releases')
 @ApiExtraModels(ReleaseEntity, ReleaseBlockerEntity)
+@UseInterceptors(SignalArtistFeedInterceptor)
 @Controller({ path: 'artists/me/releases', version: '1' })
 export class ReleasesController {
   constructor(

@@ -17,6 +17,7 @@ import {
   Put,
   Res,
   UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import type { Response } from 'express'
@@ -40,6 +41,7 @@ import {
   type UploadReleaseTrackDto,
   UploadReleaseTrackSchema,
 } from './dtos/release-media.dto'
+import { SignalArtistFeedInterceptor } from './live/signal-artist-feed.interceptor'
 import { ReleaseCoverService } from './release-cover.service'
 import { ReleaseAudioInterceptor, ReleaseCoverInterceptor } from './release-media.interceptors'
 import { ReleaseMediaService } from './release-media.service'
@@ -48,6 +50,7 @@ const logger = new Logger('ReleaseMediaController')
 
 /** Artwork and master audio of an owned draft; files stay private until a later delivery stage. */
 @ApiTags('Releases')
+@UseInterceptors(SignalArtistFeedInterceptor)
 @Controller({ path: 'artists/me/releases', version: '1' })
 export class ReleaseMediaController {
   constructor(
