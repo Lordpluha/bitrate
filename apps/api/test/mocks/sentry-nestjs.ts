@@ -28,3 +28,9 @@ export const logger = {
 
 /** No-op stand-in for the method decorator on `HttpExceptionFilter.catch`. */
 export const SentryExceptionCaptured = (): MethodDecorator => () => undefined
+
+/**
+ * Matches `Sentry.getActiveSpan()` in `infra/observability/trace-log-fields.ts`, the pino mixin.
+ * No span is active under test, so log lines carry no trace fields.
+ */
+export const getActiveSpan = (): undefined => undefined
