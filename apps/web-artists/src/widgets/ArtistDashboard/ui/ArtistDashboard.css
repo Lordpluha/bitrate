@@ -103,6 +103,16 @@
     border-color: transparent;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .artist-dashboard-aurora > span {
+      animation: none;
+    }
+  }
+
+  :root[data-motion="reduced"] .artist-dashboard-aurora > span {
+    animation: none;
+  }
+
   /* On a release page the aurora takes the artwork's colours (see useArtworkAmbience). */
   :root[data-ambient="artwork"] .artist-dashboard-aurora > span:nth-child(1) {
     --aurora-color: color-mix(
@@ -124,16 +134,6 @@
       var(--artist-cover-3) var(--artist-aurora-cover-mix),
       transparent
     );
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .artist-dashboard-aurora > span {
-      animation: none;
-    }
-  }
-
-  :root[data-motion="reduced"] .artist-dashboard-aurora > span {
-    animation: none;
   }
 
   .artist-dashboard-menu,

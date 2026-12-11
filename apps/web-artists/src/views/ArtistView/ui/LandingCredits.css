@@ -435,6 +435,9 @@
     overflow: hidden;
     border-radius: 999px;
   }
+  .artist-credits-shares > span {
+    transition: opacity 200ms;
+  }
   .artist-credits-shares > span:first-child {
     width: 75%;
     background: var(--color-purple-400);
@@ -442,9 +445,6 @@
   .artist-credits-shares > span:last-child {
     width: 25%;
     background: var(--color-blue-400);
-  }
-  .artist-credits-shares > span {
-    transition: opacity 200ms;
   }
   .artist-credits-shares[data-selected="0"] > span:last-child,
   .artist-credits-shares[data-selected="1"] > span:first-child {

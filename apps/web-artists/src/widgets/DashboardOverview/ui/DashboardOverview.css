@@ -265,6 +265,24 @@
     font-size: 0.75rem;
     color: var(--color-artist-icon);
   }
+  /* The cover bleeds into the tile; its own clip leaves the panel's border light uncut. */
+  .artist-cover-wash {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: var(--artist-cover-wash-opacity);
+    mask-image: linear-gradient(115deg, black, transparent 72%);
+  }
+  .artist-cover-wash img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(32px) saturate(1.4);
+    transform: scale(1.25);
+  }
   .artist-dash-releases {
     display: grid;
     margin-top: 0.75rem;
@@ -282,11 +300,11 @@
     border-radius: 0.5rem;
     transition: background-color 200ms ease-out;
   }
-  .artist-dash-releases a:hover {
+  .artist-dash-releases a:where(:hover) {
     background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
   }
-  .artist-dash-releases a > img:first-child,
-  .artist-dash-releases a > span:first-child {
+  .artist-dash-releases a > img:where(:first-child),
+  .artist-dash-releases a > span:where(:first-child) {
     display: grid;
     place-items: center;
     width: 2.5rem;
@@ -334,24 +352,6 @@
   }
   .artist-dash-premiere {
     isolation: isolate;
-  }
-  /* The cover bleeds into the tile; its own clip leaves the panel's border light uncut. */
-  .artist-cover-wash {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: var(--artist-cover-wash-opacity);
-    mask-image: linear-gradient(115deg, black, transparent 72%);
-  }
-  .artist-cover-wash img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(32px) saturate(1.4);
-    transform: scale(1.25);
   }
   .artist-dash-premiere-list {
     display: grid;
@@ -588,16 +588,16 @@
       padding-inline: 0;
       margin-inline: 0;
     }
-    .artist-dash-releases a > img:first-child,
-    .artist-dash-releases a > span:first-child,
+    .artist-dash-share-bar > span {
+      min-width: 0;
+    }
+    .artist-dash-releases a > img:where(:first-child),
+    .artist-dash-releases a > span:where(:first-child),
     .artist-dash-timeline a > img,
     .artist-dash-timeline a > .artist-release-cover-placeholder {
       max-width: 100%;
       height: auto;
       aspect-ratio: 1;
-    }
-    .artist-dash-share-bar > span {
-      min-width: 0;
     }
     .artist-dash-share-legend li {
       flex-wrap: wrap;
