@@ -209,7 +209,7 @@
   .artist-journey-scene-header {
     border-bottom: 1px solid var(--color-white-alpha-8);
   }
-  .artist-journey-scene-header > span:first-child {
+  .artist-journey-scene-header > span:where(:first-child) {
     display: flex;
     gap: 0.5rem;
     align-items: center;
@@ -381,7 +381,7 @@
     height: 1rem;
     color: var(--color-purple-300);
   }
-  .artist-journey-asset > svg:last-child {
+  .artist-journey-asset > svg:where(:last-child) {
     width: 1rem;
     height: 1rem;
     color: var(--color-emerald-300);
@@ -420,7 +420,7 @@
     font-weight: 400;
     color: var(--color-emerald-300);
   }
-  .artist-journey-checklist svg:last-child {
+  .artist-journey-checklist svg:where(:last-child) {
     color: var(--color-emerald-300);
   }
   .artist-journey-review {

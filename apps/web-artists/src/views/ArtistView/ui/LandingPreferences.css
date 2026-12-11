@@ -72,19 +72,27 @@
     margin-left: auto;
     color: var(--color-purple-300);
   }
-  .artist-landing-theme-choice[data-selected="true"] .artist-preference-option,
+  /* Hover wins over the selected look: each hover rule follows its selected rule of equal
+     specificity, and the language buttons come before the more specific theme choices. */
   .artist-preference-option[aria-pressed="true"] {
     color: var(--color-foreground);
     background: color-mix(in oklab, var(--color-purple-500) 10%, transparent);
   }
-  .artist-landing-theme-choice[data-selected="true"] .artist-preference-check,
-  .artist-preference-option[aria-pressed="true"] .artist-preference-check {
-    visibility: visible;
-  }
-  .artist-landing-theme-choice:hover .artist-preference-option,
   .artist-preference-option:hover {
     color: var(--color-foreground);
     background: var(--color-white-alpha-8);
+  }
+  .artist-landing-theme-choice[data-selected="true"] .artist-preference-option {
+    color: var(--color-foreground);
+    background: color-mix(in oklab, var(--color-purple-500) 10%, transparent);
+  }
+  .artist-landing-theme-choice:hover .artist-preference-option {
+    color: var(--color-foreground);
+    background: var(--color-white-alpha-8);
+  }
+  .artist-landing-theme-choice[data-selected="true"] .artist-preference-check,
+  .artist-preference-option[aria-pressed="true"] .artist-preference-check {
+    visibility: visible;
   }
   .artist-landing-theme-choice
     > input:focus-visible

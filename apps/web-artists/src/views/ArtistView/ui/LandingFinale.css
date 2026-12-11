@@ -40,10 +40,6 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
-  .artist-landing-legal-links a:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 3px;
-  }
   .artist-finale-content {
     display: flex;
     flex-direction: column;
@@ -332,6 +328,10 @@
   .artist-finale-login a:focus-visible {
     outline: 2px solid var(--color-ring);
     outline-offset: 5px;
+  }
+  .artist-landing-legal-links a:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
   }
   .artist-finale-cover-stage:focus-within .artist-finale-plus {
     border-color: var(--color-purple-200);
