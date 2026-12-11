@@ -167,10 +167,10 @@ export const ShouldOpenClose: Story = {
 
     await step('Open the dropdown menu', async () => {
       await userEvent.click(await body.findByRole('button', { name: /open/i }))
-      expect(await body.findByRole('menu')).toBeInTheDocument()
+      await expect(await body.findByRole('menu')).toBeInTheDocument()
     })
     const items = await body.findAllByRole('menuitem')
-    expect(items).toHaveLength(4)
+    await expect(items).toHaveLength(4)
 
     await step('Click the first menu item', async () => {
       const firstItem = items[0]

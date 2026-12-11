@@ -112,10 +112,10 @@ Screens must be confirmed against the received designs before each item starts.
 ---
 
 ## v0.7.0-monitoring-admin-panel-diagrams
-- [x] Prometheus, Grafana and Loki in the dev stack ([ADR-0044](../architecture/0044-observability-stack-prometheus-grafana.md), [ADR-0046](../architecture/0046-loki-log-aggregation.md)); production has its own deployment ([ADR-0082](../architecture/0082-production-monitoring.md))
+- [x] Prometheus, Grafana and Loki in the dev stack ([ADR-0044](../architecture/0044-observability-stack-prometheus-grafana.md), [ADR-0046](../architecture/0046-loki-log-aggregation.md)); production has its own deployment at `metrics.bitrate.me` ([ADR-0082](../architecture/0082-production-monitoring.md), #175)
 - [ ] Metrics and logging gaps: `status_class` labels, `bitrate_api_` prefix, body redaction, request-id correlation (#172, #173)
 - [ ] Instrument Prisma, Redis, BullMQ and the audio pipeline (#174)
-- [ ] Grafana alert rules and purpose-built dashboards (#177); observability stack in prod (#175)
+- [ ] Grafana alert rules and purpose-built dashboards (#177)
 - [ ] Sentry in `web-artists` (#130) and browser telemetry (#178)
 - [ ] CI/CD improvements (deployment automation, security scanning)
 - [x] Admin analytics overview (KPI tiles and time series)

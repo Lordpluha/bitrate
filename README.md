@@ -1,5 +1,53 @@
 # Bitrate
 
+<table>
+  <tr>
+    <td><b>CI</b></td>
+    <td>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/monorepo.yml"><img alt="gates" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/monorepo.yml?label=gates&amp;logo=githubactions&amp;branch=develop&amp;logoColor=white"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/api.yml"><img alt="api" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/api.yml?label=api&amp;logo=nestjs&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/web_player.yml"><img alt="web-player" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/web_player.yml?label=web-player&amp;logo=nextdotjs&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/web_artists.yml"><img alt="web-artists" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/web_artists.yml?label=web-artists&amp;logo=vite&amp;branch=develop&amp;logoColor=white"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/admin.yml"><img alt="admin" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/admin.yml?label=admin&amp;logo=angular&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/ui_react.yml"><img alt="ui-react" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/ui_react.yml?label=ui-react&amp;logo=react&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/player.yml"><img alt="player" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/player.yml?label=player&amp;logo=svelte&amp;branch=develop&amp;logoColor=white"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/docs.yml"><img alt="docs" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/docs.yml?label=docs&amp;logo=docusaurus&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/desktop.yml"><img alt="desktop" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/desktop.yml?label=desktop&amp;logo=tauri&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/mobile.yml"><img alt="mobile" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/mobile.yml?label=mobile&amp;logo=expo&amp;branch=develop"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>Quality</b></td>
+    <td>
+    <a href="https://app.codecov.io/gh/Lordpluha/bitrate"><img alt="coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=coverage&amp;logo=codecov&amp;logoColor=white"></a>
+    <a href="https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=api"><img alt="api coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=api+coverage&amp;logo=codecov&amp;logoColor=white&amp;flag=api"></a>
+    <a href="https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=ui-react"><img alt="ui-react coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=ui-react+coverage&amp;logo=codecov&amp;logoColor=white&amp;flag=ui-react"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/mutation.yml"><img alt="mutation" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/mutation.yml?label=mutation&amp;logo=stryker&amp;branch=develop"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/security.yml"><img alt="security" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/security.yml?label=security&amp;logo=githubactions&amp;branch=develop&amp;logoColor=white"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>Release</b></td>
+    <td>
+    <a href="https://github.com/Lordpluha/bitrate/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/Lordpluha/bitrate?logo=github&amp;label=release"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/release_publish.yml"><img alt="publish" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/release_publish.yml?label=publish&amp;logo=github&amp;branch=master"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/release_images.yml"><img alt="images" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/release_images.yml?label=images&amp;logo=docker&amp;logoColor=white"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>Production</b></td>
+    <td>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/deploy.yml"><img alt="deploy" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/deploy.yml?label=deploy&amp;logo=docker&amp;logoColor=white"></a>
+    <a href="https://api.bitrate.me/api/v1/health/ready"><img alt="api health" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bitrate.me%2Fapi%2Fv1%2Fhealth%2Fready&amp;query=%24.status&amp;label=api+health&amp;color=brightgreen&amp;logo=nestjs"></a>
+    <a href="https://bitrate.me"><img alt="bitrate.me" src="https://img.shields.io/website?url=https%3A%2F%2Fbitrate.me&amp;label=bitrate.me&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://artists.bitrate.me"><img alt="artists" src="https://img.shields.io/website?url=https%3A%2F%2Fartists.bitrate.me&amp;label=artists&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://docs.bitrate.me"><img alt="docs" src="https://img.shields.io/website?url=https%3A%2F%2Fdocs.bitrate.me&amp;label=docs&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://ui.bitrate.me"><img alt="storybook" src="https://img.shields.io/website?url=https%3A%2F%2Fui.bitrate.me&amp;label=storybook&amp;up_message=online&amp;down_message=offline"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/monitoring.yml"><img alt="health &amp; ssl" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/monitoring.yml?label=health+%26+ssl&amp;logo=letsencrypt&amp;logoColor=white"></a>
+    </td>
+  </tr>
+</table>
+
 **All-in-one for musicians.** A [Turborepo](https://turborepo.com) + [pnpm](https://pnpm.io)
 monorepo holding the listener app, the artists portal, the admin panel, the API and the shared
 design system, plus the mobile app (Expo) and the native desktop app (Tauri), both still maturing.
@@ -18,7 +66,9 @@ Everything beyond this page lives at **[docs.bitrate.me](https://docs.bitrate.me
 ## Live sites
 
 Six sites on one VPS behind one [nginx](https://nginx.org), all served from images CI builds —
-see [Deployment](apps/docs/docs/infrastructure/deployment.md).
+see [Deployment](apps/docs/docs/infrastructure/deployment.md). Production metrics and logs are in
+[Grafana](https://grafana.com) at `metrics.bitrate.me`, on a Cloudflare tunnel of its own —
+see [ADR-0082](apps/docs/docs/architecture/0082-production-monitoring.md).
 
 | Site | URL |
 |---|---|
@@ -28,6 +78,7 @@ see [Deployment](apps/docs/docs/infrastructure/deployment.md).
 | Documentation | <https://docs.bitrate.me> |
 | Component workshop | <https://ui.bitrate.me> |
 | Admin panel | <https://admin.bitrate.me> (operators only, through Cloudflare Tunnel) |
+| Metrics (Grafana) | <https://metrics.bitrate.me> (operators only, through its own Cloudflare Tunnel and Access) |
 
 ## How to start
 
@@ -260,8 +311,11 @@ reason that is easy to get wrong, the reason is in the linked rule rather than r
   sets the security headers.
 - **Observability:** errors and traces go to [Sentry](https://sentry.io)
   ([`@sentry/nestjs`](https://docs.sentry.io/platforms/javascript/guides/nestjs/) 11 with the
-  profiling integration), sampled at 10% in production. Metrics and the optional
-  [Prometheus](https://prometheus.io)/[Grafana](https://grafana.com) stack are documented in
+  profiling integration), sampled at 10% in production. The API, operator API and worker expose
+  Prometheus metrics through [`@prometheus-io/client`](https://github.com/prometheus/client_js);
+  [Prometheus](https://prometheus.io), [Loki](https://grafana.com/oss/loki/) and
+  [Grafana](https://grafana.com) collect them with the pod logs, in production at
+  `metrics.bitrate.me` and locally as an optional stack — see
   [the observability guide](infra/observability/README.md).
 - **Tests:** [Jest](https://jestjs.io) 30 in three layers — unit with
   [`jest-mock-extended`](https://github.com/marchaos/jest-mock-extended), integration through
