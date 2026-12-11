@@ -5,6 +5,7 @@ import { selectCurrentTrack, usePlayerStore } from '@entities/Player'
 import { LegalReacceptanceDialog } from '@features/Auth/ui/LegalReacceptanceDialog'
 import { BitrateConnectSync } from '@features/BitrateConnect'
 import { AccountSettingsSync } from '@features/SyncSettings'
+import { TastePickerPrompt } from '@features/TasteOnboarding'
 import { LeftSidebar } from '@widgets/LeftSidebar'
 import { MainHeader } from '@widgets/MainHeader'
 import { MobileIsland } from '@widgets/MobileIsland'
@@ -53,6 +54,7 @@ export default function MainLayout({ children }: PropsWithChildren) {
       <LegalReacceptanceDialog />
       <BitrateConnectSync />
       <AccountSettingsSync />
+      <TastePickerPrompt />
 
       <div
         className={cn(

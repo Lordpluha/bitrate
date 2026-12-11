@@ -77,6 +77,19 @@ export const createPlayerState: StateCreator<PlayerState, [], []> = (
       }
     }),
   setCurrentPlaylistName: (currentPlaylistName) => set({ currentPlaylistName }),
+  /** Appends tracks not in the list yet and switches the context; playback is not interrupted. */
+  continuePlaylist: ({ currentPlaylistId, currentPlaylistName, tracks }) =>
+    set((state) => {
+      const known = new Set(state.playlist.map((track) => track.id))
+      return {
+        currentPlaylistId,
+        currentPlaylistName,
+        playlist: [
+          ...state.playlist,
+          ...tracks.filter((track) => !known.has(track.id)),
+        ],
+      }
+    }),
   setShuffleEnabled: (isShuffled) => set({ isShuffled }),
   setRepeatMode: (repeatMode) => set({ repeatMode }),
   cycleRepeatMode: () =>

@@ -1,3 +1,5 @@
+import type { RecommendationReason } from '@/shared/api/recommendationReason'
+
 export type MediaCardItem = {
   /**
    * Stable entity id. Required because titles are not unique — a user can own
@@ -11,6 +13,9 @@ export type MediaCardItem = {
   /** What the card's play button starts; cards without it only open their page. */
   playKind?: 'album' | 'playlist' | 'track'
   title: string
+  /** A recommended track's "Why this?" reason, shown under the card. */
+  reason?: RecommendationReason
+  exploration?: boolean
 }
 
 type SearchResultKind = 'Album' | 'Artist' | 'Playlist' | 'Profile' | 'Song'

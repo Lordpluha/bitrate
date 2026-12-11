@@ -15,6 +15,7 @@ import { ROUTES } from '@shared/routes'
 import { getTrackCoverUrl } from '@shared/utils/mediaUrl'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect } from 'react'
+import { useContinuePlayback } from '@/features/Radio'
 import { useFloatingPlayerWindow } from './useFloatingPlayerWindow'
 import { usePlayerElementSync } from './usePlayerElementSync'
 import { usePlayerHotkeys } from './usePlayerHotkeys'
@@ -34,6 +35,7 @@ export const usePlayerController = ({
   onExpandedChange,
 }: UsePlayerControllerInput) => {
   const { t } = useI18n()
+  useContinuePlayback()
   const player = usePlayerStore(selectMusicPlayer)
   const currentPlaylistName = usePlayerStore(selectCurrentPlaylistName)
   const repeatMode = usePlayerStore(selectRepeatMode)

@@ -5,6 +5,8 @@ import { CacheService } from '@infra/cache/cache.service'
 import { PrismaService } from '@infra/prisma/prisma.service'
 import { PUBLIC_ALBUM_WHERE } from '@modules/albums/orm'
 import { PUBLIC_ARTIST_SELECT } from '@modules/artists/orm'
+import { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine.service'
+import { FEED_TRACKS, feedKey } from '@modules/recommendations/serving/recommendation-cache-keys'
 import { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import { PUBLIC_TRACK_SQL, PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
@@ -29,6 +31,7 @@ export class DiscoveryService {
     private readonly cache: CacheService,
     private readonly personalTop: PersonalTopService,
     private readonly notInterested: NotInterestedService,
+    private readonly coListening: CoListeningEngine,
   ) {}
 
   getCategories(page = 1, limit = 20) {
@@ -80,14 +83,16 @@ export class DiscoveryService {
     const hideExplicit = userId
       ? !(await readUserSettings(this.prisma, userId)).explicitContent
       : false
-    const key = `${userId ?? 'anonymous'}:${hideExplicit ? 'clean' : 'all'}`
-    return this.cache.wrap(NS.RECOMMENDATIONS, `feed:${key}`, TTL.SHORT, async () => {
-      const [preferredGenreIds, hidden] = userId
-        ? await Promise.all([
-            this.getPreferredGenreIds(userId),
-            this.notInterested.hiddenIds(userId),
-          ])
-        : [[], null]
+    const engine = userId && this.coListening.enabled ? 'co-listening' : 'genre'
+    const key = feedKey(engine, userId ?? 'anonymous', hideExplicit)
+    return this.cache.wrap(NS.RECOMMENDATIONS, key, TTL.SHORT, async () => {
+      const [preferredGenreIds, hidden] =
+        userId && engine === 'genre'
+          ? await Promise.all([
+              this.getPreferredGenreIds(userId),
+              this.notInterested.hiddenIds(userId),
+            ])
+          : [[], null]
       const trackWhere = {
         ...PUBLIC_TRACK_WHERE,
         ...(hideExplicit ? { explicit: false } : {}),
@@ -99,15 +104,18 @@ export class DiscoveryService {
           : {}),
       }
       const [recommendedTracks, newReleases, popularPlaylists, onRepeat] = await Promise.all([
-        this.prisma.track.findMany({
-          where: trackWhere,
-          orderBy: [{ popularity: 'desc' }, { playCount: 'desc' }],
-          take: 20,
-          include: {
-            artist: { select: { id: true, username: true, avatar: true } },
-            genres: { include: { genre: true } },
-          },
-        }),
+        /* co-listening tracks carry a `reason` each (docs/specs/recommendations.md, stage 2) */
+        userId && engine === 'co-listening'
+          ? this.coListening.personalTracks(userId, FEED_TRACKS)
+          : this.prisma.track.findMany({
+              where: trackWhere,
+              orderBy: [{ popularity: 'desc' }, { playCount: 'desc' }],
+              take: 20,
+              include: {
+                artist: { select: { id: true, username: true, avatar: true } },
+                genres: { include: { genre: true } },
+              },
+            }),
         this.prisma.album.findMany({
           where: PUBLIC_ALBUM_WHERE,
           orderBy: [{ releaseDate: 'desc' }, { createdAt: 'desc' }],
@@ -146,20 +154,33 @@ export class DiscoveryService {
       select: { genres: { select: { genreId: true } } },
     })
     if (!artist) throw new NotFoundException('Artist not found')
+    const closestIds = this.coListening.enabled
+      ? await this.coListening.closestArtistIds(artistId, limit)
+      : []
+    const closest = closestIds.length
+      ? await this.prisma.artist.findMany({
+          where: { id: { in: closestIds }, deletedAt: null },
+          select: { ...PUBLIC_ARTIST_SELECT, genres: { include: { genre: true } } },
+        })
+      : []
+    closest.sort((a, b) => closestIds.indexOf(a.id) - closestIds.indexOf(b.id))
+    if (closest.length >= limit) return closest
+    /* genre neighbours fill the rest while co-listening data is thin */
     const genreIds = artist.genres.map(({ genreId }) => genreId)
-    return this.prisma.artist.findMany({
+    const byGenre = await this.prisma.artist.findMany({
       where: {
-        id: { not: artistId },
+        id: { notIn: [artistId, ...closest.map(({ id }) => id)] },
         deletedAt: null,
         ...(genreIds.length ? { genres: { some: { genreId: { in: genreIds } } } } : {}),
       },
       orderBy: [{ monthlyListeners: 'desc' }, { verified: 'desc' }],
-      take: limit,
+      take: limit - closest.length,
       select: {
         ...PUBLIC_ARTIST_SELECT,
         genres: { include: { genre: true } },
       },
     })
+    return [...closest, ...byGenre]
   }
 
   async getCharts(
