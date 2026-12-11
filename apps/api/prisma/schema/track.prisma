@@ -95,6 +95,9 @@ model Track {
   genres                TrackGenre[]
   listeningHistory      ListeningHistory[]
   playbackEvents        PlaybackEvent[]
+  similarTracks         TrackSimilarity[]          @relation("SimilarFrom")
+  similarToTracks       TrackSimilarity[]          @relation("SimilarTo")
+  recommendationEvents  RecommendationEvent[]
   playerStates          PlayerState[]
   queueEntries          PlayerQueueItem[]
 
