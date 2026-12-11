@@ -97,6 +97,11 @@ updates:
       # line height and every labelled field shifts; needs a visual review first.
       - dependency-name: "tailwind-merge"
         versions: [">=3.7.1"]
+      # apps/mobile must stay on Babel 7: React Native/Expo presets require ^7.0.0-0 and the
+      # web export fails on 8 (PR #741). apps/api is already on 8, so only majors are held;
+      # one npm entry covers every workspace, so this cannot be scoped to apps/mobile alone.
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: "/apps/desktop/src-tauri"
