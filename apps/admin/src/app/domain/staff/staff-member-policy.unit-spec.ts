@@ -1,23 +1,18 @@
 import { describe, expect, it } from 'vitest'
+import { staffMember } from '@testing/staff'
 import { canDeactivate, canEditPermissions } from './staff-member-policy'
 import type { StaffMember } from './staff-member'
 
-function member(overrides: Partial<StaffMember> = {}): StaffMember {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    email: 'ops@bitrate.me',
-    username: 'ops',
+const member = (overrides: Partial<StaffMember> = {}): StaffMember =>
+  staffMember({
     role: {
       id: 'c1b1d2e3-4f5a-4b6c-8d7e-9f0a1b2c3d4e',
       name: 'MODERATOR',
       permissions: ['tracks:read'],
     },
     permissions: ['tracks:read'],
-    deactivatedAt: null,
-    createdAt: new Date('2026-09-01T00:00:00.000Z'),
     ...overrides,
-  }
-}
+  })
 
 const BUILT_IN_ADMIN_HOLDER = member({
   role: { id: 'admin-role', name: 'ADMIN', permissions: [] },

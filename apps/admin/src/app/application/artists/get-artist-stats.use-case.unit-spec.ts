@@ -1,63 +1,26 @@
 import { TestBed } from '@angular/core/testing'
-import { describe, expect, it, vi } from 'vitest'
-import {
-  type Artist,
-  type ArtistAlbum,
-  type ArtistDetail,
-  ArtistRepository,
-  type ArtistTrack,
-  type ListArtistsQuery,
-} from '@domain/artist'
-import type { Page } from '@domain/shared'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { ArtistRepository } from '@domain/artist'
+import { StubArtistRepository } from '@testing/artist'
 import { GetArtistStatsUseCase } from './get-artist-stats.use-case'
 
-const list = vi.fn<(query: ListArtistsQuery) => Promise<Page<Artist>>>()
-
-class StubArtistRepository extends ArtistRepository {
-  override list(query: ListArtistsQuery): Promise<Page<Artist>> {
-    return list(query)
-  }
-
-  override getById(): Promise<ArtistDetail> {
-    throw new Error('not used')
-  }
-
-  override setVerification(): Promise<Artist> {
-    throw new Error('not used')
-  }
-
-  override deactivate(): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override restore(): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override revokeSessions(): Promise<number> {
-    throw new Error('not used')
-  }
-
-  override listTracks(): Promise<Page<ArtistTrack>> {
-    throw new Error('not used')
-  }
-
-  override listAlbums(): Promise<Page<ArtistAlbum>> {
-    throw new Error('not used')
-  }
-}
+let artists: StubArtistRepository
 
 function create(): GetArtistStatsUseCase {
   TestBed.resetTestingModule()
   TestBed.configureTestingModule({
-    providers: [{ provide: ArtistRepository, useClass: StubArtistRepository }],
+    providers: [{ provide: ArtistRepository, useValue: artists }],
   })
   return TestBed.inject(GetArtistStatsUseCase)
 }
 
 describe('GetArtistStatsUseCase', () => {
+  beforeEach(() => {
+    artists = new StubArtistRepository()
+  })
+
   it('counts active artists, how many are verified or waiting, and the deactivated', async () => {
-    list.mockReset().mockImplementation(({ filter }) => {
+    artists.listMock.mockImplementation(({ filter }) => {
       const total =
         filter.status === 'deactivated'
           ? 12
@@ -75,7 +38,7 @@ describe('GetArtistStatsUseCase', () => {
       verified: 1904,
       unverified: 38,
     })
-    expect(list).toHaveBeenCalledWith({
+    expect(artists.listMock).toHaveBeenCalledWith({
       page: 1,
       limit: 1,
       filter: { status: 'active', verified: false },
@@ -83,13 +46,11 @@ describe('GetArtistStatsUseCase', () => {
   })
 
   it('fails when any count fails', async () => {
-    list
-      .mockReset()
-      .mockImplementation(({ filter }) =>
-        filter.verified === true
-          ? Promise.reject(new Error('down'))
-          : Promise.resolve({ items: [], total: 1, page: 1, limit: 1 }),
-      )
+    artists.listMock.mockImplementation(({ filter }) =>
+      filter.verified === true
+        ? Promise.reject(new Error('down'))
+        : Promise.resolve({ items: [], total: 1, page: 1, limit: 1 }),
+    )
 
     await expect(create().execute()).rejects.toThrow('down')
   })
