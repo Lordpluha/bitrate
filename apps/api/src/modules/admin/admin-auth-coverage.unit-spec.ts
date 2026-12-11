@@ -72,6 +72,7 @@ const ROUTE_PERMISSIONS: Record<string, Permission> = {
   'AdminArtistsController.listTracks': 'artists:read',
   'AdminArtistsController.listAlbums': 'artists:read',
   'AdminArtistsController.updateVerification': 'artists:verify',
+  'AdminArtistsController.updatePromotion': 'artists:promotion',
   'AdminArtistsController.remove': 'artists:delete',
   'AdminArtistsController.restore': 'artists:restore',
   'AdminArtistsController.revokeSessions': 'artists:revoke-sessions',

@@ -25,6 +25,7 @@ import {
 import { ApiTags } from '@nestjs/swagger'
 import type { Response } from 'express'
 import { ZodValidationPipe } from 'nestjs-zod'
+import { AdminArtistPromotionService } from './admin-artist-promotion.service'
 import { AdminArtistsService } from './admin-artists.service'
 import {
   DeleteArtistSwagger,
@@ -35,6 +36,7 @@ import {
   ListArtistTracksSwagger,
   RestoreArtistSwagger,
   RevokeArtistSessionsSwagger,
+  UpdateArtistPromotionSwagger,
   UpdateArtistVerificationSwagger,
 } from './decorators'
 import {
@@ -46,6 +48,8 @@ import {
   ListArtistAlbumsQuerySchema,
   type ListArtistTracksQueryDto,
   ListArtistTracksQuerySchema,
+  type UpdateArtistPromotionDto,
+  UpdateArtistPromotionSchema,
   type UpdateArtistVerificationDto,
   UpdateArtistVerificationSchema,
 } from './dtos'
@@ -55,7 +59,10 @@ import {
 @AdminAuth()
 @Controller({ path: 'admin/artists', version: '1' })
 export class AdminArtistsController {
-  constructor(private readonly artists: AdminArtistsService) {}
+  constructor(
+    private readonly artists: AdminArtistsService,
+    private readonly promotion: AdminArtistPromotionService,
+  ) {}
 
   /** Runs the list artists operation. */
   @RequirePermission('artists:read')
@@ -128,6 +135,17 @@ export class AdminArtistsController {
     @Body(new ZodValidationPipe(UpdateArtistVerificationSchema)) dto: UpdateArtistVerificationDto,
   ) {
     return this.artists.updateVerification(id, dto)
+  }
+
+  /** Turns AI promotion on or off for the artist. */
+  @RequirePermission('artists:promotion')
+  @UpdateArtistPromotionSwagger()
+  @Patch(':id/promotion')
+  updatePromotion(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body(new ZodValidationPipe(UpdateArtistPromotionSchema)) dto: UpdateArtistPromotionDto,
+  ) {
+    return this.promotion.setPromotion(id, dto)
   }
 
   /** Runs the soft-delete operation. */
