@@ -1,4 +1,5 @@
 import type { Params } from 'nestjs-pino'
+import { traceLogFields } from './trace-log-fields'
 
 /**
  * Prometheus scrapes this every 15s (see infra/observability/prometheus/prometheus.yml) —
@@ -53,6 +54,7 @@ export const loggerOptions: Params = {
     level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
     redact: REDACTED_HEADER_PATHS,
     serializers: { req: serializeRequest },
+    mixin: traceLogFields,
     autoLogging: {
       ignore: (req) => req.url === METRICS_ROUTE_URL,
     },
