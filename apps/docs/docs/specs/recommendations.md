@@ -150,6 +150,15 @@ All decisions below were confirmed by the project owner in the planning intervie
 - Operations: impression and action logging, admin tuning tile, artist source stats. A/B
   testing comes later.
 
+Stage 2 decisions, confirmed by the project owner on 2026-12-05 ("Делай" after the plan):
+
+- The taste picker is a skippable step after sign-up; it can be opened again from settings.
+  Skipped listeners get popular tracks plus friends' listening until they have history.
+- Radio and autoplay ship in stage 2.
+- The co-listening engine ships behind a server flag (`RECOMMENDATIONS_ENGINE`), off by
+  default; switching it back to the genre feed needs a configuration change, not a release.
+- Weights, the exploration share and the artist cap are code constants until stage 6.
+
 Open before the stages that need them:
 
 - Which commercially licensed audio model the worker uses (stage 3).
@@ -172,6 +181,39 @@ Each stage lands as its own PR chain (one workspace per PR, producer first).
    track similarity; serving in the `recommendations` module with candidates, filters (including
    taste exclusions and early skips), ranker, diversity, exploration and reasons; impression and
    action logging; taste picker; replaces the genre-based feed and related artists.
+
+   **Similarity.** A play counts towards the listener's affinity for the track by its taste
+   weight once listened past 30 s or to the end; a skip before 30 s counts against it; plays
+   left out of the taste profile do not count. Repeated plays add up with diminishing returns
+   (`ln(1 + sum)`), and each listener contributes their 100 strongest tracks. Two tracks are
+   similar by the cosine of their listener affinities, multiplied by `n / (n + 5)` for `n`
+   shared listeners and kept only from 2 shared listeners on. Each track stores its 50 closest
+   neighbours in `TrackSimilarity`, rebuilt nightly at 03:00 UTC in one transaction. Similar
+   artists are derived from their tracks' neighbours when read. This item-to-item model is
+   computed in the API process and fits the current listening volume; matrix factorisation in
+   `apps/ml` (stage 5) takes over when it no longer does.
+
+   **Serving.** Candidates come from five sources: neighbours of the listener's 20 strongest
+   tracks of the last 90 days, releases of the last 30 days by followed artists, tracks friends
+   played in the last 14 days (friends who hide their listening activity are left out), releases
+   of the last 14 days, and popular tracks. Each source's scores are scaled to its best score and
+   weighted (similar 1, followed artist 0.8, friends 0.6, fresh 0.4, popular 0.3); a track
+   proposed by several sources adds them up and keeps its strongest reason. Filters drop
+   unpublished or blocked tracks, "Not interested" tracks and artists, explicit tracks for a
+   listener who turned them off, the seeds and tracks played in the last 2 days. Ranking uses
+   maximal marginal relevance (variety weight 0.3) with at most 2 tracks per artist; 15% of the
+   slots are random exploration picks spread through the list. Every track carries its reason
+   (`SIMILAR_TO_TRACK`, `FOLLOWED_ARTIST`, `FRIENDS_LISTENING`, `NEW_RELEASE`, `POPULAR`). The
+   personal list is cached for 2 minutes.
+
+   With `RECOMMENDATIONS_ENGINE=co-listening` the feed's "Made For You" and related artists use
+   this engine; related artists are filled by genre while co-listening data is thin. Similar
+   tracks (`GET /v1/recommendations/tracks/:trackId/similar`) and radio
+   (`GET /v1/recommendations/tracks/:trackId/radio`) are new and do not depend on the flag.
+
+   PR chain: similarity table and job; serving (candidates, filters, ranker, reasons, cache,
+   flag); impression and action logging; taste picker API; designs; web-player surfaces, radio
+   and autoplay.
 3. **Audio analysis** (AC-9): `apps/ml` worker, `analyze-audio` after publish, backfill, audio
    similarity as a candidate source.
 4. **Mood and generated playlists** (AC-10, AC-11): mood features in ranking, the mood pad
