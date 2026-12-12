@@ -120,7 +120,7 @@
         "jest.mutation-setup.ts"
       ],
       "ignoreBinaries": ["eas"],
-      "ignoreDependencies": ["expo-updates"]
+      "ignoreDependencies": ["babel-jest", "expo-updates"]
     },
     "packages/converter": {
       "entry": ["src/ffmpeg-process.d.ts"],

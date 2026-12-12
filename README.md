@@ -89,7 +89,7 @@ secrets/variables and its separate deployment workflow. See
 |---|---|---|
 | [Git](https://git-scm.com) | 2.x | Branches, commits and hooks |
 | [Node.js](https://nodejs.org) | >=24; `.nvmrc` selects v24 | Run workspace tools and native application servers |
-| [pnpm](https://pnpm.io) | **12.7.0**, pinned in `package.json` | Install the workspace and run scripts |
+| [pnpm](https://pnpm.io) | **12.26.0**, pinned in `package.json` | Install the workspace and run scripts |
 | [Docker Compose](https://docs.docker.com/compose/) + [Task](https://taskfile.dev) | As above, when using local API infrastructure | [PostgreSQL](https://www.postgresql.org)/[Redis](https://redis.io) and database tasks |
 | [Bash](https://www.gnu.org/software/bash/) and standard shell utilities | For repository shell scripts and hooks; [WSL2](https://learn.microsoft.com/windows/wsl/) on Windows for these commands | Local automation |
 
@@ -101,7 +101,7 @@ this workspace; the package lockfile is `pnpm-lock.yaml`.
 nvm install
 nvm use
 
-npm install --global pnpm@12.7.0
+npm install --global pnpm@12.26.0
 node --version
 pnpm --version
 
