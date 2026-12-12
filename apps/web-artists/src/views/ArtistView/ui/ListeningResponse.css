@@ -150,11 +150,6 @@
     color: var(--color-text-secondary);
     border-bottom: 1px solid var(--color-white-alpha-8);
   }
-  .artist-response-toolbar > span:where(:first-child) {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
   .artist-response-toolbar svg {
     width: 1rem;
     height: 1rem;
@@ -239,10 +234,6 @@
     margin-bottom: 1rem;
     font-size: 0.875rem;
     color: var(--color-text-secondary);
-  }
-  .artist-response-chart-readout > span:where(:last-child) {
-    font-variant-numeric: tabular-nums;
-    color: var(--color-purple-200);
   }
   .artist-response-plot {
     position: relative;
@@ -572,12 +563,6 @@
     gap: 0.5rem;
     min-width: 0;
   }
-  .artist-response-track-info > span:where(:first-child) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 0.875rem;
-    white-space: nowrap;
-  }
   .artist-response-track-bar {
     display: block;
     height: 2px;
@@ -596,11 +581,6 @@
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .artist-listening-response[data-entered="true"]
-    .artist-response-track-bar
-    > span {
-    transform: scaleX(var(--response-share));
   }
   .artist-response-track-count {
     flex: none;
@@ -643,6 +623,27 @@
   }
   .artist-response-cta:where(:hover) svg {
     translate: 0.25rem;
+  }
+  /* Position and state refinements follow every plainer rule for the same element type. */
+  .artist-response-toolbar > span:first-child {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .artist-response-chart-readout > span:last-child {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-purple-200);
+  }
+  .artist-response-track-info > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .artist-listening-response[data-entered="true"]
+    .artist-response-track-bar
+    > span {
+    transform: scaleX(var(--response-share));
   }
   .artist-response-cta:focus-visible,
   .artist-response-periods button:focus-visible,
@@ -795,7 +796,7 @@
     .artist-response-track {
       gap: 0.5rem;
     }
-    .artist-response-track-info > span:where(:first-child) {
+    .artist-response-track-info > span:first-child {
       font-size: 0.875rem;
     }
     .artist-response-track-count {
