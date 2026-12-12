@@ -69,11 +69,6 @@ by the Expo workflow action.
 ### API
 - api.yml — API pipeline entry workflow.
 - api_reusable.yml — reusable implementation for API jobs.
-- support_knowledge.yml — the support assistant's retrieval evaluation on a `pull_request` into
-  develop that changes help articles, legal texts or the knowledge code (decision D7 of
-  `apps/docs/docs/specs/support-knowledge.md`).
-- support_knowledge_reusable.yml — runs `pnpm --filter @bitrate/api support:eval` with the
-  `OPENAI_API_KEY` repository secret; passes with a notice when the secret is not available.
 
 ### Web Player
 - web_player.yml — Web Player pipeline entry workflow.
@@ -388,7 +383,7 @@ SmartScreen warn on first launch.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, support_knowledge.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- Entry workflows: admin.yml, api.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 

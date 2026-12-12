@@ -106,6 +106,12 @@ messages. Planned features are not described.
 
 #### Later
 
+- **Telegram audience** (owner, 2026-12-12): Telegram conversations are created as
+  `listener` (`support-conversations.service.ts`), so artist articles are never found there.
+  Planned as a separate small change: search both audiences in Telegram, answer in full
+  with source links, and ask "listener or artist?" when the two audiences' articles
+  disagree. Two separate bots were considered and not chosen.
+
 - **AI promotion** (artist): promotion plans and posts in the artist workspace. Deferred by
   D11 until `PROMOTION_AI_ENABLED` is on in production; then write `promotion` in all three
   locales and add eval questions for it.
@@ -118,11 +124,10 @@ messages. Planned features are not described.
   checks retrieval only, in memory, without Qdrant and without the chat model.
 - Pass: the expected article is in the top 4 above the relevance threshold for at least
   90 % of the questions, and no off-topic question returns a hit.
-- It needs `OPENAI_API_KEY`, so it is not part of the unit tests. It runs locally on demand
-  and in CI on every pull request that changes `apps/docs/docs/help/**`,
-  `apps/docs/docs/legal/**`, the question file or the knowledge code (D7). The CI job reads
-  the key from a repository secret and is skipped with a notice when the secret is absent
-  (for example on pull requests from forks). One run costs a fraction of a cent.
+- It needs `OPENAI_API_KEY`, so it is not part of the unit tests. It runs locally on demand,
+  with the key of whoever runs it, before merging a change to `apps/docs/docs/help/**`,
+  `apps/docs/docs/legal/**`, the question file or the knowledge code (D12, replacing D7).
+  There is no CI job. One run costs a fraction of a cent.
 
 ### Knowledge gaps in the support inbox
 
@@ -173,7 +178,7 @@ Confirmed by the owner in chat on 2026-12-10, settling the former open questions
 
 - **D7** (was O1). The eval runs in CI on pull requests that change help articles, legal
   sources, the question file or the knowledge code, with `OPENAI_API_KEY` as a repository
-  secret. It also runs locally on demand.
+  secret. It also runs locally on demand. *Replaced by D12 on 2026-12-12.*
 - **D8** (was O2). ADR-0075 promised an on-demand ingest from the operator panel, which does
   not exist. No button for now: ADR-0075 got a dated note (2026-12-10) saying so and how to
   refresh the index instead. A button can be planned later as a separate task.
@@ -187,6 +192,13 @@ Confirmed by the owner in chat on 2026-12-11:
   The pricing article says plainly that Bitrate is free today and has no payments.
 - **D11.** The AI promotion article is **deferred** (see "Later" below): the feature runs
   only when `PROMOTION_AI_ENABLED` is on, which production may not have.
+
+Confirmed by the owner in chat on 2026-12-12:
+
+- **D12** (replaces D7). No CI job and no `OPENAI_API_KEY` repository secret: the project
+  key must not pay for runs started by other contributors. Whoever changes help articles,
+  legal sources, the question file or the knowledge code runs `support:eval` locally with
+  their own key and attaches the output to the pull request.
 
 No open questions remain.
 
@@ -205,9 +217,8 @@ Each stage is one PR. Logic changes follow TDD (failing test → change → gree
 4. Eval: `apps/api/src/modules/support/knowledge/evaluation/knowledge-eval-questions.json`
    and `pnpm --filter @bitrate/api support:eval`, which reads `OPENAI_API_KEY` from the
    environment or `apps/api/.env`.
-5. CI (D7): a workflow job that runs the eval on the paths listed in "Evaluation set",
-   using the `OPENAI_API_KEY` repository secret; skipped with a notice without it. The owner
-   adds the secret; the agent never creates it.
+5. ~~CI (D7): a workflow job that runs the eval.~~ Dropped by D12: the eval runs locally
+   only.
 6. ADR-0075: add a dated note that the docs-site sources were removed (do not rewrite the
    2026-12-06 or 2026-12-10 notes).
 7. Checks: `pnpm --filter @bitrate/api test:unit -- --maxWorkers=2` for the knowledge
