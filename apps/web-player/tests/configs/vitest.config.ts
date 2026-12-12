@@ -14,13 +14,21 @@ const alias = {
   '@widgets': resolve(root, 'src/widgets'),
 }
 
+/**
+ * Vitest resolves packages with Node's export conditions even under jsdom, which gives
+ * `@bitrate/player` Svelte's server stubs and leaves its DOM access uninitialised. This condition
+ * selects the same client files as `browser` and is Svelte's own, whereas `browser` would also
+ * switch every other package: `@sentry/nextjs` then fails to import.
+ */
+const resolveInDom = { alias, conditions: ['svelte-custom-renderer'] }
+
 export default defineConfig({
   root,
   test: {
     projects: [
       {
         plugins: [react()],
-        resolve: { alias },
+        resolve: resolveInDom,
         test: {
           name: 'unit',
           environment: 'jsdom',
@@ -30,7 +38,7 @@ export default defineConfig({
       },
       {
         plugins: [react()],
-        resolve: { alias },
+        resolve: resolveInDom,
         test: {
           name: 'integration',
           environment: 'jsdom',
