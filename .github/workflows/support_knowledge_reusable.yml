@@ -1,0 +1,55 @@
+name: "[api] Support knowledge evaluation Reusable"
+
+# Runs `pnpm --filter @bitrate/api support:eval`: retrieval only, in memory, with the
+# embedding model; no Qdrant, no chat model. One run costs a fraction of a cent. Without the
+# OPENAI_API_KEY secret (not yet added, or a pull request from a fork) the job passes with a
+# notice instead of failing.
+
+on:
+  workflow_call:
+    secrets:
+      OPENAI_API_KEY:
+        description: OpenAI key for the embedding model
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Support knowledge evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check for the OpenAI key
+        id: key
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Support knowledge evaluation skipped::The OPENAI_API_KEY secret is not available to this run."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js and pnpm
+        if: steps.key.outputs.present == 'true'
+        uses: $/.github/actions/setup-node-pnpm
+
+      - name: Build the support core
+        if: steps.key.outputs.present == 'true'
+        run: pnpm --filter @bitrate/support-core build
+
+      - name: Run the evaluation
+        if: steps.key.outputs.present == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: pnpm --filter @bitrate/api support:eval
