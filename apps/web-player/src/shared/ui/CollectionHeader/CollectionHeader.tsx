@@ -39,6 +39,8 @@ export const CollectionHeader = ({
   type,
   washColor,
 }: CollectionHeaderProps) => {
+  // A ReactNode may be a promise, so presence is tested explicitly.
+  const hasOwner = Boolean(owner)
   const [r, g, b] = useImageColor(coverUrl)
   const washStart = washColor ?? `rgb(${dim(r)}, ${dim(g)}, ${dim(b)})`
   const wash = {
@@ -78,14 +80,14 @@ export const CollectionHeader = ({
           </p>
         ) : null}
         <p className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground md:gap-2">
-          {owner ? (
+          {hasOwner ? (
             <span className="md:text-sm md:font-semibold md:text-white">
               {owner}
             </span>
           ) : null}
           {meta.length > 0 ? (
             <span>
-              {owner ? '· ' : null}
+              {hasOwner ? '· ' : null}
               {meta.join(', ')}
             </span>
           ) : null}

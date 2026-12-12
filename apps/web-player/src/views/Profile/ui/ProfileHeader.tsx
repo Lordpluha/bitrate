@@ -21,6 +21,8 @@ export const ProfileHeader = ({
   username,
 }: ProfileHeaderProps) => {
   const { t } = useI18n()
+  // A ReactNode may be a promise, so presence is tested explicitly.
+  const hasAction = Boolean(action)
 
   return (
     <section className="flex min-w-0 flex-col gap-3.5 md:py-7">
@@ -47,14 +49,14 @@ export const ProfileHeader = ({
               {description}
             </p>
           ) : null}
-          {action ? (
+          {hasAction ? (
             <div className="hidden items-center gap-2.5 pt-1 md:flex">
               {action}
             </div>
           ) : null}
         </div>
       </div>
-      {action ? (
+      {hasAction ? (
         <div className="flex items-center gap-2.5 md:hidden">{action}</div>
       ) : null}
     </section>
