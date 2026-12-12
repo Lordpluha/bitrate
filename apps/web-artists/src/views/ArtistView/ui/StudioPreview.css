@@ -81,9 +81,6 @@
     width: 100%;
     height: 2.5rem;
   }
-  .studio-preview-sidebar .artist-workspace-brand > span > span:first-child {
-    font-size: 1.125rem;
-  }
   .studio-preview-sidebar .artist-workspace-nav-item {
     min-height: 2.5rem;
     padding-inline: 0.625rem;
@@ -164,11 +161,7 @@
   .studio-preview-workspace .artist-release-header-identity p {
     font-size: 0.875rem;
   }
-  .studio-preview-workspace .artist-release-header-identity p:first-child {
-    font-size: 1.125rem;
-  }
   .studio-preview-workspace .artist-release-header-countdown,
-  .studio-preview-workspace .artist-release-header-meta > span:last-child,
   .studio-preview-workspace .artist-release-header-action > div {
     display: none;
   }
@@ -282,7 +275,6 @@
   .studio-preview-title {
     font-size: 1.125rem;
   }
-  .studio-preview-dashboard > div:first-child > div > p:last-child,
   .studio-preview-dashboard .artist-layout-customize {
     display: none;
   }
@@ -521,6 +513,19 @@
     min-height: 2.5rem;
     font-size: 0.875rem;
     color: var(--color-artist-icon);
+  }
+  /* Position and state refinements follow every plainer rule for the same element type. */
+  .studio-preview-workspace .artist-release-header-identity p:first-child {
+    font-size: 1.125rem;
+  }
+  .studio-preview-workspace .artist-release-header-meta > span:last-child {
+    display: none;
+  }
+  .studio-preview-dashboard > div:first-child > div > p:last-child {
+    display: none;
+  }
+  .studio-preview-sidebar .artist-workspace-brand > span > span:first-child {
+    font-size: 1.125rem;
   }
   @container artist-studio (min-width: 44rem) {
     .studio-preview-sidebar .artist-workspace-brand-row {

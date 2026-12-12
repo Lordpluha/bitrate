@@ -282,18 +282,6 @@
     border-radius: 0.5rem;
     transition: background-color 200ms ease-out;
   }
-  .artist-dash-releases a:hover {
-    background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
-  }
-  .artist-dash-releases a > img:first-child,
-  .artist-dash-releases a > span:first-child {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    object-fit: cover;
-    border-radius: 0.375rem;
-  }
   .artist-dash-releases-meta {
     display: grid;
     gap: 0.1875rem;
@@ -507,6 +495,19 @@
     margin-block: 0.75rem;
     color: var(--color-foreground);
   }
+  /* Position and state refinements follow every plainer rule for the same element type. */
+  .artist-dash-releases a:hover {
+    background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
+  }
+  .artist-dash-releases a > img:first-child,
+  .artist-dash-releases a > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+    border-radius: 0.375rem;
+  }
   @container artist-tile (min-width: 38rem) {
     .artist-dash-current-cover {
       width: 7.5rem;
@@ -588,8 +589,6 @@
       padding-inline: 0;
       margin-inline: 0;
     }
-    .artist-dash-releases a > img:first-child,
-    .artist-dash-releases a > span:first-child,
     .artist-dash-timeline a > img,
     .artist-dash-timeline a > .artist-release-cover-placeholder {
       max-width: 100%;
@@ -631,7 +630,9 @@
     .artist-dash-current-cover,
     .artist-dash-current-ring,
     .artist-dash-premiere-list a > img,
-    .artist-dash-premiere-list a > .artist-release-cover-placeholder {
+    .artist-dash-premiere-list a > .artist-release-cover-placeholder,
+    .artist-dash-releases a > img:first-child,
+    .artist-dash-releases a > span:first-child {
       max-width: 100%;
       height: auto;
       aspect-ratio: 1;

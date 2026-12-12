@@ -145,12 +145,7 @@
     pointer-events: none;
   }
 
-  /* A tinted icon chip in front of a panel heading. */
-  .artist-release-workspace-panel h2:has(> .artist-heading-icon) {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
+  /* A tinted icon chip in front of a panel heading (its h2 row is laid out below). */
   .artist-heading-icon {
     display: inline-flex;
     flex-shrink: 0;
@@ -307,6 +302,12 @@
   .artist-release-workspace-panel h2 {
     font-size: 0.9375rem;
     line-height: 1.5;
+  }
+  /* A heading that carries an icon chip lays it out in one row. */
+  .artist-release-workspace-panel h2:has(> .artist-heading-icon) {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
   }
   .artist-release-workspace-panel h3 {
     font-size: 0.75rem;
@@ -474,10 +475,10 @@
   }
   @media (prefers-reduced-motion: reduce) {
     :is(
-        .artist-release-chip,
-        .artist-music-badge,
-        .artist-dash-releases-status
-      )::before,
+      .artist-release-chip,
+      .artist-music-badge,
+      .artist-dash-releases-status
+    )::before,
     :is(.artist-release-chip, .artist-music-badge) svg {
       animation: none;
     }
