@@ -2,9 +2,9 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LEGAL_KNOWLEDGE_SOURCES } from './legal-knowledge-sources'
 
-/** A raw knowledge source. `path` is relative to `help/`, `legal/` or, for docs, the root. */
+/** A raw knowledge source. `path` is relative to `help/` or `legal/`. */
 export interface KnowledgeFile {
-  kind: 'help' | 'legal' | 'docs'
+  kind: 'help' | 'legal'
   path: string
   raw: string
 }
@@ -12,13 +12,11 @@ export interface KnowledgeFile {
 /** `help/README.md` documents the format; it is not an article. */
 const NOT_ARTICLES = new Set(['README.md'])
 
-/** Folders read with their own rules; every other page under the root is a docs page. */
-const READ_SEPARATELY = ['help/', 'legal/']
-
 /**
- * Reads every help article under `<dir>/help`, the allowlisted texts under `<dir>/legal` and
- * the other docs pages under `<dir>`, in that order, each group sorted by path so the
- * content hash is stable.
+ * Reads every help article under `<dir>/help` and the allowlisted texts under `<dir>/legal`,
+ * in that order, each group sorted by path so the content hash is stable. Other pages of the
+ * docs site are developer documentation and are never read: the assistant answers only from
+ * help and legal texts (decision D1 in `apps/docs/docs/specs/support-knowledge.md`).
  */
 export async function readKnowledgeFiles(dir: string): Promise<KnowledgeFile[]> {
   const help = (await listMarkdown(join(dir, 'help')))
@@ -32,12 +30,6 @@ export async function readKnowledgeFiles(dir: string): Promise<KnowledgeFile[]> 
   const present = new Set(await listMarkdown(join(dir, 'legal')))
   for (const path of legal.filter((name) => present.has(name))) {
     files.push({ kind: 'legal', path, raw: await readFile(join(dir, 'legal', path), 'utf8') })
-  }
-  const docs = (await listMarkdown(dir))
-    .filter((path) => !READ_SEPARATELY.some((prefix) => path.startsWith(prefix)))
-    .sort()
-  for (const path of docs) {
-    files.push({ kind: 'docs', path, raw: await readFile(join(dir, path), 'utf8') })
   }
   return files
 }
