@@ -42334,6 +42334,189 @@
                     },
                     {
                       "type": "frame",
+                      "id": "CRhuBS",
+                      "name": "Cell / Clip/Player",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ck5nT7",
+                          "name": "Clip/Player",
+                          "content": "Clip/Player",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RFxiXz",
+                          "name": "Clip/Player",
+                          "width": 960,
+                          "height": 540,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bd0lOq",
+                              "name": "Picture",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "children": []
+                            },
+                            {
+                              "type": "frame",
+                              "id": "4z36MS",
+                              "name": "Controls",
+                              "layout": "vertical",
+                              "gap": 10,
+                              "width": "fill_container",
+                              "padding": [
+                                12,
+                                16
+                              ],
+                              "fill": "$--scrim",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "gNaeaU",
+                                  "name": "Seek",
+                                  "gap": 0,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "height": 4,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "YJR3Ud",
+                                      "name": "Played",
+                                      "width": 365,
+                                      "height": 4,
+                                      "fill": "$--primary",
+                                      "cornerRadius": 2,
+                                      "children": []
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "36yj3N",
+                                      "name": "Rest",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "fill": "$--white-alpha-30",
+                                      "cornerRadius": 2,
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "fQ21GY",
+                                  "name": "Buttons",
+                                  "gap": 18,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "nUIo6i",
+                                      "name": "Icon / pause",
+                                      "library": "lucide",
+                                      "icon": "pause",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$--white"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "inZxss",
+                                      "name": "Icon / volume-2",
+                                      "library": "lucide",
+                                      "icon": "volume-2",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$--white"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "peVMqE",
+                                      "name": "1:24 / 3:51",
+                                      "content": "1:24 / 3:51",
+                                      "fontSize": 12,
+                                      "fill": "$--white",
+                                      "fontFamily": "JetBrains Mono"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "qba8fT",
+                                      "name": "Spacer",
+                                      "width": "fill_container",
+                                      "height": 1,
+                                      "children": []
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "5zuNxC",
+                                      "name": "Quality",
+                                      "gap": 4,
+                                      "alignItems": "center",
+                                      "padding": [
+                                        2,
+                                        6
+                                      ],
+                                      "cornerRadius": 4,
+                                      "stroke": "$--white-alpha-30",
+                                      "strokeWidth": 1,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "L6eMfh",
+                                          "name": "720p",
+                                          "content": "720p",
+                                          "fontSize": 11,
+                                          "fill": "$--white",
+                                          "fontWeight": "600",
+                                          "fontFamily": "$--font-sans"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "0F4MBK",
+                                      "name": "Icon / picture-in-picture-2",
+                                      "library": "lucide",
+                                      "icon": "picture-in-picture-2",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$--white"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "hVAn53",
+                                      "name": "Icon / maximize",
+                                      "library": "lucide",
+                                      "icon": "maximize",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$--white"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
                       "id": "uoXNB",
                       "name": "Cell / Button/Nav Round",
                       "layout": "vertical",
@@ -42385,6 +42568,1589 @@
                               "fill": "$--foreground"
                             }
                           ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iwt3fT",
+                  "name": "Blocks Row 85",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ahevh0",
+                      "name": "Cell / Clip/Player Loading",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WWqrMw",
+                          "name": "Clip/Player Loading",
+                          "content": "Clip/Player Loading",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j9VrPR",
+                          "name": "Clip/Player Loading",
+                          "width": 960,
+                          "height": 540,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "jPVlNZ",
+                              "name": "Scrim",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "fill": "$--scrim",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "xTHat6",
+                                  "ref": "qmEOyG",
+                                  "name": "Spinner"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "yPW15N",
+                                  "name": "Loading clip…",
+                                  "content": "Loading clip…",
+                                  "fontSize": 13,
+                                  "fill": "$--white",
+                                  "fontFamily": "$--font-sans"
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dIOEyk",
+                  "name": "Blocks Row 86",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Zy0CZ1",
+                      "name": "Cell / Clip/YouTube Facade",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xSdolO",
+                          "name": "Clip/YouTube Facade",
+                          "content": "Clip/YouTube Facade",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fOvEGz",
+                          "name": "Clip/YouTube Facade",
+                          "width": 960,
+                          "height": 540,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/luma-vale.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "1MOcF1",
+                              "name": "Scrim",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "fill": "$--scrim",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "gap": 12,
+                              "padding": 16,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "zJXUWY",
+                                  "name": "Play",
+                                  "width": 64,
+                                  "height": 64,
+                                  "cornerRadius": 32,
+                                  "fill": "$--primary",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "hp5NB7",
+                                      "name": "Icon / play",
+                                      "library": "lucide",
+                                      "icon": "play",
+                                      "width": 28,
+                                      "height": 28,
+                                      "fill": "$--primary-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "CEvUpI",
+                                  "name": "Afterglow (Official Video)",
+                                  "content": "Afterglow (Official Video)",
+                                  "fontSize": 18,
+                                  "fill": "$--white",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "BoHBU9",
+                                  "name": "Notice",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "ZChEvz",
+                                      "name": "Icon / shield-check",
+                                      "library": "lucide",
+                                      "icon": "shield-check",
+                                      "width": 14,
+                                      "height": 14,
+                                      "fill": "$--white"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "2eE8mv",
+                                      "name": "Plays from YouTube. Loading ",
+                                      "content": "Plays from YouTube. Loading it shares data with Google.",
+                                      "fontSize": 12,
+                                      "fill": "$--white",
+                                      "fontFamily": "$--font-sans"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yRwHfM",
+                  "name": "Blocks Row 87",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AONouA",
+                      "name": "Cell / Clip/Unavailable",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c7kMLy",
+                          "name": "Clip/Unavailable",
+                          "content": "Clip/Unavailable",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "8E8mDw",
+                          "name": "Clip/Unavailable",
+                          "width": 960,
+                          "height": 540,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": "$--muted",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "gap": 10,
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "eHTUtc",
+                              "name": "Icon / video-off",
+                              "library": "lucide",
+                              "icon": "video-off",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "$--muted-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "hDxV8D",
+                              "name": "This clip is unavailable",
+                              "content": "This clip is unavailable",
+                              "fontSize": 16,
+                              "fill": "$--foreground",
+                              "fontWeight": "600",
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "iEkEoj",
+                              "name": "It was removed from YouTube ",
+                              "content": "It was removed from YouTube or taken down.",
+                              "fontSize": 13,
+                              "fill": "$--muted-foreground",
+                              "fontFamily": "$--font-sans"
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lIeXYN",
+                  "name": "Blocks Row 88",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xJZCp3",
+                      "name": "Cell / Clip/Ended",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dX2hTe",
+                          "name": "Clip/Ended",
+                          "content": "Clip/Ended",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "29rb88",
+                          "name": "Clip/Ended",
+                          "width": 960,
+                          "height": 540,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "eF5cDo",
+                              "name": "Scrim",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "fill": "$--scrim",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "E9gkuf",
+                                  "name": "Clip ended",
+                                  "content": "Clip ended",
+                                  "fontSize": 18,
+                                  "fill": "$--white",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "LDBbM8",
+                                  "name": "Actions",
+                                  "gap": 10,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "3MxxQ4",
+                                      "ref": "G5tJp",
+                                      "name": "Button / Replay",
+                                      "descendants": {
+                                        "d2zCI": {
+                                          "content": "Replay"
+                                        },
+                                        "wFUna": {
+                                          "icon": "rotate-ccw"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "8IiEPt",
+                                      "ref": "exjwf",
+                                      "name": "Button / Resume track",
+                                      "descendants": {
+                                        "E23bq6": {
+                                          "content": "Resume track"
+                                        },
+                                        "k0WCtI": {
+                                          "icon": "play"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AUAoK4",
+                      "name": "Cell / Clip/Player Mobile",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "2BnAZo",
+                          "name": "Clip/Player Mobile",
+                          "content": "Clip/Player Mobile",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Zun2a6",
+                          "name": "Clip/Player Mobile",
+                          "width": 358,
+                          "height": 201,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HIDRFd",
+                              "name": "Picture",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "children": []
+                            },
+                            {
+                              "type": "frame",
+                              "id": "S5fsLz",
+                              "name": "Controls",
+                              "layout": "vertical",
+                              "gap": 10,
+                              "width": "fill_container",
+                              "padding": [
+                                8,
+                                12
+                              ],
+                              "fill": "$--scrim",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "UcHt5K",
+                                  "name": "Seek",
+                                  "gap": 0,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "height": 4,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "UmRx1W",
+                                      "name": "Played",
+                                      "width": 136,
+                                      "height": 4,
+                                      "fill": "$--primary",
+                                      "cornerRadius": 2,
+                                      "children": []
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "JmVPSB",
+                                      "name": "Rest",
+                                      "width": "fill_container",
+                                      "height": 4,
+                                      "fill": "$--white-alpha-30",
+                                      "cornerRadius": 2,
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "R8wPE4",
+                                  "name": "Buttons",
+                                  "gap": 14,
+                                  "alignItems": "center",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "3VnRdn",
+                                      "name": "Icon / pause",
+                                      "library": "lucide",
+                                      "icon": "pause",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$--white"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "0zZVsF",
+                                      "name": "1:24 / 3:51",
+                                      "content": "1:24 / 3:51",
+                                      "fontSize": 12,
+                                      "fill": "$--white",
+                                      "fontFamily": "JetBrains Mono"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "jO4KKj",
+                                      "name": "Spacer",
+                                      "width": "fill_container",
+                                      "height": 1,
+                                      "children": []
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "m16WBJ",
+                                      "name": "Quality",
+                                      "gap": 4,
+                                      "alignItems": "center",
+                                      "padding": [
+                                        2,
+                                        6
+                                      ],
+                                      "cornerRadius": 4,
+                                      "stroke": "$--white-alpha-30",
+                                      "strokeWidth": 1,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "8lbwz9",
+                                          "name": "720p",
+                                          "content": "720p",
+                                          "fontSize": 11,
+                                          "fill": "$--white",
+                                          "fontWeight": "600",
+                                          "fontFamily": "$--font-sans"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "p11llu",
+                                      "name": "Icon / maximize",
+                                      "library": "lucide",
+                                      "icon": "maximize",
+                                      "width": 20,
+                                      "height": 20,
+                                      "fill": "$--white"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h0WbsT",
+                      "name": "Cell / Clip/Player Loading Mobile",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DwnnPb",
+                          "name": "Clip/Player Loading Mobile",
+                          "content": "Clip/Player Loading Mobile",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "7gfoOR",
+                          "name": "Clip/Player Loading Mobile",
+                          "width": 358,
+                          "height": 201,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "5bu07a",
+                              "name": "Scrim",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "fill": "$--scrim",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "3qkf3S",
+                                  "ref": "qmEOyG",
+                                  "name": "Spinner"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "6SN5Us",
+                                  "name": "Loading clip…",
+                                  "content": "Loading clip…",
+                                  "fontSize": 13,
+                                  "fill": "$--white",
+                                  "fontFamily": "$--font-sans"
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "balMJN",
+                  "name": "Blocks Row 89",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NG73JM",
+                      "name": "Cell / Clip/YouTube Facade Mobile",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LBnHIl",
+                          "name": "Clip/YouTube Facade Mobile",
+                          "content": "Clip/YouTube Facade Mobile",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "brGXgl",
+                          "name": "Clip/YouTube Facade Mobile",
+                          "width": 358,
+                          "height": 201,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/luma-vale.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "z3kog2",
+                              "name": "Scrim",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "fill": "$--scrim",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "gap": 12,
+                              "padding": 16,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "zt3lA3",
+                                  "name": "Play",
+                                  "width": 64,
+                                  "height": 64,
+                                  "cornerRadius": 32,
+                                  "fill": "$--primary",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "DhWzOD",
+                                      "name": "Icon / play",
+                                      "library": "lucide",
+                                      "icon": "play",
+                                      "width": 28,
+                                      "height": 28,
+                                      "fill": "$--primary-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ALyBtU",
+                                  "name": "Afterglow (Official Video)",
+                                  "content": "Afterglow (Official Video)",
+                                  "fontSize": 14,
+                                  "fill": "$--white",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "jwMumP",
+                                  "name": "Notice",
+                                  "gap": 6,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "xBmrpl",
+                                      "name": "Icon / shield-check",
+                                      "library": "lucide",
+                                      "icon": "shield-check",
+                                      "width": 14,
+                                      "height": 14,
+                                      "fill": "$--white"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "CtJLzB",
+                                      "name": "Plays from YouTube. Loading ",
+                                      "content": "Plays from YouTube. Loading it shares data with Google.",
+                                      "fontSize": 12,
+                                      "fill": "$--white",
+                                      "fontFamily": "$--font-sans"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W3qQA1",
+                      "name": "Cell / Clip/Unavailable Mobile",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Cz5miK",
+                          "name": "Clip/Unavailable Mobile",
+                          "content": "Clip/Unavailable Mobile",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O5YNCh",
+                          "name": "Clip/Unavailable Mobile",
+                          "width": 358,
+                          "height": 201,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": "$--muted",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "gap": 10,
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "SVNMuU",
+                              "name": "Icon / video-off",
+                              "library": "lucide",
+                              "icon": "video-off",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "$--muted-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "LWp03U",
+                              "name": "This clip is unavailable",
+                              "content": "This clip is unavailable",
+                              "fontSize": 16,
+                              "fill": "$--foreground",
+                              "fontWeight": "600",
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "K34koc",
+                              "name": "It was removed from YouTube ",
+                              "content": "It was removed from YouTube or taken down.",
+                              "fontSize": 13,
+                              "fill": "$--muted-foreground",
+                              "fontFamily": "$--font-sans"
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZBjU47",
+                      "name": "Cell / Clip/Ended Mobile",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TT8F77",
+                          "name": "Clip/Ended Mobile",
+                          "content": "Clip/Ended Mobile",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KUiqSb",
+                          "name": "Clip/Ended Mobile",
+                          "width": 358,
+                          "height": 201,
+                          "layout": "vertical",
+                          "cornerRadius": 12,
+                          "clip": true,
+                          "fill": {
+                            "type": "image",
+                            "url": "assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GfsbYs",
+                              "name": "Scrim",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "layout": "vertical",
+                              "fill": "$--scrim",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "88uJy8",
+                                  "name": "Clip ended",
+                                  "content": "Clip ended",
+                                  "fontSize": 18,
+                                  "fill": "$--white",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "5sFPFT",
+                                  "name": "Actions",
+                                  "gap": 10,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "VOSEO9",
+                                      "ref": "G5tJp",
+                                      "name": "Button / Replay",
+                                      "descendants": {
+                                        "d2zCI": {
+                                          "content": "Replay"
+                                        },
+                                        "wFUna": {
+                                          "icon": "rotate-ccw"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "ref",
+                                      "id": "SRjD64",
+                                      "ref": "exjwf",
+                                      "name": "Button / Resume track",
+                                      "descendants": {
+                                        "E23bq6": {
+                                          "content": "Resume track"
+                                        },
+                                        "k0WCtI": {
+                                          "icon": "play"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "4SL3WK",
+                      "name": "Cell / Clip/Card",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SfJgPH",
+                          "name": "Clip/Card",
+                          "content": "Clip/Card",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qJOfw4",
+                          "name": "Clip/Card",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "width": 280,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "cxYw7D",
+                              "name": "Poster",
+                              "width": 280,
+                              "height": 158,
+                              "cornerRadius": 10,
+                              "clip": true,
+                              "layout": "vertical",
+                              "justifyContent": "end",
+                              "alignItems": "end",
+                              "padding": 6,
+                              "fill": {
+                                "type": "image",
+                                "url": "assets/hero/stage.png",
+                                "mode": "cover"
+                              },
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "4SzMAB",
+                                  "name": "Duration",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "padding": [
+                                    2,
+                                    6
+                                  ],
+                                  "cornerRadius": 4,
+                                  "fill": "$--scrim",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "cFrIF9",
+                                      "name": "3:51",
+                                      "content": "3:51",
+                                      "fontSize": 11,
+                                      "fill": "$--white",
+                                      "fontFamily": "JetBrains Mono"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "hp5yO9",
+                              "name": "Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "HsbkCg",
+                                  "name": "OFFICIAL VIDEO",
+                                  "content": "OFFICIAL VIDEO",
+                                  "fontSize": 11,
+                                  "fill": "$--text-brand",
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6,
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KkLmbN",
+                                  "name": "Afterglow",
+                                  "content": "Afterglow",
+                                  "fontSize": 14,
+                                  "fill": "$--foreground",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "rLtEAj",
+                                  "name": "Source",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "vKZ9cS",
+                                      "name": "Icon / clapperboard",
+                                      "library": "lucide",
+                                      "icon": "clapperboard",
+                                      "width": 12,
+                                      "height": 12,
+                                      "fill": "$--muted-foreground"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "y1YIQ1",
+                                      "name": "Bitrate",
+                                      "content": "Bitrate",
+                                      "fontSize": 12,
+                                      "fill": "$--muted-foreground",
+                                      "fontFamily": "$--font-sans"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cM0ZMH",
+                  "name": "Blocks Row 90",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "86UQmN",
+                      "name": "Cell / Clip/Card Skeleton",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "85B6sG",
+                          "name": "Clip/Card Skeleton",
+                          "content": "Clip/Card Skeleton",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j2G2WH",
+                          "name": "Clip/Card Skeleton",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": 280,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "9GQZXj",
+                              "name": "Poster",
+                              "width": 280,
+                              "height": 158,
+                              "cornerRadius": 10,
+                              "fill": "$--muted",
+                              "children": []
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kTAbeB",
+                              "name": "Line",
+                              "width": 90,
+                              "height": 10,
+                              "cornerRadius": 5,
+                              "fill": "$--muted",
+                              "children": []
+                            },
+                            {
+                              "type": "frame",
+                              "id": "paqDrT",
+                              "name": "Line",
+                              "width": 180,
+                              "height": 10,
+                              "cornerRadius": 5,
+                              "fill": "$--muted",
+                              "children": []
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XcoGtd",
+                      "name": "Cell / Clip/List Row",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HmGTmi",
+                          "name": "Clip/List Row",
+                          "content": "Clip/List Row",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ytoe1J",
+                          "name": "Clip/List Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": 320,
+                          "padding": 8,
+                          "cornerRadius": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "K0G0jC",
+                              "name": "Poster",
+                              "width": 112,
+                              "height": 63,
+                              "cornerRadius": 10,
+                              "clip": true,
+                              "layout": "vertical",
+                              "justifyContent": "end",
+                              "alignItems": "end",
+                              "padding": 6,
+                              "fill": {
+                                "type": "image",
+                                "url": "assets/hero/stage.png",
+                                "mode": "cover"
+                              },
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "oF30cG",
+                                  "name": "Duration",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "padding": [
+                                    2,
+                                    6
+                                  ],
+                                  "cornerRadius": 4,
+                                  "fill": "$--scrim",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "6wiDjY",
+                                      "name": "3:51",
+                                      "content": "3:51",
+                                      "fontSize": 11,
+                                      "fill": "$--white",
+                                      "fontFamily": "JetBrains Mono"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Hhto9y",
+                              "name": "Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "zjSuHm",
+                                  "name": "LYRIC VIDEO",
+                                  "content": "LYRIC VIDEO",
+                                  "fontSize": 11,
+                                  "fill": "$--text-brand",
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6,
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KnCbLo",
+                                  "name": "Afterglow (Lyrics)",
+                                  "content": "Afterglow (Lyrics)",
+                                  "fontSize": 13,
+                                  "fill": "$--foreground",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "LSCy6W",
+                                  "name": "Source",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "ZapPj9",
+                                      "name": "Icon / clapperboard",
+                                      "library": "lucide",
+                                      "icon": "clapperboard",
+                                      "width": 12,
+                                      "height": 12,
+                                      "fill": "$--muted-foreground"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Sdmk4g",
+                                      "name": "YouTube",
+                                      "content": "YouTube",
+                                      "fontSize": 12,
+                                      "fill": "$--muted-foreground",
+                                      "fontFamily": "$--font-sans"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cBKPtl",
+                      "name": "Cell / Clip/List Row Active",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "6x0mej",
+                          "name": "Clip/List Row Active",
+                          "content": "Clip/List Row Active",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OdZWc5",
+                          "name": "Clip/List Row Active",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": 320,
+                          "padding": 8,
+                          "cornerRadius": 10,
+                          "fill": "$--secondary",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "WQnq1T",
+                              "name": "Poster",
+                              "width": 112,
+                              "height": 63,
+                              "cornerRadius": 10,
+                              "clip": true,
+                              "layout": "vertical",
+                              "justifyContent": "end",
+                              "alignItems": "end",
+                              "padding": 6,
+                              "fill": {
+                                "type": "image",
+                                "url": "assets/hero/stage.png",
+                                "mode": "cover"
+                              },
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "gm7vvr",
+                                  "name": "Duration",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "padding": [
+                                    2,
+                                    6
+                                  ],
+                                  "cornerRadius": 4,
+                                  "fill": "$--scrim",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Q6zPYT",
+                                      "name": "3:51",
+                                      "content": "3:51",
+                                      "fontSize": 11,
+                                      "fill": "$--white",
+                                      "fontFamily": "JetBrains Mono"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XKb2by",
+                              "name": "Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "597z7f",
+                                  "name": "NOW WATCHING",
+                                  "content": "NOW WATCHING",
+                                  "fontSize": 11,
+                                  "fill": "$--text-brand",
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.6,
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "8ZgpcM",
+                                  "name": "Afterglow",
+                                  "content": "Afterglow",
+                                  "fontSize": 13,
+                                  "fill": "$--foreground",
+                                  "fontWeight": "600",
+                                  "fontFamily": "$--font-sans"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "PMJnqq",
+                                  "name": "Source",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "7OX9K1",
+                                      "name": "Icon / clapperboard",
+                                      "library": "lucide",
+                                      "icon": "clapperboard",
+                                      "width": 12,
+                                      "height": 12,
+                                      "fill": "$--muted-foreground"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "aC0K3C",
+                                      "name": "Bitrate",
+                                      "content": "Bitrate",
+                                      "fontSize": 12,
+                                      "fill": "$--muted-foreground",
+                                      "fontFamily": "$--font-sans"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "9dVcEw",
+                      "name": "Cell / Clip/Badge",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "X7wTf6",
+                          "name": "Clip/Badge",
+                          "content": "Clip/Badge",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tAQpgg",
+                          "name": "Clip/Badge",
+                          "gap": 4,
+                          "alignItems": "center",
+                          "padding": [
+                            2,
+                            6
+                          ],
+                          "cornerRadius": 4,
+                          "fill": "$--secondary",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "1iGBnm",
+                              "name": "Icon / clapperboard",
+                              "library": "lucide",
+                              "icon": "clapperboard",
+                              "width": 12,
+                              "height": 12,
+                              "fill": "$--foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "4t4OOP",
+                              "name": "Clip",
+                              "content": "Clip",
+                              "fontSize": 11,
+                              "fill": "$--foreground",
+                              "fontWeight": "600",
+                              "fontFamily": "$--font-sans"
+                            }
+                          ],
+                          "reusable": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Vjik2V",
+                  "name": "Blocks Row 91",
+                  "gap": 48,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "lx71Va",
+                      "name": "Cell / Track Row/With Clip",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "width": 960,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "5r9kLA",
+                          "name": "Track Row/With Clip",
+                          "content": "Track Row/With Clip",
+                          "fontSize": 12,
+                          "fill": "$--muted-foreground",
+                          "fontFamily": "$--font-sans"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VIjbHb",
+                          "name": "Track Row/With Clip",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "height": 68,
+                          "padding": [
+                            6,
+                            0
+                          ],
+                          "cornerRadius": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "huVeNO",
+                              "name": "Number Cell",
+                              "width": 42,
+                              "height": "fill_container",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "7Df2zU",
+                                  "name": "2",
+                                  "content": "2",
+                                  "fontSize": 14,
+                                  "fill": "$--muted-foreground",
+                                  "fontFamily": "$--font-sans"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wdXHOd",
+                              "name": "Title Cell",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "kcp4dr",
+                                  "name": "Cover",
+                                  "width": 46,
+                                  "height": 46,
+                                  "cornerRadius": 6,
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "assets/albums/album-afterglow.webp",
+                                    "mode": "cover"
+                                  },
+                                  "children": []
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "fmNvMR",
+                                  "name": "Column",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "3ebmTm",
+                                      "name": "Title Line",
+                                      "gap": 8,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "9gFKn4",
+                                          "name": "Glass Horizon",
+                                          "content": "Glass Horizon",
+                                          "fontSize": 14,
+                                          "fill": "$--foreground",
+                                          "fontWeight": "600",
+                                          "fontFamily": "$--font-sans"
+                                        },
+                                        {
+                                          "type": "ref",
+                                          "id": "ccsm7Y",
+                                          "ref": "tAQpgg",
+                                          "name": "Clip Badge"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "YD2RYa",
+                                      "name": "Nova & the Static",
+                                      "content": "Nova & the Static",
+                                      "fontSize": 13,
+                                      "fill": "$--muted-foreground",
+                                      "fontFamily": "$--font-sans"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "x4edvL",
+                              "name": "Afterglow",
+                              "content": "Afterglow",
+                              "fontSize": 13,
+                              "fill": "$--muted-foreground",
+                              "width": 260,
+                              "textGrowth": "fixed-width",
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "AbFBVV",
+                              "name": "2 days ago",
+                              "content": "2 days ago",
+                              "fontSize": 12,
+                              "fill": "$--text-subdued",
+                              "width": 130,
+                              "textGrowth": "fixed-width",
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZVQ3CW",
+                              "name": "Actions",
+                              "gap": 14,
+                              "alignItems": "center",
+                              "width": 90,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PLXOuh",
+                                  "name": "4:28",
+                                  "content": "4:28",
+                                  "fontSize": 13,
+                                  "fill": "$--muted-foreground",
+                                  "fontFamily": "$--font-sans"
+                                }
+                              ]
+                            }
+                          ],
+                          "reusable": true
                         }
                       ]
                     }

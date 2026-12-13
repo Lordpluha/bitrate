@@ -663,6 +663,47 @@ const releaseReview = {
     },
     {
       w: 4,
+      icon: 'play',
+      title: 'Clips',
+      meta: '3 clips · reviewed with the release',
+      blocks: [
+        {
+          type: 'table',
+          cols: [
+            { l: 'Clip' },
+            { l: 'Recording', w: 160, wide: true },
+            { l: 'Source', w: 130 },
+            { l: 'Length', w: 70 },
+            { l: 'State', w: 120 },
+          ],
+          rows: [
+            [
+              { t: 'Static Lines', s: 'Official video' },
+              'Static Lines',
+              'Upload · 720p',
+              '4:02',
+              { tone: 'up', t: 'Ready' },
+            ],
+            [
+              { t: 'Static Lines (Lyrics)', s: 'Lyric video' },
+              'Static Lines',
+              'YouTube',
+              '3:58',
+              { tone: 'up', t: 'Embeddable' },
+            ],
+            [
+              { t: 'Undertow — Live', s: 'Live' },
+              'Undertow',
+              'Upload',
+              '6:10',
+              { tone: 'warn', t: 'Processing' },
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      w: 4,
       icon: 'users',
       title: 'Contributors',
       meta: 'Splits add up to 100%',
@@ -980,6 +1021,40 @@ const catalogTrack = {
             ['AAC', '256 kbps', { tone: 'flat', t: 'Waiting' }],
             ['Opus', '160 kbps', { tone: 'flat', t: 'Waiting' }],
             ['FLAC', 'Lossless', { tone: 'flat', t: 'Waiting' }],
+          ],
+        },
+      ],
+    },
+    {
+      w: 4,
+      icon: 'play',
+      title: 'Clips',
+      meta: '2 clips · 1 open report',
+      blocks: [
+        {
+          type: 'table',
+          cols: [
+            { l: 'Clip' },
+            { l: 'Source', w: 130 },
+            { l: 'Views', w: 80, wide: true },
+            { l: 'Reports', w: 80, wide: true },
+            { l: 'State', w: 120 },
+          ],
+          rows: [
+            [
+              { t: 'Late Signal', s: 'Official video' },
+              'Upload · 720p',
+              '1,204',
+              '0',
+              { tone: 'up', t: 'Live' },
+            ],
+            [
+              { t: 'Late Signal (Fan cut)', s: 'Other' },
+              'YouTube',
+              '88 opens',
+              '1',
+              { tone: 'down', t: 'Taken down' },
+            ],
           ],
         },
       ],

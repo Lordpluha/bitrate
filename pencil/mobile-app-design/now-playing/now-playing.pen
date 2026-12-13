@@ -141,6 +141,21 @@
               "id": "GpPmNs",
               "ref": "ds:8PfYYb",
               "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "xVI3XZ",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
+                }
+              }
             }
           ]
         }
@@ -289,6 +304,21 @@
               "id": "GGWZds",
               "ref": "ds:8PfYYb",
               "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "LJcgVw",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
+                }
+              }
             }
           ]
         }
@@ -437,6 +467,21 @@
               "id": "qJWJ3I",
               "ref": "ds:8PfYYb",
               "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "nrDuaW",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
+                }
+              }
             }
           ]
         }
@@ -588,6 +633,21 @@
               "descendants": {
                 "ds:6p7s38": {
                   "icon": "play"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "5ajy2I",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
                 }
               }
             }
@@ -746,6 +806,21 @@
               "descendants": {
                 "ds:6p7s38": {
                   "icon": "loader-circle"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "1GeWve",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
                 }
               }
             }
@@ -910,6 +985,21 @@
                   "icon": "play"
                 }
               }
+            },
+            {
+              "type": "ref",
+              "id": "dMSmc0",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
+                }
+              }
             }
           ]
         }
@@ -1070,6 +1160,21 @@
               "descendants": {
                 "ds:6p7s38": {
                   "icon": "play"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "JYkkeQ",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
                 }
               }
             }
@@ -1234,11 +1339,174 @@
                   "icon": "play"
                 }
               }
+            },
+            {
+              "type": "ref",
+              "id": "88OV7l",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
+                }
+              }
             }
           ]
         }
       ],
       "x": 3430,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /now-playing (modal, opened from the island artwork) — Full player: one track loads at a time from a play session (POST /tracks/:id/play-sessions → CMAF ?t= URL); lock-screen controls mirror it. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "5RfpIq",
+      "name": "Mobile / Now playing / No clip, or clips off on iOS / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "ZD5rlQ",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "0Fmw0w",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "4gOFjZ",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "6f1qAF",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "3fQzrO",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "RzEtdh",
+                      "ref": "ds:PiqhAO",
+                      "name": "Text/Caption",
+                      "content": "Now playing"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Uq3aTX",
+                      "ref": "ds:SOt7Oe",
+                      "name": "Text/Body Strong",
+                      "content": "Recently played"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "0k36tJ",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "ellipsis"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "TVOmYn",
+              "ref": "ds:awAtR9",
+              "name": "Media/Cover Large",
+              "width": 346,
+              "height": 346,
+              "fill": {
+                "type": "image",
+                "url": "../../web-player-design/design-system/assets/albums/album-afterglow.webp",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "cUM4pJ",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "yVJCDN",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "nnBFNX",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "9WDA2b",
+              "ref": "ds:SbrVsk",
+              "name": "Seek Bar"
+            },
+            {
+              "type": "ref",
+              "id": "KJzy1h",
+              "ref": "ds:8PfYYb",
+              "name": "Transport"
+            }
+          ]
+        }
+      ],
+      "x": 3920,
       "y": 0,
       "theme": {
         "ds:Mode": "Dark"
@@ -1396,11 +1664,26 @@
                   "icon": "rotate-ccw"
                 }
               }
+            },
+            {
+              "type": "ref",
+              "id": "8JzEqQ",
+              "ref": "ds:Wveyx",
+              "name": "Button / Watch clip",
+              "width": "fill_container",
+              "descendants": {
+                "ds:f8YTr": {
+                  "content": "Watch clip"
+                },
+                "ds:HWhkZ": {
+                  "icon": "clapperboard"
+                }
+              }
             }
           ]
         }
       ],
-      "x": 3920,
+      "x": 4410,
       "y": 0,
       "theme": {
         "ds:Mode": "Dark"

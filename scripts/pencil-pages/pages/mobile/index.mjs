@@ -1,5 +1,6 @@
 // Native mobile app (apps/mobile) page specs: one file per screen under pencil/mobile-app-design/.
 import { accountPages } from './auth-account.mjs'
+import { clipPages } from './clip.mjs'
 import { signInPages } from './auth-sign-in.mjs'
 import { homePage } from './home.mjs'
 import { libraryPages } from './library.mjs'
@@ -16,5 +17,6 @@ export const mobilePages = {
   ...libraryPages,
   ...profilePage,
   ...nowPlayingPages,
+  ...clipPages,
   ...updatesPage,
 }

@@ -6,6 +6,7 @@ import {
   Button,
   Chips,
   Col,
+  CardRow,
   CollectionHeader,
   Desktop,
   EmptyState,
@@ -21,6 +22,7 @@ import {
   Play,
   R,
   Row,
+  SectionHeader,
   Select,
   Spacer,
   Switch,
@@ -40,6 +42,7 @@ import {
   cardGrid,
   libMobileHeader,
 } from './shared.mjs'
+import { clipCards } from './clip-viewer-parts.mjs'
 
 const bar = ({ like, invite, download = true } = {}) =>
   R(
@@ -504,28 +507,36 @@ export const libraryPages = {
     route: '/main/album/[id]',
     context: 'Album hero, like, track list.',
     desktop: () =>
-      Desktop('Album', [
-        CollectionHeader({
-          type: 'Album',
-          title: 'Afterglow',
-          owner: 'Nova & the Static',
-          meta: '· 2026 · 9 songs, 36 min',
-          art: 'afterglow',
-        }),
-        bar({ like: true }),
-        TrackTable(
-          T5.map((t) => [t[0], 'Nova & the Static', 'Afterglow', t[3], 'afterglow']),
-          { added: false },
-        ),
-      ]),
+      Desktop(
+        'Album',
+        [
+          CollectionHeader({
+            type: 'Album',
+            title: 'Afterglow',
+            owner: 'Nova & the Static',
+            meta: '· 2026 · 9 songs, 36 min',
+            art: 'afterglow',
+          }),
+          bar({ like: true }),
+          TrackTable(
+            T5.map((t) => [t[0], 'Nova & the Static', 'Afterglow', t[3], 'afterglow']),
+            { added: false, clips: [1] },
+          ),
+          SectionHeader('Clips', 'Show all'),
+          CardRow(clipCards(3)),
+        ],
+        { height: 1240 },
+      ),
     mobile: () =>
       Mobile(
         'Album',
         [
           ...mobileHero('afterglow', 'Afterglow', 'Album · Nova & the Static · 2026'),
           ...T5.map((t) => MobileTrack(t[0], 'Nova & the Static', 'afterglow')),
+          SectionHeader('Clips', 'Show all'),
+          ...clipCards(1),
         ],
-        { header: MHeader('') },
+        { header: MHeader(''), height: 1240 },
       ),
     states: [
       state(
