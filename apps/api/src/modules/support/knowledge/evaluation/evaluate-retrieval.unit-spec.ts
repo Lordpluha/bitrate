@@ -20,8 +20,17 @@ function embedderOf(vectors: Record<string, number[]>): Embedder {
   }
 }
 
-function chunk(slug: string, audience: KnowledgeChunk['audience'], text: string): KnowledgeChunk {
-  return { id: `${audience}/en/${slug}#0`, slug, title: slug, audience, locale: 'en', text }
+function chunk(
+  slug: string,
+  audience: KnowledgeChunk['audience'],
+  text: string,
+  locale: KnowledgeChunk['locale'] = 'en',
+): KnowledgeChunk {
+  return { id: `${audience}/${locale}/${slug}#0`, slug, title: slug, audience, locale, text }
+}
+
+function question(text: string, expect: string | null, locale: EvalQuestion['locale'] = 'en') {
+  return { question: text, audience: 'listener', locale, expect } satisfies EvalQuestion
 }
 
 const chunks = [
@@ -70,6 +79,7 @@ describe('evaluateRetrieval', () => {
     const report = await evaluateRetrieval({ chunks, questions, embedder })
 
     expect(report.passed).toBe(false)
+    expect(report.hitRate).toBe(1)
     expect(report.leaks).toEqual([expect.objectContaining({ found: ['delete-account'] })])
   })
 
@@ -89,10 +99,10 @@ describe('evaluateRetrieval', () => {
       },
     ]
     const embedder = embedderOf({
-      'Delete your account': [1, 0, 0],
+      'Delete your account': [2, 0, 0],
       'Publish a release': [0, 1, 0],
-      // cos = 0.3, below the 0.35 of DEFAULT_POLICY.
-      'Remove my profile': [0.3, 0, Math.sqrt(1 - 0.09)],
+      // Lengths 2 and 3, cos = 1.8 / 6 = 0.3: below the 0.35 of DEFAULT_POLICY.
+      'Remove my profile': [0.9, 0, 3 * Math.sqrt(1 - 0.09)],
       'Release my album': [0, 1, 0],
     })
 
@@ -122,5 +132,81 @@ describe('evaluateRetrieval', () => {
     const report = await evaluateRetrieval({ chunks, questions, embedder })
 
     expect(report.misses).toEqual([expect.objectContaining({ found: [] })])
+  })
+
+  it('passes with exactly 90 % of the answerable questions found', async () => {
+    const questions = Array.from({ length: 10 }, (_, at) =>
+      question(`Delete question ${at}`, 'delete-account'),
+    )
+    const vectors: Record<string, number[]> = {
+      'Delete your account': [1, 0, 0],
+      'Publish a release': [0, 1, 0],
+    }
+    for (const [at, entry] of questions.entries()) {
+      vectors[entry.question] = at === 0 ? [0, 0, 1] : [1, 0, 0]
+    }
+
+    const report = await evaluateRetrieval({ chunks, questions, embedder: embedderOf(vectors) })
+
+    expect(report).toMatchObject({ passed: true, hitRate: 0.9 })
+    expect(report.misses.map((miss) => miss.question)).toEqual(['Delete question 0'])
+  })
+
+  it('finds only the four best articles, best first', async () => {
+    // Five relevant articles at cos 0.5 to 0.9 from the question; the weakest one is listed first.
+    const scores = { e: 0.5, a: 0.9, c: 0.7, b: 0.8, d: 0.6 }
+    const ranked = Object.entries(scores).map(([slug]) => chunk(slug, 'listener', `About ${slug}`))
+    const vectors: Record<string, number[]> = { 'Which one?': [1, 0] }
+    for (const [slug, cos] of Object.entries(scores)) {
+      vectors[`About ${slug}`] = [cos, Math.sqrt(1 - cos * cos)]
+    }
+
+    const report = await evaluateRetrieval({
+      chunks: ranked,
+      questions: [question('Which one?', 'e')],
+      embedder: embedderOf(vectors),
+    })
+
+    expect(report.misses).toEqual([expect.objectContaining({ found: ['a', 'b', 'c', 'd'] })])
+  })
+
+  it("searches the question's locale first and other locales only when it has nothing", async () => {
+    const localized = [
+      chunk('delete-account-en', 'listener', 'Delete your account'),
+      chunk('delete-account-uk', 'listener', 'Видалити акаунт', 'uk'),
+    ]
+    const embedder = embedderOf({
+      'Delete your account': [1, 0],
+      'Видалити акаунт': [0.8, 0.6],
+      'Як видалити акаунт?': [1, 0],
+      'Jak usunąć konto?': [1, 0],
+    })
+
+    const report = await evaluateRetrieval({
+      chunks: localized,
+      questions: [
+        // The English article scores higher, but a Ukrainian one is relevant.
+        question('Як видалити акаунт?', 'delete-account-en', 'uk'),
+        // Nothing in Polish: the search falls back to every locale.
+        question('Jak usunąć konto?', 'delete-account-en', 'pl'),
+      ],
+      embedder,
+    })
+
+    expect(report.misses).toEqual([
+      expect.objectContaining({ locale: 'uk', found: ['delete-account-uk'] }),
+    ])
+  })
+
+  it('fails when the embedder returns fewer vectors than it was given texts', async () => {
+    const embedder: Embedder = {
+      provider: 'test',
+      modelId: 'short',
+      embed: async () => [[1, 0, 0]],
+    }
+
+    await expect(
+      evaluateRetrieval({ chunks, questions: [question('Delete it', null)], embedder }),
+    ).rejects.toThrow('The embedder returned no vector for input 1')
   })
 })

@@ -55,18 +55,18 @@ export async function evaluateRetrieval(input: RetrievalEvalInput): Promise<Retr
   const policy = input.policy ?? core.DEFAULT_POLICY
 
   const chunkVectors = await embedder.embed(chunks.map((chunk) => chunk.text))
-  const questionVectors = await embedder.embed(questions.map((entry) => entry.question))
+  const questionTexts = questions.map((entry) => entry.question)
+  const questionVectors = await embedder.embed(questionTexts)
   const index = new CosineIndex(
     chunks.map((chunk, at) => ({ chunk, vector: vectorAt(chunkVectors, at) })),
   )
   const slugOf = new Map(chunks.map((chunk) => [chunk.id, chunk.slug]))
-  const known = new Map(
-    questions.map((entry, at) => [entry.question, vectorAt(questionVectors, at)]),
-  )
+  // searchKnowledge embeds the query itself: answer with the vector embedded above.
   const lookup: Embedder = {
     provider: embedder.provider,
     modelId: embedder.modelId,
-    embed: async (texts) => texts.map((text) => known.get(text) ?? []),
+    embed: async (texts) =>
+      texts.map((text) => vectorAt(questionVectors, questionTexts.indexOf(text))),
   }
 
   const outcomes: EvalOutcome[] = []
@@ -127,8 +127,7 @@ function cosine(a: readonly number[], b: readonly number[]): number {
   let dot = 0
   let normA = 0
   let normB = 0
-  for (let at = 0; at < a.length; at++) {
-    const x = a[at] ?? 0
+  for (const [at, x] of a.entries()) {
     const y = b[at] ?? 0
     dot += x * y
     normA += x * x
