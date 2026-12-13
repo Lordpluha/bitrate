@@ -88,6 +88,7 @@ how to apply it day to day.
 | [0081](./0081-single-node-k3s-production.md) | Production on single-node k3s: kustomize overlays, the compose nginx as edge, Secrets from the GitHub environment, SSH deploys switched by `DEPLOY_RUNTIME` |
 | [0082](./0082-production-monitoring.md) | Production monitoring in the cluster: Prometheus, Loki on R2, Grafana behind its own Cloudflare tunnel and Access |
 | [0083](./0083-mutation-testing.md) | Mutation testing with Stryker: an 80% minimum on the changed lines of a pull request and on each workspace touched on `develop` |
+| [0084](./0084-music-video-clips-as-track-attachments.md) | Music video clips are attachments of a track: YouTube links or uploaded CMAF clips, no video product |
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.
