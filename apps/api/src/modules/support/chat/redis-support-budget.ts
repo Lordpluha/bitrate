@@ -2,6 +2,7 @@ import type { TokenUsage } from '@bitrate/support-core'
 import type { Redis } from 'ioredis'
 import { modelPrice } from './model-prices'
 import type { SupportBudget } from './support-budget'
+import { turnCost } from './turn-cost'
 
 /** The Redis commands the budget uses. */
 export type BudgetRedis = Pick<Redis, 'get' | 'incrby' | 'expire'>
@@ -27,8 +28,7 @@ export class RedisSupportBudget implements SupportBudget {
   }
 
   async record(usage: TokenUsage): Promise<void> {
-    const price = modelPrice(this.chatModel)
-    const micro = Math.ceil(usage.inputTokens * price.input + usage.outputTokens * price.output)
+    const micro = Math.ceil(turnCost(usage, modelPrice(this.chatModel)))
     if (micro <= 0) return
     const key = this.key()
     await this.redis.incrby(key, micro)

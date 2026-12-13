@@ -40,8 +40,13 @@ export interface Citation {
 }
 
 export interface TokenUsage {
+  /** Every prompt token, the cached ones below included. */
   inputTokens: number
   outputTokens: number
+  /** Prompt tokens read from the provider's prompt cache, billed at a fraction of input. */
+  cacheReadTokens?: number
+  /** Prompt tokens written to the provider's prompt cache, billed above input. */
+  cacheWriteTokens?: number
 }
 
 /** How a turn ended. */

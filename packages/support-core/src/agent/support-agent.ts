@@ -7,6 +7,7 @@ import type {
   ModelMessage,
   ModelToolCall,
 } from '../ports.js'
+import { addUsage } from './add-usage.js'
 import { buildSystemPrompt } from '../prompts/build-system-prompt.js'
 import { FIXED_TEXTS } from '../prompts/fixed-texts.js'
 import { SUPPORT_TOOLS } from '../prompts/support-tools.js'
@@ -125,8 +126,7 @@ export class SupportAgent {
       } else if (event.type === 'tool-call') {
         calls.push(event.call)
       } else {
-        usage.inputTokens += event.usage.inputTokens
-        usage.outputTokens += event.usage.outputTokens
+        addUsage(usage, event.usage)
       }
     }
     return { text, calls }
