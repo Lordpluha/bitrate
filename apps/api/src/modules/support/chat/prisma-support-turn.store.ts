@@ -1,7 +1,7 @@
 import type { TranscriptMessage } from '@bitrate/support-core'
 import type { PrismaService } from '@infra/prisma/prisma.service'
 import type { Prisma } from '@prisma/client'
-import { ROLE_FROM_DB, STATE_TO_DB } from './support-enum-maps'
+import { OUTCOME_TO_DB, ROLE_FROM_DB, STATE_TO_DB } from './support-enum-maps'
 import { SUPPORT_HISTORY_MESSAGES } from './support-limits'
 import type { SupportTurnStore, TurnUpdate } from './support-turn-store'
 
@@ -41,6 +41,7 @@ export class PrismaSupportTurnStore implements SupportTurnStore {
             role: 'ASSISTANT',
             text: update.assistantText,
             ...(citations.length > 0 ? { citations } : {}),
+            ...(update.outcome === undefined ? {} : { outcome: OUTCOME_TO_DB[update.outcome] }),
           },
         })
       }
