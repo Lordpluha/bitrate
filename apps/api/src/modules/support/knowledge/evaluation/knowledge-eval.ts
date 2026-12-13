@@ -25,7 +25,7 @@ const questionsSchema = z.array(
 )
 
 /** The environment variables the evaluation reads. */
-export interface KnowledgeEvalEnv {
+interface KnowledgeEvalEnv {
   OPENAI_API_KEY?: string
   SUPPORT_EMBED_MODEL?: string
   SUPPORT_KNOWLEDGE_DIR?: string
