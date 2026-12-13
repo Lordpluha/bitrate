@@ -56,10 +56,8 @@ const button = (root: ParentNode | null, text: string) =>
 const dialog = () => document.body.querySelector('[data-slot="dialog-content"]')
 const replyField = () => document.body.querySelector<HTMLTextAreaElement>('#support-reply')
 
-/** Opens the Reply dialog and types into it. */
-async function type(fixture: { whenStable(): Promise<unknown> }, host: HTMLElement, text: string) {
-  button(host, 'Reply')?.click()
-  await fixture.whenStable()
+/** Types into the reply box under the chat. */
+async function type(fixture: { whenStable(): Promise<unknown> }, text: string) {
   const field = replyField()
   if (!field) throw new Error('no reply field')
   field.value = text
@@ -104,21 +102,37 @@ describe('SupportConversationPage', () => {
     })
     const { fixture, host } = await render()
 
-    await type(fixture, host, 'We are on it')
-    button(dialog(), 'Send reply')?.click()
+    await type(fixture, 'We are on it')
+    button(host, 'Send reply')?.click()
     await fixture.whenStable()
 
     expect(reply).toHaveBeenCalledWith({ id: '', text: 'We are on it' })
     expect(host.textContent).toContain('With an operator')
-    expect(dialog()).toBeNull()
+    expect(replyField()?.value).toBe('')
+  })
+
+  it('sends on Enter and starts a new line on Shift+Enter', async () => {
+    getConversation.mockResolvedValue(supportConversation())
+    reply.mockResolvedValue(supportConversation())
+    const { fixture } = await render()
+    await type(fixture, 'Hi')
+    const field = replyField()
+
+    field?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', shiftKey: true }))
+    await fixture.whenStable()
+    expect(reply).not.toHaveBeenCalled()
+
+    field?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+    await fixture.whenStable()
+    expect(reply).toHaveBeenCalledWith({ id: '', text: 'Hi' })
   })
 
   it('refuses a blank reply before calling the API', async () => {
     getConversation.mockResolvedValue(supportConversation())
     const { fixture, host } = await render()
 
-    await type(fixture, host, '   ')
-    button(dialog(), 'Send reply')?.click()
+    await type(fixture, '   ')
+    button(host, 'Send reply')?.click()
     await fixture.whenStable()
 
     expect(reply).not.toHaveBeenCalled()
@@ -132,11 +146,11 @@ describe('SupportConversationPage', () => {
     reply.mockRejectedValue(new Error('offline'))
     const { fixture, host } = await render()
 
-    await type(fixture, host, 'Hello')
-    button(dialog(), 'Send reply')?.click()
+    await type(fixture, 'Hello')
+    button(host, 'Send reply')?.click()
     await fixture.whenStable()
 
-    expect(dialog()?.textContent).toContain("Couldn't send the reply. Try again.")
+    expect(host.textContent).toContain("Couldn't send the reply. Try again.")
     expect(replyField()?.value).toBe('Hello')
   })
 
@@ -166,7 +180,7 @@ describe('SupportConversationPage', () => {
     getConversation.mockResolvedValue(supportConversation())
     const { host } = await render(['support:read'])
 
-    expect(button(host, 'Reply')).toBeUndefined()
+    expect(replyField()).toBeNull()
     expect(button(host, 'Resolve')).toBeUndefined()
   })
 

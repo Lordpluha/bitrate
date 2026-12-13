@@ -493,7 +493,7 @@
     "sources": "Sources",
     "tile": {
       "history": "Conversation",
-      "historyMeta": "Oldest first",
+      "historyMeta": "Replies go to the channel the user wrote from",
       "ticket": "Ticket",
       "ticketMeta": "Why it reached an operator",
       "reason": "Reason",
@@ -510,15 +510,13 @@
       "label": "Your reply",
       "placeholder": "Write to the user…",
       "hint": "{count} / {max}",
+      "keys": "Enter to send · Shift+Enter for a new line",
       "send": "Send reply"
     },
     "action": {
-      "reply": "Reply",
       "resolve": "Resolve"
     },
     "dialog": {
-      "replyTitle": "Reply to the user",
-      "replyDesc": "Sent to the channel the user wrote from. The conversation stays with operators until you resolve it.",
       "resolveTitle": "Resolve this conversation?",
       "resolveDesc": "The ticket closes and the assistant answers the user's next message again. Asking for a person reopens it.",
       "resolveAction": "Resolve conversation"
