@@ -57,6 +57,26 @@ describe('RegistrationForm consent', () => {
     expect(consentBox()).toHaveFocus()
   })
 
+  it('says consent is required when Google is used before the box is ticked', async () => {
+    const user = userEvent.setup()
+    render(<RegistrationForm />)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Continue with Google' }),
+    )
+
+    await waitFor(() =>
+      expect(consentBox()).toHaveAttribute('aria-invalid', 'true'),
+    )
+    expect(
+      screen.getByText(
+        'You must accept the Terms of Use and Community Guidelines',
+      ),
+    ).toBeInTheDocument()
+    expect(consentBox()).toHaveFocus()
+    expect(mutateAsync).not.toHaveBeenCalled()
+  })
+
   it('registers once the consent box is ticked', async () => {
     const user = userEvent.setup()
     render(<RegistrationForm />)

@@ -118,6 +118,9 @@ export const LoginForm = () => {
       <AuthOrDivider />
       <OAuthButtons
         accepted={form.watch('acceptLegal')}
+        onConsentMissing={() =>
+          void form.trigger('acceptLegal', { shouldFocus: true })
+        }
         restoreAccount={failure?.keepAccount === 'social'}
       />
       <AuthFooterLink
