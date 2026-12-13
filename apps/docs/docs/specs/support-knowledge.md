@@ -110,7 +110,10 @@ messages. Planned features are not described.
   `listener` (`support-conversations.service.ts`), so artist articles are never found there.
   Planned as a separate small change: search both audiences in Telegram, answer in full
   with source links, and ask "listener or artist?" when the two audiences' articles
-  disagree. Two separate bots were considered and not chosen.
+  disagree. Two separate bots were considered and not chosen. *Changed by the owner on
+  2026-12-13: no question back; when the articles disagree, one reply has a short part for
+  listeners and one for artists. Implemented in `support-core` for every messenger channel
+  (branch `fix/support-messenger-audiences`).*
 
 - **AI promotion** (artist): promotion plans and posts in the artist workspace. Deferred by
   D11 until `PROMOTION_AI_ENABLED` is on in production; then write `promotion` in all three
