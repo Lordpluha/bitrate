@@ -1691,12 +1691,14 @@
     "title": "Knowledge gaps",
     "subtitle": "Questions the assistant answered without a help article or passed to a person. Write the missing article so it can answer next time.",
     "filter": {
+      "outcome": "Type",
       "locale": "Language"
     },
     "locale": {
       "all": "All languages"
     },
     "outcome": {
+      "all": "All types",
       "ungrounded": "No article found",
       "handed-off": "Passed to a person"
     },
@@ -1708,7 +1710,7 @@
     },
     "noResults": {
       "title": "No questions match these filters",
-      "desc": "Try another channel, audience or language."
+      "desc": "Try another type, channel, audience or language."
     },
     "error": {
       "load": "Couldn't load the knowledge gaps."

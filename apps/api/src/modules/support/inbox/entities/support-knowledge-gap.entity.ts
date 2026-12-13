@@ -6,6 +6,9 @@ import { SUPPORT_AUDIENCES, SUPPORT_CHANNELS } from '../support-inbox-filter'
 
 export const KNOWLEDGE_GAP_OUTCOMES = ['ungrounded', 'handed-off'] as const
 
+/** Why a reply is a knowledge gap: no sources, or passed to an operator. */
+export type KnowledgeGapOutcome = (typeof KNOWLEDGE_GAP_OUTCOMES)[number]
+
 /** An assistant reply without sources or handed to an operator, with its conversation. */
 export type SupportKnowledgeGapRow = SupportMessage & {
   conversation: SupportConversation & { ticket: { id: string } | null }
@@ -29,7 +32,7 @@ export class SupportKnowledgeGapEntity {
 
   /** `ungrounded`: answered without sources; `handed-off`: passed to an operator. */
   @ApiProperty({ enum: KNOWLEDGE_GAP_OUTCOMES })
-  outcome: (typeof KNOWLEDGE_GAP_OUTCOMES)[number]
+  outcome: KnowledgeGapOutcome
 
   @ApiProperty({ enum: SUPPORT_CHANNELS })
   channel: Channel

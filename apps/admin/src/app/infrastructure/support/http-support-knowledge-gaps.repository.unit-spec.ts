@@ -44,7 +44,7 @@ describe('HttpSupportKnowledgeGapsRepository', () => {
     const page = repository.list({
       page: 2,
       limit: 20,
-      filter: { channel: 'telegram', audience: 'artist', locale: 'uk' },
+      filter: { channel: 'telegram', audience: 'artist', locale: 'uk', outcome: 'handed-off' },
     })
 
     const request = http.expectOne((candidate) => candidate.url === BASE)
@@ -52,6 +52,7 @@ describe('HttpSupportKnowledgeGapsRepository', () => {
     expect(request.request.params.get('channel')).toBe('telegram')
     expect(request.request.params.get('audience')).toBe('artist')
     expect(request.request.params.get('locale')).toBe('uk')
+    expect(request.request.params.get('outcome')).toBe('handed-off')
     const first = '0193a5b2-0000-7000-8000-000000000001'
     const second = '0193a5b2-0000-7000-8000-000000000002'
     request.flush({

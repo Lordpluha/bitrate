@@ -1,5 +1,6 @@
 import { SUPPORTED_LOCALES } from '@bitrate/support-core'
 import {
+  KNOWLEDGE_GAP_OUTCOMES,
   PaginatedSupportKnowledgeGapEntity,
   SUPPORT_AUDIENCES,
   SUPPORT_CHANNELS,
@@ -19,6 +20,7 @@ export function ListSupportKnowledgeGapsSwagger() {
     ApiQuery({ name: 'channel', required: false, enum: SUPPORT_CHANNELS }),
     ApiQuery({ name: 'audience', required: false, enum: SUPPORT_AUDIENCES }),
     ApiQuery({ name: 'locale', required: false, enum: SUPPORTED_LOCALES }),
+    ApiQuery({ name: 'outcome', required: false, enum: KNOWLEDGE_GAP_OUTCOMES }),
     ApiResponse({
       status: HttpStatus.OK,
       schema: { $ref: getSchemaPath(PaginatedSupportKnowledgeGapEntity) },

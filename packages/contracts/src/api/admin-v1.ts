@@ -11284,6 +11284,7 @@ export interface operations {
         channel?: 'web' | 'telegram' | 'whatsapp' | 'instagram'
         audience?: 'listener' | 'artist'
         locale?: 'en' | 'uk' | 'pl'
+        outcome?: 'ungrounded' | 'handed-off'
       }
       header?: never
       path?: never

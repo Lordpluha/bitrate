@@ -61,7 +61,12 @@ export class HttpSupportKnowledgeGapsRepository extends SupportKnowledgeGapsRepo
       url: `${ADMIN_API}/support/knowledge-gaps`,
       page,
       limit,
-      filters: { channel: filter.channel, audience: filter.audience, locale: filter.locale },
+      filters: {
+        channel: filter.channel,
+        audience: filter.audience,
+        locale: filter.locale,
+        outcome: filter.outcome,
+      },
       schema: gapPageDto,
       toDomain: toKnowledgeGap,
     })

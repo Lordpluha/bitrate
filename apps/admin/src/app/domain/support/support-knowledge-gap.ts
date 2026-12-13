@@ -24,6 +24,7 @@ export type SupportKnowledgeGapFilter = {
   channel?: SupportChannel
   audience?: SupportAudience
   locale?: SupportLocale
+  outcome?: SupportKnowledgeGapOutcome
 }
 
 export type SupportLocale = 'en' | 'uk' | 'pl'

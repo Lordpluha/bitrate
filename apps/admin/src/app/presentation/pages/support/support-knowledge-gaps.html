@@ -7,6 +7,14 @@
 <app-table-panel>
   <app-panel-bar panelBar>
     <app-filter-menu
+      [label]="'knowledgeGaps.filter.outcome' | transloco"
+      [options]="outcomeOptions()"
+      [value]="query.state().outcome"
+      [defaultValue]="null"
+      [disabled]="collection.loading() && collection.items().length === 0"
+      (valueChange)="setOutcome($event)"
+    />
+    <app-filter-menu
       [label]="'support.filter.channel' | transloco"
       [options]="channelOptions()"
       [value]="query.state().channel"

@@ -28,7 +28,11 @@ import { HlmBadgeImports } from '@spartan-ng/helm/badge'
 import { HlmTableImports } from '@spartan-ng/helm/table'
 import { AUDIENCE_LABEL, CHANNEL_LABEL } from './support-labels'
 import { SUPPORT_AUDIENCES, SUPPORT_CHANNELS } from './support-inbox.query'
-import { SUPPORT_LOCALES, supportKnowledgeGapsQueryCodec } from './support-knowledge-gaps.query'
+import {
+  KNOWLEDGE_GAP_OUTCOMES,
+  SUPPORT_LOCALES,
+  supportKnowledgeGapsQueryCodec,
+} from './support-knowledge-gaps.query'
 
 const LOAD_ERROR = 'knowledgeGaps.error.load'
 
@@ -80,10 +84,11 @@ export class SupportKnowledgeGaps {
   protected readonly collection = createCollection<SupportKnowledgeGap>({
     errorMessage: LOAD_ERROR,
     load: (page) => {
-      const { channel, audience, locale } = this.query.state()
+      const { outcome, channel, audience, locale } = this.query.state()
       return this.listGaps.execute({
         page,
         filter: {
+          outcome: outcome ?? undefined,
           channel: channel ?? undefined,
           audience: audience ?? undefined,
           locale: locale ?? undefined,
@@ -96,6 +101,16 @@ export class SupportKnowledgeGaps {
     const key = this.collection.failure()
     return key === null ? null : this.t(key)
   })
+
+  protected readonly outcomeOptions = computed<FilterOption<SupportKnowledgeGapOutcome | null>[]>(
+    () => [
+      { value: null, label: this.t('knowledgeGaps.outcome.all') },
+      ...KNOWLEDGE_GAP_OUTCOMES.map((outcome) => ({
+        value: outcome,
+        label: this.t(OUTCOME_LABEL[outcome]),
+      })),
+    ],
+  )
 
   protected readonly channelOptions = computed<FilterOption<SupportChannel | null>[]>(() => [
     { value: null, label: this.t('support.channel.all') },
@@ -119,8 +134,8 @@ export class SupportKnowledgeGaps {
   ])
 
   protected readonly narrowed = computed(() => {
-    const { channel, audience, locale } = this.query.state()
-    return channel !== null || audience !== null || locale !== null
+    const { outcome, channel, audience, locale } = this.query.state()
+    return outcome !== null || channel !== null || audience !== null || locale !== null
   })
 
   /** "1–20 of 64", or nothing while there is nothing to count. */
@@ -139,6 +154,10 @@ export class SupportKnowledgeGaps {
     })
   }
 
+  protected setOutcome(outcome: SupportKnowledgeGapOutcome | null): void {
+    this.query.patch({ outcome, page: 1 })
+  }
+
   protected setChannel(channel: SupportChannel | null): void {
     this.query.patch({ channel, page: 1 })
   }
@@ -152,7 +171,7 @@ export class SupportKnowledgeGaps {
   }
 
   protected clearFilters(): void {
-    this.query.patch({ channel: null, audience: null, locale: null, page: 1 })
+    this.query.patch({ outcome: null, channel: null, audience: null, locale: null, page: 1 })
   }
 
   protected goToPage(page: number): void {

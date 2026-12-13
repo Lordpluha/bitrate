@@ -3,14 +3,20 @@ import { normalizePagination, type PaginationInput } from '@common/pagination'
 import { PrismaService } from '@infra/prisma/prisma.service'
 import { Injectable } from '@nestjs/common'
 import type { Prisma } from '@prisma/client'
-import { AUDIENCE_TO_DB, CHANNEL_TO_DB } from '../chat/support-enum-maps'
-import { type PaginatedSupportKnowledgeGapEntity, SupportKnowledgeGapEntity } from './entities'
+import { AUDIENCE_TO_DB, CHANNEL_TO_DB, OUTCOME_TO_DB } from '../chat/support-enum-maps'
+import {
+  type KnowledgeGapOutcome,
+  type PaginatedSupportKnowledgeGapEntity,
+  SupportKnowledgeGapEntity,
+  type SupportKnowledgeGapRow,
+} from './entities'
 
 /** The knowledge gaps filters plus the page. */
 export type SupportKnowledgeGapsQuery = PaginationInput & {
   channel?: Channel
   audience?: Audience
   locale?: Locale
+  outcome?: KnowledgeGapOutcome
 }
 
 /**
@@ -26,7 +32,7 @@ export class SupportKnowledgeGapsService {
     const { page, limit, skip } = normalizePagination(query.page, query.limit)
     const where: Prisma.SupportMessageWhereInput = {
       role: 'ASSISTANT',
-      outcome: { in: ['UNGROUNDED', 'HANDED_OFF'] },
+      outcome: query.outcome ? OUTCOME_TO_DB[query.outcome] : { in: ['UNGROUNDED', 'HANDED_OFF'] },
       conversation: {
         ...(query.channel ? { channel: CHANNEL_TO_DB[query.channel] } : {}),
         ...(query.audience ? { audience: AUDIENCE_TO_DB[query.audience] } : {}),
@@ -43,25 +49,34 @@ export class SupportKnowledgeGapsService {
       }),
       this.prisma.supportMessage.count({ where }),
     ])
-    // The question is the user's latest message before the reply; one lookup per row of a page.
-    const questions = await Promise.all(
-      rows.map((row) =>
-        this.prisma.supportMessage.findFirst({
-          where: {
-            conversationId: row.conversationId,
-            role: 'USER',
-            createdAt: { lte: row.createdAt },
-          },
-          orderBy: { createdAt: 'desc' },
-          select: { text: true },
-        }),
-      ),
-    )
+    const questions = await Promise.all(rows.map((row) => this.questionOf(row)))
     return {
-      data: rows.map((row, at) => SupportKnowledgeGapEntity.from(row, questions[at]?.text ?? null)),
+      data: rows.map((row, at) => SupportKnowledgeGapEntity.from(row, questions[at] ?? null)),
       total,
       page,
       limit,
     }
+  }
+
+  /**
+   * The user's latest message before the reply. A handoff that follows a reply without sources
+   * is the user accepting the offer ("yes"), so it shows the question behind that reply instead.
+   */
+  private async questionOf(row: SupportKnowledgeGapRow): Promise<string | null> {
+    let before = row.createdAt
+    if (row.outcome === 'HANDED_OFF') {
+      const previous = await this.prisma.supportMessage.findFirst({
+        where: { conversationId: row.conversationId, role: 'ASSISTANT', createdAt: { lt: before } },
+        orderBy: { createdAt: 'desc' },
+        select: { outcome: true, createdAt: true },
+      })
+      if (previous?.outcome === 'UNGROUNDED') before = previous.createdAt
+    }
+    const question = await this.prisma.supportMessage.findFirst({
+      where: { conversationId: row.conversationId, role: 'USER', createdAt: { lte: before } },
+      orderBy: { createdAt: 'desc' },
+      select: { text: true },
+    })
+    return question?.text ?? null
   }
 }
