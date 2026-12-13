@@ -8,17 +8,14 @@ import {
 
 export type ListSupportKnowledgeGapsInput = {
   page: number
-  filter?: SupportKnowledgeGapFilter
+  filter: SupportKnowledgeGapFilter
 }
 
 @Injectable({ providedIn: 'root' })
 export class ListSupportKnowledgeGapsUseCase {
   private readonly gaps = inject(SupportKnowledgeGapsRepository)
 
-  execute({
-    page,
-    filter = {},
-  }: ListSupportKnowledgeGapsInput): Promise<Page<SupportKnowledgeGap>> {
+  execute({ page, filter }: ListSupportKnowledgeGapsInput): Promise<Page<SupportKnowledgeGap>> {
     return this.gaps.list({ page, limit: DEFAULT_PAGE_SIZE, filter })
   }
 }
