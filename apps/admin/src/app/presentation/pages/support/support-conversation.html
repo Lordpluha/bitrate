@@ -43,17 +43,30 @@
           @for (message of c.messages; track message.id) {
             <li
               class="flex max-w-[85%] flex-col gap-1 rounded-2xl px-3.5 py-2.5 text-sm"
-              [class]="bubble[message.role]"
+              [class]="
+                c.handoffQuestionIds.includes(message.id) ? handoffBubble : bubble[message.role]
+              "
             >
               <span class="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-                <span class="font-semibold text-foreground">
-                  {{ roleLabel[message.role] | transloco }}
+                <span class="flex items-baseline gap-2">
+                  <span class="font-semibold text-foreground">
+                    {{ roleLabel[message.role] | transloco }}
+                  </span>
+                  @if (c.handoffQuestionIds.includes(message.id)) {
+                    <span class="font-medium text-warning">
+                      {{ 'supportConversation.handoffQuestion' | transloco }}
+                    </span>
+                  }
                 </span>
                 <time [attr.datetime]="message.createdAt.toISOString()">
                   {{ message.createdAt | localizedDate: 'dd.MM.yyyy HH:mm' }}
                 </time>
               </span>
-              <p class="whitespace-pre-line break-words">{{ message.text }}</p>
+              @if (message.role === 'user') {
+                <p class="whitespace-pre-line break-words">{{ message.text }}</p>
+              } @else {
+                <div class="app-markdown" [innerHTML]="message.text | markdown"></div>
+              }
               @if (message.citations.length > 0) {
                 <p class="text-xs text-muted-foreground">
                   {{ 'supportConversation.sources' | transloco }}:

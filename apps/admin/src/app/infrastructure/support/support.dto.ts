@@ -63,7 +63,10 @@ supportItemDto satisfies z.ZodType<ContractItem>
 
 export type SupportItemDto = z.infer<typeof supportItemDto>
 
-export const supportConversationDto = supportItemDto.extend({ messages: z.array(messageDto) })
+export const supportConversationDto = supportItemDto.extend({
+  messages: z.array(messageDto),
+  handoffQuestionIds: z.array(z.string()),
+})
 
 supportConversationDto satisfies z.ZodType<
   Omit<ApiSchemas['SupportInboxConversationEntity'], 'locale'> & { locale: string }

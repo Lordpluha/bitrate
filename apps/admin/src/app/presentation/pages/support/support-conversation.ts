@@ -30,7 +30,7 @@ import { lucideCheck, lucideMessagesSquare, lucideSend, lucideTicket } from '@ng
 import { zodErrorMessage, zodValidator } from '@presentation/forms'
 import { KvRow, PageHeader, Skeleton, StateMessage, Tile, TileGrid } from '@presentation/components'
 import { LocaleStore } from '@presentation/navigation'
-import { ElapsedPipe, LocalizedDatePipe } from '@presentation/pipes'
+import { ElapsedPipe, LocalizedDatePipe, MarkdownPipe } from '@presentation/pipes'
 import { createDetailResource } from '@presentation/state'
 import { HlmBadgeImports } from '@spartan-ng/helm/badge'
 import { HlmButtonImports } from '@spartan-ng/helm/button'
@@ -61,6 +61,9 @@ const BUBBLE: Record<SupportMessageRole, string> = {
   operator: 'self-end border border-primary/30 bg-primary/10',
 }
 
+/** The user's message that brought an operator in. */
+const HANDOFF_BUBBLE = 'self-start border border-warning/50 bg-warning/10'
+
 /**
  * One handed-off conversation as a chat: the history scrolls above a reply box, refreshes while
  * open, and sits next to the ticket (#573).
@@ -74,6 +77,7 @@ const BUBBLE: Record<SupportMessageRole, string> = {
     HlmDialogImports,
     KvRow,
     LocalizedDatePipe,
+    MarkdownPipe,
     NgIcon,
     PageHeader,
     ReactiveFormsModule,
@@ -104,6 +108,7 @@ export class SupportConversationPage {
   protected readonly roleLabel = ROLE_LABEL
   protected readonly replyMax = MAX_SUPPORT_REPLY_CHARS
   protected readonly bubble = BUBBLE
+  protected readonly handoffBubble = HANDOFF_BUBBLE
 
   private readonly record = createDetailResource({
     load: () => this.getConversation.execute(this.conversationId),

@@ -85,6 +85,24 @@ describe('SupportConversationPage', () => {
     )
   })
 
+  it('renders the assistant Markdown and marks the question that brought an operator in', async () => {
+    const base = supportConversation()
+    const [asked, answered] = base.messages
+    if (!asked || !answered) throw new Error('fixture needs two messages')
+    getConversation.mockResolvedValue({
+      ...base,
+      messages: [asked, { ...answered, text: 'Open **Settings** first' }],
+    })
+    const { host } = await render()
+
+    expect(host.querySelector('strong')?.textContent).toBe('Settings')
+    const marked = Array.from(host.querySelectorAll('li')).filter((item) =>
+      item.textContent?.includes('Brought in an operator'),
+    )
+    expect(marked).toHaveLength(1)
+    expect(marked[0]?.textContent).toContain(asked.text)
+  })
+
   it('sends a reply and shows the conversation the API returns', async () => {
     const base = supportConversation()
     getConversation.mockResolvedValue(base)
