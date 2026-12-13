@@ -6,6 +6,7 @@ import type { PrismaClient } from '@prisma/client'
 import config from '../config'
 import type { DownloadResourcesService } from '../download-resources.service'
 import { createMulterFileFromBuffer, createMulterFileFromPath } from '../file-helper'
+import { NcsGenreLinker } from './ncs-genre-linker'
 import { sanitizeUsername } from './seed.helpers'
 import type { ITrackIngestService, NcsImportStats } from './seed.types'
 
@@ -16,7 +17,12 @@ export class NcsImportSeeder {
     private readonly prisma: PrismaClient,
     private readonly downloadService: DownloadResourcesService,
     private readonly trackUploadService: ITrackIngestService,
-  ) {}
+  ) {
+    this.genres = new NcsGenreLinker(prisma)
+  }
+
+  /** Tags imported tracks with their NCS genre. */
+  private readonly genres: NcsGenreLinker
 
   /** The logger value. */
   private readonly logger = new Logger(NcsImportSeeder.name, { timestamp: true })
@@ -140,6 +146,7 @@ export class NcsImportSeeder {
         }
 
         await this.createTrack(song, artistId)
+        await this.genres.link(song.genre, artistId, song.name)
         tracksImported++
         this.logger.log(`  🎵 Imported track: ${song.name} by ${primaryArtist.name}`)
       } catch (error) {

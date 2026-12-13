@@ -1,3 +1,4 @@
+import type { GenreSuggestion } from '@entities/release'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TrackGenresDialog } from './TrackGenresDialog'
@@ -23,9 +24,18 @@ const catalogue = {
   isError: false,
 }
 
+const suggestions = {
+  data: [] as GenreSuggestion[] | undefined,
+}
+const suggestionsFor = vi.fn()
+
 vi.mock('@entities/release', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@entities/release')>()),
   useGenres: () => catalogue,
+  useGenreSuggestions: (releaseId: string, trackId: string) => {
+    suggestionsFor(releaseId, trackId)
+    return suggestions
+  },
   useSaveTrackGenres: () => save,
 }))
 
@@ -43,6 +53,7 @@ beforeEach(() => {
   save.mutateAsync.mockReset().mockResolvedValue(undefined)
   save.error = null
   catalogue.data = [AMBIENT, HOUSE, POP, TECHNO]
+  suggestions.data = []
 })
 
 const renderDialog = (genres: (typeof HOUSE)[] = [], onSaved = vi.fn()) => {
@@ -99,6 +110,59 @@ describe('TrackGenresDialog', () => {
     expect(
       screen.getByRole('button', { name: 'Remove House' }),
     ).toBeInTheDocument()
+  })
+
+  describe('suggestions', () => {
+    const suggest = (
+      genre: typeof HOUSE,
+      source: GenreSuggestion['source'],
+    ) => ({
+      genre,
+      source,
+    })
+    const chip = (name: string) => screen.getByRole('button', { name })
+
+    it('offers suggested genres with their reason and adds one on tap', async () => {
+      suggestions.data = [
+        suggest(HOUSE, 'FILE_TAG'),
+        suggest(TECHNO, 'RELEASE'),
+      ]
+      const onSaved = renderDialog()
+      expect(suggestionsFor).toHaveBeenLastCalledWith(RELEASE_ID, TRACK_ID)
+      expect(chip('Add House, from the file tags')).toBeEnabled()
+      expect(chip('Add Techno, used on this release')).toBeEnabled()
+      expect(saveButton()).toBeDisabled()
+
+      fireEvent.click(chip('Add House, from the file tags'))
+      expect(screen.getByRole('checkbox', { name: 'House' })).toBeChecked()
+      expect(
+        screen.queryByRole('button', { name: /^Add House/ }),
+      ).not.toBeInTheDocument()
+      fireEvent.click(saveButton())
+      await waitFor(() => expect(onSaved).toHaveBeenCalled())
+      expect(save.mutateAsync).toHaveBeenCalledWith(
+        expect.objectContaining({ genreIds: [HOUSE.id] }),
+      )
+    })
+
+    it('hides genres the recording already has', () => {
+      suggestions.data = [suggest(HOUSE, 'ARTIST_HISTORY')]
+      renderDialog([HOUSE])
+      expect(screen.queryByRole('heading', { name: 'Suggested' })).toBeNull()
+    })
+
+    it('cannot add a suggestion once three genres are chosen', () => {
+      suggestions.data = [suggest(POP, 'ARTIST_HISTORY')]
+      renderDialog([HOUSE, TECHNO, AMBIENT])
+      expect(chip('Add Pop, one of your usual genres')).toBeDisabled()
+    })
+
+    it('shows nothing while suggestions are unavailable', () => {
+      suggestions.data = undefined
+      renderDialog()
+      expect(screen.queryByRole('heading', { name: 'Suggested' })).toBeNull()
+      expect(screen.getByRole('checkbox', { name: 'House' })).toBeEnabled()
+    })
   })
 
   it('reports a catalogue that could not load', () => {
