@@ -62,7 +62,11 @@ export class SupportAgent {
     if (conversation.state === 'resolved') yield { type: 'state', state: 'bot' }
 
     const texts = FIXED_TEXTS[conversation.locale]
-    const system = buildSystemPrompt(conversation.audience, conversation.locale)
+    const system = buildSystemPrompt(
+      conversation.audience,
+      conversation.locale,
+      conversation.channel,
+    )
     const messages: ModelMessage[] = [
       ...conversation.history.map(toModelMessage),
       { role: 'user', content: message },
