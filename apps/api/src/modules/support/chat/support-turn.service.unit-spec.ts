@@ -146,6 +146,23 @@ describe('SupportTurnService', () => {
     })
   })
 
+  it('stores no outcome when the agent forwarded the message to a person', async () => {
+    const { service, store } = setup({
+      responder: scriptedResponder([
+        {
+          type: 'done',
+          outcome: 'forwarded',
+          grounded: false,
+          usage: { inputTokens: 0, outputTokens: 0 },
+        },
+      ]),
+    })
+
+    await collect(service.run(conversation(), 'Any news?'))
+
+    expect(store.completed[0]).not.toHaveProperty('outcome')
+  })
+
   it('only stores the message while an operator owns the conversation', async () => {
     const { service, store, budget } = setup()
 

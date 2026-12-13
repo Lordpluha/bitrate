@@ -77,7 +77,7 @@ export class SupportTurnService {
           const outcome = replyOutcome(event)
           await store.completeTurn(conversation.id, {
             ...(answer === '' ? {} : { assistantText: answer }),
-            ...(answer === '' || outcome === undefined ? {} : { outcome }),
+            ...(outcome === undefined ? {} : { outcome }),
             citations,
             state,
             usage: event.usage,
@@ -125,10 +125,9 @@ export class SupportTurnService {
 
 /** The stored outcome of a finished turn; none when a person owned the conversation. */
 function replyOutcome(done: Extract<SupportEvent, { type: 'done' }>): ReplyOutcome | undefined {
+  if (done.outcome === 'forwarded') return undefined
   if (done.outcome === 'handed-off') return 'handed-off'
-  if (done.outcome === 'answered') return done.grounded ? 'answered' : 'ungrounded'
-  if (done.outcome === 'fallback') return 'ungrounded'
-  return undefined
+  return done.grounded ? 'answered' : 'ungrounded'
 }
 
 function describe(error: unknown): string {

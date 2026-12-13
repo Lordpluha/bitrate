@@ -28,7 +28,8 @@
     "collapseSidebar": "Collapse sidebar",
     "collapse": "Collapse",
     "releaseChanges": "Release changes",
-    "support": "Support"
+    "support": "Support",
+    "knowledgeGaps": "Knowledge gaps"
   },
   "locale": {
     "ariaLabel": "{{label}}. Activate to switch language."
@@ -1683,6 +1684,34 @@
       "artists": "Open artists",
       "catalog": "Open catalog",
       "audit": "Open audit log"
+    }
+  },
+  "knowledgeGaps": {
+    "eyebrow": "Operations · Support",
+    "title": "Knowledge gaps",
+    "subtitle": "Questions the assistant answered without a help article or passed to a person. Write the missing article so it can answer next time.",
+    "filter": {
+      "locale": "Language"
+    },
+    "locale": {
+      "all": "All languages"
+    },
+    "outcome": {
+      "ungrounded": "No article found",
+      "handed-off": "Passed to a person"
+    },
+    "noQuestion": "The question is no longer stored",
+    "openConversation": "Open conversation",
+    "empty": {
+      "title": "No gaps yet",
+      "desc": "Questions the assistant could not answer appear here."
+    },
+    "noResults": {
+      "title": "No questions match these filters",
+      "desc": "Try another channel, audience or language."
+    },
+    "error": {
+      "load": "Couldn't load the knowledge gaps."
     }
   }
 }

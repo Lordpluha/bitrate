@@ -67,14 +67,19 @@ describe('SupportKnowledgeGapsService', () => {
           outcome: { in: ['UNGROUNDED', 'HANDED_OFF'] },
           conversation: { channel: 'TELEGRAM', audience: 'ARTIST', locale: 'uk' },
         },
+        include: { conversation: { include: { ticket: { select: { id: true } } } } },
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         take: 2,
       }),
     )
+    expect(prisma.supportMessage.count).toHaveBeenCalledWith({
+      where: expect.objectContaining({ role: 'ASSISTANT' }),
+    })
     expect(prisma.supportMessage.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { conversationId: 'c-1', role: 'USER', createdAt: { lte: NOW } },
         orderBy: { createdAt: 'desc' },
+        select: { text: true },
       }),
     )
     expect(page).toMatchObject({ total: 2, limit: 2 })
