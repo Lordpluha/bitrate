@@ -1,7 +1,6 @@
 import type { KnowledgeChunk, KnowledgeDocument } from '@bitrate/support-core'
 import { loadSupportCore } from './load-support-core'
 import type { KnowledgeFile } from './read-knowledge-files'
-import { toDocsPage } from './to-docs-page'
 import { toLegalDocument } from './to-legal-document'
 
 type SupportCore = Awaited<ReturnType<typeof loadSupportCore>>
@@ -9,7 +8,7 @@ type SupportCore = Awaited<ReturnType<typeof loadSupportCore>>
 /**
  * Parses and chunks the sources with the support core. Help articles go through
  * `parseHelpArticle`, which rejects drafts and mislabelled folders; legal texts through
- * the allowlist in `toLegalDocument`; docs pages through `toDocsPage`, which skips drafts.
+ * the allowlist in `toLegalDocument`.
  */
 export async function buildKnowledgeChunks(
   files: readonly KnowledgeFile[],
@@ -27,7 +26,5 @@ function toDocument(core: SupportCore, file: KnowledgeFile): KnowledgeDocument |
       return core.parseHelpArticle(file.path, file.raw)
     case 'legal':
       return toLegalDocument(file.path, file.raw)
-    case 'docs':
-      return toDocsPage(file.path, file.raw)
   }
 }

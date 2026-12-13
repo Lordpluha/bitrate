@@ -8,7 +8,7 @@ export const KNOWLEDGE_ALIAS = 'support_knowledge'
 export const KNOWLEDGE_COLLECTION_PREFIX = `${KNOWLEDGE_ALIAS}_`
 
 /** Bump when chunking or the stored payload changes, so unchanged sources still rebuild. */
-const INGEST_FORMAT_VERSION = 1
+const INGEST_FORMAT_VERSION = 2
 
 /**
  * A collection name that changes whenever the sources, the embedding model or the ingest
