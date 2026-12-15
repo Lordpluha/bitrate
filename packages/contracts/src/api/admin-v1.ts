@@ -2567,10 +2567,7 @@ export interface components {
       /** Format: date-time */
       createdAt: string
       messages: components['schemas']['SupportMessageEntity'][]
-      /**
-       * Format: uuid
-       * @description The user messages that brought an operator in, for the inbox to highlight.
-       */
+      /** @description The user messages that brought an operator in, for the inbox to highlight. */
       handoffQuestionIds: string[]
     }
     ReplySupportConversationDto: {
