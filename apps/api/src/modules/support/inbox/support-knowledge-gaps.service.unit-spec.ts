@@ -116,14 +116,22 @@ describe('SupportKnowledgeGapsService', () => {
 
     const page = await service.list({})
 
-    expect(page.data[0]).toMatchObject({ question: 'Can I pay with crypto?', outcome: 'handed-off' })
+    expect(page.data[0]).toMatchObject({
+      question: 'Can I pay with crypto?',
+      outcome: 'handed-off',
+    })
   })
 
   it('keeps the latest message when the handoff follows an answered reply', async () => {
     const { service } = setup([reply('1', 'HANDED_OFF', true)], ({ where }) =>
       where.role === 'ASSISTANT'
         ? { outcome: 'ANSWERED', createdAt: EARLIER }
-        : { text: JSON.stringify(where.createdAt) === JSON.stringify({ lte: NOW }) ? 'Call a person' : 'old' },
+        : {
+            text:
+              JSON.stringify(where.createdAt) === JSON.stringify({ lte: NOW })
+                ? 'Call a person'
+                : 'old',
+          },
     )
 
     const page = await service.list({})
