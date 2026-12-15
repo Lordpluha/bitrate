@@ -92,7 +92,11 @@ export function toSupportInboxItem(dto: SupportItemDto): SupportInboxItem {
 }
 
 export function toSupportConversation(dto: SupportConversationDto): SupportConversation {
-  return { ...toSupportInboxItem(dto), messages: dto.messages.map(toSupportMessage) }
+  return {
+    ...toSupportInboxItem(dto),
+    messages: dto.messages.map(toSupportMessage),
+    handoffQuestionIds: dto.handoffQuestionIds,
+  }
 }
 
 export function toSupportListFilters(filter: SupportInboxFilter): WireFilters {

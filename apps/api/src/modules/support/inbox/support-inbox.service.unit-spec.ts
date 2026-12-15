@@ -26,6 +26,7 @@ const message = (id: string, role: SupportMessage['role'], text: string): Suppor
   role,
   text,
   citations: null,
+  outcome: null,
 })
 
 const row = (messages: SupportMessage[]): SupportInboxRow => ({
