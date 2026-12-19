@@ -51,11 +51,11 @@
     padding-block: 0.5rem;
     border-bottom: 1px solid var(--color-artist-release-border);
   }
-  .artist-submit-preview-list > li:last-child {
-    border-bottom: 0;
-  }
   ul.artist-submit-preview-list > li {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .artist-submit-preview-list > li:last-child {
+    border-bottom: 0;
   }
   .artist-submit-preview-index {
     width: 1.25rem;
