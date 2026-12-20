@@ -40,8 +40,8 @@ on:
           Turbo remote cache token, mounted into the Dockerfile's turbo build. Without it turbo
           runs uncached (fork PRs, local builds).
         required: false
-      codecov-token:
-        description: Codecov upload token for the README coverage badge. Without it the upload is skipped.
+      gist-token:
+        description: Token with the gist scope for the README coverage badge. Without it the badge is not updated.
         required: false
 
 permissions:
@@ -238,14 +238,14 @@ jobs:
       - name: Run unit tests
         run: pnpm --filter @bitrate/api run test:cov
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - name: Update coverage badge
+        uses: ./.github/actions/coverage-badge
         with:
-          token: ${{ secrets.codecov-token }}
-          files: apps/api/coverage/lcov.info
-          flags: api
-          disable_search: true
-          fail_ci_if_error: false
+          lcov: apps/api/coverage/lcov.info
+          label: api coverage
+          gist-id: 08d9c879321c25344327d2e31acab37d
+          file: coverage-api.json
+          token: ${{ secrets.gist-token }}
 
       # The shipped SeaweedFS definition (same image, entrypoint and bucket-scoped identity
       # as production), not a stock service container: a service container cannot override

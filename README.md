@@ -19,9 +19,8 @@
   <tr>
     <td><b>Quality</b></td>
     <td>
-    <a href="https://app.codecov.io/gh/Lordpluha/bitrate"><img alt="coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=coverage&amp;logo=codecov&amp;logoColor=white"></a>
-    <a href="https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=api"><img alt="api coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=api+coverage&amp;logo=codecov&amp;logoColor=white&amp;flag=api"></a>
-    <a href="https://app.codecov.io/gh/Lordpluha/bitrate?flags%5B0%5D=ui-react"><img alt="ui-react coverage" src="https://img.shields.io/codecov/c/github/Lordpluha/bitrate/develop?label=ui-react+coverage&amp;logo=codecov&amp;logoColor=white&amp;flag=ui-react"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/api.yml?query=branch%3Adevelop"><img alt="api coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLordpluha%2F08d9c879321c25344327d2e31acab37d%2Fraw%2Fcoverage-api.json&amp;logo=jest"></a>
+    <a href="https://github.com/Lordpluha/bitrate/actions/workflows/ui_react.yml?query=branch%3Adevelop"><img alt="ui-react coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2FLordpluha%2F08d9c879321c25344327d2e31acab37d%2Fraw%2Fcoverage-ui-react.json&amp;logo=vitest&amp;logoColor=white"></a>
     <a href="https://github.com/Lordpluha/bitrate/actions/workflows/mutation.yml"><img alt="mutation" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/mutation.yml?label=mutation&amp;logo=stryker&amp;branch=develop"></a>
     <a href="https://github.com/Lordpluha/bitrate/actions/workflows/security.yml"><img alt="security" src="https://img.shields.io/github/actions/workflow/status/Lordpluha/bitrate/security.yml?label=security&amp;logo=githubactions&amp;branch=develop&amp;logoColor=white"></a>
     </td>

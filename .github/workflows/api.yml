@@ -79,7 +79,6 @@ jobs:
       run-tests: true
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
-      codecov-token: ${{ secrets.CODECOV_TOKEN }}
 
   api-develop:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'develop') }}
@@ -95,7 +94,7 @@ jobs:
       cache-write: true
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
-      codecov-token: ${{ secrets.CODECOV_TOKEN }}
+      gist-token: ${{ github.ref == 'refs/heads/develop' && secrets.COVERAGE_GIST_TOKEN || '' }}
 
   api-master:
     # Release builds are dispatched, never pushed into existence.
@@ -128,4 +127,3 @@ jobs:
       run-tests: false
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
-      codecov-token: ${{ secrets.CODECOV_TOKEN }}

@@ -61,8 +61,6 @@ jobs:
       run-biome: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-biome'] == 'true' || true }}
       run-tests: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-tests'] == 'true' || true }}
       run-screenshot: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-screenshot'] == 'true' || false }}
-    secrets:
-      codecov-token: ${{ secrets.CODECOV_TOKEN }}
 
   ui-react-develop:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'develop') }}
@@ -72,7 +70,7 @@ jobs:
       run-tests: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-tests'] == 'true' || true }}
       run-screenshot: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-screenshot'] == 'true' || false }}
     secrets:
-      codecov-token: ${{ secrets.CODECOV_TOKEN }}
+      gist-token: ${{ github.ref == 'refs/heads/develop' && secrets.COVERAGE_GIST_TOKEN || '' }}
 
   ui-react-master:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'master') }}
@@ -81,5 +79,3 @@ jobs:
       run-biome: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-biome'] == 'true' || false }}
       run-tests: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-tests'] == 'true' || true }}
       run-screenshot: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-screenshot'] == 'true' || false }}
-    secrets:
-      codecov-token: ${{ secrets.CODECOV_TOKEN }}
