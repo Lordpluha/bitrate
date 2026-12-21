@@ -234,7 +234,9 @@ Stated explicitly, because each of these is attractive and each would be a mista
 - **Kubernetes.** One VPS with Compose is the correct architecture for the current load. The
   delivery roadmap lists microservices and auto-scaling under "Future"; that is the right place.
 - **Microservices.** The modular monolith is not the constraint. Extracting the transcode
-  worker is the one split with an actual reason.
+  worker is the one split with an actual reason. **Update (2026-12-21):** superseded by
+  [ADR-0085](../architecture/0085-independent-services-support-first.md). Services are now
+  extracted one at a time, support first, each with its own ADR.
 - **A data warehouse.** Postgres will answer these questions for a long time.
 - **A custom recommender.** Fix the columns that feed the existing heuristics first.
 - **DRM.** Signed, expiring URLs are proportionate to the catalogue and the threat today.
