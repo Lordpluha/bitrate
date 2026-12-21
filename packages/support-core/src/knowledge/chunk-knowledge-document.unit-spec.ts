@@ -68,4 +68,25 @@ describe('chunkKnowledgeDocument', () => {
     expect(chunks.length).toBeGreaterThan(1)
     for (const chunk of chunks) expect(chunk.text.length).toBeLessThanOrEqual(300)
   })
+
+  it('rejects a limit that leaves no room after the title', () => {
+    expect(() => chunkKnowledgeDocument({ ...base, body: 'Text.' }, { maxChars: 7 })).toThrow(
+      RangeError,
+    )
+  })
+
+  it('keeps a paragraph exactly as long as the room after the title in one piece', () => {
+    const chunks = chunkKnowledgeDocument({ ...base, body: 'abcd efghi' }, { maxChars: 17 })
+    expect(chunks.map((chunk) => chunk.text)).toEqual(['Guide\n\nabcd efghi'])
+  })
+
+  it('truncates a single word longer than the limit', () => {
+    const chunks = chunkKnowledgeDocument({ ...base, body: 'abcdefghijklmno' }, { maxChars: 17 })
+    expect(chunks.map((chunk) => chunk.text)).toEqual(['Guide\n\nabcdefghij'])
+  })
+
+  it('leaves the url out of chunks of a document without one', () => {
+    const [chunk] = chunkKnowledgeDocument({ ...base, body: 'Text.' })
+    expect(chunk !== undefined && 'url' in chunk).toBe(false)
+  })
 })

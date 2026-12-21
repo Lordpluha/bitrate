@@ -3,7 +3,9 @@ import type { PromotionPlan, PromotionStep } from './promotion.schema'
 import {
   formatUsd,
   offsetLabel,
+  phaseLabels,
   planCounts,
+  stepStateTone,
   stepsByPhase,
 } from './promotionLabels'
 
@@ -40,6 +42,24 @@ const plan = (steps: PromotionStep[]): PromotionPlan => ({
 describe('promotion labels', () => {
   it('reads offsets the way the plan does', () => {
     expect([-21, 0, 3].map(offsetLabel)).toEqual(['T−21', 'T0', 'T+3'])
+  })
+
+  it('tones suggested steps as info and accepted ones as success', () => {
+    expect(stepStateTone).toEqual({
+      SUGGESTED: 'info',
+      APPROVED: 'success',
+      EDITED: 'success',
+      REJECTED: undefined,
+      DONE: 'success',
+    })
+  })
+
+  it('names every phase of the plan', () => {
+    expect(phaseLabels).toEqual({
+      PRE: 'promotion.phase.pre',
+      LAUNCH: 'promotion.phase.launch',
+      POST: 'promotion.phase.post',
+    })
   })
 
   it('formats micro-dollars as dollars', () => {

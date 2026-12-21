@@ -19,13 +19,16 @@ describe('bootstrapWorker', () => {
   const createContext = NestFactory.createApplicationContext as jest.Mock
   const enableShutdownHooks = jest.fn()
   const useLogger = jest.fn()
-  const context = { enableShutdownHooks, useLogger, get: jest.fn() }
+  const pinoLogger = { name: 'pino' }
+  const get = jest.fn()
+  const context = { enableShutdownHooks, useLogger, get }
   const savedEnv = { ...process.env }
 
   beforeEach(() => {
     createContext.mockReset().mockResolvedValue(context as never)
     enableShutdownHooks.mockReset()
     useLogger.mockReset()
+    get.mockReset().mockReturnValue(pinoLogger)
     flagSeenWhenGraphLoaded.length = 0
     jest.resetModules()
   })
@@ -52,6 +55,14 @@ describe('bootstrapWorker', () => {
     expect(createContext).toHaveBeenCalledWith(expect.any(Function), { bufferLogs: true })
     expect(enableShutdownHooks).toHaveBeenCalledTimes(1)
     expect(result).toBe(context)
+  })
+
+  it('routes Nest logging through the Pino logger from the context', async () => {
+    process.env.NODE_ENV = 'test'
+
+    await bootstrapWorker()
+
+    expect(useLogger).toHaveBeenCalledWith(pinoLogger)
   })
 
   it('starts in production: object storage is the only backend, so no storage guard remains', async () => {

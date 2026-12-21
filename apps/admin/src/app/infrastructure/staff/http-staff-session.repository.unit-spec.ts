@@ -60,6 +60,18 @@ describe('HttpStaffSessionRepository', () => {
       await expect(signedIn).resolves.toMatchObject({ username: 'ops', roleName: 'ADMIN' })
     })
 
+    it('sends the login with credentials so the session cookies are stored', async () => {
+      const signedIn = repository.signIn(credentials)
+
+      const login = http.expectOne(LOGIN)
+      expect(login.request.withCredentials).toBe(true)
+      login.flush(null, { status: 201, statusText: 'Created' })
+      await settle()
+      http.expectOne(ME).flush(staffResponse)
+
+      await signedIn
+    })
+
     it('rejects when the credentials are refused', async () => {
       const signedIn = repository.signIn(credentials)
 
@@ -96,6 +108,19 @@ describe('HttpStaffSessionRepository', () => {
       http.expectOne(ME).flush({ id: 'not-a-uuid', email: 'ops', username: 'ops', role: 'GHOST' })
 
       await expect(current).resolves.toBeNull()
+    })
+  })
+
+  describe('signOut', () => {
+    it('posts the logout with credentials so the session cookies are cleared', async () => {
+      const signedOut = repository.signOut()
+
+      const logout = http.expectOne(`${ADMIN_API}/auth/logout`)
+      expect(logout.request.method).toBe('POST')
+      expect(logout.request.withCredentials).toBe(true)
+      logout.flush(null)
+
+      await expect(signedOut).resolves.toBeUndefined()
     })
   })
 })

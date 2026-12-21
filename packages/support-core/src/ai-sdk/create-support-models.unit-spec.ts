@@ -51,4 +51,22 @@ describe('createSupportModels (AC-6)', () => {
 
     expect(() => anthropicOnly.embedder('openai:text-embedding-3-small')).toThrow(/not configured/)
   })
+
+  it('does not offer Anthropic without its API key', () => {
+    const openaiOnly = createSupportModels({ openaiApiKey: 'test' })
+
+    expect(() => openaiOnly.chatModel('anthropic:claude-haiku-5-5')).toThrow(/not configured/)
+  })
+
+  it('reports a model the provider does not offer as a config error with the cause', () => {
+    let failure: unknown
+    try {
+      models.embedder('anthropic:claude-haiku-5-5')
+    } catch (error: unknown) {
+      failure = error
+    }
+
+    expect(failure).toBeInstanceOf(SupportModelConfigError)
+    expect(failure instanceof SupportModelConfigError ? failure.cause : undefined).toBeDefined()
+  })
 })

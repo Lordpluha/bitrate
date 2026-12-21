@@ -93,4 +93,11 @@ describe('TakeDownTracksBatchUseCase', () => {
     expect(() => useCase.execute(many)).toThrow(ActionNotAllowedError)
     expect(takeDownMany).not.toHaveBeenCalled()
   })
+
+  it('accepts exactly 100 rows', async () => {
+    const many = Array.from({ length: 100 }, (_, i) => track({ id: `t${i}` }))
+
+    await expect(useCase.execute(many)).resolves.toBe(RESULT)
+    expect(takeDownMany).toHaveBeenCalledWith(many.map((row) => row.id))
+  })
 })

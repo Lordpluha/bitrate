@@ -44,3 +44,25 @@ describe('SessionStore.can', () => {
     expect(store.can('staff:write')()).toBe(true)
   })
 })
+
+describe('SessionStore.isSignedIn', () => {
+  let store: SessionStore
+
+  beforeEach(() => {
+    TestBed.resetTestingModule()
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] })
+    store = TestBed.inject(SessionStore)
+  })
+
+  it('is false while nobody is signed in', () => {
+    expect(store.isSignedIn()).toBe(false)
+  })
+
+  it('becomes true once an operator is set and false again after clearing', () => {
+    store.set(MODERATOR)
+    expect(store.isSignedIn()).toBe(true)
+
+    store.set(null)
+    expect(store.isSignedIn()).toBe(false)
+  })
+})

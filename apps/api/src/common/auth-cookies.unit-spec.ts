@@ -3,6 +3,7 @@ import type { CookieOptions, Request, Response } from 'express'
 import { mock } from 'jest-mock-extended'
 import {
   clearPendingTwoFactorCookie,
+  readOAuthAcceptance,
   readPendingTwoFactorToken,
   setPendingTwoFactorCookie,
 } from './auth-cookies'
@@ -72,5 +73,35 @@ describe('readPendingTwoFactorToken', () => {
   it('returns nothing without the cookie', () => {
     expect(readPendingTwoFactorToken({} as Request)).toBeUndefined()
     expect(readPendingTwoFactorToken({ cookies: {} } as Request)).toBeUndefined()
+  })
+
+  it('ignores a pending two-factor cookie that is not a string', () => {
+    const request = { cookies: { pending_2fa_token: { forged: true } } } as unknown as Request
+
+    expect(readPendingTwoFactorToken(request)).toBeUndefined()
+  })
+})
+
+describe('readOAuthAcceptance', () => {
+  it('reads nothing as accepted when the request carries no cookies', () => {
+    expect(readOAuthAcceptance(undefined)).toEqual({
+      acceptLegal: false,
+      acceptArtistAgreement: false,
+    })
+  })
+
+  it('restores the account when the start request asked for it', () => {
+    expect(readOAuthAcceptance({ oauth_accept: 'legal,restore' })).toEqual({
+      acceptLegal: true,
+      acceptArtistAgreement: false,
+      restoreAccount: true,
+    })
+  })
+
+  it('leaves the restore flag out when it was not requested', () => {
+    expect(readOAuthAcceptance({ oauth_accept: 'artist-agreement' })).toEqual({
+      acceptLegal: false,
+      acceptArtistAgreement: true,
+    })
   })
 })

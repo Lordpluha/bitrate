@@ -41,4 +41,17 @@ describe('RequestIdMiddleware', () => {
     expect(response.setHeader).toHaveBeenCalledWith(REQUEST_ID_HEADER, expect.any(String))
     expect(next).toHaveBeenCalledTimes(1)
   })
+
+  it.each([
+    ['a prefix before the UUID', 'x018f47a2-7b5d-7cc3-8d25-8aa38e5f4ea1'],
+    ['a suffix after the UUID', '018f47a2-7b5d-7cc3-8d25-8aa38e5f4ea1x'],
+  ])('rejects a supplied ID with %s', (_case, suppliedId) => {
+    const { request, response, next } = makeRequest(suppliedId)
+
+    middleware.use(request, response, next)
+
+    expect(request.requestId).not.toBe(suppliedId)
+    expect(request.requestId).not.toContain('018f47a2')
+    expect(response.setHeader).toHaveBeenCalledWith(REQUEST_ID_HEADER, request.requestId)
+  })
 })

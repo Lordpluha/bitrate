@@ -1,9 +1,15 @@
-import { parse } from '@messageformat/parser'
+import { parse, type Select } from '@messageformat/parser'
 import { describe, expect, it } from 'vitest'
 import { createMessageLocale, type MessageParams, renderMessage } from './render-message'
 
 const render = (message: string, params: MessageParams, lang = 'en') =>
   renderMessage(parse(message), params, createMessageLocale(lang))
+
+function firstArgument(message: string): Select {
+  const [token] = parse(message)
+  if (token?.type !== 'select' && token?.type !== 'plural') throw new Error('Not a select message')
+  return token
+}
 
 describe('renderMessage', () => {
   it('fills placeholders', () => {
@@ -36,5 +42,42 @@ describe('renderMessage', () => {
 
   it('rejects a formatter it cannot apply instead of printing a wrong value', () => {
     expect(() => render('{when, date}', { when: 0 })).toThrow('Unsupported message formatter: date')
+  })
+
+  it('picks ordinal forms for selectordinal', () => {
+    const message = '{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}'
+
+    expect(render(message, { place: 2 })).toBe('2nd')
+    expect(render(message, { place: 3 })).toBe('3rd')
+  })
+
+  it('subtracts the offset before choosing the category and formatting #', () => {
+    const message =
+      '{count, plural, offset:1 =0 {Nobody} =1 {You} one {You and # other} other {You and # others}}'
+
+    expect(render(message, { count: 2 })).toBe('You and 1 other')
+    expect(render(message, { count: 4 })).toBe('You and 3 others')
+  })
+
+  it('keeps the plural count for # inside a nested select', () => {
+    const message = '{count, plural, other {{role, select, admin {# admins} other {# people}}}}'
+
+    expect(render(message, { count: 5, role: 'admin' })).toBe('5 admins')
+  })
+
+  it('prints # literally when no count is in scope', () => {
+    const tokens = firstArgument('{count, plural, other {#}}').cases[0]?.tokens ?? []
+
+    expect(renderMessage(tokens, {}, createMessageLocale('en'))).toBe('#')
+  })
+
+  it('renders nothing when no case matches and there is no other case', () => {
+    const select = firstArgument('{role, select, admin {Admin} other {Staff}}')
+    const withoutOther = {
+      ...select,
+      cases: select.cases.filter((option) => option.key !== 'other'),
+    }
+
+    expect(renderMessage([withoutOther], { role: 'guest' }, createMessageLocale('en'))).toBe('')
   })
 })

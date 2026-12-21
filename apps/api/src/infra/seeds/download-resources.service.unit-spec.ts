@@ -54,12 +54,37 @@ describe('DownloadResourcesService', () => {
   it('reports no cover when the cover download fails', async () => {
     fetchMock.mockImplementation((async (url: unknown) =>
       String(url).endsWith('.png')
-        ? ({ ok: false, status: 404 } as unknown as Response)
+        ? ({ ok: false, status: 404, arrayBuffer: async () => PNG } as unknown as Response)
         : respond(MP3)) as typeof fetch)
 
     const result = await new DownloadResourcesService(dir).downloadTrackResources(song())
 
     expect(result.coverBuffer).toBeNull()
     expect(result.audioFilePath).not.toBeNull()
+  })
+
+  it('reports no cover and skips the request when the song has no cover URL', async () => {
+    const result = await new DownloadResourcesService(dir).downloadTrackResources(
+      song({ coverUrl: undefined }),
+    )
+
+    expect(result.coverBuffer).toBeNull()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('requests with a browser User-Agent and an abort timeout', async () => {
+    await new DownloadResourcesService(dir).downloadTrackResources(song())
+
+    const init = fetchMock.mock.calls[0]?.[1]
+    expect(new Headers(init?.headers).get('User-Agent')).toMatch(/^Mozilla\/5\.0/)
+    expect(init?.signal).toBeInstanceOf(AbortSignal)
+  })
+
+  it('collapses runs of unsafe characters in the file name into one underscore', async () => {
+    const result = await new DownloadResourcesService(dir).downloadTrackResources(
+      song({ name: 'Hello -- World ?!' }),
+    )
+
+    expect(result.audioFilePath).toBe(join(dir, 'hello_--_world__42.mp3'))
   })
 })

@@ -1,6 +1,13 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { initialSettings, useSettingsStore } from './settingsStore'
+import {
+  initialSettings,
+  type SettingsState,
+  selectCompactLibrary,
+  selectNowPlayingPanel,
+  selectSingleKeyShortcuts,
+  useSettingsStore,
+} from './settingsStore'
 
 describe('useSettingsStore', () => {
   beforeEach(() => {
@@ -9,6 +16,19 @@ describe('useSettingsStore', () => {
 
   it('starts from the documented defaults', () => {
     expect(useSettingsStore.getState()).toMatchObject(initialSettings)
+  })
+
+  it('shows the now-playing panel and enables single-key shortcuts by default', () => {
+    expect(initialSettings.nowPlayingPanel).toBe(true)
+    expect(initialSettings.singleKeyShortcuts).toBe(true)
+    expect(initialSettings.compactLibrary).toBe(false)
+  })
+
+  it('is not hydrated until stored settings are applied', async () => {
+    vi.resetModules()
+    const fresh = await import('./settingsStore')
+
+    expect(fresh.useSettingsStore.getState().hasHydrated).toBe(false)
   })
 
   it('sets a non-boolean setting', () => {
@@ -44,5 +64,28 @@ describe('useSettingsStore', () => {
     useSettingsStore.getState().reset()
 
     expect(useSettingsStore.getState().streamingQuality).toBe('Automatic')
+  })
+})
+
+describe('settings selectors', () => {
+  const state = (overrides: Partial<SettingsState>): SettingsState => ({
+    ...useSettingsStore.getState(),
+    ...overrides,
+  })
+
+  it('select the matching display and keyboard preferences', () => {
+    const custom = state({
+      compactLibrary: true,
+      nowPlayingPanel: false,
+      singleKeyShortcuts: false,
+    })
+
+    expect(selectCompactLibrary(custom)).toBe(true)
+    expect(selectNowPlayingPanel(custom)).toBe(false)
+    expect(selectSingleKeyShortcuts(custom)).toBe(false)
+    expect(selectNowPlayingPanel(state({ nowPlayingPanel: true }))).toBe(true)
+    expect(selectSingleKeyShortcuts(state({ singleKeyShortcuts: true }))).toBe(
+      true,
+    )
   })
 })

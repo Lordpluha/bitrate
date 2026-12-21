@@ -17,6 +17,11 @@ describe('resolvePath', () => {
       const result = await resolvePath('/home/user/project/src/icons', '/base')
       expect(result).toBe('/home/user/project/src/icons')
     })
+
+    it('returns a non-normalised absolute path verbatim instead of resolving it', async () => {
+      const result = await resolvePath('/usr/local/../icons', '/some/base')
+      expect(result).toBe('/usr/local/../icons')
+    })
   })
 
   describe('relative paths', () => {
@@ -54,13 +59,12 @@ describe('resolvePath', () => {
 
     it('resolves a real workspace package without a sub-path', async () => {
       const result = await resolvePath('@bitrate/svgr', workspaceRoot)
-      expect(path.isAbsolute(result)).toBe(true)
-      expect(result).toContain('svgr')
+      expect(result).toBe(path.join(workspaceRoot, 'packages/svgr'))
     })
 
     it('resolves a real workspace package with a sub-path', async () => {
       const result = await resolvePath('@bitrate/svgr/src', workspaceRoot)
-      expect(result.endsWith('/src')).toBe(true)
+      expect(result).toBe(path.join(workspaceRoot, 'packages/svgr/src'))
     })
   })
 })

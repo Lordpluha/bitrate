@@ -46,4 +46,9 @@ describe('arrangeLibrary', () => {
   it('narrows to one kind', () => {
     expect(ids(arrangeLibrary(items, { query: '', sort: 'recent', kind: 'album' }))).toEqual(['a1'])
   })
+
+  it('keeps titles that differ only by case or accent in library order', () => {
+    const twins = [item('u', 'Echo'), item('l', 'echo'), item('e', 'écho')]
+    expect(ids(arrangeLibrary(twins, { query: '', sort: 'alphabetical' }))).toEqual(['u', 'l', 'e'])
+  })
 })

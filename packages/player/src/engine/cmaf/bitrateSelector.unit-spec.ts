@@ -92,4 +92,39 @@ describe('BitrateSelector', () => {
 
     expect(new BitrateSelector({ manifest: ladder }).estimatedBps).toBe(800_000)
   })
+
+  it('keeps the opening rung on the first fragment when nothing stalled', () => {
+    expect(new BitrateSelector({ initialBitrate: 320, manifest: ladder }).next(0)).toBe(320)
+  })
+
+  it('pinning the rung already playing reports no change', () => {
+    const onChange = vi.fn()
+    const selector = new BitrateSelector({ manifest: ladder, onChange })
+
+    expect(selector.pin(64)).toBe(false)
+    expect(selector.isAutomatic).toBe(false)
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('lets a stall affect only the next fragment, even a pinned one', () => {
+    const selector = new BitrateSelector({ initialBitrate: 320, manifest: ladder })
+    selector.noteStall()
+    selector.pin(320)
+
+    expect(selector.next(30)).toBe(320)
+    selector.enableAutomatic()
+    expect(selector.next(30)).toBe(320)
+  })
+
+  it('reports a switch once and keeps the new rung', () => {
+    const onChange = vi.fn()
+    const selector = new BitrateSelector({ initialBitrate: 320, manifest: ladder, onChange })
+    selector.noteStall()
+
+    expect(selector.next(30)).toBe(64)
+    expect(selector.bitrate).toBe(64)
+    expect(selector.next(30)).toBe(64)
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange).toHaveBeenCalledWith(64)
+  })
 })

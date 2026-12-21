@@ -19,6 +19,10 @@ beforeEach(() => {
 })
 
 describe('useUpdateStore', () => {
+  it('starts with nothing postponed', () => {
+    expect(state()).toMatchObject({ status: 'idle', version: null, dismissed: false })
+  })
+
   it('offers a newer version without downloading it', async () => {
     await state().check('background')
     expect(state()).toMatchObject({ status: 'available', version: '3.2.0', dismissed: false })
@@ -92,6 +96,28 @@ describe('useUpdateStore', () => {
     answer('3.2.0')
     await lateCheck
     expect(state().status).toBe('ready')
+  })
+
+  it('ignores a failed manual check that settles after the download began', async () => {
+    let fail: (reason: Error) => void = () => undefined
+    vi.mocked(checkForUpdate).mockReturnValueOnce(
+      new Promise((_, reject) => {
+        fail = reject
+      }),
+    )
+    const lateCheck = state().check('manual')
+    await state().download()
+    fail(new Error('offline'))
+    await lateCheck
+    expect(state().status).toBe('ready')
+  })
+
+  it('shows a postponed offer again once the listener starts the download', async () => {
+    await state().check('background')
+    state().dismiss()
+    const download = state().download()
+    expect(state().dismissed).toBe(false)
+    await download
   })
 
   it('can retry a failed download and a declined installation', async () => {

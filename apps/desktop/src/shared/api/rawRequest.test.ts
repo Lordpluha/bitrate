@@ -39,4 +39,22 @@ describe('rawRequest', () => {
     expect(response.status).toBe(401)
     expect(expired).toHaveBeenCalledOnce()
   })
+
+  it('sends a body-less call without a JSON content type', async () => {
+    const fetchSpy = stubStatuses([200])
+    await rawRequest({ method: 'DELETE', path: '/api/v1/playlists/p1' })
+    expect(fetchSpy).toHaveBeenCalledWith('/api/v1/playlists/p1', {
+      method: 'DELETE',
+      credentials: 'include',
+      headers: undefined,
+      body: undefined,
+    })
+  })
+
+  it('returns a non-401 answer without refreshing the session', async () => {
+    const fetchSpy = stubStatuses([404, 200])
+    const response = await rawRequest({ method: 'GET', path: '/api/v1/albums/a1' })
+    expect(response.status).toBe(404)
+    expect(fetchSpy).toHaveBeenCalledOnce()
+  })
 })

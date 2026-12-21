@@ -24,4 +24,14 @@ describe('refreshSession', () => {
     fetchMock.mockRejectedValue(new TypeError('Network request failed'))
     await expect(refreshSession()).resolves.toBe(false)
   })
+
+  it('posts to the refresh endpoint with the session cookies', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 200 }))
+    await refreshSession()
+    expect(fetchMock).toHaveBeenCalledWith('https://api.test/api/v1/auth/refresh', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+    })
+  })
 })

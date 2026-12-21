@@ -37,7 +37,10 @@ const renamedTrackSchema = z.object({
   track: z.object({ id: z.uuid(), title: z.string() }),
 })
 
-/** Adapts an XHR upload to the same result shape `guardedWrite` reads from the JSON client. */
+/**
+ * Adapts an XHR upload to the same result shape `guardedWrite` reads from the JSON client.
+ * A 413 stays a response: `guardedWrite` turns a thrown send into "unconfirmed".
+ */
 async function multipart(
   method: 'POST' | 'PUT',
   path: string,
@@ -51,8 +54,6 @@ async function multipart(
     onProgress,
     signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
   })
-  if (result.status === 413)
-    throw new Error(messageKey('release.error.fileTooLarge'))
   return {
     response: new Response(null, { status: result.status }),
     data: result.ok ? result.data : undefined,
@@ -95,6 +96,7 @@ export function uploadCover({
     {
       invalid: messageKey('release.error.coverInvalid'),
       unconfirmed: messageKey('release.error.coverUnconfirmed'),
+      statusMessages: { 413: messageKey('release.error.fileTooLarge') },
     },
   )
 }
@@ -179,7 +181,10 @@ export function uploadTrack({
     {
       invalid: messageKey('release.error.audioInvalid'),
       unconfirmed: messageKey('release.error.audioUnconfirmed'),
-      statusMessages: { 422: messageKey('release.error.audioDuplicate') },
+      statusMessages: {
+        413: messageKey('release.error.fileTooLarge'),
+        422: messageKey('release.error.audioDuplicate'),
+      },
     },
   )
 }

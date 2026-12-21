@@ -16,6 +16,10 @@ describe('createTranslator', () => {
   it('keeps an unknown placeholder visible', () => {
     expect(createTranslator('en')('home.greeting.morning')).toBe('Good morning, {name}')
   })
+
+  it('keeps a placeholder visible when the given values do not name it', () => {
+    expect(createTranslator('en')('home.greeting.morning', { other: 'x' })).toBe('Good morning, {name}')
+  })
 })
 
 describe('matchLocale', () => {

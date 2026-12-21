@@ -27,4 +27,18 @@ describe('MODERATOR_TEMPLATE', () => {
   it('is already normalised — deduplicated and in catalogue order', () => {
     expect(normalizePermissions(MODERATOR_TEMPLATE)).toEqual([...MODERATOR_TEMPLATE])
   })
+
+  /** A freshly seeded moderator must be able to work the moderation queues out of the box. */
+  it('grants the core moderation permissions', () => {
+    expect(MODERATOR_TEMPLATE).toEqual(
+      expect.arrayContaining([
+        'reports:read',
+        'reports:advance',
+        'artists:verify',
+        'tracks:reprocess',
+        'releases:review',
+        'support:reply',
+      ]),
+    )
+  })
 })

@@ -49,6 +49,7 @@ describe('openPlaySession', () => {
     ]
     expect(url).toMatch(/\/api\/v1\/tracks\/track-1\/play-sessions$/)
     expect(init.method).toBe('POST')
+    expect(init.headers).toEqual({ 'Content-Type': 'application/json' })
     expect(session?.manifest.renditions[0]?.bitrate).toBe(128)
     expect(playSessionToken({ trackId: 'track-1' })).toBe('signed.token')
   })

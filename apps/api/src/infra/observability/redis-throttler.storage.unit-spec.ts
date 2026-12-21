@@ -37,3 +37,36 @@ describe('RedisThrottlerStorage', () => {
     )
   })
 })
+
+describe('RedisThrottlerStorage result validation', () => {
+  const storageReturning = (result: unknown) => {
+    const evalCommand = jest
+      .fn<(...args: unknown[]) => Promise<unknown>>()
+      .mockResolvedValue(result)
+    return new RedisThrottlerStorage({ eval: evalCommand } as unknown as Redis)
+  }
+  const increment = (result: unknown) =>
+    storageReturning(result).increment('request-key', 60_000, 10, 30_000, 'default')
+
+  it('rejects an array result of the wrong length', async () => {
+    await expect(increment([1, 1_000, 0])).rejects.toThrow(
+      'Redis returned an invalid throttler result',
+    )
+  })
+
+  it.each([0, 1, 2, 3])('rejects a non-numeric value at position %p', async (position) => {
+    const result: unknown[] = [1, 1_000, 0, 0]
+    result[position] = 'not-a-number'
+
+    await expect(increment(result)).rejects.toThrow('Redis returned non-numeric throttler values')
+  })
+
+  it('reports an open window with no remaining block time', async () => {
+    await expect(increment([3, -1_500, 0, 0])).resolves.toEqual({
+      totalHits: 3,
+      timeToExpire: 0,
+      isBlocked: false,
+      timeToBlockExpire: 0,
+    })
+  })
+})
