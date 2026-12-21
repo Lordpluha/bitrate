@@ -55,8 +55,9 @@ Expo app installs `expo-updates`. Playwright comes from the test workspaces; EAS
 by the Expo workflow action.
 
 - mutation.yml — mutation tests (ADR-0083): changed lines on a `pull_request` into develop, every
-  touched workspace on a push to develop, everything on `workflow_dispatch`. No path filter on pull
-  requests, so `Mutation Score` always reports and can be a required check.
+  touched workspace on a push to develop, everything on `workflow_dispatch`. Its `workspace` input
+  measures one workspace on any branch. No path filter on pull requests, so `Mutation Score` always
+  reports and can be a required check.
 - mutation_reusable.yml — plans one job per workspace or shard (`scripts/mutation/plan.mjs`), runs
   Stryker, then `Mutation Score` merges the reports and enforces the 80% minimum.
 
