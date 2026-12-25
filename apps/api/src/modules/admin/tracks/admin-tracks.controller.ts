@@ -44,6 +44,7 @@ import {
   ListTrackProcessingAttemptsSwagger,
   ListTracksSwagger,
   ProbeTrackAudioSwagger,
+  ReencryptTracksSwagger,
   ReprocessTrackSwagger,
   RestoreTrackSwagger,
   StreamTrackAudioSwagger,
@@ -56,6 +57,8 @@ import {
   ListAdminTracksQuerySchema,
   type ListProcessingAttemptsQueryDto,
   ListProcessingAttemptsQuerySchema,
+  type ReencryptTracksDto,
+  ReencryptTracksSchema,
 } from './dtos'
 
 /** No CDN sits in front of this route — it is a review surface, not a distribution path. */
@@ -208,6 +211,15 @@ export class AdminTracksController {
     @AuditContext() auditContext: AuditContextValue = {},
   ) {
     return this.tracks.softDelete(id, staff.id, body.reason, auditContext)
+  }
+
+  /** Queues a batch of re-encryptions that keep each track published (ADR-0077, #744). */
+  @RequirePermission('tracks:reprocess')
+  @ReencryptTracksSwagger()
+  @HttpCode(HttpStatus.OK)
+  @Post('reencrypt')
+  reencrypt(@Body(new ZodValidationPipe(ReencryptTracksSchema)) body: ReencryptTracksDto) {
+    return this.tracks.reencrypt(body.limit)
   }
 
   /** Runs the batch take-down operation. `@SkipAudit` because each take-down audits itself. */

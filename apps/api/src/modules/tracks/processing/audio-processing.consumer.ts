@@ -116,16 +116,22 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
    */
   private async claimJob(job: Job, data: ConvertAudioJob) {
     const { trackId, sourceFileName } = data
-    const started = await this.prisma.track.updateMany({
-      where: { id: trackId, audioUrl: sourceFileName },
-      data: {
-        processingStatus: 'PROCESSING',
-        processingError: null,
-        processingAttempts: { increment: 1 },
-        processingStartedAt: new Date(),
-        processingFinishedAt: null,
-      },
-    })
+    /** A re-encryption keeps the track published: it claims a READY track and only counts (#744). */
+    const started = data.keepPublished
+      ? await this.prisma.track.updateMany({
+          where: { id: trackId, audioUrl: sourceFileName, processingStatus: 'READY', deletedAt: null },
+          data: { processingAttempts: { increment: 1 } },
+        })
+      : await this.prisma.track.updateMany({
+          where: { id: trackId, audioUrl: sourceFileName },
+          data: {
+            processingStatus: 'PROCESSING',
+            processingError: null,
+            processingAttempts: { increment: 1 },
+            processingStartedAt: new Date(),
+            processingFinishedAt: null,
+          },
+        })
 
     if (started.count === 1) return true
     this.logger.warn(`Skipping superseded audio conversion job ${job.id} for track ${trackId}`)
@@ -216,6 +222,8 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
       attempt,
       isStillCurrent: () => this.isStillCurrent(data),
       ...(this.keyEncryptionKey ? { keyEncryptionKey: this.keyEncryptionKey } : {}),
+      ...(data.generation ? { generation: data.generation } : {}),
+      ...(data.keepPublished ? { keepPublished: true } : {}),
     })
 
     if (outcome === 'SUPERSEDED') {
@@ -229,8 +237,15 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
     this.logger.log(
       `Audio conversion + storage upload completed for track ${trackId}, job ${job.id}`,
     )
+    /** A re-encryption republishes a published track: no release step, no new announcement. */
+    if (data.keepPublished) return
     if (await this.belongsToRelease(trackId)) await this.reportReleaseTrackSettled(trackId)
     else if (run.trigger === 'UPLOAD') await this.notifyTrackPublished(trackId)
+  }
+
+  /** The generation folder this job writes, salted for a re-encryption (#744). */
+  private generationRootOf(data: ConvertAudioJob) {
+    return getAudioGenerationRoot(data.trackId, data.sourceFileName, data.generation)
   }
 
   /** A track created by publishing a release; the release announces itself once, not per track. */
@@ -268,7 +283,7 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
   /** Drops the generation a superseded job wrote and closes its attempt as superseded. */
   private async discardStaleGeneration(run: ConversionRun, ctx: ConversionStepContext) {
     const { job, data, jobId, attempt } = run
-    await this.storage.deletePrefix(getAudioGenerationRoot(data.trackId, data.sourceFileName))
+    await this.storage.deletePrefix(this.generationRootOf(data))
     await this.recorder.supersede({ trackId: data.trackId, jobId, attempt, step: ctx.step })
     this.logger.warn(`Discarded superseded audio generation from job ${job.id}`)
   }
@@ -347,7 +362,8 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
     const attempt = job.attemptsMade
     const deadLetterJobId = `failed-${jobId}-${job.attemptsMade}`
 
-    if (!(await this.markTrackFailed(job.data, error))) return
+    /** A failed re-encryption leaves the track READY and playable from its current files. */
+    if (!(job.data.keepPublished || (await this.markTrackFailed(job.data, error)))) return
     await this.removeFailedGeneration(job.data)
 
     await this.deadLetterQueue.add('convert-audio-failed', job.data, {
@@ -366,7 +382,7 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
     })
 
     this.reportPermanentFailure(job.data, { jobId, attempt, failedStep }, error)
-    if (await this.belongsToRelease(job.data.trackId)) {
+    if (!job.data.keepPublished && (await this.belongsToRelease(job.data.trackId))) {
       await this.reportReleaseTrackSettled(job.data.trackId)
     }
   }
@@ -390,7 +406,7 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
   /** Deletes a permanently failed job's partial generation; a failure is only logged. */
   private async removeFailedGeneration(data: ConvertAudioJob) {
     try {
-      await this.storage.deletePrefix(getAudioGenerationRoot(data.trackId, data.sourceFileName))
+      await this.storage.deletePrefix(this.generationRootOf(data))
     } catch (cleanupError) {
       this.logger.error(
         `Unable to clean failed audio generation for track ${data.trackId}`,
@@ -471,6 +487,8 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
    * would then stamp the stale error onto the newer source.
    */
   private async markAttemptFailed(data: ConvertAudioJob, message: string) {
+    /** The track still plays its current files; an error text there would mislead staff. */
+    if (data.keepPublished) return
     await this.prisma.track.updateMany({
       where: { id: data.trackId, audioUrl: data.sourceFileName },
       data: { processingError: message },

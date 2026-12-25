@@ -2,7 +2,7 @@ import { Readable } from 'node:stream'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { AdminAuthGuard, type Permission } from '@modules/admin-auth'
 import { UnsatisfiableRangeError } from '@modules/tracks'
-import type { INestApplication } from '@nestjs/common'
+import { ConflictException, type INestApplication } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { Test, type TestingModule } from '@nestjs/testing'
 import { StubAdminAuthGuard } from '@test/mocks/stub-admin-auth.guard'
@@ -33,6 +33,7 @@ const makeServiceMock = () =>
     findById: jest.fn(),
     findProcessingAttempts: jest.fn(),
     reprocess: jest.fn(),
+    reencrypt: jest.fn(),
     softDelete: jest.fn(),
     restore: jest.fn(),
   }) as unknown as jest.Mocked<AdminTracksService>
@@ -232,6 +233,13 @@ describe('AdminTracksController (int)', () => {
       expect(service.reprocess).not.toHaveBeenCalled()
     })
 
+    it('POST /admin/tracks/reencrypt returns 403 — missing tracks:reprocess (#744)', async () => {
+      const res = await request(app.getHttpServer()).post('/admin/tracks/reencrypt').send({})
+
+      expect(res.status).toBe(403)
+      expect(service.reencrypt).not.toHaveBeenCalled()
+    })
+
     it('GET /admin/tracks/:id returns 400 for a non-UUID id', async () => {
       const res = await request(app.getHttpServer()).get('/admin/tracks/not-a-uuid')
 
@@ -293,6 +301,7 @@ describe('AdminTracksController (int)', () => {
 
     beforeEach(() => {
       service.reprocess.mockReset()
+      service.reencrypt.mockReset()
     })
 
     it('POST /admin/tracks/:id/reprocess returns 200', async () => {
@@ -315,6 +324,35 @@ describe('AdminTracksController (int)', () => {
       )
 
       expect(res.status).toBe(404)
+    })
+
+    it('POST /admin/tracks/reencrypt queues a default batch of 25 (#744)', async () => {
+      service.reencrypt.mockResolvedValue({ queued: 25, skipped: 0, remaining: 140 } as never)
+
+      const res = await request(app.getHttpServer()).post('/admin/tracks/reencrypt').send({})
+
+      expect(res.status).toBe(200)
+      expect(res.body).toEqual({ queued: 25, skipped: 0, remaining: 140 })
+      expect(service.reencrypt).toHaveBeenCalledWith(25)
+    })
+
+    it('POST /admin/tracks/reencrypt rejects a batch over 100', async () => {
+      const res = await request(app.getHttpServer())
+        .post('/admin/tracks/reencrypt')
+        .send({ limit: 500 })
+
+      expect(res.status).toBe(400)
+      expect(service.reencrypt).not.toHaveBeenCalled()
+    })
+
+    it('POST /admin/tracks/reencrypt answers 409 without a key-encryption key', async () => {
+      service.reencrypt.mockRejectedValue(
+        new ConflictException('errors.track.encryption_key_missing'),
+      )
+
+      const res = await request(app.getHttpServer()).post('/admin/tracks/reencrypt').send({})
+
+      expect(res.status).toBe(409)
     })
   })
 

@@ -1,6 +1,3 @@
-import { randomUUID } from 'node:crypto'
-import { rm, stat } from 'node:fs/promises'
-import { extname, join } from 'node:path'
 import { rightsConfirmationRecord } from '@common/rights-confirmation'
 import { resolveSafeMulterPath } from '@common/utils/multer-file'
 import { CacheService } from '@infra/cache/cache.service'
@@ -17,9 +14,10 @@ import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common'
 import type { CreateTrackDto } from '../dtos'
 import type { TrackEntity } from '../entities'
 import { AudioConversionProducer, toInputProbe } from '../processing/audio-conversion.producer'
-import { downloadObjectToFile, storeMaster } from '../shared/audio-master'
+import { storeMaster } from '../shared/audio-master'
 import { getUploadTempDir } from '../shared/audio-scratch'
 import { getMasterKey } from '../shared/audio-storage-keys'
+import { probeStoredMaster } from '../shared/stored-master-probe'
 import { deleteObjectQuietly } from '../shared/storage-cleanup'
 import { getTargetBitrates, MAX_COVER_BYTES } from '../shared/track-audio.helpers'
 import { cleanupUploadedAudio, inspectAudioFile } from '../shared/track-media'
@@ -95,15 +93,8 @@ export class TrackIngestService {
    * Downloads a stored master to a temporary file just long enough to probe it and measure its
    * size, then removes it. Probing needs a file path; the master itself lives only in storage.
    */
-  private async inspectStoredMaster(masterKey: string, sourceFileName: string) {
-    const tempPath = join(getUploadTempDir(), `probe-${randomUUID()}${extname(sourceFileName)}`)
-    try {
-      await downloadObjectToFile(this.storage, masterKey, tempPath)
-      const [metadata, { size }] = await Promise.all([inspectAudioFile(tempPath), stat(tempPath)])
-      return { metadata, bytes: size }
-    } finally {
-      await rm(tempPath, { force: true })
-    }
+  private inspectStoredMaster(masterKey: string, sourceFileName: string) {
+    return probeStoredMaster(this.storage, masterKey, sourceFileName)
   }
 
   /** Reads a Multer-written upload's audio metadata. */
