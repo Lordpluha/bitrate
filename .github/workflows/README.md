@@ -55,8 +55,9 @@ Expo app installs `expo-updates`. Playwright comes from the test workspaces; EAS
 by the Expo workflow action.
 
 - mutation.yml — mutation tests (ADR-0083): changed lines on a `pull_request` into develop, every
-  touched workspace on a push to develop, everything on `workflow_dispatch`. No path filter on pull
-  requests, so `Mutation Score` always reports and can be a required check.
+  touched workspace on a push to develop, everything on `workflow_dispatch`. Its `workspace` input
+  measures one workspace on any branch. No path filter on pull requests, so `Mutation Score` always
+  reports and can be a required check.
 - mutation_reusable.yml — plans one job per workspace or shard (`scripts/mutation/plan.mjs`), runs
   Stryker, then `Mutation Score` merges the reports and enforces the 80% minimum.
 
@@ -349,7 +350,8 @@ coupling this chain removed.
 ### Installable apps on the Release page
 
 - release_apps_reusable.yml — builds at the release tag and attaches to its GitHub Release:
-  Tauri installers (AppImage/.deb/.rpm, .msi/.exe, aarch64 .dmg) and an Android APK built with
+  Tauri installers (x64 AppImage/.deb/.rpm, x64 .msi/.exe, ARM64 .exe, universal .dmg for
+  Apple silicon and Intel) and an Android APK built with
   Gradle on the runner. Versions are pinned to the tag (Android `versionCode` = `MMmmpp`).
   Called by release_publish_reusable.yml (`apps` job, parallel to the images, not gating the
   deploy).
@@ -361,9 +363,12 @@ iOS is not attached: an .ipa cannot be installed from a download.
 |---|---|
 | `ANDROID_KEYSTORE_BASE64` | `base64 -w0 upload.jks`. Without it the APK keeps the debug signature (`…-android-debug-signed.apk`) and every release needs an uninstall first. |
 | `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD` | For the keystore above. Never rotate the key: Android refuses updates signed by a different one. |
+| `APPLE_CERTIFICATE` | `base64 -i DeveloperID.p12` of a **Developer ID Application** certificate. Signs the macOS app. Without it the .dmg is only ad-hoc signed and Gatekeeper blocks its first launch. |
+| `APPLE_CERTIFICATE_PASSWORD` | The password the .p12 was exported with. |
+| `APPLE_ID` / `APPLE_PASSWORD` / `APPLE_TEAM_ID` | Notarize the signed app. `APPLE_PASSWORD` is an app-specific password. Without them the app is signed but not notarized, and macOS still warns. |
 
-Desktop installers are unsigned (no Apple/Windows certificates), so macOS Gatekeeper and Windows
-SmartScreen warn on first launch.
+Windows installers are unsigned (no Authenticode certificate), so SmartScreen warns on first
+launch.
 
 ### Security
 - security.yml — security checks on PRs, develop/master pushes and a weekly schedule.

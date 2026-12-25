@@ -409,7 +409,7 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Runs the google auth operation.
+     * Starts a Google sign-in.
      * @description Sets an oauth_state cookie and redirects to the Google consent screen. Not usable from Swagger UI.
      */
     get: operations['UsersOAuthController_googleAuth_v1']
@@ -429,7 +429,7 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Runs the google callback operation.
+     * Finishes a Google sign-in.
      * @description Handled by Google after user consents. On success sets auth cookies and redirects to USER_WEB_HOST (or legacy WEB_HOST). On 2FA required, redirects to /login/2fa with a pending token. Every failure redirects to /login?error=<code> on the web app: oauth_state_mismatch, oauth_cancelled, oauth_unavailable, oauth_exchange_failed, oauth_email_unverified, oauth_email_missing, oauth_account_exists, oauth_account_unavailable, legal_acceptance_required or oauth_failed.
      */
     get: operations['UsersOAuthController_googleCallback_v1']
@@ -449,7 +449,7 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Runs the facebook auth operation.
+     * Starts a Facebook sign-in.
      * @description Sets an oauth_state cookie and redirects to the Facebook consent screen. Not usable from Swagger UI.
      */
     get: operations['UsersOAuthController_facebookAuth_v1']
@@ -469,12 +469,32 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Runs the facebook callback operation.
+     * Finishes a Facebook sign-in.
      * @description Handled by Facebook after user consents. On success sets auth cookies and redirects to USER_WEB_HOST (or legacy WEB_HOST). On 2FA required, redirects to /login/2fa with a pending token. Every failure redirects to /login?error=<code> on the web app: oauth_state_mismatch, oauth_cancelled, oauth_unavailable, oauth_exchange_failed, oauth_email_unverified, oauth_email_missing, oauth_account_exists, oauth_account_unavailable, legal_acceptance_required or oauth_failed.
      */
     get: operations['UsersOAuthController_facebookCallback_v1']
     put?: never
     post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/auth/oauth/exchange': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Trades the code and PKCE verifier for session cookies, or for the 2FA step.
+     * @description A desktop or mobile app starts Google or Facebook sign-in with `client=native` and an S256 `codeChallenge`; the API returns it to `bitrate://auth/callback?code=…`. The app posts that code with its PKCE verifier here and gets the same result as a password login: session cookies, or `{ requires2fa: true }` with the pending-2FA cookie.
+     */
+    post: operations['NativeOAuthController_exchange_v1']
     delete?: never
     options?: never
     head?: never
@@ -1785,6 +1805,110 @@ export interface paths {
     post?: never
     /** Remove a taste exclusion */
     delete: operations['TasteExclusionsController_include_v1']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/recommendations/tracks/{trackId}/similar': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Tracks like this one
+     * @description Tracks the same listeners play, closest first, at most two per artist. Popular tracks fill the list while the track has few neighbours. A signed-in listener never gets tracks or artists they marked "Not interested", nor explicit tracks when turned off.
+     */
+    get: operations['RecommendationsController_similar_v1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/recommendations/tracks/{trackId}/radio': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Radio started from a track
+     * @description A batch for a station: the track's neighbours first, then the listener's own taste, with about 15% exploration picks. Each call returns a new batch; the client asks again, seeded with the last track, when the queue runs low.
+     */
+    get: operations['RecommendationsController_radio_v1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/me/recommendation-events': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Report impressions of and actions on recommended tracks
+     * @description A batch of up to 100 events. Feeds the click-through and save rates per surface. Nothing is stored during a private session; events for tracks not in the catalogue are dropped.
+     */
+    post: operations['RecommendationEventsController_record_v1']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/me/taste/picker': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Taste picker: genres and artists to choose from
+     * @description Shown after sign-up and from settings. `status` says whether the listener already saved or skipped it.
+     */
+    get: operations['TastePickerController_options_v1']
+    /**
+     * Save the taste picker
+     * @description Replaces the picked genres and follows the picked artists (unpicking does not unfollow). Recommendations use them at once.
+     */
+    put: operations['TastePickerController_save_v1']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/me/taste/picker/skip': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Skip the taste picker
+     * @description It is not offered after sign-up again; it stays open from settings.
+     */
+    post: operations['TastePickerController_skip_v1']
+    delete?: never
     options?: never
     head?: never
     patch?: never
@@ -3707,6 +3831,18 @@ export interface components {
        */
       code: string
     }
+    NativeOAuthExchangeDto: {
+      /**
+       * @description One-time code the API redirected the app with; valid for 60 seconds, once
+       * @example Zm9vYmFyYmF6cXV4cXV1eGNvcmdlZ3JhdWx0Z2FycGx5
+       */
+      code: string
+      /**
+       * @description RFC 7636 code verifier, 43–128 unreserved characters
+       * @example dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+       */
+      codeVerifier: string
+    }
     DeleteAccountDto: {
       /** @description The current password; required when the account has one */
       password?: string
@@ -4725,6 +4861,116 @@ export interface components {
       entityId: string
       /** Format: date-time */
       createdAt: string
+    }
+    RecommendationReasonEntity: {
+      /** @enum {string} */
+      kind:
+        | 'SIMILAR_TO_TRACK'
+        | 'FOLLOWED_ARTIST'
+        | 'PICKED_GENRE'
+        | 'FRIENDS_LISTENING'
+        | 'NEW_RELEASE'
+        | 'POPULAR'
+      /**
+       * Format: uuid
+       * @description `SIMILAR_TO_TRACK`: the listener's track this one is like.
+       */
+      trackId?: string
+      /**
+       * Format: uuid
+       * @description `FOLLOWED_ARTIST`: the followed artist who released it.
+       */
+      artistId?: string
+      /**
+       * Format: uuid
+       * @description `PICKED_GENRE`: the genre picked in the taste picker.
+       */
+      genreId?: string
+      /** @description The name `trackId`, `artistId` or `genreId` points at, for "Why this?". */
+      label?: string
+      /** @description `FRIENDS_LISTENING`: how many friends played it lately. */
+      friends?: number
+    }
+    RecommendedTrackEntity: {
+      /** Format: uuid */
+      id: string
+      title: string
+      cover: string | null
+      /** @description Seconds. */
+      duration: number | null
+      explicit: boolean
+      /** Format: uuid */
+      artistId: string
+      artist: components['schemas']['HistoryTrackArtistEntity']
+      reason: components['schemas']['RecommendationReasonEntity']
+      /** @description A deliberately less certain pick, so the listener's taste does not narrow over time. */
+      exploration: boolean
+    }
+    RecordRecommendationEventsDto: {
+      events: {
+        /**
+         * Format: uuid
+         * @description The recommended track
+         */
+        trackId: string
+        /**
+         * @description Where it was shown
+         * @enum {string}
+         */
+        surface: 'FEED' | 'SIMILAR' | 'RADIO' | 'AUTOPLAY'
+        /**
+         * @description Shown, played, saved or dismissed
+         * @enum {string}
+         */
+        action: 'IMPRESSION' | 'PLAY' | 'SAVE' | 'DISMISS'
+        /** @description The reason kind shown with it */
+        reasonKind?: string
+        /** @description 0-based position in the list */
+        position: number
+        /** @description The track was an exploration pick */
+        exploration?: boolean
+        /**
+         * Format: date-time
+         * @description When it happened
+         */
+        occurredAt: string
+      }[]
+    }
+    RecommendationEventsRecordedEntity: {
+      /** @description Events stored: 0 during a private session; events for unknown tracks are dropped. */
+      recorded: number
+    }
+    TastePickerGenreEntity: {
+      /** Format: uuid */
+      id: string
+      slug: string
+      name: string
+      color: string | null
+      cover: string | null
+    }
+    TastePickerArtistEntity: {
+      /** Format: uuid */
+      id: string
+      username: string
+      avatar: string | null
+      verified: boolean
+    }
+    TastePickerEntity: {
+      /**
+       * @description `PENDING` until the listener saves (`DONE`) or skips (`SKIPPED`) the picker.
+       * @enum {string}
+       */
+      status: 'PENDING' | 'DONE' | 'SKIPPED'
+      genres: components['schemas']['TastePickerGenreEntity'][]
+      artists: components['schemas']['TastePickerArtistEntity'][]
+      pickedGenreIds: string[]
+      followedArtistIds: string[]
+    }
+    SaveTastePickerDto: {
+      /** @description Genres the listener likes */
+      genreIds: string[]
+      /** @description Artists the listener likes; they are followed */
+      artistIds: string[]
     }
     FriendTrackArtistEntity: {
       id: string
@@ -6675,6 +6921,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -6689,6 +6936,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -7203,6 +7451,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -7217,6 +7466,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -7343,6 +7593,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -7357,6 +7608,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -7483,6 +7735,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -7497,6 +7750,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -7638,6 +7892,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -7652,6 +7907,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -8221,6 +8477,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -8235,6 +8492,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -8363,6 +8621,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -8377,6 +8636,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -8514,6 +8774,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -8528,6 +8789,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -8665,6 +8927,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -8679,6 +8942,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -8818,6 +9082,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -8832,6 +9097,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -8971,6 +9237,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -8985,6 +9252,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -9193,6 +9461,10 @@ export interface operations {
         /** @description Pass true when the user accepted the Terms of Use and Community Guidelines and read the Privacy Policy. Required to create a new account; ignored for existing accounts. */
         acceptLegal?: boolean
         restoreAccount?: string
+        /** @description Pass `native` from the desktop or mobile app. The callback then returns to `bitrate://auth/callback?code=…` (or `?error=…`) instead of the web app; redeem the code at POST /api/v1/auth/oauth/exchange. */
+        client?: 'native'
+        /** @description Required with `client=native`: the S256 PKCE challenge, base64url SHA-256 of the code verifier (RFC 7636). */
+        codeChallenge?: string
       }
       header?: never
       path?: never
@@ -9288,7 +9560,9 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content?: never
+        content: {
+          'application/json': Record<string, never>
+        }
       }
     }
   }
@@ -9410,6 +9684,10 @@ export interface operations {
         /** @description Pass true when the user accepted the Terms of Use and Community Guidelines and read the Privacy Policy. Required to create a new account; ignored for existing accounts. */
         acceptLegal?: boolean
         restoreAccount?: string
+        /** @description Pass `native` from the desktop or mobile app. The callback then returns to `bitrate://auth/callback?code=…` (or `?error=…`) instead of the web app; redeem the code at POST /api/v1/auth/oauth/exchange. */
+        client?: 'native'
+        /** @description Required with `client=native`: the S256 PKCE challenge, base64url SHA-256 of the code verifier (RFC 7636). */
+        codeChallenge?: string
       }
       header?: never
       path?: never
@@ -9505,7 +9783,9 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content?: never
+        content: {
+          'application/json': Record<string, never>
+        }
       }
     }
   }
@@ -9531,6 +9811,127 @@ export interface operations {
        *     Redirect to /login?error=oauth_state_mismatch on CSRF failure
        */
       302: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  NativeOAuthController_exchange_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['NativeOAuthExchangeDto']
+      }
+    }
+    responses: {
+      /** @description Signed in: session cookies set, no body. With 2FA on: `{ requires2fa: true }` and the pending-2FA cookie instead. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['TwoFactorRequiredEntity']
+        }
+      }
+      /** @description Malformed code or verifier */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Unknown, used or expired code, or a verifier that does not match it */
+      401: {
         headers: {
           [name: string]: unknown
         }
@@ -9668,6 +10069,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -9682,6 +10084,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -10042,6 +10445,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -10056,6 +10460,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -10405,6 +10810,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -10419,6 +10825,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -10564,6 +10971,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -10578,6 +10986,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -10716,6 +11125,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -10730,6 +11140,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -10861,6 +11272,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -10875,6 +11287,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -11011,6 +11424,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -11025,6 +11439,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -11965,6 +12380,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -11979,6 +12395,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -12112,6 +12529,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -12126,6 +12544,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -12266,6 +12685,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -12280,6 +12700,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -12418,6 +12839,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -12432,6 +12854,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -12703,6 +13126,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -12717,6 +13141,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -12964,6 +13389,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -12978,6 +13404,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -13118,6 +13545,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -13132,6 +13560,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -13268,6 +13697,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -13282,6 +13712,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -13819,6 +14250,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -13833,6 +14265,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -13971,6 +14404,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -13985,6 +14419,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -14118,6 +14553,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -14132,6 +14568,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -14374,6 +14811,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -14388,6 +14826,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -14528,6 +14967,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -14542,6 +14982,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -14686,6 +15127,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -14700,6 +15142,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -14842,6 +15285,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -14856,6 +15300,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -14996,6 +15441,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -15010,6 +15456,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -15150,6 +15597,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -15164,6 +15612,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -15532,6 +15981,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -15546,6 +15996,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -15783,6 +16234,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -15797,6 +16249,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -15937,6 +16390,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -15951,6 +16405,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -16457,6 +16912,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -16471,6 +16927,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -16597,6 +17054,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -16611,6 +17069,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -16737,6 +17196,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -16751,6 +17211,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -17445,6 +17906,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -17459,6 +17921,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -17598,6 +18061,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -17612,6 +18076,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -17751,6 +18216,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -17765,6 +18231,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -18432,6 +18899,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -18446,6 +18914,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -18571,6 +19040,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -18585,6 +19055,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -18711,6 +19182,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -18725,6 +19197,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -18864,6 +19337,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -18878,6 +19352,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -18997,6 +19472,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19011,6 +19487,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -19131,6 +19608,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19145,6 +19623,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -19264,6 +19743,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19278,6 +19758,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -19517,6 +19998,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19531,6 +20013,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -19659,6 +20142,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19673,6 +20157,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -19801,6 +20286,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19815,6 +20301,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -19943,6 +20430,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -19957,6 +20445,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20091,6 +20580,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20105,6 +20595,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20229,6 +20720,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20243,6 +20735,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20380,6 +20873,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20394,6 +20888,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20536,6 +21031,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20550,6 +21046,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20679,6 +21176,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20693,6 +21191,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20827,6 +21326,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20841,6 +21341,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -20974,6 +21475,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -20988,6 +21490,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -21117,6 +21620,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -21131,6 +21635,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -21265,6 +21770,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -21279,6 +21785,822 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+          }
+        }
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RecommendationsController_similar_v1: {
+    parameters: {
+      query?: {
+        /** @description 1–50, default 20 */
+        limit?: number
+      }
+      header?: never
+      path: {
+        trackId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['RecommendedTrackEntity'][]
+        }
+      }
+      /** @description No published track with this id */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RecommendationsController_radio_v1: {
+    parameters: {
+      query?: {
+        /** @description 1–100, default 50 */
+        limit?: number
+      }
+      header?: never
+      path: {
+        trackId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['RecommendedTrackEntity'][]
+        }
+      }
+      /** @description No published track with this id */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RecommendationEventsController_record_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RecordRecommendationEventsDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['RecommendationEventsRecordedEntity']
+        }
+      }
+      /** @description Invalid batch */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            message?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+            /** @example Unauthorized */
+            error?: string
+            /**
+             * @description Stable machine-readable error code (the message key); omitted for untranslated legacy messages.
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            code?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+          }
+        }
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  TastePickerController_options_v1: {
+    parameters: {
+      query?: {
+        /** @description Comma-separated genre slugs; artists are then offered from those genres */
+        genres?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['TastePickerEntity']
+        }
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            message?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+            /** @example Unauthorized */
+            error?: string
+            /**
+             * @description Stable machine-readable error code (the message key); omitted for untranslated legacy messages.
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            code?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+          }
+        }
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  TastePickerController_save_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveTastePickerDto']
+      }
+    }
+    responses: {
+      /** @description Saved */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            message?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+            /** @example Unauthorized */
+            error?: string
+            /**
+             * @description Stable machine-readable error code (the message key); omitted for untranslated legacy messages.
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            code?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+          }
+        }
+      }
+      /** @description An unknown genre or artist */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  TastePickerController_skip_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Skipped */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            message?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
+            /** @example Unauthorized */
+            error?: string
+            /**
+             * @description Stable machine-readable error code (the message key); omitted for untranslated legacy messages.
+             * @example errors.auth.invalid_or_expired_token
+             * @enum {string}
+             */
+            code?:
+              | 'errors.auth.access_token_required'
+              | 'errors.auth.refresh_token_required'
+              | 'errors.auth.invalid_token_requirement'
+              | 'errors.auth.invalid_or_expired_token'
+              | 'errors.auth.user_not_found'
+              | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -23020,6 +24342,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -23034,6 +24357,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -23174,6 +24498,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -23188,6 +24513,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -24704,6 +26030,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -24718,6 +26045,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -24854,6 +26182,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -24868,6 +26197,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25002,6 +26332,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25016,6 +26347,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25160,6 +26492,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25174,6 +26507,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25326,6 +26660,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25340,6 +26675,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25488,6 +26824,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25502,6 +26839,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25647,6 +26985,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25661,6 +27000,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25813,6 +27153,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25827,6 +27168,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -25976,6 +27318,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -25990,6 +27333,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -26136,6 +27480,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -26150,6 +27495,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -26303,6 +27649,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -26317,6 +27664,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -26469,6 +27817,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -26483,6 +27832,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -26635,6 +27985,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -26649,6 +28000,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -26795,6 +28147,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -26809,6 +28162,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -26962,6 +28316,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -26976,6 +28331,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -27130,6 +28486,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -27144,6 +28501,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -27301,6 +28659,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -27315,6 +28674,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -27460,6 +28820,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -27474,6 +28835,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -27618,6 +28980,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -27632,6 +28995,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -27757,6 +29121,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -27771,6 +29136,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -27892,6 +29258,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -27906,6 +29273,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -28063,6 +29431,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -28077,6 +29446,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -28219,6 +29589,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -28233,6 +29604,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -28393,6 +29765,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -28407,6 +29780,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -28552,6 +29926,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -28566,6 +29941,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -28727,6 +30103,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -28741,6 +30118,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -28889,6 +30267,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -28903,6 +30282,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -29057,6 +30437,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -29071,6 +30452,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -29216,6 +30598,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -29230,6 +30613,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -29378,6 +30762,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -29392,6 +30777,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -29537,6 +30923,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -29551,6 +30938,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -29690,6 +31078,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -29704,6 +31093,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -29857,6 +31247,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -29871,6 +31262,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -30014,6 +31406,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -30028,6 +31421,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -30153,6 +31547,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -30167,6 +31562,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -30311,6 +31707,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -30325,6 +31722,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -30478,6 +31876,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -30492,6 +31891,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -30617,6 +32017,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -30631,6 +32032,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -30756,6 +32158,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -30770,6 +32173,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31057,6 +32461,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31071,6 +32476,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31216,6 +32622,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31230,6 +32637,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31372,6 +32780,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31386,6 +32795,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31520,6 +32930,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31534,6 +32945,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31659,6 +33071,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31673,6 +33086,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31798,6 +33212,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31812,6 +33227,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -31937,6 +33353,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -31951,6 +33368,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -32080,6 +33498,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -32094,6 +33513,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -32222,6 +33642,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -32236,6 +33657,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -32357,6 +33779,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -32371,6 +33794,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -32511,6 +33935,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -32525,6 +33950,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -32677,6 +34103,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -32691,6 +34118,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -32843,6 +34271,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -32857,6 +34286,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -33009,6 +34439,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -33023,6 +34454,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -33508,6 +34940,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -33522,6 +34955,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -33665,6 +35099,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -33679,6 +35114,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -33811,6 +35247,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -33825,6 +35262,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -33962,6 +35400,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -33976,6 +35415,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -34110,6 +35550,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -34124,6 +35565,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -34279,6 +35721,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -34293,6 +35736,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -34439,6 +35883,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -34453,6 +35898,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -34613,6 +36059,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -34627,6 +36074,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -34783,6 +36231,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -34797,6 +36246,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -34939,6 +36389,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -34953,6 +36404,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -35121,6 +36573,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -35135,6 +36588,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -35282,6 +36736,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -35296,6 +36751,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -35457,6 +36913,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -35471,6 +36928,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -35624,6 +37082,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -35638,6 +37097,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -35888,6 +37348,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -35902,6 +37363,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36038,6 +37500,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36052,6 +37515,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36195,6 +37659,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36209,6 +37674,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36352,6 +37818,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36366,6 +37833,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36504,6 +37972,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36518,6 +37987,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36652,6 +38122,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36666,6 +38137,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36799,6 +38271,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36813,6 +38286,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -36942,6 +38416,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -36956,6 +38431,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }

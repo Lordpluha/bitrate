@@ -10520,6 +10520,4319 @@
         "ds:Mode": "Dark"
       },
       "context": "/main — Player home: library quick grid, recommendations, artists, recently played. · no desktop frame: touch: long-press shows the tooltip; desktop shows it on hover in the player bar"
+    },
+    {
+      "type": "frame",
+      "id": "qkf3Sx",
+      "name": "Home / Made for you · reasons / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "cq2EvU",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "aV8ag1",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "2jcenp",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "UdROL0",
+                      "ref": "ds:yjiPHo",
+                      "name": "Text/Eyebrow",
+                      "content": "MADE FOR MAYA"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "ZTUWbW",
+                      "ref": "ds:MgMQ2L",
+                      "name": "Text/H1",
+                      "content": "Good evening, Maya"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "ZHawRY",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Made for you"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "WOVcpF",
+                  "name": "Picks",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "ODb6Fc",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Night Signal",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-night-signal.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Night Signal"
+                        },
+                        "ds:lczboR": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "history"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Because you listened to Afterglow"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "JWI2nj",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Low Orbit",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-static-lines.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Low Orbit"
+                        },
+                        "ds:lczboR": {
+                          "content": "Kite Harbor"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "user-round-check"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "From Kite Harbor, whom you follow"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "qFBS6N",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Echoes in Motion",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:lczboR": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "tag"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Because you like Dream pop"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "tlUPEk",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Drift Control",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-drift-control.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Drift Control"
+                        },
+                        "ds:lczboR": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "users-round"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "3 friends played this"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "ZIdFMp",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Fresh picks"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "W8d6QF",
+                  "name": "Card Row",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "i2ISOG",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Glass Horizon",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Glass Horizon"
+                        },
+                        "ds:lczboR": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "sparkles"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Fresh release"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "9sTadF",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Late Signal",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Late Signal"
+                        },
+                        "ds:lczboR": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "trending-up"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Popular on Bitrate"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "ohMpnw",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Velvet Coast",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/night-signal.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Velvet Coast"
+                        },
+                        "ds:lczboR": {
+                          "content": "Static Bloom"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "compass"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Something new for you"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 44170,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "kymrnQ",
+      "name": "Home / Made for you · reasons / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "c8alwV",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "fnAKqC",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "9nzsP9",
+              "ref": "ds:RoXXJv",
+              "name": "Text/H2",
+              "content": "Made for you"
+            },
+            {
+              "type": "ref",
+              "id": "kJcDc1",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Night Signal",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Night Signal"
+                },
+                "ds:cy78UO": {
+                  "content": "Mira Sol"
+                },
+                "ds:DlxzjV": {
+                  "icon": "history"
+                },
+                "ds:yqx7kk": {
+                  "content": "Because you listened to Afterglow"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "lOUdxi",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Low Orbit",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Low Orbit"
+                },
+                "ds:cy78UO": {
+                  "content": "Kite Harbor"
+                },
+                "ds:DlxzjV": {
+                  "icon": "user-round-check"
+                },
+                "ds:yqx7kk": {
+                  "content": "From Kite Harbor, whom you follow"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "oXcCMI",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Echoes in Motion",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Echoes in Motion"
+                },
+                "ds:cy78UO": {
+                  "content": "Lumen Choir"
+                },
+                "ds:DlxzjV": {
+                  "icon": "tag"
+                },
+                "ds:yqx7kk": {
+                  "content": "Because you like Dream pop"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "tHGQVy",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Drift Control",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-drift-control.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Drift Control"
+                },
+                "ds:cy78UO": {
+                  "content": "Mira Sol"
+                },
+                "ds:DlxzjV": {
+                  "icon": "users-round"
+                },
+                "ds:yqx7kk": {
+                  "content": "3 friends played this"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "EyqjML",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Glass Horizon",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Glass Horizon"
+                },
+                "ds:cy78UO": {
+                  "content": "Nova & the Static"
+                },
+                "ds:DlxzjV": {
+                  "icon": "sparkles"
+                },
+                "ds:yqx7kk": {
+                  "content": "Fresh release"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "FKlHeA",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Late Signal",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Late Signal"
+                },
+                "ds:cy78UO": {
+                  "content": "Lumen Choir"
+                },
+                "ds:DlxzjV": {
+                  "icon": "trending-up"
+                },
+                "ds:yqx7kk": {
+                  "content": "Popular on Bitrate"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "KZFmtA",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Velvet Coast",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/hero/night-signal.png",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Velvet Coast"
+                },
+                "ds:cy78UO": {
+                  "content": "Static Bloom"
+                },
+                "ds:DlxzjV": {
+                  "icon": "compass"
+                },
+                "ds:yqx7kk": {
+                  "content": "Something new for you"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ime2hn",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "2lr8b1",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 45710,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "EI4HKE",
+      "name": "Home / Why this? · popover / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "02kQkb",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "GWPMJJ",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yym8aB",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "y1wyVZ",
+                      "ref": "ds:yjiPHo",
+                      "name": "Text/Eyebrow",
+                      "content": "MADE FOR MAYA"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "n5FPkv",
+                      "ref": "ds:MgMQ2L",
+                      "name": "Text/H1",
+                      "content": "Good evening, Maya"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "vOXoVz",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Made for you"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "qimylZ",
+                  "name": "Picks",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "2gtVCv",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Night Signal",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-night-signal.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Night Signal"
+                        },
+                        "ds:lczboR": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "history"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Because you listened to Afterglow"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Z00Wf6",
+                      "ref": "ds:x4Fixv",
+                      "name": "Surface/Panel",
+                      "width": 300,
+                      "gap": 10,
+                      "descendants": {
+                        "ds:xhr0E3": {
+                          "type": "frame",
+                          "id": "GSROoy",
+                          "name": "Panel Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "iHKoYz",
+                              "name": "Row",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "CmXGwZ",
+                                  "ref": "ds:zBEiKg",
+                                  "name": "Icon/Primary",
+                                  "icon": "history",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "zckb0U",
+                                  "ref": "ds:SOt7Oe",
+                                  "name": "Text/Body Strong",
+                                  "content": "Why this?"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ref",
+                              "id": "n8cNTX",
+                              "ref": "ds:SOt7Oe",
+                              "name": "Text/Body Strong",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Because you listened to Afterglow"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "GRZePy",
+                              "ref": "ds:C5Ih8u",
+                              "name": "Text/Muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "People who play Afterglow often play Night Signal too."
+                            },
+                            {
+                              "type": "ref",
+                              "id": "DR2uf3",
+                              "ref": "ds:RlxQk",
+                              "name": "Divider",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Ea5RoY",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "CphCUA",
+                                  "ref": "ds:DTwJb",
+                                  "name": "Button / Not interested",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ds:GyGLK": {
+                                      "content": "Not interested"
+                                    },
+                                    "ds:DsOu2": {
+                                      "icon": "ban"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "zZQz2u",
+                                  "ref": "ds:DTwJb",
+                                  "name": "Button / Edit your taste",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ds:GyGLK": {
+                                      "content": "Edit your taste"
+                                    },
+                                    "ds:DsOu2": {
+                                      "icon": "sliders-horizontal"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "W9XmIJ",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Low Orbit",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-static-lines.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Low Orbit"
+                        },
+                        "ds:lczboR": {
+                          "content": "Kite Harbor"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "user-round-check"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "From Kite Harbor, whom you follow"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "NNQCAP",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Echoes in Motion",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:lczboR": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "tag"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Because you like Dream pop"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "fplWgR",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Fresh picks"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "el8EsT",
+                  "name": "Card Row",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "kSEnk5",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Glass Horizon",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Glass Horizon"
+                        },
+                        "ds:lczboR": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "sparkles"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Fresh release"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "prc4wf",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Late Signal",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Late Signal"
+                        },
+                        "ds:lczboR": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "trending-up"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Popular on Bitrate"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Iu6IlL",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Velvet Coast",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/night-signal.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Velvet Coast"
+                        },
+                        "ds:lczboR": {
+                          "content": "Static Bloom"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "compass"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Something new for you"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 46200,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "GvQBFK",
+      "name": "Home / Why this? · popover / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "cxwusp",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "1UBOYq",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "LjFyRY",
+              "ref": "ds:RoXXJv",
+              "name": "Text/H2",
+              "content": "Made for you"
+            },
+            {
+              "type": "ref",
+              "id": "KCzJzb",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Night Signal",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Night Signal"
+                },
+                "ds:cy78UO": {
+                  "content": "Mira Sol"
+                },
+                "ds:DlxzjV": {
+                  "icon": "history"
+                },
+                "ds:yqx7kk": {
+                  "content": "Because you listened to Afterglow"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "1rOn0j",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Low Orbit",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Low Orbit"
+                },
+                "ds:cy78UO": {
+                  "content": "Kite Harbor"
+                },
+                "ds:DlxzjV": {
+                  "icon": "user-round-check"
+                },
+                "ds:yqx7kk": {
+                  "content": "From Kite Harbor, whom you follow"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "4WL8XG",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Echoes in Motion",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Echoes in Motion"
+                },
+                "ds:cy78UO": {
+                  "content": "Lumen Choir"
+                },
+                "ds:DlxzjV": {
+                  "icon": "tag"
+                },
+                "ds:yqx7kk": {
+                  "content": "Because you like Dream pop"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "9fnTiD",
+              "name": "Sheet Slot",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "justifyContent": "end",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "hUiYPw",
+                  "ref": "ds:k9PTeF",
+                  "name": "Surface/Sheet",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:3Hvf8i": {
+                      "type": "frame",
+                      "id": "kNkDGn",
+                      "name": "Sheet Content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "gvhD0Z",
+                          "name": "Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "IFsmJ0",
+                              "ref": "ds:rUgRzr",
+                              "name": "Media/Cover",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "url": "../design-system/assets/albums/album-night-signal.webp",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FftGri",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "rUEh6H",
+                                  "ref": "ds:SOt7Oe",
+                                  "name": "Text/Body Strong",
+                                  "content": "Night Signal"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "uWuF8o",
+                                  "ref": "ds:C5Ih8u",
+                                  "name": "Text/Muted",
+                                  "content": "Mira Sol"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "52AOKj",
+                          "name": "Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "TKdIkN",
+                              "ref": "ds:zBEiKg",
+                              "name": "Icon/Primary",
+                              "icon": "history",
+                              "width": 18,
+                              "height": 18
+                            },
+                            {
+                              "type": "ref",
+                              "id": "QxpAE6",
+                              "ref": "ds:fLuqjC",
+                              "name": "Text/H4",
+                              "content": "Why this?"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ref",
+                          "id": "mw33wA",
+                          "ref": "ds:SOt7Oe",
+                          "name": "Text/Body Strong",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Because you listened to Afterglow"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "h91972",
+                          "ref": "ds:C5Ih8u",
+                          "name": "Text/Muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "People who play Afterglow often play Night Signal too."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "ScEwU2",
+                          "ref": "ds:RlxQk",
+                          "name": "Divider",
+                          "width": "fill_container"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Hucbx6",
+                          "name": "Column",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "VUP6kM",
+                              "ref": "ds:DTwJb",
+                              "name": "Button / Not interested",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ds:GyGLK": {
+                                  "content": "Not interested"
+                                },
+                                "ds:DsOu2": {
+                                  "icon": "ban"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "QDwaCn",
+                              "ref": "ds:DTwJb",
+                              "name": "Button / Edit your taste",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ds:GyGLK": {
+                                  "content": "Edit your taste"
+                                },
+                                "ds:DsOu2": {
+                                  "icon": "sliders-horizontal"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "kBYfqj",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "UquaTd",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 47740,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "Lc1D1t",
+      "name": "Home / Why this? · something new / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "nmC2fa",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "x89NFT",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RJQMc6",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "vEaGy7",
+                      "ref": "ds:yjiPHo",
+                      "name": "Text/Eyebrow",
+                      "content": "MADE FOR MAYA"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "ElhZsp",
+                      "ref": "ds:MgMQ2L",
+                      "name": "Text/H1",
+                      "content": "Good evening, Maya"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "Mkb65c",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Fresh picks"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "7EeXki",
+                  "name": "Picks",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "ziuWF5",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Velvet Coast",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/hero/night-signal.png",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Velvet Coast"
+                        },
+                        "ds:lczboR": {
+                          "content": "Static Bloom"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "compass"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Something new for you"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "EzUXGZ",
+                      "ref": "ds:x4Fixv",
+                      "name": "Surface/Panel",
+                      "width": 300,
+                      "gap": 10,
+                      "descendants": {
+                        "ds:xhr0E3": {
+                          "type": "frame",
+                          "id": "vnK8Ue",
+                          "name": "Panel Content",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "TxUJ1E",
+                              "name": "Row",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "ddqEq2",
+                                  "ref": "ds:zBEiKg",
+                                  "name": "Icon/Primary",
+                                  "icon": "compass",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "ioX7Np",
+                                  "ref": "ds:SOt7Oe",
+                                  "name": "Text/Body Strong",
+                                  "content": "Why this?"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ref",
+                              "id": "UpfTXY",
+                              "ref": "ds:SOt7Oe",
+                              "name": "Text/Body Strong",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Something new for you"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "Di1QEL",
+                              "ref": "ds:C5Ih8u",
+                              "name": "Text/Muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Now and then we add music outside your usual listening, so your recommendations stay fresh."
+                            },
+                            {
+                              "type": "ref",
+                              "id": "OyNjZ3",
+                              "ref": "ds:RlxQk",
+                              "name": "Divider",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zqIMR0",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "3FVPke",
+                                  "ref": "ds:DTwJb",
+                                  "name": "Button / Not interested",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ds:GyGLK": {
+                                      "content": "Not interested"
+                                    },
+                                    "ds:DsOu2": {
+                                      "icon": "ban"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "6GTF0R",
+                                  "ref": "ds:DTwJb",
+                                  "name": "Button / Edit your taste",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ds:GyGLK": {
+                                      "content": "Edit your taste"
+                                    },
+                                    "ds:DsOu2": {
+                                      "icon": "sliders-horizontal"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "n9dDXT",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Glass Horizon",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Glass Horizon"
+                        },
+                        "ds:lczboR": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "sparkles"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Fresh release"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "w8L9M4",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Late Signal",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Late Signal"
+                        },
+                        "ds:lczboR": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "trending-up"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Popular on Bitrate"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "acbGfW",
+                  "ref": "ds:zVqAJC",
+                  "name": "Section Header",
+                  "descendants": {
+                    "ds:zBZfky": {
+                      "content": "Made for you"
+                    },
+                    "ds:uyhHlD": {
+                      "content": "Show all"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "dTOWQ1",
+                  "name": "Card Row",
+                  "gap": 20,
+                  "alignItems": "start",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "NCv6ug",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Night Signal",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-night-signal.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Night Signal"
+                        },
+                        "ds:lczboR": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "history"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Because you listened to Afterglow"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "WhQ50c",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Low Orbit",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-static-lines.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Low Orbit"
+                        },
+                        "ds:lczboR": {
+                          "content": "Kite Harbor"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "user-round-check"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "From Kite Harbor, whom you follow"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Z9LjSA",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Echoes in Motion",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:lczboR": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "tag"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "Because you like Dream pop"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "4B9Jy1",
+                      "ref": "ds:vLLTWl",
+                      "name": "Recommended / Drift Control",
+                      "descendants": {
+                        "ds:Pn8r6W": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-drift-control.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:m7avO9": {
+                          "content": "Drift Control"
+                        },
+                        "ds:lczboR": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:vQuOEi": {
+                          "icon": "users-round"
+                        },
+                        "ds:ydVRwA": {
+                          "content": "3 friends played this"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 48230,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "5I7OIJ",
+      "name": "Home / Why this? · something new / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "1J3e9Z",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "0kRxQ1",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "CEjiLj",
+              "ref": "ds:RoXXJv",
+              "name": "Text/H2",
+              "content": "Made for you"
+            },
+            {
+              "type": "ref",
+              "id": "zp3Iof",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Night Signal",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Night Signal"
+                },
+                "ds:cy78UO": {
+                  "content": "Mira Sol"
+                },
+                "ds:DlxzjV": {
+                  "icon": "history"
+                },
+                "ds:yqx7kk": {
+                  "content": "Because you listened to Afterglow"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "udUzOl",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Low Orbit",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Low Orbit"
+                },
+                "ds:cy78UO": {
+                  "content": "Kite Harbor"
+                },
+                "ds:DlxzjV": {
+                  "icon": "user-round-check"
+                },
+                "ds:yqx7kk": {
+                  "content": "From Kite Harbor, whom you follow"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "xXUU3w",
+              "ref": "ds:quZSLG",
+              "name": "Recommended / Echoes in Motion",
+              "descendants": {
+                "ds:GS7lW9": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:dFx1eQ": {
+                  "content": "Echoes in Motion"
+                },
+                "ds:cy78UO": {
+                  "content": "Lumen Choir"
+                },
+                "ds:DlxzjV": {
+                  "icon": "tag"
+                },
+                "ds:yqx7kk": {
+                  "content": "Because you like Dream pop"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "u85CeW",
+              "name": "Sheet Slot",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "justifyContent": "end",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "I9tIc1",
+                  "ref": "ds:k9PTeF",
+                  "name": "Surface/Sheet",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:3Hvf8i": {
+                      "type": "frame",
+                      "id": "lkeFqS",
+                      "name": "Sheet Content",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ZJj6zc",
+                          "name": "Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "n2dQvD",
+                              "ref": "ds:rUgRzr",
+                              "name": "Media/Cover",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "url": "../design-system/assets/hero/night-signal.png",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "u4DzVf",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "ehhkY8",
+                                  "ref": "ds:SOt7Oe",
+                                  "name": "Text/Body Strong",
+                                  "content": "Velvet Coast"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "jhWhnb",
+                                  "ref": "ds:C5Ih8u",
+                                  "name": "Text/Muted",
+                                  "content": "Static Bloom"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "2DfUWG",
+                          "name": "Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "mjDr4Y",
+                              "ref": "ds:zBEiKg",
+                              "name": "Icon/Primary",
+                              "icon": "compass",
+                              "width": 18,
+                              "height": 18
+                            },
+                            {
+                              "type": "ref",
+                              "id": "r2vbat",
+                              "ref": "ds:fLuqjC",
+                              "name": "Text/H4",
+                              "content": "Why this?"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ref",
+                          "id": "JoE5uR",
+                          "ref": "ds:SOt7Oe",
+                          "name": "Text/Body Strong",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Something new for you"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "WxK50V",
+                          "ref": "ds:C5Ih8u",
+                          "name": "Text/Muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Now and then we add music outside your usual listening, so your recommendations stay fresh."
+                        },
+                        {
+                          "type": "ref",
+                          "id": "ju1Z3Y",
+                          "ref": "ds:RlxQk",
+                          "name": "Divider",
+                          "width": "fill_container"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "oCzdc0",
+                          "name": "Column",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "SpmRsc",
+                              "ref": "ds:DTwJb",
+                              "name": "Button / Not interested",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ds:GyGLK": {
+                                  "content": "Not interested"
+                                },
+                                "ds:DsOu2": {
+                                  "icon": "ban"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "H7INbZ",
+                              "ref": "ds:DTwJb",
+                              "name": "Button / Edit your taste",
+                              "width": "fill_container",
+                              "descendants": {
+                                "ds:GyGLK": {
+                                  "content": "Edit your taste"
+                                },
+                                "ds:DsOu2": {
+                                  "icon": "sliders-horizontal"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "h0APd5",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "RF9vGT",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 49770,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "Hwz44F",
+      "name": "Home / Made for you · new listener / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "dzOPRv",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "Hr0xmk",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "RdWTAi",
+                  "ref": "ds:MgMQ2L",
+                  "name": "Text/H1",
+                  "content": "Good evening, Maya"
+                },
+                {
+                  "type": "frame",
+                  "id": "SxEosl",
+                  "name": "State Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "edKQHU",
+                      "ref": "ds:UacIqy",
+                      "name": "State / Your recommendations are on the way",
+                      "descendants": {
+                        "ds:QTS6fY": {
+                          "icon": "sparkles"
+                        },
+                        "ds:LaYbWr": {
+                          "content": "Your recommendations are on the way"
+                        },
+                        "ds:IowS15": {
+                          "content": "Play a few tracks or pick genres and artists you like, and Made For You fills up."
+                        },
+                        "ds:PKR600/ds:NVe7y": {
+                          "content": "Pick your taste"
+                        },
+                        "ds:Sk1EVh/ds:i6a4e": {
+                          "content": "Browse genres"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 50260,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "Rqquw4",
+      "name": "Home / Made for you · new listener / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "JKKgQi",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "MnRV88",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "4T8KEM",
+              "name": "State Area",
+              "width": "fill_container",
+              "height": "fill_container",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "YTx3GX",
+                  "ref": "ds:UacIqy",
+                  "name": "State / Your recommendations are on the way",
+                  "descendants": {
+                    "ds:QTS6fY": {
+                      "icon": "sparkles"
+                    },
+                    "ds:LaYbWr": {
+                      "content": "Your recommendations are on the way"
+                    },
+                    "ds:IowS15": {
+                      "content": "Play a few tracks or pick genres and artists you like, and Made For You fills up."
+                    },
+                    "ds:PKR600/ds:NVe7y": {
+                      "content": "Pick your taste"
+                    },
+                    "ds:Sk1EVh/ds:i6a4e": {
+                      "content": "Browse genres"
+                    }
+                  },
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xM0zqc",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "jpiqNg",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 51800,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "GhybTX",
+      "name": "Home / Similar tracks / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "gW9Pi4",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "mjXEpK",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MJnKYe",
+                  "name": "Row",
+                  "gap": 40,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "C9SHS4",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "width": 420,
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "eycUve",
+                          "ref": "ds:awAtR9",
+                          "name": "Media/Cover Large",
+                          "width": 420,
+                          "height": 420,
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "5V7iuj",
+                          "name": "Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "j6oDeU",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "1iQq7W",
+                                  "ref": "ds:MgMQ2L",
+                                  "name": "Text/H1",
+                                  "content": "Afterglow"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "exVPw9",
+                                  "ref": "ds:C5Ih8u",
+                                  "name": "Text/Muted",
+                                  "content": "Nova & the Static"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ref",
+                              "id": "eQOJWY",
+                              "ref": "ds:zBEiKg",
+                              "name": "Icon/Primary",
+                              "icon": "heart",
+                              "width": 24,
+                              "height": 24
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kJPvKY",
+                          "name": "Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "KYSQgT",
+                              "ref": "ds:G5tJp",
+                              "name": "Button / Start radio",
+                              "descendants": {
+                                "ds:d2zCI": {
+                                  "content": "Start radio"
+                                },
+                                "ds:wFUna": {
+                                  "icon": "radio"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zYKPig",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "fH6RQw",
+                          "ref": "ds:zVqAJC",
+                          "name": "Section Header",
+                          "descendants": {
+                            "ds:zBZfky": {
+                              "content": "Similar tracks"
+                            },
+                            "ds:uyhHlD": {
+                              "content": "Start radio"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iDOusQ",
+                          "name": "Songs",
+                          "layout": "vertical",
+                          "gap": 0,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "OaMBR1",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "1"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Night Signal"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Mira Sol"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:56"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "D6uc4U",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "2"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Static Lines"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Kite Harbor"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:47"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "U1Wnsm",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "3"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Echoes in Motion"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Lumen Choir"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "4:21"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "PrkSFd",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "4"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-drift-control.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Drift Control"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Mira Sol"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:19"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "syj0qX",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "5"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Glass Horizon"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Nova & the Static"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "4:28"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "ftxham",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "6"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Low Orbit"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Kite Harbor"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:05"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": false
+            },
+            "ds:VZD6U": {
+              "enabled": false
+            },
+            "ds:z5MVM": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      "x": 52290,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "svsNa0",
+      "name": "Home / Similar tracks / Mobile",
+      "width": 390,
+      "height": 1160,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "uKX2E9",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "rxM6jv",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Now playing"
+            },
+            "ds:hgNxYE": {
+              "icon": "chevron-down"
+            },
+            "ds:zbRXzZ": {
+              "icon": "ellipsis"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "6wQD74",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "omujmf",
+              "ref": "ds:awAtR9",
+              "name": "Media/Cover Large",
+              "width": 240,
+              "height": 240,
+              "fill": {
+                "type": "image",
+                "url": "../design-system/assets/albums/album-afterglow.webp",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "lG8hFR",
+              "name": "Row",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DtY1Qv",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "Prz9db",
+                      "ref": "ds:RoXXJv",
+                      "name": "Text/H2",
+                      "content": "Afterglow"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "SJeMzk",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Nova & the Static"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "EFHIxX",
+                  "ref": "ds:zBEiKg",
+                  "name": "Icon/Primary",
+                  "icon": "heart",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "g2zU9a",
+              "ref": "ds:SbrVsk",
+              "name": "Seek Bar"
+            },
+            {
+              "type": "ref",
+              "id": "nhHp1k",
+              "ref": "ds:8PfYYb",
+              "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "kPNruq",
+              "ref": "ds:fLuqjC",
+              "name": "Text/H4",
+              "content": "Similar tracks"
+            },
+            {
+              "type": "ref",
+              "id": "fo64qs",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Night Signal",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Night Signal"
+                },
+                "ds:rFh9q": {
+                  "content": "Mira Sol"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "WZivlK",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Static Lines",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Static Lines"
+                },
+                "ds:rFh9q": {
+                  "content": "Kite Harbor"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "ZtGzMU",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Echoes in Motion",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Echoes in Motion"
+                },
+                "ds:rFh9q": {
+                  "content": "Lumen Choir"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "4VMkEL",
+              "ref": "ds:G5tJp",
+              "name": "Button / Start radio",
+              "width": "fill_container",
+              "descendants": {
+                "ds:d2zCI": {
+                  "content": "Start radio"
+                },
+                "ds:wFUna": {
+                  "icon": "radio"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bMLdWv",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "JLxACE",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 53830,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "DKkQWm",
+      "name": "Home / Now playing · radio / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "FytOuK",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "NimCFh",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "35jAEZ",
+                  "name": "Row",
+                  "gap": 40,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PgxQCz",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "width": 420,
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "LLu4fL",
+                          "ref": "ds:awAtR9",
+                          "name": "Media/Cover Large",
+                          "width": 420,
+                          "height": 420,
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ELX8rB",
+                          "name": "Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "8CbyCa",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "81yNth",
+                                  "ref": "ds:MgMQ2L",
+                                  "name": "Text/H1",
+                                  "content": "Afterglow"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "X9l5ZW",
+                                  "ref": "ds:C5Ih8u",
+                                  "name": "Text/Muted",
+                                  "content": "Nova & the Static"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ref",
+                              "id": "3byvyR",
+                              "ref": "ds:zBEiKg",
+                              "name": "Icon/Primary",
+                              "icon": "heart",
+                              "width": 24,
+                              "height": 24
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HepFzl",
+                          "name": "Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "xqfVK5",
+                              "ref": "ds:G5tJp",
+                              "name": "Button / Start radio",
+                              "descendants": {
+                                "ds:d2zCI": {
+                                  "content": "Start radio"
+                                },
+                                "ds:wFUna": {
+                                  "icon": "radio"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y9yq4w",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "Cznj0C",
+                          "ref": "ds:yjiPHo",
+                          "name": "Text/Eyebrow",
+                          "content": "PLAYING FROM"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "z2dqMc",
+                          "ref": "ds:KR1aTh",
+                          "name": "Queue/Source",
+                          "descendants": {
+                            "ds:0xzNr8": {
+                              "icon": "radio"
+                            },
+                            "ds:7niVVR": {
+                              "content": "Radio · based on Afterglow"
+                            },
+                            "ds:ibauLZ": {
+                              "content": "Similar tracks keep coming as you listen"
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "uXNMrI",
+                          "ref": "ds:zVqAJC",
+                          "name": "Section Header",
+                          "descendants": {
+                            "ds:zBZfky": {
+                              "content": "Similar tracks"
+                            },
+                            "ds:uyhHlD": {
+                              "content": "Start radio"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jMRhyL",
+                          "name": "Songs",
+                          "layout": "vertical",
+                          "gap": 0,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "rgHMmR",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "1"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Night Signal"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Mira Sol"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:56"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "mF4qki",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "2"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Static Lines"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Kite Harbor"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:47"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "DTp5vg",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "3"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Echoes in Motion"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Lumen Choir"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "4:21"
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "id": "GhyzvV",
+                              "ref": "ds:boira6",
+                              "name": "Chart Row",
+                              "descendants": {
+                                "ds:xhiCc0": {
+                                  "content": "4"
+                                },
+                                "ds:A4Gc1D": {
+                                  "enabled": false
+                                },
+                                "ds:hWAZpW": {
+                                  "fill": {
+                                    "type": "image",
+                                    "url": "../design-system/assets/albums/album-drift-control.webp",
+                                    "mode": "cover"
+                                  }
+                                },
+                                "ds:cPTLNb": {
+                                  "content": "Drift Control"
+                                },
+                                "ds:7G5moD": {
+                                  "content": "Mira Sol"
+                                },
+                                "ds:RtbfeQ": {
+                                  "enabled": false
+                                },
+                                "ds:WiwN5e": {
+                                  "content": "3:19"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": false
+            },
+            "ds:VZD6U": {
+              "enabled": false
+            },
+            "ds:z5MVM": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      "x": 54320,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "PNpAM0",
+      "name": "Home / Now playing · radio / Mobile",
+      "width": 390,
+      "height": 1160,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "jNUfGT",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "e2yO6H",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Radio · Afterglow"
+            },
+            "ds:hgNxYE": {
+              "icon": "chevron-down"
+            },
+            "ds:zbRXzZ": {
+              "icon": "ellipsis"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "h9q52g",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "H0O3Wh",
+              "ref": "ds:awAtR9",
+              "name": "Media/Cover Large",
+              "width": 240,
+              "height": 240,
+              "fill": {
+                "type": "image",
+                "url": "../design-system/assets/albums/album-afterglow.webp",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "KRm6ma",
+              "name": "Row",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "KYBRuN",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "EPiXEp",
+                      "ref": "ds:RoXXJv",
+                      "name": "Text/H2",
+                      "content": "Afterglow"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "BgF3nA",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Nova & the Static"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "NS6CWV",
+                  "ref": "ds:zBEiKg",
+                  "name": "Icon/Primary",
+                  "icon": "heart",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "rDIU1n",
+              "ref": "ds:SbrVsk",
+              "name": "Seek Bar"
+            },
+            {
+              "type": "ref",
+              "id": "EH8bAO",
+              "ref": "ds:8PfYYb",
+              "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "30UzMy",
+              "ref": "ds:KR1aTh",
+              "name": "Queue/Source",
+              "descendants": {
+                "ds:0xzNr8": {
+                  "icon": "radio"
+                },
+                "ds:7niVVR": {
+                  "content": "Radio · based on Afterglow"
+                },
+                "ds:ibauLZ": {
+                  "content": "Similar tracks keep coming as you listen"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "4HYSnJ",
+              "ref": "ds:fLuqjC",
+              "name": "Text/H4",
+              "content": "Similar tracks"
+            },
+            {
+              "type": "ref",
+              "id": "NriX8F",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Night Signal",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Night Signal"
+                },
+                "ds:rFh9q": {
+                  "content": "Mira Sol"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "0Oso9i",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Static Lines",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Static Lines"
+                },
+                "ds:rFh9q": {
+                  "content": "Kite Harbor"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "kmsyvJ",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "YMDjJD",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 55860,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "jsFT4n",
+      "name": "Home / Similar tracks · loading / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "t5oZne",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "xgG4an",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fCmohF",
+                  "name": "Row",
+                  "gap": 40,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZFeiAI",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "width": 420,
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "ReMIk0",
+                          "ref": "ds:awAtR9",
+                          "name": "Media/Cover Large",
+                          "width": 420,
+                          "height": 420,
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "0LEGYp",
+                          "name": "Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "w57AtJ",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "4G194A",
+                                  "ref": "ds:MgMQ2L",
+                                  "name": "Text/H1",
+                                  "content": "Afterglow"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "T2z6rK",
+                                  "ref": "ds:C5Ih8u",
+                                  "name": "Text/Muted",
+                                  "content": "Nova & the Static"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ref",
+                              "id": "tquvdF",
+                              "ref": "ds:zBEiKg",
+                              "name": "Icon/Primary",
+                              "icon": "heart",
+                              "width": 24,
+                              "height": 24
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "7Tao9O",
+                          "name": "Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "DT9Plm",
+                              "ref": "ds:G5tJp",
+                              "name": "Button / Start radio",
+                              "descendants": {
+                                "ds:d2zCI": {
+                                  "content": "Start radio"
+                                },
+                                "ds:wFUna": {
+                                  "icon": "radio"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YcDZ1y",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "eh5enD",
+                          "ref": "ds:zVqAJC",
+                          "name": "Section Header",
+                          "descendants": {
+                            "ds:zBZfky": {
+                              "content": "Similar tracks"
+                            },
+                            "ds:uyhHlD": {
+                              "content": "Start radio"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bbtjlL",
+                          "name": "Skeleton Rows",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "ZVC5BU",
+                              "ref": "ds:UQLq9V",
+                              "name": "Skeleton/Track Row",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "01JQsH",
+                              "ref": "ds:UQLq9V",
+                              "name": "Skeleton/Track Row",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "JaznVR",
+                              "ref": "ds:UQLq9V",
+                              "name": "Skeleton/Track Row",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "SfXPEN",
+                              "ref": "ds:UQLq9V",
+                              "name": "Skeleton/Track Row",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "Dikq2O",
+                              "ref": "ds:UQLq9V",
+                              "name": "Skeleton/Track Row",
+                              "width": "fill_container"
+                            },
+                            {
+                              "type": "ref",
+                              "id": "GSoHOl",
+                              "ref": "ds:UQLq9V",
+                              "name": "Skeleton/Track Row",
+                              "width": "fill_container"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": false
+            },
+            "ds:VZD6U": {
+              "enabled": false
+            },
+            "ds:z5MVM": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      "x": 56350,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "npnITx",
+      "name": "Home / Similar tracks · loading / Mobile",
+      "width": 390,
+      "height": 1160,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "HPzjBN",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "UCVH9K",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Now playing"
+            },
+            "ds:hgNxYE": {
+              "icon": "chevron-down"
+            },
+            "ds:zbRXzZ": {
+              "icon": "ellipsis"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "X5cbre",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "pqJIhw",
+              "ref": "ds:awAtR9",
+              "name": "Media/Cover Large",
+              "width": 240,
+              "height": 240,
+              "fill": {
+                "type": "image",
+                "url": "../design-system/assets/albums/album-afterglow.webp",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "sdpjAc",
+              "name": "Row",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "G5OOyC",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "OAjhyj",
+                      "ref": "ds:RoXXJv",
+                      "name": "Text/H2",
+                      "content": "Afterglow"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "LpQs9z",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Nova & the Static"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "N1yddH",
+                  "ref": "ds:zBEiKg",
+                  "name": "Icon/Primary",
+                  "icon": "heart",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "rcHitK",
+              "ref": "ds:SbrVsk",
+              "name": "Seek Bar"
+            },
+            {
+              "type": "ref",
+              "id": "mXURCO",
+              "ref": "ds:8PfYYb",
+              "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "jgqQmR",
+              "ref": "ds:fLuqjC",
+              "name": "Text/H4",
+              "content": "Similar tracks"
+            },
+            {
+              "type": "frame",
+              "id": "mhsCV6",
+              "name": "Skeleton Rows",
+              "layout": "vertical",
+              "gap": 16,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "MivOXJ",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "ref",
+                  "id": "zIqXLs",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "ref",
+                  "id": "Qj6qHc",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "0dfciv",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "ssg82F",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 57890,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "tcyRWD",
+      "name": "Home / Similar tracks · none / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "T8EOZf",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "BKUwh5",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l3TC02",
+                  "name": "Row",
+                  "gap": 40,
+                  "alignItems": "start",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xsFIcQ",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "width": 420,
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "pJDxzj",
+                          "ref": "ds:awAtR9",
+                          "name": "Media/Cover Large",
+                          "width": 420,
+                          "height": 420,
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yMSHiB",
+                          "name": "Row",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "qQq0mc",
+                              "name": "Column",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "gKIEg7",
+                                  "ref": "ds:MgMQ2L",
+                                  "name": "Text/H1",
+                                  "content": "Afterglow"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "l75ViA",
+                                  "ref": "ds:C5Ih8u",
+                                  "name": "Text/Muted",
+                                  "content": "Nova & the Static"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "ref",
+                              "id": "p5DwpY",
+                              "ref": "ds:zBEiKg",
+                              "name": "Icon/Primary",
+                              "icon": "heart",
+                              "width": 24,
+                              "height": 24
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BceIJV",
+                          "name": "Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "THZukt",
+                              "ref": "ds:G5tJp",
+                              "name": "Button / Start radio",
+                              "descendants": {
+                                "ds:d2zCI": {
+                                  "content": "Start radio"
+                                },
+                                "ds:wFUna": {
+                                  "icon": "radio"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sv3555",
+                      "name": "Column",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "2wpq3h",
+                          "ref": "ds:zVqAJC",
+                          "name": "Section Header",
+                          "descendants": {
+                            "ds:zBZfky": {
+                              "content": "Similar tracks"
+                            },
+                            "ds:uyhHlD": {
+                              "content": "Start radio"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VypTEe",
+                          "name": "State Area",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "id": "NUqiN8",
+                              "ref": "ds:UacIqy",
+                              "name": "State / No similar tracks yet",
+                              "descendants": {
+                                "ds:QTS6fY": {
+                                  "icon": "radio"
+                                },
+                                "ds:LaYbWr": {
+                                  "content": "No similar tracks yet"
+                                },
+                                "ds:IowS15": {
+                                  "content": "When more people play this track, similar ones show up here."
+                                },
+                                "ds:PKR600": {
+                                  "enabled": false
+                                },
+                                "ds:Sk1EVh": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": false
+            },
+            "ds:VZD6U": {
+              "enabled": false
+            },
+            "ds:z5MVM": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      "x": 58380,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
+    },
+    {
+      "type": "frame",
+      "id": "PLzFGd",
+      "name": "Home / Similar tracks · none / Mobile",
+      "width": 390,
+      "height": 1160,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "X82eNB",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "8y7BC3",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Now playing"
+            },
+            "ds:hgNxYE": {
+              "icon": "chevron-down"
+            },
+            "ds:zbRXzZ": {
+              "icon": "ellipsis"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "dVZg1Q",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "1PMKrx",
+              "ref": "ds:awAtR9",
+              "name": "Media/Cover Large",
+              "width": 240,
+              "height": 240,
+              "fill": {
+                "type": "image",
+                "url": "../design-system/assets/albums/album-afterglow.webp",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "4ilolf",
+              "name": "Row",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "UeukOC",
+                  "name": "Column",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "ioAixL",
+                      "ref": "ds:RoXXJv",
+                      "name": "Text/H2",
+                      "content": "Afterglow"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "hdWuPL",
+                      "ref": "ds:C5Ih8u",
+                      "name": "Text/Muted",
+                      "content": "Nova & the Static"
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "Lk2FFB",
+                  "ref": "ds:zBEiKg",
+                  "name": "Icon/Primary",
+                  "icon": "heart",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "PmEg1U",
+              "ref": "ds:SbrVsk",
+              "name": "Seek Bar"
+            },
+            {
+              "type": "ref",
+              "id": "IcX1I4",
+              "ref": "ds:8PfYYb",
+              "name": "Transport"
+            },
+            {
+              "type": "ref",
+              "id": "7xwzqa",
+              "ref": "ds:fLuqjC",
+              "name": "Text/H4",
+              "content": "Similar tracks"
+            },
+            {
+              "type": "frame",
+              "id": "aFnK3b",
+              "name": "State Area",
+              "width": "fill_container",
+              "height": "fill_container",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "ALPYnt",
+                  "ref": "ds:UacIqy",
+                  "name": "State / No similar tracks yet",
+                  "descendants": {
+                    "ds:QTS6fY": {
+                      "icon": "radio"
+                    },
+                    "ds:LaYbWr": {
+                      "content": "No similar tracks yet"
+                    },
+                    "ds:IowS15": {
+                      "content": "When more people play this track, similar ones show up here."
+                    },
+                    "ds:PKR600": {
+                      "enabled": false
+                    },
+                    "ds:Sk1EVh": {
+                      "enabled": false
+                    }
+                  },
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gSPIqk",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "ibEwyl",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 59920,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main — Player home: library quick grid, recommendations, artists, recently played."
     }
   ]
 }

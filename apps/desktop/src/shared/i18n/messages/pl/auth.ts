@@ -93,5 +93,26 @@ export const auth: Messages<typeof english> = {
     failedTitle: 'Ten link nie zadziałał',
     failedDescription: 'Mógł wygasnąć. Wyślij nowy poniżej.',
   },
+  social: {
+    or: 'lub',
+    google: 'Kontynuuj z Google',
+    facebook: 'Kontynuuj z Facebookiem',
+    waiting: 'Dokończ logowanie w przeglądarce. Bitrate otworzy się ponownie, gdy skończysz.',
+    consentRequired: 'Aby kontynuować, zaakceptuj Warunki korzystania i Zasady społeczności.',
+    callbackTitle: 'Trwa logowanie…',
+    callbackSubtitle: 'Łączymy Twoje konto z Bitrate.',
+    failedTitle: 'Logowanie nie powiodło się',
+    failed: {
+      generic: 'Logowanie przez serwis społecznościowy nie zostało dokończone. Spróbuj ponownie.',
+      expired: 'To logowanie wygasło. Zacznij ponownie na ekranie logowania.',
+      accountExists:
+        'Konto z tym adresem e-mail już istnieje. Najpierw zaloguj się hasłem i potwierdź adres e-mail.',
+      accountUnavailable: 'To konto nie jest już dostępne.',
+      deletionPending: 'To konto jest usuwane. Zaloguj się hasłem, aby to anulować.',
+      emailMissing: 'To konto nie przekazało potwierdzonego adresu e-mail. Zaloguj się inaczej.',
+      unavailable: 'Ten sposób logowania nie jest jeszcze dostępny. Zaloguj się inaczej.',
+      legal: 'Aby utworzyć konto, zaakceptuj Warunki korzystania i Zasady społeczności.',
+    },
+  },
   backToLogin: 'Wróć do logowania',
 }
