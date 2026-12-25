@@ -24,11 +24,16 @@ vi.mock('@tanstack/react-start', () => ({
   createStart: start.createStart,
 }))
 
+/**
+ * Re-evaluates `start.ts` on every call: the module registry caches it after the first import,
+ * and mock call records may be cleared between tests, so each test builds its own instance.
+ */
 async function load() {
+  vi.resetModules()
   start.createCsrfMiddleware.mockReturnValue(start.csrfMiddleware)
   await import('./start')
-  const csrfCall = start.createCsrfMiddleware.mock.calls[0]
-  const startCall = start.createStart.mock.calls[0]
+  const csrfCall = start.createCsrfMiddleware.mock.lastCall
+  const startCall = start.createStart.mock.lastCall
   if (!csrfCall || !startCall) {
     throw new Error('start.ts did not build its instance')
   }
