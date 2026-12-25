@@ -42,6 +42,9 @@ model User {
   playbackEvents         PlaybackEvent[]
   notInterested          NotInterested[]
   tasteExclusions        TasteExclusion[]
+  recommendationEvents   RecommendationEvent[]
+  tasteGenres            TasteGenre[]
+  tasteOnboarding        TasteOnboarding?
   playlistTracksAdded    PlaylistTrack[]
   following              UserFollow[]            @relation("UserFollowing")
   followers              UserFollow[]            @relation("UserFollowers")
