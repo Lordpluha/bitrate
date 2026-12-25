@@ -97,6 +97,22 @@ updates:
       # line height and every labelled field shifts; needs a visual review first.
       - dependency-name: "tailwind-merge"
         versions: [">=3.7.1"]
+      # Held in #641 and again in #759. 2.6.5+ reformats files (CI format check fails)
+      # and adds noDescendingSpecificity warnings in web-artists CSS (lint fails on
+      # warnings); a linter upgrade needs its own cleanup PR.
+      - dependency-name: "@biomejs/biome"
+        versions: [">=2.6.5"]
+      # 3.x drops jest/async-storage-mock, which apps/mobile jest.setup.ts imports.
+      - dependency-name: "@react-native-async-storage/async-storage"
+        versions: [">=3.0.0"]
+      # 5.61.1 breaks the packaged player custom element (Svelte invalid_bundler_config:
+      # "DOM operations have not been initialized"), failing the admin player tests.
+      - dependency-name: "svelte"
+        versions: [">=5.60.0"]
+      # 4.24.3+ changes panel flex values and adds data-resizing (ui-react snapshots);
+      # needs a visual review, not a blind snapshot update.
+      - dependency-name: "react-resizable-panels"
+        versions: [">=4.24.2"]
 
   - package-ecosystem: cargo
     directory: "/apps/desktop/src-tauri"
