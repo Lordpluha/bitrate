@@ -4904,6 +4904,10 @@ const RESOURCES = {
     "sub": "kite@harbortapes.fm · joined Nov 18, 2024 · Lisbon, PT",
     "actions": [
       {
+        "icon": "tick",
+        "label": "Turn on AI promotion"
+      },
+      {
         "icon": "log-out",
         "label": "Revoke sessions",
         "dialog": "sessions"
@@ -4951,6 +4955,30 @@ const RESOURCES = {
               [
                 "Two-step sign-in",
                 "On"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "w": 2,
+        "icon": "trend",
+        "title": "AI promotion",
+        "meta": "Rollout switch for this artist",
+        "blocks": [
+          {
+            "type": "kv",
+            "rows": [
+              [
+                "Status",
+                {
+                  "tone": "flat",
+                  "t": "Off"
+                }
+              ],
+              [
+                "Takes effect",
+                "On the artist’s next request"
               ]
             ]
           }
@@ -7474,9 +7502,15 @@ const RESOURCES_UK = {
   "kite@harbortapes.fm · joined Nov 18, 2024 · Lisbon, PT": "kite@harbortapes.fm · з 18 лист. 2024 · Лісабон, PT",
   "Profile": "Профіль",
   "Account and verification": "Акаунт і верифікація",
+  "AI promotion": "AI-просування",
+  "Rollout switch for this artist": "Перемикач розгортання для цього артиста",
+  "Takes effect": "Діє",
+  "On the artist’s next request": "З наступного запиту артиста",
+  "Turn on AI promotion": "Увімкнути AI-просування",
   "Username": "Ім’я користувача",
   "Two-step sign-in": "Двоетапний вхід",
   "On": "Увімкнено",
+  "Off": "Вимкнено",
   "Activity": "Активність",
   "Monthly listeners": "Слухачів за місяць",
   "Releases": "Релізи",

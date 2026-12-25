@@ -7,6 +7,7 @@ export function artist(overrides: Partial<Artist> = {}): Artist {
     username: 'dj-test',
     email: 'dj@example.com',
     verified: false,
+    promotionEnabled: false,
     monthlyListeners: 0,
     country: null,
     createdAt: new Date('2026-09-01T09:59:00.000Z'),

@@ -9,6 +9,9 @@ export class StubArtistRepository extends ArtistRepository {
   readonly setVerificationMock = vi.fn<ArtistRepository['setVerification']>(
     notStubbed('ArtistRepository.setVerification'),
   )
+  readonly setPromotionMock = vi.fn<ArtistRepository['setPromotion']>(
+    notStubbed('ArtistRepository.setPromotion'),
+  )
   readonly deactivateMock = vi.fn<ArtistRepository['deactivate']>(
     notStubbed('ArtistRepository.deactivate'),
   )
@@ -39,6 +42,12 @@ export class StubArtistRepository extends ArtistRepository {
     ...args: Parameters<ArtistRepository['setVerification']>
   ): ReturnType<ArtistRepository['setVerification']> {
     return this.setVerificationMock(...args)
+  }
+
+  override setPromotion(
+    ...args: Parameters<ArtistRepository['setPromotion']>
+  ): ReturnType<ArtistRepository['setPromotion']> {
+    return this.setPromotionMock(...args)
   }
 
   override deactivate(

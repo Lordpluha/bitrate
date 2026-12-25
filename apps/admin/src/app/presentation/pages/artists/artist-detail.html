@@ -30,6 +30,11 @@
           {{ (a.verified ? 'artists.action.unverify' : 'artists.action.verify') | transloco }}
         </button>
       }
+      <app-artist-promotion-action
+        [artist]="a"
+        (changed)="reload()"
+        (failed)="actionError.set({ key: 'artist.promotion.error', params: { name: a.username } })"
+      />
       @if (canRevokeSessions() && revocation(a).allowed && armed() !== 'revoke-sessions') {
         <button hlmBtn variant="secondary" type="button" (click)="arm('revoke-sessions')">
           <ng-icon name="lucideLogOut" aria-hidden="true" />
@@ -104,6 +109,8 @@
         </app-kv-row>
       </div>
     </app-tile>
+
+    <app-artist-promotion-tile [artist]="a" (changed)="reload()" />
 
     <app-tile
       icon="lucideActivity"
