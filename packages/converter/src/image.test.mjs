@@ -67,6 +67,11 @@ describe('convertImage', () => {
       expect(result.output).toBe('/img.webp')
     })
 
+    it('replaces only the final extension, not a dot in a directory name', async () => {
+      const result = await convertImage({ input: '/my.photos/holiday.jpg' })
+      expect(result.output).toBe('/my.photos/holiday.webp')
+    })
+
     it('uses the provided output path verbatim', async () => {
       const result = await convertImage({ input: '/a.png', output: '/custom/out.webp' })
       expect(result.output).toBe('/custom/out.webp')
