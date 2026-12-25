@@ -12,4 +12,5 @@ model Genre {
   albums      AlbumGenre[]
   artists     ArtistGenre[]
   trackDrafts ArtistTrackDraftGenre[]
+  tasteGenres TasteGenre[]
 }

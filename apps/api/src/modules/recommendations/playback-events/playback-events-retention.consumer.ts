@@ -1,6 +1,7 @@
 import { InjectQueue, Processor, WorkerHost } from '@nestjs/bullmq'
 import { Injectable, Logger, type OnModuleInit } from '@nestjs/common'
 import type { Job, Queue } from 'bullmq'
+import { RecommendationEventsService } from '../feedback/recommendation-events.service'
 import { PlaybackEventsService } from './playback-events.service'
 
 export const PLAYBACK_EVENTS_RETENTION_QUEUE = 'playback-events-retention'
@@ -21,6 +22,7 @@ export class PlaybackEventsRetentionConsumer extends WorkerHost implements OnMod
 
   constructor(
     private readonly events: PlaybackEventsService,
+    private readonly recommendationEvents: RecommendationEventsService,
     @InjectQueue(PLAYBACK_EVENTS_RETENTION_QUEUE) private readonly queue: Queue,
   ) {
     super()
@@ -41,5 +43,9 @@ export class PlaybackEventsRetentionConsumer extends WorkerHost implements OnMod
     }
     const removed = await this.events.removeExpired()
     if (removed > 0) this.logger.log(`Removed ${removed} expired playback events`)
+    const removedRecommendations = await this.recommendationEvents.removeExpired()
+    if (removedRecommendations > 0) {
+      this.logger.log(`Removed ${removedRecommendations} expired recommendation events`)
+    }
   }
 }

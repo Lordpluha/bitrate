@@ -10,7 +10,9 @@ export const SERVING_PARAMS = {
   seedWindowDays: 90,
   /** Most candidates one source contributes. */
   perSourceLimit: 200,
+  /** A followed artist's release this recent counts three times its popularity. */
   followedReleaseWindowDays: 30,
+  followedReleaseBoost: 3,
   friendsWindowDays: 14,
   freshWindowDays: 14,
   /** Tracks played this recently are left out of the personal list. */
@@ -26,6 +28,7 @@ export const SERVING_PARAMS = {
 export const SOURCE_WEIGHTS: Readonly<Record<CandidateSource, number>> = {
   SIMILAR: 1,
   FOLLOWED_ARTIST: 0.8,
+  PICKED_GENRE: 0.5,
   FRIENDS: 0.6,
   FRESH: 0.4,
   POPULAR: 0.3,
