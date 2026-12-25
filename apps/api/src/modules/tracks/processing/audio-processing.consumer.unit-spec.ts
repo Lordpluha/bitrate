@@ -613,7 +613,9 @@ describe('AudioProcessingConsumer', () => {
       await consumer.onFailed(job as never, new Error('permanent failure'))
 
       expect(prisma.track.updateMany).not.toHaveBeenCalled()
-      expect(storage.deletePrefix).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`-${SALT}$`)))
+      expect(storage.deletePrefix).toHaveBeenCalledWith(
+        expect.stringMatching(new RegExp(`-${SALT}$`)),
+      )
       expect(storage.deletePrefix).not.toHaveBeenCalledWith(OLD_ROOT)
       expect(deadLetterQueue.add).toHaveBeenCalled()
       expect(releasePublishing.add).not.toHaveBeenCalled()

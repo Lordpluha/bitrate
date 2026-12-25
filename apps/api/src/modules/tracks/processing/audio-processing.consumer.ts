@@ -119,7 +119,12 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
     /** A re-encryption keeps the track published: it claims a READY track and only counts (#744). */
     const started = data.keepPublished
       ? await this.prisma.track.updateMany({
-          where: { id: trackId, audioUrl: sourceFileName, processingStatus: 'READY', deletedAt: null },
+          where: {
+            id: trackId,
+            audioUrl: sourceFileName,
+            processingStatus: 'READY',
+            deletedAt: null,
+          },
           data: { processingAttempts: { increment: 1 } },
         })
       : await this.prisma.track.updateMany({
