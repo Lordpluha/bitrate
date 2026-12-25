@@ -161,8 +161,12 @@ describe.each([
     const { client, result } = renderWithClient(hook)
     const invalidate = vi.spyOn(client, 'invalidateQueries')
 
-    await act(() => result.current.mutateAsync('s1').catch(() => undefined))
+    const outcome = await act(() =>
+      result.current.mutateAsync('s1').catch((error: unknown) => error),
+    )
 
+    expect(outcome).toMatchObject({ status: 403 })
+    await waitFor(() => expect(result.current.isError).toBe(true))
     expect(result.current.error).toMatchObject({ status: 403 })
     expect(invalidate).not.toHaveBeenCalled()
   })
