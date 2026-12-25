@@ -245,6 +245,7 @@ overrides:
   zod: 4.6.7
   '@tanstack/react-query': 5.108.4
   '@tanstack/react-query-devtools': 5.108.4
+  es-toolkit: ^1.53.1
 
 patchedDependencies:
   react-native-track-player@4.1.2: deb3d6c6623f8c364254dda00f98e1f02befba7602ba3f8ef7d411587af42d2d
@@ -13132,9 +13133,6 @@ packages:
   es-to-primitive@1.3.4:
     resolution: {integrity: sha512-yPDz7wqpg1/mmHLmS3tcfTfbw5f1eryXvyghYBffGdERwe+mV7ZcWzTR8LR17Kvqt3qfPurjlonmnq3MKXIOXw==}
     engines: {node: '>= 0.4'}
-
-  es-toolkit@1.52.0:
-    resolution: {integrity: sha512-XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==}
 
   es-toolkit@1.53.1:
     resolution: {integrity: sha512-VhMc6IXmexu8iYFfL2aaAww6IvJTdHlqBLruLoEUs33YD4IcP5DdZcLOybMsMmmLsiy1c8PsiLsrM0DdIuuRUA==}
@@ -34788,8 +34786,6 @@ snapshots:
       is-date-object: 1.1.0
       is-symbol: 1.1.1
 
-  es-toolkit@1.52.0: {}
-
   es-toolkit@1.53.1: {}
 
   es-toolkit@1.53.2: {}
@@ -38501,7 +38497,7 @@ snapshots:
       dagre-d3-es: 7.0.14
       dayjs: 1.11.23
       dompurify: 3.5.1
-      es-toolkit: 1.52.0
+      es-toolkit: 1.53.2
       fastdom: 1.0.12
       katex: 0.18.10
       khroma: 2.1.0
