@@ -1,4 +1,4 @@
-import type { ConversationSnapshot } from '../domain.js'
+import type { ConversationSnapshot, KnowledgeAudience } from '../domain.js'
 import type { Embedder, KnowledgeHit, KnowledgeIndex } from '../ports.js'
 import type { SupportAgentPolicy } from './policy.js'
 
@@ -10,12 +10,15 @@ export interface RetrievalDeps {
 
 /**
  * Relevant hits for the conversation's audience (plus `all`) in the user's locale, falling
- * back to every locale when the user's has nothing relevant.
+ * back to every locale when the user's has nothing relevant. A messenger contact may be a
+ * listener or an artist, so a conversation outside the web channel searches both audiences;
+ * one without a channel counts as web.
  */
 export async function searchKnowledge(
   { embedder, index, policy }: RetrievalDeps,
   query: string,
-  conversation: Pick<ConversationSnapshot, 'audience' | 'locale'>,
+  conversation: Pick<ConversationSnapshot, 'audience' | 'locale'> &
+    Partial<Pick<ConversationSnapshot, 'channel'>>,
   signal?: AbortSignal,
 ): Promise<KnowledgeHit[]> {
   const [vector] = await embedder.embed([query], signal)
@@ -23,7 +26,7 @@ export async function searchKnowledge(
   const base = {
     vector,
     text: query,
-    audiences: [conversation.audience, 'all'] as const,
+    audiences: audiencesFor(conversation),
     limit: policy.maxHits,
   }
   const relevant = (hits: KnowledgeHit[]) => hits.filter((hit) => hit.score >= policy.minRelevance)
@@ -31,4 +34,12 @@ export async function searchKnowledge(
   const local = relevant(await index.search({ ...base, locale: conversation.locale }, signal))
   if (local.length > 0) return local
   return relevant(await index.search(base, signal))
+}
+
+function audiencesFor({
+  audience,
+  channel = 'web',
+}: Pick<ConversationSnapshot, 'audience'> &
+  Partial<Pick<ConversationSnapshot, 'channel'>>): readonly KnowledgeAudience[] {
+  return channel === 'web' ? [audience, 'all'] : ['listener', 'artist', 'all']
 }

@@ -153,4 +153,19 @@ describe('SupportAgent turn', () => {
       { role: 'user', content: 'x' },
     ])
   })
+
+  it('asks for one answer per audience in a messenger, where the role is unknown', async () => {
+    const systemPromptFor = async (channel: 'telegram' | 'web') => {
+      const { agent, model } = setupAgent([searchStep('x'), { text: 'Answer.' }])
+      await collect(agent.respond({ conversation: conversation({ channel }), message: 'x' }))
+      return model.calls[0]?.system
+    }
+
+    const [messenger, web] = [await systemPromptFor('telegram'), await systemPromptFor('web')]
+    expect(messenger).toMatch(/listener or an artist/)
+    expect(messenger).toMatch(/separate parts/)
+    expect(messenger).not.toMatch(/The user is a listener/)
+    expect(web).toMatch(/The user is a listener/)
+    expect(web).not.toMatch(/separate parts/)
+  })
 })
