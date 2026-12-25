@@ -8,6 +8,7 @@ import {
   OAuthProviderClient,
   OAuthSignInError,
   oauthUsername,
+  type SignInAccount,
 } from '@modules/auth-core'
 import { currentLegalAcceptance } from '@modules/users/current-legal-acceptance'
 import { ConflictException, Injectable } from '@nestjs/common'
@@ -64,6 +65,20 @@ export class OAuthService {
     return this.handleCallback('facebook', code, acceptance)
   }
 
+  /**
+   * Exchanges a provider code and finds, links or creates the matching listener without opening a
+   * session. A native app's sign-in ends here: the session is opened later, when the app redeems
+   * the one-time code it was handed (`NativeOAuthSignInService`).
+   */
+  async resolveUser(
+    provider: OAuthProvider,
+    code: string,
+    acceptance: LegalAcceptance,
+  ): Promise<SignInAccount> {
+    const profile = await this.provider.exchange(provider, code, CALLBACK_BASE)
+    return this.findOrCreateUser(provider, profile, acceptance)
+  }
+
   private async handleCallback(
     provider: OAuthProvider,
     code: string,
@@ -78,7 +93,16 @@ export class OAuthService {
     provider: OAuthProvider,
     profile: OAuthProfile,
     acceptance: LegalAcceptance,
-  ) {
+  ): Promise<LoginResult> {
+    return this.auth.signInVerified(await this.findOrCreateUser(provider, profile, acceptance))
+  }
+
+  /** The account linked to the provider identity, linking or creating one first. */
+  private async findOrCreateUser(
+    provider: OAuthProvider,
+    profile: OAuthProfile,
+    acceptance: LegalAcceptance,
+  ): Promise<SignInAccount> {
     const existing = await this.prisma.userOAuthAccount.findUnique({
       where: { provider_providerAccountId: { provider, providerAccountId: profile.id } },
       select: {
@@ -103,7 +127,7 @@ export class OAuthService {
         throw new OAuthSignInError('deletion_pending', 'The account is being deleted')
       }
       await resolvePendingDeletion({ prisma: this.prisma, account: user, restore: true })
-      return this.auth.signInVerified(existing.user)
+      return existing.user
     }
 
     // An account with this email is linked to the provider only once it has verified the
@@ -127,7 +151,7 @@ export class OAuthService {
       await this.prisma.userOAuthAccount.create({
         data: { userId: existingUser.id, provider, providerAccountId: profile.id },
       })
-      return this.auth.signInVerified(existingUser)
+      return existingUser
     }
 
     // A brand-new account is only created once the legal documents were accepted.
@@ -156,6 +180,6 @@ export class OAuthService {
       throw err
     }
 
-    return this.auth.signInVerified(user)
+    return user
   }
 }

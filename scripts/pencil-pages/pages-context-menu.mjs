@@ -57,9 +57,8 @@ const trackMenu = ({ offline = false, open = 'playlist', where = 'playlist' } = 
       check('Saved to Liked Songs', true, 'L'),
       sep(),
       it(null, 'Go to artist', 'mic-vocal', '⌥A'),
-      where === 'album'
-        ? it(null, 'Go to song radio', 'radio')
-        : it(null, 'Go to album', 'disc-3', '⌥B'),
+      where !== 'album' && it(null, 'Go to album', 'disc-3', '⌥B'),
+      it(null, 'Start radio', 'radio'),
       it(offline ? 'Disabled' : null, 'Start a Jam', 'users-round'),
       it(open === 'connect' ? 'Sub Open' : 'Sub', 'Play on… (Bitrate Connect)', 'monitor-speaker'),
       it('Sub', 'Share', 'share-2'),
@@ -173,6 +172,12 @@ const trackDrawer = ({ offline = false, where = 'playlist' } = {}) =>
       dw('Checked', 'Saved to Liked Songs', 'heart'),
       dsep(),
       dw(null, 'Go to artist', 'mic-vocal'),
+      dw(
+        offline ? 'Disabled' : null,
+        'Start radio',
+        'radio',
+        offline ? 'Needs a connection' : undefined,
+      ),
       dw(
         offline ? 'Disabled' : null,
         'Start a Jam',
@@ -339,7 +344,7 @@ export const CONTEXT_STATES = {
     state(
       'Track menu',
       () => desk('Track menu', [trackMenu(), playlistSub()]),
-      () => mob('Track menu', trackDrawer(), 1220),
+      () => mob('Track menu', trackDrawer(), 1280),
     ),
     state(
       'Track menu · Add to playlist',
@@ -350,13 +355,13 @@ export const CONTEXT_STATES = {
     state(
       'Track menu · Bitrate Connect',
       () =>
-        desk('Bitrate Connect', [trackMenu({ open: 'connect' }), connectSub()], { offset: 296 }),
+        desk('Bitrate Connect', [trackMenu({ open: 'connect' }), connectSub()], { offset: 328 }),
       () => mob('Bitrate Connect', connectDrawer()),
     ),
     state(
       'Track menu · Offline',
       () => desk('Offline', [trackMenu({ offline: true, open: null })]),
-      () => mob('Offline', trackDrawer({ offline: true }), 1220),
+      () => mob('Offline', trackDrawer({ offline: true }), 1280),
     ),
   ],
   playlistMore: state(
@@ -369,7 +374,7 @@ export const CONTEXT_STATES = {
       'Track menu',
       () =>
         desk('Track menu', [trackMenu({ open: null, where: 'album' })], { heading: 'Afterglow' }),
-      () => mob('Track menu', trackDrawer({ where: 'album' }), 1160, 'Afterglow'),
+      () => mob('Track menu', trackDrawer({ where: 'album' }), 1220, 'Afterglow'),
     ),
   ],
   artist: [
