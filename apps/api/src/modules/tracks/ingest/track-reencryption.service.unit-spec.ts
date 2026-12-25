@@ -1,3 +1,4 @@
+import { audioConversionJobId } from '@infra/queues/audio-processing.queue'
 import type { StorageService } from '@infra/storage/storage.types'
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ConflictException } from '@nestjs/common'
@@ -12,6 +13,7 @@ import {
 } from '@test/mocks'
 import type { Queue } from 'bullmq'
 import { AudioConversionProducer } from '../processing/audio-conversion.producer'
+import { getMasterKey } from '../shared/audio-storage-keys'
 import { probeStoredMaster } from '../shared/stored-master-probe'
 import { TrackReencryptionService } from './track-reencryption.service'
 
@@ -82,8 +84,14 @@ describe('TrackReencryptionService (#744)', () => {
   })
 
   it('skips a track whose conversion is still queued or running, and one without its master', async () => {
-    queue.getJob.mockResolvedValueOnce({ getState: async () => 'active' } as never)
-    storage.exists.mockResolvedValueOnce(true as never).mockResolvedValueOnce(false as never)
+    // t1 still has a running conversion; t2's master is gone. Keyed by track, not by call order.
+    queue.getJob.mockImplementation((async (jobId: string) =>
+      jobId === audioConversionJobId('t1', 't1.mp3')
+        ? { getState: async () => 'active' }
+        : undefined) as never)
+    storage.exists.mockImplementation(
+      (async (key: string) => key !== getMasterKey('t2.mp3')) as never,
+    )
 
     const result = await service.queueBatch({ limit: 2 })
 
