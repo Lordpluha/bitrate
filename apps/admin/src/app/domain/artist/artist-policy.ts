@@ -38,3 +38,12 @@ export function canChangeVerification(artist: Artist): PolicyDecision {
 
   return POLICY_ALLOWED
 }
+
+/** AI promotion cannot be switched on a deactivated account — the API refuses it with a 409. */
+export function canChangePromotion(artist: Artist): PolicyDecision {
+  if (!isArtistActive(artist)) {
+    return { allowed: false, reason: `${artist.username} is deactivated.` }
+  }
+
+  return POLICY_ALLOWED
+}

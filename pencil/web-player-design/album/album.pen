@@ -2949,7 +2949,7 @@
                                   "name": "Context Menu/Item",
                                   "descendants": {
                                     "ds:oMAung": {
-                                      "content": "Go to song radio"
+                                      "content": "Start radio"
                                     },
                                     "ds:l0zm8v": {
                                       "icon": "radio"
@@ -3119,7 +3119,7 @@
       "id": "NyXFe3",
       "name": "Album / Track menu / Mobile",
       "width": 390,
-      "height": 1160,
+      "height": 1220,
       "clip": true,
       "layout": "vertical",
       "fill": "$ds:--background",
@@ -3356,6 +3356,21 @@
                       "width": "fill_container",
                       "descendants": {
                         "ds:biy2gr": {
+                          "content": "Start radio"
+                        },
+                        "ds:SovM2w": {
+                          "icon": "radio"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Hdwbnq",
+                      "ref": "ds:IKdf4x",
+                      "name": "Drawer/Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "ds:biy2gr": {
                           "content": "Watch clip"
                         },
                         "ds:SovM2w": {
@@ -3365,7 +3380,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "Hdwbnq",
+                      "id": "t4ArxF",
                       "ref": "ds:IKdf4x",
                       "name": "Drawer/Item",
                       "width": "fill_container",
@@ -3380,7 +3395,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "t4ArxF",
+                      "id": "odcSvZ",
                       "ref": "ds:CHEE2R",
                       "name": "Drawer/Item Sub",
                       "width": "fill_container",
@@ -3395,7 +3410,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "odcSvZ",
+                      "id": "JTgeqp",
                       "ref": "ds:CHEE2R",
                       "name": "Drawer/Item Sub",
                       "width": "fill_container",
@@ -3410,14 +3425,14 @@
                     },
                     {
                       "type": "ref",
-                      "id": "JTgeqp",
+                      "id": "MLPiuA",
                       "ref": "ds:kPMXSM",
                       "name": "Drawer/Separator",
                       "width": "fill_container"
                     },
                     {
                       "type": "ref",
-                      "id": "MLPiuA",
+                      "id": "PmiozX",
                       "ref": "ds:IKdf4x",
                       "name": "Drawer/Item",
                       "width": "fill_container",
@@ -3432,7 +3447,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "PmiozX",
+                      "id": "KegksI",
                       "ref": "ds:IKdf4x",
                       "name": "Drawer/Item",
                       "width": "fill_container",

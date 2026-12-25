@@ -1705,6 +1705,10 @@ const ACCOUNT = {
   active: { tone: 'up', t: 'Active' },
   off: { tone: 'flat', t: 'Deactivated' },
 }
+const PROMOTION = {
+  on: { tone: 'info', t: 'On' },
+  off: { tone: 'flat', t: 'Off' },
+}
 const VERIFIED = {
   yes: { tone: 'info', t: 'Verified' },
   waiting: { tone: 'warn', t: 'Waiting' },
@@ -1854,6 +1858,7 @@ const artist = {
   status: VERIFIED.yes,
   sub: 'kite@harbortapes.fm · joined Nov 18, 2024 · Lisbon, PT',
   actions: [
+    { icon: 'tick', label: 'Turn on AI promotion' },
     { icon: 'log-out', label: 'Revoke sessions', dialog: 'sessions' },
     { icon: 'x', label: 'Deactivate', primary: true, danger: true, dialog: 'deactivate' },
   ],
@@ -1872,6 +1877,22 @@ const artist = {
             ['Verified', VERIFIED.yes],
             ['Status', ACCOUNT.active],
             ['Two-step sign-in', 'On'],
+          ],
+        },
+      ],
+    },
+    {
+      /* the per-artist switch of AI promotion (spec ai-artist-promotion, rollout step 10) */
+      w: 2,
+      icon: 'trend',
+      title: 'AI promotion',
+      meta: 'Rollout switch for this artist',
+      blocks: [
+        {
+          type: 'kv',
+          rows: [
+            ['Status', PROMOTION.off],
+            ['Takes effect', 'On the artist’s next request'],
           ],
         },
       ],
@@ -3496,9 +3517,15 @@ export const RESOURCES_UK = {
     'kite@harbortapes.fm · з 18 лист. 2024 · Лісабон, PT',
   Profile: 'Профіль',
   'Account and verification': 'Акаунт і верифікація',
+  'AI promotion': 'AI-просування',
+  'Rollout switch for this artist': 'Перемикач розгортання для цього артиста',
+  'Takes effect': 'Діє',
+  'On the artist’s next request': 'З наступного запиту артиста',
+  'Turn on AI promotion': 'Увімкнути AI-просування',
   Username: 'Ім’я користувача',
   'Two-step sign-in': 'Двоетапний вхід',
   On: 'Увімкнено',
+  Off: 'Вимкнено',
   Activity: 'Активність',
   'Monthly listeners': 'Слухачів за місяць',
   Releases: 'Релізи',
