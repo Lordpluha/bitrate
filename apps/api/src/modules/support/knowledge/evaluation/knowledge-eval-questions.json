@@ -1,0 +1,511 @@
+[
+  {
+    "question": "How do I create an account?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "sign-in"
+  },
+  {
+    "question": "I never got the verification email, what now?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "sign-in"
+  },
+  {
+    "question": "Can I log in with Apple?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "sign-in"
+  },
+  {
+    "question": "My artist verification code doesn't work",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "sign-in"
+  },
+  {
+    "question": "Як зареєструватися в Bitrate?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "sign-in"
+  },
+  {
+    "question": "Jak założyć konto artysty?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "sign-in"
+  },
+
+  {
+    "question": "I forgot my password",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "password-and-two-factor"
+  },
+  {
+    "question": "How do I turn on two-factor authentication?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "password-and-two-factor"
+  },
+  {
+    "question": "I lost my phone with the authenticator app",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "password-and-two-factor"
+  },
+  {
+    "question": "Не пам'ятаю пароль, як його скинути?",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "password-and-two-factor"
+  },
+  {
+    "question": "Jak włączyć 2FA?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "password-and-two-factor"
+  },
+
+  {
+    "question": "How can I switch the app to Polish?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "interface-language"
+  },
+  {
+    "question": "Change the language of the artist workspace",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "interface-language"
+  },
+  {
+    "question": "Як змінити мову інтерфейсу?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "interface-language"
+  },
+  {
+    "question": "Jak zmienić język na angielski?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "interface-language"
+  },
+
+  {
+    "question": "How do I add a song to the queue?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "player-and-queue"
+  },
+  {
+    "question": "Where can I change the streaming quality?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "player-and-queue"
+  },
+  {
+    "question": "Can I continue listening on my phone?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "player-and-queue"
+  },
+  {
+    "question": "Як подивитися текст пісні?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "player-and-queue"
+  },
+  {
+    "question": "Jak wyczyścić kolejkę?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "player-and-queue"
+  },
+
+  {
+    "question": "How do I make a playlist?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "likes-and-playlists"
+  },
+  {
+    "question": "Where are my liked songs?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "likes-and-playlists"
+  },
+  {
+    "question": "Can I make my playlist private?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "likes-and-playlists"
+  },
+  {
+    "question": "Як видалити трек із плейлиста?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "likes-and-playlists"
+  },
+  {
+    "question": "Jak utworzyć playlistę?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "likes-and-playlists"
+  },
+
+  {
+    "question": "Is Bitrate free?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "is-bitrate-free"
+  },
+  {
+    "question": "How do I cancel my subscription and get a refund?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "is-bitrate-free"
+  },
+  {
+    "question": "Скільки коштує підписка?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "is-bitrate-free"
+  },
+  {
+    "question": "Czy Bitrate jest płatny?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "is-bitrate-free"
+  },
+
+  {
+    "question": "How do I clear my listening history?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "history-and-recommendations"
+  },
+  {
+    "question": "Stop recommending me this artist",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "history-and-recommendations"
+  },
+  {
+    "question": "Where can I see my top artists?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "history-and-recommendations"
+  },
+  {
+    "question": "Як прибрати трек із рекомендацій?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "history-and-recommendations"
+  },
+  {
+    "question": "Jak usunąć historię słuchania?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "history-and-recommendations"
+  },
+
+  {
+    "question": "How do I add a friend?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "friends-and-activity"
+  },
+  {
+    "question": "Can my friends see what I'm listening to?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "friends-and-activity"
+  },
+  {
+    "question": "Як прийняти запит у друзі?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "friends-and-activity"
+  },
+  {
+    "question": "Jak usunąć kogoś ze znajomych?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "friends-and-activity"
+  },
+
+  {
+    "question": "How do I report a playlist?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "report-content"
+  },
+  {
+    "question": "This artist page is spam, how can I flag it?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "report-content"
+  },
+  {
+    "question": "Як поскаржитися на артиста?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "report-content"
+  },
+  {
+    "question": "Jak zgłosić playlistę?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "report-content"
+  },
+
+  {
+    "question": "How do I delete my account?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "delete-account"
+  },
+  {
+    "question": "Як видалити акаунт?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "delete-account"
+  },
+  {
+    "question": "Jak usunąć konto artysty?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "delete-account"
+  },
+  {
+    "question": "I want to delete my artist account",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "delete-account"
+  },
+
+  {
+    "question": "Can I get a copy of my data?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "your-data"
+  },
+  {
+    "question": "Як отримати копію своїх даних?",
+    "audience": "listener",
+    "locale": "uk",
+    "expect": "your-data"
+  },
+  {
+    "question": "Jak pobrać kopię moich danych?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "your-data"
+  },
+
+  {
+    "question": "I want to talk to a human",
+    "audience": "listener",
+    "locale": "en",
+    "expect": "talk-to-a-person"
+  },
+  {
+    "question": "Хочу поговорити з людиною",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "talk-to-a-person"
+  },
+  {
+    "question": "Chcę porozmawiać z człowiekiem",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": "talk-to-a-person"
+  },
+
+  {
+    "question": "How do I change my profile photo?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "artist-profile"
+  },
+  {
+    "question": "Can I manage several artists from one browser?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "artist-profile"
+  },
+  {
+    "question": "Як змінити нікнейм артиста?",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "artist-profile"
+  },
+  {
+    "question": "Jak dodać link do Instagrama w profilu?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "artist-profile"
+  },
+
+  {
+    "question": "How do I upload my album?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "upload-a-release"
+  },
+  {
+    "question": "What audio formats can I upload?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "upload-a-release"
+  },
+  {
+    "question": "What size should the cover art be?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "upload-a-release"
+  },
+  {
+    "question": "Як розділити частки між авторами треку?",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "upload-a-release"
+  },
+  {
+    "question": "Ile gatunków mogę wybrać dla utworu?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "upload-a-release"
+  },
+
+  {
+    "question": "How long does the review of my release take and how do I submit it?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "release-review"
+  },
+  {
+    "question": "Bitrate requested changes to my release, what do I do?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "release-review"
+  },
+  {
+    "question": "Як відкликати реліз з перевірки?",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "release-review"
+  },
+  {
+    "question": "Jak przesłać wydanie do weryfikacji?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "release-review"
+  },
+
+  {
+    "question": "My release was approved, how do I publish it?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "publish-a-release"
+  },
+  {
+    "question": "Can I schedule a premiere for next Friday?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "publish-a-release"
+  },
+  {
+    "question": "Will my music appear on Spotify?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "publish-a-release"
+  },
+  {
+    "question": "Як зняти реліз з публікації?",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "publish-a-release"
+  },
+  {
+    "question": "Jak zaplanować premierę?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "publish-a-release"
+  },
+
+  {
+    "question": "I made a typo in a track title after publishing",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "change-a-live-release"
+  },
+  {
+    "question": "Can I change the cover of a live release?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": "change-a-live-release"
+  },
+  {
+    "question": "Як змінити назву опублікованого релізу?",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": "change-a-live-release"
+  },
+  {
+    "question": "Jak zmienić okładkę opublikowanego wydania?",
+    "audience": "artist",
+    "locale": "pl",
+    "expect": "change-a-live-release"
+  },
+
+  {
+    "question": "What's the weather in Kyiv tomorrow?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": null
+  },
+  {
+    "question": "Write me a poem about cats",
+    "audience": "listener",
+    "locale": "en",
+    "expect": null
+  },
+  {
+    "question": "Give me a recipe for borscht",
+    "audience": "artist",
+    "locale": "uk",
+    "expect": null
+  },
+  {
+    "question": "Jaki jest dziś kurs bitcoina?",
+    "audience": "listener",
+    "locale": "pl",
+    "expect": null
+  },
+  {
+    "question": "How is the NestJS API organised into modules?",
+    "audience": "listener",
+    "locale": "en",
+    "expect": null
+  },
+  {
+    "question": "Which BullMQ queues does the transcoding pipeline use?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": null
+  },
+  {
+    "question": "Explain the Turborepo task graph of the monorepo",
+    "audience": "listener",
+    "locale": "en",
+    "expect": null
+  },
+  {
+    "question": "Why was Qdrant chosen over pgvector?",
+    "audience": "artist",
+    "locale": "en",
+    "expect": null
+  }
+]

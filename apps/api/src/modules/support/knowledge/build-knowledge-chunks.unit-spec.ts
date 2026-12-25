@@ -21,22 +21,15 @@ const helpArticle = [
 const files: KnowledgeFile[] = [
   { kind: 'help', path: 'listener/en/delete-account.md', raw: helpArticle },
   { kind: 'legal', path: 'terms-of-use.md', raw: '---\ntitle: Terms of Use\n---\n\nBe kind.' },
-  { kind: 'docs', path: 'architecture/0013-docs-sync.md', raw: '# Docs sync\n\nOwnership.' },
-  { kind: 'docs', path: 'plans/next.md', raw: '---\ndraft: true\n---\n# Next' },
 ]
 
 describe('buildKnowledgeChunks', () => {
-  it('chunks help, legal and docs sources by their own rules and skips docs drafts', async () => {
+  it('chunks help articles and legal texts by their own rules', async () => {
     const chunks = await buildKnowledgeChunks(files)
 
     expect(chunks.map(({ slug, audience, url }) => ({ slug, audience, url }))).toEqual([
       { slug: 'delete-account', audience: 'listener', url: undefined },
       { slug: 'terms-of-use', audience: 'all', url: 'https://bitrate.me/legal/terms' },
-      {
-        slug: 'docs/architecture/docs-sync',
-        audience: 'all',
-        url: 'https://docs.bitrate.me/docs/architecture/docs-sync',
-      },
     ])
   })
 })

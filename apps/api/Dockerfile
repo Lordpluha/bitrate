@@ -122,11 +122,11 @@ COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/packages/converter 
 # Its package.json resolves the `exports`; the build stage compiled its dist.
 COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/packages/support-core/package.json ./packages/support-core/package.json
 COPY --from=build --chown=bitrateapi:nodejs /app/packages/support-core/dist ./packages/support-core/dist
-# Knowledge sources the API indexes into Qdrant on start (ADR-0075): the docs site as in
-# development. read-knowledge-files.ts reads every help article, only the published legal
-# texts allowlisted in legal-knowledge-sources.ts (never the legal drafts copied along), and
-# every other public page; to-docs-page.ts skips drafts.
-COPY --chown=bitrateapi:nodejs apps/docs/docs ./apps/api/knowledge
+# Knowledge sources the API indexes into Qdrant on start (ADR-0075): the help articles and
+# exactly the published legal texts allowlisted in legal-knowledge-sources.ts. Developer docs
+# and legal drafts stay out of the image; read-knowledge-files.ts reads nothing else either.
+COPY --chown=bitrateapi:nodejs apps/docs/docs/help ./apps/api/knowledge/help
+COPY --chown=bitrateapi:nodejs apps/docs/docs/legal/privacy-policy.md apps/docs/docs/legal/terms-of-use.md ./apps/api/knowledge/legal/
 ENV SUPPORT_KNOWLEDGE_DIR=/app/apps/api/knowledge
 # `task prod:migrate` runs `prisma migrate deploy` in a throwaway container from this image, so
 # the migrations have to be here even though generation happened upstream.
