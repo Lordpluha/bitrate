@@ -21,6 +21,21 @@ describe('parseConvertAudioJob', () => {
     if (result.success) expect(result.data.masterKey).toBe('masters/source.mp3')
   })
 
+  it('accepts a keep-published re-encryption with a hex generation salt (#744)', () => {
+    const result = parseConvertAudioJob({
+      ...valid,
+      trigger: 'REPROCESS',
+      keepPublished: true,
+      generation: 'a1b2c3d4e5f60718',
+    })
+
+    expect(result).toMatchObject({
+      success: true,
+      data: { keepPublished: true, generation: 'a1b2c3d4e5f60718' },
+    })
+    expect(parseConvertAudioJob({ ...valid, generation: '../escape' }).success).toBe(false)
+  })
+
   it('rejects the legacy path-based payload with a reason', () => {
     const { masterKey: _omitted, ...rest } = valid
     const result = parseConvertAudioJob({

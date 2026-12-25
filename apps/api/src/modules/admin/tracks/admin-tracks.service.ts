@@ -7,7 +7,7 @@ import {
   type TakeDownActor,
   type TakeDownDirection,
 } from '@modules/admin/shared'
-import { TrackIngestService } from '@modules/tracks'
+import { TrackIngestService, TrackReencryptionService } from '@modules/tracks'
 import { Injectable } from '@nestjs/common'
 import { type AdminTrackDetail, type AdminTrackRow, toAdminTrackRow } from './admin-tracks.types'
 import {
@@ -26,7 +26,13 @@ export class AdminTracksService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly trackUpload: TrackIngestService,
+    private readonly reencryption: TrackReencryptionService,
   ) {}
+
+  /** Queues up to `limit` re-encryptions of tracks published before encryption (#744). */
+  reencrypt(limit: number) {
+    return this.reencryption.queueBatch({ limit })
+  }
 
   /** Flattens a track with the full detail include into the detail response shape. */
   private toDetail(track: TrackWithDetail, openReportCount: number): AdminTrackDetail {
