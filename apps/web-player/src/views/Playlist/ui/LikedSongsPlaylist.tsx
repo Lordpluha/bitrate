@@ -5,6 +5,7 @@ import { type TrackEntity, TracksList, useLikedTracks } from '@entities/Track'
 import { ROUTES } from '@shared/routes'
 import { StateMessage } from '@shared/ui'
 import { Heart, Pause, Play } from 'lucide-react'
+import { useStartRadio } from '@/features/Radio'
 import { useI18n } from '@/shared/i18n'
 import { getPlaylistDuration } from '../utils/getPlaylistDuration'
 import { PlaylistHeader } from './PlaylistHeader'
@@ -14,6 +15,7 @@ export type LikedSongsPlaylistProps = {
 }
 
 export const LikedSongsPlaylist = ({ tracks }: LikedSongsPlaylistProps) => {
+  const { startRadio } = useStartRadio()
   const { t } = useI18n()
   const musicPlayer = usePlayerStore(selectMusicPlayer)
   const playPlaylist = usePlayerStore((state) => state.playPlaylist)
@@ -84,6 +86,7 @@ export const LikedSongsPlaylist = ({ tracks }: LikedSongsPlaylistProps) => {
           activeTrackId={musicPlayer.currentTrack?.id}
           isPlaybackContextActive={isLikedContext}
           onPlayTrack={playFrom}
+          onStartRadio={(track) => void startRadio({ track })}
           tracks={currentTracks}
         />
       ) : (

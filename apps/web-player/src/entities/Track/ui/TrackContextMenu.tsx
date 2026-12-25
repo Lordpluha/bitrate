@@ -2,7 +2,7 @@
 
 import { cn } from '@bitrate/ui-react'
 import { menuItemClassName, menuPanelClassName } from '@shared/ui'
-import { Ban, EyeOff, ListPlus, Pause, Play, Trash2 } from 'lucide-react'
+import { Ban, EyeOff, ListPlus, Pause, Play, Radio, Trash2 } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { useTasteFeedback } from '@/entities/Taste'
 import { useTrackContextMenu } from '@/entities/Track/models/useTrackContextMenu'
@@ -15,6 +15,7 @@ type TrackContextMenuProps = {
   onClose: () => void
   onPlay: () => void
   onRemove?: () => void
+  onStartRadio?: () => void
   position: TrackContextMenuPosition
   trackId: string
 }
@@ -25,6 +26,7 @@ export const TrackContextMenu = ({
   onClose,
   onPlay,
   onRemove,
+  onStartRadio,
   position,
   trackId,
 }: TrackContextMenuProps) => {
@@ -65,6 +67,17 @@ export const TrackContextMenu = ({
         <ListPlus aria-hidden="true" size={17} />
         {t('trackMenu.addToQueue')}
       </button>
+      {onStartRadio ? (
+        <button
+          className={menuItemClassName}
+          onClick={() => runAction(onStartRadio)}
+          role="menuitem"
+          type="button"
+        >
+          <Radio aria-hidden="true" size={17} />
+          {t('radio.start')}
+        </button>
+      ) : null}
       {onRemove ? (
         <button
           className={menuItemClassName}
