@@ -39,6 +39,7 @@ import { addSurfaces } from './artist-ws/lib-surfaces.mjs'
 import { addTiles } from './artist-ws/lib-tiles.mjs'
 import { addType } from './artist-ws/lib-type.mjs'
 import { addUpload } from './artist-ws/lib-upload.mjs'
+import { addClips } from './artist-ws/lib-clips.mjs'
 import { createLibrary } from './artist-ws/library.mjs'
 
 setMode('lib')
@@ -75,6 +76,7 @@ addDelivery(lib)
 addPickers(lib)
 addProfile(lib)
 addSecurity(lib)
+addClips(lib)
 const nav = addNav(lib)
 addShell(lib, nav)
 const root = lib.stampPage(libraryPage(lib.blocks))

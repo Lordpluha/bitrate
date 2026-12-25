@@ -87,7 +87,7 @@ export function releaseKit(ui) {
     )
   /* LockedButton: the action stays visible, disabled, with the lock reason as its tooltip */
   const locked = (label) => Btn(label, 'Compact Outline', 'lock', { opacity: 0.5 })
-  const changes = () =>
+  const changes = (clipChange) =>
     tile(
       'Changes after publication',
       'file-pen',
@@ -105,6 +105,19 @@ export function releaseKit(ui) {
             trail: inline('Trail', [Btn('Withdraw', 'Compact Ghost')]),
           },
         ),
+        ...(clipChange
+          ? [
+              W(
+                'Row/Identifier',
+                { name: 'Change / clips', width: 'fill_container' },
+                {
+                  label: { content: 'Clips of Night Signal · In review' },
+                  value: { content: 'Add “Night Signal — Live at Volta” (Live)' },
+                  trail: inline('Trail', [Btn('Withdraw', 'Compact Ghost')]),
+                },
+              ),
+            ]
+          : []),
       ],
       {},
       [Btn('Propose changes', 'Compact Outline')],
@@ -124,7 +137,7 @@ export function releaseKit(ui) {
     header(m, status, o.premiere),
     stepper(m, status),
     ...nodes.flat(),
-    ...(acceptsChanges(status) ? [changes()] : []),
+    ...(acceptsChanges(status) ? [changes(o.clipChange)] : []),
     danger(),
   ]
   /** Main column first, the 352px side panel on its right; stacked on a phone. */

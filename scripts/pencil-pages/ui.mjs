@@ -155,10 +155,30 @@ const PlayingRow = ([title, artist, album, dur, art], { added = true } = {}) =>
       duration: { content: dur },
     },
   )
-export const TrackTable = (rows, { added = true, playing = 0 } = {}) =>
+const ClipRow = ([title, artist, album, dur, art, when], i, { added = true } = {}) =>
+  R(
+    'Track Row/With Clip',
+    { name: `Track / ${title}` },
+    {
+      number: { content: String(i + 1) },
+      cover: { fill: img(ART[art]) },
+      title: { content: title },
+      artist: { content: artist },
+      album: { content: album ?? '' },
+      added: added ? { content: when ?? '2 days ago' } : { enabled: false },
+      duration: { content: dur },
+    },
+  )
+export const TrackTable = (rows, { added = true, playing = 0, clips = [] } = {}) =>
   Col({ name: 'Track Table', width: 'fill_container', gap: 0 }, [
     R('Track Table/Header', {}, { added: added ? undefined : { enabled: false } }),
-    rows.map((r, i) => (i === playing ? PlayingRow(r, { added }) : TrackRow(r, i, { added }))),
+    rows.map((r, i) =>
+      i === playing
+        ? PlayingRow(r, { added })
+        : clips.includes(i)
+          ? ClipRow(r, i, { added })
+          : TrackRow(r, i, { added }),
+    ),
   ])
 export const MobileTrack = (title, meta, art) =>
   Ref(

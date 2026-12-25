@@ -32,6 +32,7 @@ import { APP_STATES } from '../../pages-app.mjs'
 import { CONTEXT_STATES } from '../../pages-context-menu.mjs'
 import { mrows, std, songs, ARTISTS, artistRow } from './shared.mjs'
 import { countdownState } from './artist-countdown.mjs'
+import { clipCards } from './clip-viewer-parts.mjs'
 
 /* profile: bento tiles */
 function profileTile(title, sub, body, o = {}) {
@@ -178,8 +179,10 @@ export const artistProfilePages = {
               ]),
             ]),
           ]),
+          SectionHeader('Clips', 'Show all'),
+          CardRow(clipCards(3)),
         ],
-        { library: false },
+        { library: false, height: 1180 },
       ),
     mobile: () =>
       Mobile(
@@ -195,8 +198,10 @@ export const artistProfilePages = {
           ]),
           Tx('H4', 'Popular'),
           ...TRACKS.slice(0, 4).map((t) => MobileTrack(t[0], 'Released 2026', t[4])),
+          SectionHeader('Clips', 'Show all'),
+          ...clipCards(1),
         ],
-        { header: MHeader('') },
+        { header: MHeader(''), height: 1160 },
       ),
     states: [
       countdownState(),
