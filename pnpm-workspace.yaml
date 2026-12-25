@@ -87,6 +87,12 @@ overrides:
   "@tanstack/react-query-devtools": "5.108.4"
   # mermaid (docs) asks for ~1.52; the template injection fix (GHSA-mc5p-3gj7-h877) is in 1.53.1.
   "es-toolkit": "^1.53.1"
+  # Docusaurus and cheerio ask for older majors; the DoS fixes (GHSA-wp8c-jm64-5g84,
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr) exist only in these releases.
+  "parse5": "^8.1.1"
+  # 4.x dropped the node-type helpers cheerio and css-select read from domutils; the patch
+  # re-exports them, so this version moves together with patchedDependencies below.
+  "domutils": "4.1.2"
 
 # Advisories with no patched release anywhere. Both packages run only inside Expo's build
 # tooling (@expo/cli code signing, Metro's file map) for apps/mobile, never in a served runtime.
@@ -131,4 +137,5 @@ peerDependencyRules:
     "@sentry/nestjs>@nestjs/common": "12"
     "@sentry/nestjs>@nestjs/core": "12"
 patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
   react-native-track-player@4.1.2: patches/react-native-track-player@4.1.2.patch
