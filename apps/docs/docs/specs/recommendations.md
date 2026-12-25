@@ -193,6 +193,24 @@ Each stage lands as its own PR chain (one workspace per PR, producer first).
    computed in the API process and fits the current listening volume; matrix factorisation in
    `apps/ml` (stage 5) takes over when it no longer does.
 
+   **Serving.** Candidates come from five sources: neighbours of the listener's 20 strongest
+   tracks of the last 90 days, releases of the last 30 days by followed artists, tracks friends
+   played in the last 14 days (friends who hide their listening activity are left out), releases
+   of the last 14 days, and popular tracks. Each source's scores are scaled to its best score and
+   weighted (similar 1, followed artist 0.8, friends 0.6, fresh 0.4, popular 0.3); a track
+   proposed by several sources adds them up and keeps its strongest reason. Filters drop
+   unpublished or blocked tracks, "Not interested" tracks and artists, explicit tracks for a
+   listener who turned them off, the seeds and tracks played in the last 2 days. Ranking uses
+   maximal marginal relevance (variety weight 0.3) with at most 2 tracks per artist; 15% of the
+   slots are random exploration picks spread through the list. Every track carries its reason
+   (`SIMILAR_TO_TRACK`, `FOLLOWED_ARTIST`, `FRIENDS_LISTENING`, `NEW_RELEASE`, `POPULAR`). The
+   personal list is cached for 2 minutes.
+
+   With `RECOMMENDATIONS_ENGINE=co-listening` the feed's "Made For You" and related artists use
+   this engine; related artists are filled by genre while co-listening data is thin. Similar
+   tracks (`GET /v1/recommendations/tracks/:trackId/similar`) and radio
+   (`GET /v1/recommendations/tracks/:trackId/radio`) are new and do not depend on the flag.
+
    PR chain: similarity table and job; serving (candidates, filters, ranker, reasons, cache,
    flag); impression and action logging; taste picker API; designs; web-player surfaces, radio
    and autoplay.
