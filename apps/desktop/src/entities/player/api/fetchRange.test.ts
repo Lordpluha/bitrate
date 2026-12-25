@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const { getPlaySession } = vi.hoisted(() => ({ getPlaySession: vi.fn() }))
 vi.mock('./playSessions', () => ({ getPlaySession }))
 
+import { ApiError } from '@/shared/api/ApiError'
 import { fetchRange } from './fetchRange'
 
 const input = {
@@ -48,5 +49,47 @@ describe('fetchRange', () => {
       '/api/v1/tracks/track-1/cmaf/192?t=old&encrypted=1',
       '/api/v1/tracks/track-1/cmaf/192?t=new&encrypted=1',
     ])
+  })
+
+  it('asks for the fragment bytes with credentials and the caller signal', async () => {
+    await fetchRange(input)
+
+    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), {
+      credentials: 'include',
+      headers: { Range: 'bytes=0-611' },
+      signal: input.signal,
+    })
+  })
+
+  it('returns the fragment bytes', async () => {
+    const bytes = await fetchRange(input)
+
+    expect(new TextDecoder().decode(bytes)).toBe('bytes')
+  })
+
+  it('uses the cached session first and renews it only after a rejected token', async () => {
+    fetchMock.mockImplementationOnce(async () => new Response(null, { status: 401 }))
+
+    await fetchRange(input)
+
+    expect(getPlaySession.mock.calls).toEqual([
+      ['track-1', false],
+      ['track-1', true],
+    ])
+  })
+
+  it('does not renew a session the API accepted', async () => {
+    await fetchRange(input)
+
+    expect(getPlaySession.mock.calls).toEqual([['track-1', false]])
+  })
+
+  it('reports a failed answer to the engine with its status', async () => {
+    fetchMock.mockImplementation(async () => new Response(null, { status: 404 }))
+
+    const failure = fetchRange(input)
+
+    await expect(failure).rejects.toBeInstanceOf(ApiError)
+    await expect(failure).rejects.toMatchObject({ status: 404 })
   })
 })

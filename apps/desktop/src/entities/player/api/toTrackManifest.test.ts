@@ -17,6 +17,12 @@ const dto = {
   ],
 }
 
+type Numbers = readonly (number | undefined)[]
+
+/** The DTO with one rendition's range or fragment replaced by a malformed one. */
+const withRendition = (patch: { initRange?: Numbers; fragments?: readonly Numbers[] }) =>
+  ({ ...dto, renditions: [{ ...dto.renditions[0], ...patch }] }) as unknown as typeof dto
+
 describe('toTrackManifest', () => {
   it('turns API arrays into the tuples the player reads', () => {
     const manifest = toTrackManifest(dto)
@@ -32,5 +38,24 @@ describe('toTrackManifest', () => {
 
   it('rejects an unknown manifest version', () => {
     expect(() => toTrackManifest({ ...dto, version: 2 })).toThrow('version 2')
+  })
+
+  it.each<[string, Numbers]>([
+    ['too many numbers', [0, 611, 612]],
+    ['a missing start', [undefined, 611]],
+    ['a missing end', [0, undefined]],
+  ])('rejects a range with %s', (_, initRange) => {
+    expect(() => toTrackManifest(withRendition({ initRange }))).toThrow('expected 2')
+  })
+
+  it.each<[string, Numbers]>([
+    ['too few numbers', [0, 480_000, 612]],
+    ['too many numbers', [0, 480_000, 612, 1200, 1]],
+    ['a missing start', [undefined, 480_000, 612, 1200]],
+    ['a missing duration', [0, undefined, 612, 1200]],
+    ['a missing offset', [0, 480_000, undefined, 1200]],
+    ['a missing length', [0, 480_000, 612, undefined]],
+  ])('rejects a fragment with %s', (_, fragment) => {
+    expect(() => toTrackManifest(withRendition({ fragments: [fragment] }))).toThrow('expected 4')
   })
 })
