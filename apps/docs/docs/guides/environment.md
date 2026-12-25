@@ -128,7 +128,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `HEALTH_CHECK_TIMEOUT_MS` | наблюдаемость | `2000` | Таймаут health-проверок (100–10000) |
 | `DEV_MAIL_LOG_TOKENS` | разработка | `false` | Логировать токены писем. В production обязан быть `false` |
 | `SUPPORT_EMBED_MODEL` | ассистент поддержки | `openai:text-embedding-3-small` | Модель эмбеддингов базы знаний в формате `provider:model` (ADR-0074). Смена модели строит новую коллекцию при следующем старте |
-| `SUPPORT_KNOWLEDGE_DIR` | ассистент поддержки | `../docs/docs` | Каталог с `help/` и `legal/`. Образ API кладёт их в `/app/apps/api/knowledge` и задаёт переменную сам |
+| `SUPPORT_KNOWLEDGE_DIR` | ассистент поддержки | `../docs/docs` | Корень сайта документации: `help/`, `legal/` и остальные публичные страницы. Образ API кладёт его в `/app/apps/api/knowledge` и задаёт переменную сам |
 | `SUPPORT_CHAT_MODEL` | ассистент поддержки | `anthropic:claude-haiku-5-5` | Модель ответов ассистента в формате `provider:model`. Цены моделей для учёта бюджета заданы в `modules/support/chat/model-prices.ts`, неизвестная модель считается по ценам Sonnet 5.5 |
 | `SUPPORT_MONTHLY_BUDGET_USD` | ассистент поддержки | `10` | Месячный бюджет на модели в долларах. Когда он исчерпан, новые диалоги сразу уходят оператору |
 | `PROMOTION_AI_ENABLED` | AI | `false` | Включает AI-продвижение (ADR-0076). Пока выключено, генерация недоступна, а ключи не нужны |
