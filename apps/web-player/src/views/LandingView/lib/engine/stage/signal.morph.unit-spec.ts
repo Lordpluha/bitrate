@@ -1,15 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  buildSignal,
-  look,
-  resetGsap,
-  tokenColor,
-  tweens,
-  tweensOf,
-} from './signal.fixture'
+import { buildSignal, look, tokenColor } from './signal.fixture'
+import { resetGsap, tweens, tweensOf } from './signal.gsap.fixture'
 
 vi.mock('gsap', async () => {
-  const { fakeGsap } = await import('./signal.fixture')
+  const { fakeGsap } = await import('./signal.gsap.fixture')
   return { gsap: fakeGsap }
 })
 

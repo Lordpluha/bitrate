@@ -58,5 +58,5 @@ export function createReleaseMediaHarness() {
 
 /** The `data` the draft lock wrote with its version bump. */
 export function lockData(tx: ReturnType<typeof createReleaseMediaHarness>['tx']) {
-  return tx.release.updateManyAndReturn.mock.calls[0]?.[0].data
+  return tx.release.updateManyAndReturn.mock.calls[0]?.[0]?.data
 }

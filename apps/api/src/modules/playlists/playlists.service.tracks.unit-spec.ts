@@ -34,7 +34,7 @@ describe('PlaylistsService ownership and track membership', () => {
       expect(prisma.playlist.update).not.toHaveBeenCalled()
     })
 
-    it('reports a missing playlist on update as plainly not found', async () => {
+    it('reports a missing playlist on delete as plainly not found', async () => {
       prisma.playlist.findFirst.mockResolvedValue(null)
 
       const request = service.delete('user-1', 'playlist-1')

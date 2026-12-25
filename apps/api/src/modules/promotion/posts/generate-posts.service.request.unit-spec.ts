@@ -38,7 +38,8 @@ describe('GeneratePostsService request and save', () => {
   ): Promise<GenerationRequest<PostsOutput>> => {
     prisma.promotionPlanStep.findUnique.mockResolvedValue(stepRow({ profile }) as never)
     await service.generate(GEN_STEP)
-    const [request] = generator.generate.mock.calls[0]
+    const request = generator.generate.mock.calls[0]?.[0]
+    if (!request) throw new Error('the generator was not called')
     return request
   }
 

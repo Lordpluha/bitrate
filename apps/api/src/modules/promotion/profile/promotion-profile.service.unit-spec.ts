@@ -18,15 +18,15 @@ const SELECT = {
   updatedAt: true,
 }
 
-const input = {
-  goal: 'GROW_FOLLOWERS',
+const input: PromotionProfileInput = {
+  goal: 'FOLLOWERS',
   channels: ['INSTAGRAM'],
   weeklyHours: 3,
   countries: ['UA'],
   audience: 'Indie fans',
   voiceWords: ['warm'],
   voiceExamples: [],
-} as unknown as PromotionProfileInput
+}
 
 const stored = { ...input, updatedAt: new Date('2026-08-01T00:00:00Z') }
 

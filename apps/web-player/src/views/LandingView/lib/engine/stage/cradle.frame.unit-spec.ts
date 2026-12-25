@@ -78,14 +78,13 @@ describe('createCradle: swinging', () => {
       if (!ball) throw new Error('no ball')
       const pos = line.geometry.getAttribute('position')
       if (!(pos instanceof THREE.BufferAttribute)) throw new Error('no points')
-      expect([pos.getX(0), pos.getY(0), pos.getZ(0)]).toEqual([
-        (i - 2) * CRADLE.gap,
-        0,
-        side * 0.9,
-      ])
-      expect(pos.getX(1)).toBeCloseTo(ball.x, 6)
-      expect(pos.getY(1)).toBeCloseTo(ball.y + 0.9, 6)
-      expect(pos.getZ(1)).toBeCloseTo(ball.z, 6)
+      /* the points live in a Float32Array, so compare at float32 precision */
+      expect(pos.getX(0)).toBeCloseTo((i - 2) * CRADLE.gap, 5)
+      expect(pos.getY(0)).toBe(0)
+      expect(pos.getZ(0)).toBeCloseTo(side * 0.9, 5)
+      expect(pos.getX(1)).toBeCloseTo(ball.x, 5)
+      expect(pos.getY(1)).toBeCloseTo(ball.y + 0.9, 5)
+      expect(pos.getZ(1)).toBeCloseTo(ball.z, 5)
       expect(pos.version).toBeGreaterThan(0)
     })
   })

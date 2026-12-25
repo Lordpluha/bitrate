@@ -1,4 +1,7 @@
-import type { BitratePlayerElement } from '@bitrate/player/contract'
+import type {
+  BitratePlayerElement,
+  BitratePlayerRepeatMode,
+} from '@bitrate/player/contract'
 import { renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -28,16 +31,22 @@ const actions = {
   onShuffleToggle: vi.fn(),
 }
 
-const baseProps = {
+type Props = typeof actions & {
+  artist: string
+  coverUrl: string
+  isShuffled: boolean
+  repeatMode: BitratePlayerRepeatMode
+  title: string
+}
+
+const baseProps: Props = {
   artist: 'Artist',
   coverUrl: 'cover.png',
   isShuffled: true,
-  repeatMode: 'all' as const,
+  repeatMode: 'all',
   title: 'Song',
   ...actions,
 }
-
-type Props = typeof baseProps
 
 const renderSync = (props: Props = baseProps) =>
   renderHook((p: Props) => usePlayerElementSync(p), { initialProps: props })
@@ -92,12 +101,23 @@ describe('usePlayerElementSync', () => {
     const labels = element.labels
     expect(labels).toMatchObject({
       disableShuffle: 'playlist.disableShuffle',
+      enableShuffle: 'player.enableShuffle',
+      mute: 'player.mute',
       next: 'player.next',
+      openFloating: 'player.openFloating',
+      openFull: 'player.openFull',
+      openQueue: 'player.openQueue',
+      previous: 'player.previous',
+      quality: 'player.quality',
+      qualityAuto: 'player.qualityAuto',
       repeat: {
         all: 'player.repeatOne',
         off: 'player.repeatPlaylist',
         one: 'player.disableRepeat',
       },
+      seek: 'player.seek',
+      unmute: 'player.unmute',
+      volume: 'player.volume',
     })
     expect(labels?.pause?.('Song')).toBe('trackMenu.pause')
     expect(labels?.play?.('Song')).toBe('trackMenu.play')

@@ -32,6 +32,14 @@ function flatten(node: HTMLElement = element) {
   return node.style.getPropertyValue('--scroll-flatten')
 }
 
+function viewport(height: number) {
+  Object.defineProperty(window, 'innerHeight', {
+    configurable: true,
+    writable: true,
+    value: height,
+  })
+}
+
 function runFrames() {
   const pending = frames
   frames = []
@@ -54,11 +62,7 @@ beforeEach(() => {
     writable: true,
     value: vi.fn(() => ({ matches: false })),
   })
-  Object.defineProperty(window, 'innerHeight', {
-    configurable: true,
-    writable: true,
-    value: 1000,
-  })
+  viewport(1000)
   element = makeElement()
 })
 
@@ -86,7 +90,7 @@ describe('useContainerScrollFlatten on mount', () => {
   })
 
   it('assumes a 900px viewport when the height is unknown', () => {
-    window.innerHeight = 0
+    viewport(0)
     top = 369
     mount()
     expect(flatten()).toBe('0.500')

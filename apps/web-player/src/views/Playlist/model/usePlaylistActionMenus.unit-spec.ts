@@ -53,6 +53,7 @@ describe('usePlaylistActionMenus', () => {
     feedback.showApiErrorToast.mockReset()
     feedback.showApiSuccessToast.mockReset()
     document.body.replaceChildren()
+    vi.restoreAllMocks()
   })
 
   it('starts with both menus closed', () => {
@@ -132,8 +133,6 @@ describe('usePlaylistActionMenus', () => {
 
     unmount()
     expect(remove).toHaveBeenCalledWith('pointerdown', subscriptions[0]?.[1])
-    add.mockRestore()
-    remove.mockRestore()
   })
 
   it('copies the page link, confirms it and closes the more menu', async () => {

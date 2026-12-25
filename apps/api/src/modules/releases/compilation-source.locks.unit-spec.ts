@@ -34,7 +34,7 @@ describe('lockCatalogueTracks', () => {
   it('locks every requested id of the artist', async () => {
     await lockCatalogueTracks(tx, 'artist-1', ['t-1', 't-2'])
     expect(queryRaw).toHaveBeenCalledTimes(1)
-    expect(queryRaw.mock.calls[0][0].values).toEqual(['artist-1', 't-1', 't-2'])
+    expect(queryRaw.mock.calls[0]?.[0].values).toEqual(['artist-1', 't-1', 't-2'])
   })
 })
 
@@ -49,8 +49,7 @@ describe('lockCompilationSources', () => {
     count.mockResolvedValue(2)
     await expect(lockCompilationSources(tx, 'artist-1', ['t-1', 't-2'])).resolves.toBeUndefined()
     expect(queryRaw).toHaveBeenCalledTimes(1)
-    const { where } = count.mock.calls[0][0]
-    expect(where).toEqual({
+    expect(count.mock.calls[0]?.[0].where).toEqual({
       ...compilationSourceWhere('artist-1', true),
       publishedAt: { lte: expect.any(Date) },
       id: { in: ['t-1', 't-2'] },
@@ -60,7 +59,7 @@ describe('lockCompilationSources', () => {
   it('omits visibility when it is not required', async () => {
     count.mockResolvedValue(1)
     await lockCompilationSources(tx, 'artist-1', ['t-1'], false)
-    expect(count.mock.calls[0][0].where).toEqual({
+    expect(count.mock.calls[0]?.[0].where).toEqual({
       ...compilationSourceWhere('artist-1', false),
       id: { in: ['t-1'] },
     })

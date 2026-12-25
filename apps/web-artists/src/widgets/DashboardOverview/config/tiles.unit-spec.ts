@@ -18,9 +18,9 @@ describe('dashboardTiles', () => {
     ])
   })
 
-  it.each(dashboardTiles.map((tile) => [tile.id, tile] as const))(
-    'gives %s a minimum size that fits inside its default size',
-    (_id, tile) => {
+  it.each(dashboardTiles)(
+    'gives $id a minimum size that fits inside its default size',
+    (tile) => {
       expect(tile.minSize.w).toBeGreaterThanOrEqual(1)
       expect(tile.minSize.h).toBeGreaterThanOrEqual(1)
       expect(tile.minSize.w).toBeLessThanOrEqual(tile.size.w)

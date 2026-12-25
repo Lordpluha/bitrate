@@ -96,11 +96,10 @@ describe('hero layout', () => {
       tilt: -0.6,
     })
     for (const angles of [first, second]) {
-      for (let k = 1; k < angles.length; k++) {
-        expect(
-          Math.abs(wrapAngle(angles[k] - angles[k - 1] - 0.37)),
-        ).toBeLessThan(0.01)
-      }
+      angles.slice(1).forEach((angle, k) => {
+        const step = angle - (angles[k] ?? Number.NaN)
+        expect(Math.abs(wrapAngle(step - 0.37))).toBeLessThan(0.01)
+      })
     }
   })
 })

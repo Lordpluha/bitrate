@@ -71,7 +71,10 @@ describe('master transfer', () => {
     const { storage } = memoryStorage()
     const file = join(dir, 'upload.mp3')
     await writeFile(file, 'x')
-    storage.upload.mockImplementationOnce(async (key: string) => {
+    storage.upload.mockImplementationOnce(async (key: string, body: Buffer | Readable) => {
+      for await (const _chunk of body as AsyncIterable<Buffer>) {
+        // Drain the stream so its file descriptor is closed before the file disappears.
+      }
       await rm(file)
       return key
     })

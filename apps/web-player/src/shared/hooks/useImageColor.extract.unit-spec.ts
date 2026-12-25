@@ -10,7 +10,7 @@ import {
   type Pixel,
   pixels,
   resetFakes,
-} from './useImageColor.fixtures'
+} from './useImageColor.fixture'
 
 /** Loads one image whose canvas holds `data` and returns the hook's colour. */
 async function colourOf(data: Uint8ClampedArray) {

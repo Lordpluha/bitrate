@@ -111,7 +111,14 @@ describe('clientFetchClient on a rejected auth request', () => {
 
     const { response } = await clientFetchClient.POST(
       '/api/v1/artists/auth/registration',
-      { body: { ...credentials, username: 'stone.ocean' } },
+      {
+        body: {
+          ...credentials,
+          username: 'stone.ocean',
+          acceptLegal: true,
+          acceptArtistAgreement: true,
+        },
+      },
     )
 
     expect(response.status).toBe(401)

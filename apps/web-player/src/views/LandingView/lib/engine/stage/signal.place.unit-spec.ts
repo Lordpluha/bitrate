@@ -1,16 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MOBILE_LOOK } from './looks'
-import {
-  buildSignal,
-  busy,
-  look,
-  resetGsap,
-  setViewport,
-  tweensOf,
-} from './signal.fixture'
+import { buildSignal, look, setViewport } from './signal.fixture'
+import { busy, resetGsap, tweensOf } from './signal.gsap.fixture'
 
 vi.mock('gsap', async () => {
-  const { fakeGsap } = await import('./signal.fixture')
+  const { fakeGsap } = await import('./signal.gsap.fixture')
   return { gsap: fakeGsap }
 })
 

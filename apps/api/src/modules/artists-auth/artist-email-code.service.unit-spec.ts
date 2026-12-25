@@ -16,7 +16,7 @@ describe('ArtistEmailCodeService', () => {
 
   /** The arguments of the n-th script call, after the script source itself. */
   const evalArgs = (call: number): unknown[] => {
-    const args: unknown[] = redis.eval.mock.calls[call]
+    const args: unknown[] = redis.eval.mock.calls[call] ?? []
     return args.slice(1)
   }
 
@@ -86,7 +86,7 @@ describe('ArtistEmailCodeService', () => {
       redis.set.mockResolvedValue('OK' as never)
 
       await expect(service.reserveResend('artist@example.com')).resolves.toBeUndefined()
-      const args: unknown[] = redis.set.mock.calls[0]
+      const args: unknown[] = redis.set.mock.calls[0] ?? []
       const [key, , expiryMode, seconds, condition] = args
       expect(key).toMatch(/^artist-email-resend:[0-9a-f]{64}$/)
       expect(expiryMode).toBe('EX')

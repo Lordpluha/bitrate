@@ -79,6 +79,8 @@ export function createReviewHarness(): ReviewHarness {
   } as never)
   tx.$queryRaw.mockResolvedValue([live] as never)
   tx.releaseChange.count.mockResolvedValue(0)
+  // An approved cover also reaches the release's own tracks; by default it has none.
+  tx.releaseTrack.findMany.mockResolvedValue([])
   tx.releaseChangeRequest.update.mockResolvedValue({ id: REQUEST_ID } as never)
   prisma.releaseChange.findMany.mockResolvedValue([])
   storage.getObjectStream.mockResolvedValue({

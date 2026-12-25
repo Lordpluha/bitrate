@@ -35,7 +35,9 @@ type MutateInput = {
 }
 
 const mutate = ({ client, mutationKey, variables }: MutateInput) =>
-  new MutationObserver(client, { mutationKey }).mutate(variables)
+  new MutationObserver<unknown, Error, unknown>(client, { mutationKey }).mutate(
+    variables,
+  )
 
 afterEach(() => {
   vi.unstubAllEnvs()

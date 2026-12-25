@@ -57,8 +57,9 @@ describe('mountTeam: twisting the lid', () => {
     const before = callsOn({ method: 'set', target: h.lid }).length
     on('pointermove', 400)
     expect(callsOn({ method: 'set', target: h.lid })).toHaveLength(before)
+    /* a drag held elsewhere (the jar) survives; no bubbling, so the window drop stays out */
     h.ctx.state.dragging = true
-    on('pointerup')
+    h.lid.dispatchEvent(new PointerEvent('pointerup'))
     expect(h.ctx.state.dragging).toBe(true)
   })
 

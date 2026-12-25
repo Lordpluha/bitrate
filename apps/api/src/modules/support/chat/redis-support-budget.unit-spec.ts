@@ -61,6 +61,7 @@ describe('RedisSupportBudget', () => {
 
     expect(redis.values.get('bitrate:support:budget:2026-11')).toBe(12_000)
   })
+
   it('still allows spending while the month is under budget', async () => {
     const redis = new MemoryRedis()
     redis.values.set('bitrate:support:budget:2026-11', 5_000_000) // $5 of $10

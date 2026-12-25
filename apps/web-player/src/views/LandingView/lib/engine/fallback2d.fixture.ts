@@ -33,6 +33,8 @@ export type Dot = {
   end: number
   fillStyle: string
   globalAlpha: number
+  /** Arcs in the path when it was filled: 1 unless a path was left open. */
+  arcs: number
 }
 
 /** Records what the particle field paints, in place of jsdom's missing 2D context. */
@@ -43,7 +45,7 @@ export class DotRecorder {
   readonly clears: number[][] = []
   readonly transforms: number[][] = []
   #fill = '#000'
-  #path: Omit<Dot, 'fillStyle' | 'globalAlpha'> | null = null
+  #path: Omit<Dot, 'fillStyle' | 'globalAlpha' | 'arcs'>[] = []
 
   get fillStyle() {
     return this.#fill
@@ -63,19 +65,21 @@ export class DotRecorder {
   }
 
   beginPath() {
-    this.#path = null
+    this.#path = []
   }
 
   arc(x: number, y: number, radius: number, start: number, end: number) {
-    this.#path = { x, y, radius, start, end }
+    this.#path.push({ x, y, radius, start, end })
   }
 
   fill() {
-    if (!this.#path) return
+    const last = this.#path.at(-1)
+    if (!last) return
     this.dots.push({
-      ...this.#path,
+      ...last,
       fillStyle: this.#fill,
       globalAlpha: this.globalAlpha,
+      arcs: this.#path.length,
     })
   }
 }
@@ -155,6 +159,8 @@ export const engineHarness = ({
       disposers.push(fn)
     },
   }
+  /** Aborts the listeners' signal only, leaving the registered teardown steps unrun. */
+  const abort = () => controller.abort()
   const dispose = () => {
     controller.abort()
     for (const fn of disposers) fn()
@@ -166,5 +172,5 @@ export const engineHarness = ({
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
   }
-  return { ctx, root, dispose, teardown }
+  return { ctx, root, abort, dispose, teardown }
 }

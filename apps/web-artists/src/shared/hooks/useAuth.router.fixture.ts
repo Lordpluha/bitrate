@@ -19,7 +19,7 @@ interface MatchOptions {
 }
 
 /** What the mocked TanStack Router reports for the current page. */
-export const routerState: {
+const routerState: {
   pathname: string
   dashboardArtist: TestArtist | null
 } = { pathname: '/legal/terms', dashboardArtist: null }

@@ -4,9 +4,8 @@ vi.mock('server-only', () => ({}))
 
 import { getPlatformStats } from './getPlatformStats'
 
-type FetchArgs = [input: string, init: RequestInit & { next?: object }]
-
-const fetchMock = vi.fn<(...args: FetchArgs) => Promise<Response>>()
+const fetchMock =
+  vi.fn<(...args: Parameters<typeof fetch>) => Promise<Response>>()
 
 const large = { artists: 250, listeners: 12_000, tracks: 4_800 }
 
@@ -42,10 +41,13 @@ describe('getPlatformStats', () => {
     await getPlatformStats()
 
     expect(fetchMock).toHaveBeenCalledOnce()
-    const [url, init] = fetchMock.mock.calls[0]
-    expect(url).toBe('http://api.internal:3000/api/v1/platform/stats')
-    expect(init.next).toEqual({ revalidate: 300 })
-    expect(init.signal).toBeInstanceOf(AbortSignal)
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://api.internal:3000/api/v1/platform/stats',
+      expect.objectContaining({
+        next: { revalidate: 300 },
+        signal: expect.any(AbortSignal),
+      }),
+    )
   })
 
   it('gives up without asking when no API is configured', async () => {

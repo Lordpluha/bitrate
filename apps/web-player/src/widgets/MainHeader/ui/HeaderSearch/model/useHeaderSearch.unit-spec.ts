@@ -44,9 +44,7 @@ vi.mock('./useSearchSuggestions', () => ({
 
 const formEvent = () => {
   const preventDefault = vi.fn()
-  const event: Pick<FormEvent<HTMLFormElement>, 'preventDefault'> = {
-    preventDefault,
-  }
+  const event: Partial<FormEvent<HTMLFormElement>> = { preventDefault }
   return { event: event as FormEvent<HTMLFormElement>, preventDefault }
 }
 
@@ -63,9 +61,14 @@ afterEach(() => {
 describe('useHeaderSearch state', () => {
   it('starts from the URL query, closed, and returns the suggestions', () => {
     mocks.params = new URLSearchParams('q=mix')
-    const { result } = renderHook(() => useHeaderSearch())
+    const renderedQueries: string[] = []
+    const { result } = renderHook(() => {
+      const search = useHeaderSearch()
+      renderedQueries.push(search.query)
+      return search
+    })
 
-    expect(result.current.query).toBe('mix')
+    expect(renderedQueries[0]).toBe('mix')
     expect(result.current.isFocused).toBe(false)
     expect(result.current.suggestions).toEqual(['suggestion'])
   })

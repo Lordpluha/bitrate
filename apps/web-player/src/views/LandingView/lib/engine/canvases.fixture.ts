@@ -38,8 +38,8 @@ type CanvasOptions = {
   tall?: boolean
   width?: number
   height?: number
-  /** `null` makes `getContext('2d')` fail, as in a browser without 2D canvas. */
-  ctx?: RecordingContext | null
+  /** Makes `getContext('2d')` fail, as in a browser without 2D canvas. */
+  noContext?: boolean
 }
 
 /** A `canvas.spec` with a fixed CSS size and a recording 2D context. */
@@ -48,8 +48,9 @@ export const specCanvas = ({
   tall = false,
   width = 100,
   height = 40,
-  ctx = new RecordingContext(),
+  noContext = false,
 }: CanvasOptions = {}) => {
+  const ctx = new RecordingContext()
   const c = document.createElement('canvas')
   c.className = 'spec'
   if (bars !== undefined) c.dataset.bars = bars
@@ -57,7 +58,7 @@ export const specCanvas = ({
   Object.defineProperty(c, 'clientWidth', { value: width })
   Object.defineProperty(c, 'clientHeight', { value: height })
   Object.defineProperty(c, 'getContext', {
-    value: (kind: string) => (kind === '2d' ? ctx : null),
+    value: (kind: string) => (kind === '2d' && !noContext ? ctx : null),
   })
   return { c, ctx }
 }

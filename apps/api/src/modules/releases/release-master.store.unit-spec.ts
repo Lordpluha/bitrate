@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { existsSync } from 'node:fs'
+import { existsSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import type { StorageService } from '@infra/storage/storage.types'
 import { afterAll, afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
@@ -71,6 +71,15 @@ describe('storeReleaseMaster', () => {
     await expect(store).rejects.toThrow(RELEASE_ERRORS.AUDIO_TYPE_INVALID)
     expect(storeMasterMock).not.toHaveBeenCalled()
     expect(existsSync(join(upload.dir, 'bad.aac'))).toBe(false)
+  })
+
+  it('reports the type error even when the upload is already gone', async () => {
+    const file = diskUpload(upload.dir, { mimetype: 'audio/aac', filename: 'gone.aac' })
+    rmSync(join(upload.dir, 'gone.aac'))
+
+    await expect(storeReleaseMaster(storage, 'owner-1', file)).rejects.toThrow(
+      RELEASE_ERRORS.AUDIO_TYPE_INVALID,
+    )
   })
 
   it('stores the upload under an owner key and describes the master', async () => {

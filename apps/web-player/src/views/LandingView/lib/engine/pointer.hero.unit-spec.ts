@@ -33,9 +33,9 @@ describe('mountPointer: hero window parallax', () => {
   it('tilts the hero window with the pointer', () => {
     moveOverHero()
     expect(heroTweens()).toHaveLength(1)
-    const { vars } = heroTweens()[0] ?? { vars: {} }
-    expect(vars.rotateY).toBeCloseTo(-3.5)
-    expect(vars.rotateX).toBeCloseTo(1.75)
+    const vars = heroTweens()[0]?.vars
+    expect(vars?.rotateY).toBeCloseTo(-3.5)
+    expect(vars?.rotateX).toBeCloseTo(1.75)
     expect(vars).toMatchObject({ duration: 0.8, overwrite: 'auto' })
   })
 

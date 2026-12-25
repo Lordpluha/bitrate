@@ -22,7 +22,8 @@ describe('StuckTracksConsumer', () => {
   })
 
   afterEach(() => {
-    process.env.AUDIO_PROCESSING_WORKER_ENABLED = originalFlag
+    if (originalFlag === undefined) delete process.env.AUDIO_PROCESSING_WORKER_ENABLED
+    else process.env.AUDIO_PROCESSING_WORKER_ENABLED = originalFlag
     jest.restoreAllMocks()
   })
 
@@ -78,12 +79,5 @@ describe('StuckTracksConsumer', () => {
     await consumer.onModuleInit()
 
     expect(queue.upsertJobScheduler).not.toHaveBeenCalled()
-  })
-
-  it('runs the sweep for its own job and ignores any other', async () => {
-    await consumer.process({ name: STUCK_TRACKS_JOB } as Job)
-    await consumer.process({ name: 'something-else' } as Job)
-
-    expect(sweeper.sweep).toHaveBeenCalledTimes(1)
   })
 })

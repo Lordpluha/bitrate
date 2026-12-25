@@ -123,6 +123,17 @@ describe('ReleaseMediaService.audioStream', () => {
   it.each([
     ['no original release row exists', null],
     ['the original row has no draft', { draft: null }],
+    [
+      'the original draft was removed',
+      {
+        draft: {
+          audioKey: 'master/origin.wav',
+          audioContentType: 'audio/wav',
+          sourceTrackId: null,
+          deletedAt: new Date('2026-11-01T00:00:00Z'),
+        },
+      },
+    ],
   ])('answers 404 when %s', async (_case, origin) => {
     const { storage, service } = reusedHarness(origin)
 

@@ -17,6 +17,8 @@ describe('toPublicCatalogPath', () => {
 
   it('ignores paths outside the player, even when the tail looks like a twin', () => {
     expect(toPublicCatalogPath('/foo/artist/luma_vale')).toBeNull()
+    /* same length as `/main`, so the tail after it is a valid public path */
+    expect(toPublicCatalogPath('/play/artist/luma_vale')).toBeNull()
     expect(toPublicCatalogPath('/artist/luma_vale')).toBeNull()
   })
 

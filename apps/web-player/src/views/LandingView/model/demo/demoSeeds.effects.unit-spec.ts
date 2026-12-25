@@ -26,7 +26,9 @@ const apply = ({
 
 const withId = (id: unknown) => ({ params: { path: { id } } })
 
-const idsAt = (client: QueryClient, key: readonly unknown[]) =>
+type IdsAtInput = { client: QueryClient; key: readonly unknown[] }
+
+const idsAt = ({ client, key }: IdsAtInput) =>
   client.getQueryData<{ id: string }[]>(key)?.map((item) => item.id)
 
 const track = (id: string) => DEMO_TRACK_LIST.find((item) => item.id === id)
@@ -45,9 +47,13 @@ describe('DEMO_EFFECTS likes', () => {
 
   it('likes into an empty cache and never duplicates a liked track', () => {
     const client = apply({ effect: LIKE, variables: withId('demo-t3') })
-    expect(idsAt(client, apiQueryKeys.tracks.likedAll)).toEqual(['demo-t3'])
+    expect(idsAt({ client, key: apiQueryKeys.tracks.likedAll })).toEqual([
+      'demo-t3',
+    ])
     apply({ client, effect: LIKE, variables: withId('demo-t3') })
-    expect(idsAt(client, apiQueryKeys.tracks.likedAll)).toEqual(['demo-t3'])
+    expect(idsAt({ client, key: apiQueryKeys.tracks.likedAll })).toEqual([
+      'demo-t3',
+    ])
   })
 
   it('unlikes a track by removing only it', () => {
@@ -57,7 +63,9 @@ describe('DEMO_EFFECTS likes', () => {
       track('demo-t2'),
     ])
     apply({ client, effect: UNLIKE, variables: withId('demo-t1') })
-    expect(idsAt(client, apiQueryKeys.tracks.likedAll)).toEqual(['demo-t2'])
+    expect(idsAt({ client, key: apiQueryKeys.tracks.likedAll })).toEqual([
+      'demo-t2',
+    ])
   })
 
   it('unlikes from an empty cache into an empty list', () => {
@@ -84,14 +92,18 @@ describe('DEMO_EFFECTS follows', () => {
       artist('ar2'),
     ])
     apply({ client, effect: UNFOLLOW, variables: withId('ar2') })
-    expect(idsAt(client, apiQueryKeys.artists.following)).toEqual(['ar1'])
+    expect(idsAt({ client, key: apiQueryKeys.artists.following })).toEqual([
+      'ar1',
+    ])
   })
 
   it('drops an id the demo library does not know', () => {
     const client = new QueryClient()
     client.setQueryData(apiQueryKeys.artists.following, [artist('ar1')])
     apply({ client, effect: FOLLOW, variables: withId('nobody') })
-    expect(idsAt(client, apiQueryKeys.artists.following)).toEqual(['ar1'])
+    expect(idsAt({ client, key: apiQueryKeys.artists.following })).toEqual([
+      'ar1',
+    ])
   })
 })
 

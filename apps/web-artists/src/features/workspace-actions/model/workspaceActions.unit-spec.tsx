@@ -1,10 +1,14 @@
 import { renderHook } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   useWorkspaceActions,
   WorkspaceActionsContext,
 } from './workspaceActions'
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 describe('useWorkspaceActions', () => {
   it('returns the actions the provider supplies', () => {
@@ -25,6 +29,5 @@ describe('useWorkspaceActions', () => {
     expect(() => renderHook(() => useWorkspaceActions())).toThrow(
       'WorkspaceActionsProvider is required',
     )
-    vi.restoreAllMocks()
   })
 })

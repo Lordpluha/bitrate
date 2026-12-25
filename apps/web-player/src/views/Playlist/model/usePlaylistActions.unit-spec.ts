@@ -13,7 +13,7 @@ type AddInit = {
 
 const mocks = vi.hoisted(() => ({
   add: vi.fn<(init: AddInit, callbacks: MutationCallbacks) => void>(),
-  confirm: vi.fn<(message: string) => boolean>(),
+  confirm: vi.fn<(message?: string) => boolean>(),
   delete: vi.fn<(id: string, callbacks: MutationCallbacks) => void>(),
   push: vi.fn<(href: string) => void>(),
   remove: vi.fn<(init: RemoveInit, callbacks: MutationCallbacks) => void>(),

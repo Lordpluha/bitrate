@@ -2,11 +2,11 @@ import { jest } from '@jest/globals'
 import type { GenerationRequest, GenerationResult } from '../ai/generator'
 import type { PostsOutput } from './generation'
 
-export const GEN_ARTIST = 'a0000000-0000-7000-8000-000000000001'
+const GEN_ARTIST = 'a0000000-0000-7000-8000-000000000001'
 export const GEN_STEP = 'd0000000-0000-7000-8000-000000000001'
 export const GEN_POST = 'e0000000-0000-7000-8000-000000000001'
 
-export type GeneratePosts = (
+type GeneratePosts = (
   request: GenerationRequest<PostsOutput>,
 ) => Promise<GenerationResult<PostsOutput>>
 

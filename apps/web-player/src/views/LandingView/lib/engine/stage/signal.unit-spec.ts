@@ -1,16 +1,11 @@
 import * as THREE from 'three'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SKIN_FRAG, SURFACE_FRAG, SURFACE_VERT } from '../shaders'
-import {
-  buildSignal,
-  look,
-  resetGsap,
-  tokenColor,
-  tweens,
-} from './signal.fixture'
+import { buildSignal, look, tokenColor } from './signal.fixture'
+import { resetGsap, tweens } from './signal.gsap.fixture'
 
 vi.mock('gsap', async () => {
-  const { fakeGsap } = await import('./signal.fixture')
+  const { fakeGsap } = await import('./signal.gsap.fixture')
   return { gsap: fakeGsap }
 })
 

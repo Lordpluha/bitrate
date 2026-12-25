@@ -31,28 +31,25 @@ const settledQuery = <T>(data?: T): FakeQuery<T> => ({
   refetch: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
 })
 
+const settledPlaylists = (): FakePlaylistItems => ({
+  items: [],
+  isError: false,
+  isLoading: false,
+  refetch: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
+})
+
 /** Mutable query results; tests replace fields before rendering. */
 export const fakeQueries = {
   albums: settledQuery<LibraryAlbum[]>(),
   liked: settledQuery<TrackEntity[]>(),
-  playlists: {
-    items: [],
-    isError: false,
-    isLoading: false,
-    refetch: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
-  } as FakePlaylistItems,
+  playlists: settledPlaylists(),
 }
 
 /** Restores every query to "settled, no data". */
 export const resetFakeQueries = () => {
   fakeQueries.albums = settledQuery<LibraryAlbum[]>()
   fakeQueries.liked = settledQuery<TrackEntity[]>()
-  fakeQueries.playlists = {
-    items: [],
-    isError: false,
-    isLoading: false,
-    refetch: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
-  }
+  fakeQueries.playlists = settledPlaylists()
 }
 
 /** Stand-ins for the entity barrels the hook imports. */

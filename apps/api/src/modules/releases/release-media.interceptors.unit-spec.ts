@@ -29,6 +29,12 @@ type StorageFile = Parameters<Filename>[1]
 
 const UUID_PATTERN = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 
+function firstCall<T>(calls: T[]): T {
+  const call = calls[0]
+  if (!call) throw new Error('callback was not called')
+  return call
+}
+
 function lastInterceptorOptions(field: string): MulterOptions {
   const call = jest.mocked(FileInterceptor).mock.calls.at(-1)
   expect(call?.[0]).toBe(field)
@@ -43,7 +49,7 @@ function runFilter(options: MulterOptions, mimetype: string) {
   const cb = jest.fn<Parameters<FileFilter>[2]>()
   filter({}, { mimetype } as FilterFile, cb)
   expect(cb).toHaveBeenCalledTimes(1)
-  return cb.mock.calls[0]
+  return firstCall(cb.mock.calls)
 }
 
 function diskOptions(): DiskStorageOptions {
@@ -63,7 +69,7 @@ function runFilename(mimetype: string): string {
   const cb = jest.fn<Parameters<Filename>[2]>()
   filename({} as StorageRequest, storageFile(mimetype), cb)
   expect(cb).toHaveBeenCalledTimes(1)
-  const [error, name] = cb.mock.calls[0]
+  const [error, name] = firstCall(cb.mock.calls)
   expect(error).toBeNull()
   return name
 }
@@ -74,7 +80,7 @@ function runDestination() {
   const cb = jest.fn<Parameters<Destination>[2]>()
   destination({} as StorageRequest, storageFile('audio/wav'), cb)
   expect(cb).toHaveBeenCalledTimes(1)
-  return cb.mock.calls[0]
+  return firstCall(cb.mock.calls)
 }
 
 beforeEach(() => {

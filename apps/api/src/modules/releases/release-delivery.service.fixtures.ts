@@ -12,7 +12,7 @@ export const LOCKED = { id: ID, title: 'Locked release' }
 export const UPDATED_AT = new Date('2026-11-09T10:00:00.000Z')
 export const REPORTED_AT = new Date('2026-11-10T12:00:00.000Z')
 
-export type DeliveryRecordFixture = Prisma.ReleaseGetPayload<{ select: typeof DELIVERY_SELECT }>
+type DeliveryRecordFixture = Prisma.ReleaseGetPayload<{ select: typeof DELIVERY_SELECT }>
 
 /** A delivery record as `DELIVERY_SELECT` returns it, with nothing planned or reported. */
 export function deliveryRecord(

@@ -18,7 +18,8 @@ const layouts = createLayouts()
 /** Particle `i` of a scene's layout. */
 export const at = ({ scene, i }: { scene: SceneId; i: number }): Particle => {
   const a = layouts[scene]
-  return [a[i * 3], a[i * 3 + 1], a[i * 3 + 2]]
+  const value = (k: number) => a[i * 3 + k] ?? Number.NaN
+  return [value(0), value(1), value(2)]
 }
 
 /** Particle indices `from` (inclusive) to `to` (exclusive). */

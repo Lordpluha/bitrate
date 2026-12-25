@@ -48,16 +48,19 @@ describe('ArtistProfileService.update', () => {
         username: 'renamed',
         bio: null,
         country: 'PL',
-        socials: { youtube: 'https://youtube.com/a', x: 'https://x.com/a' },
         updatedAt: new Date('2026-10-29T12:00:00.000Z'),
       },
+    })
+    expect(lastWrite()?.data.socials).toStrictEqual({
+      youtube: 'https://youtube.com/a',
+      x: 'https://x.com/a',
     })
   })
 
   it('writes only the version when no field is given', async () => {
     await h.service.update('artist-1', { expectedUpdatedAt })
 
-    expect(lastWrite()?.data).toEqual({ updatedAt: new Date('2026-10-29T12:00:00.000Z') })
+    expect(lastWrite()?.data).toStrictEqual({ updatedAt: new Date('2026-10-29T12:00:00.000Z') })
   })
 
   it('moves the version past the expected one when the clock lags behind it', async () => {
@@ -65,7 +68,7 @@ describe('ArtistProfileService.update', () => {
 
     await h.service.update('artist-1', { bio: 'Hi', expectedUpdatedAt })
 
-    expect(lastWrite()?.data).toEqual({
+    expect(lastWrite()?.data).toStrictEqual({
       bio: 'Hi',
       updatedAt: new Date(version.getTime() + 1),
     })

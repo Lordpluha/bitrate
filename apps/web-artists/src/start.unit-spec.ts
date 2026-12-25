@@ -10,8 +10,8 @@ const start = vi.hoisted(() => ({
   csrfMiddleware: { name: 'csrf' },
   sentryRequest: { name: 'sentry-request' },
   sentryFunction: { name: 'sentry-function' },
-  createCsrfMiddleware: vi.fn(),
-  createStart: vi.fn(),
+  createCsrfMiddleware: vi.fn<(options: { filter: CsrfFilter }) => unknown>(),
+  createStart: vi.fn<(factory: () => StartOptions) => unknown>(),
 }))
 
 vi.mock('@sentry/tanstackstart-react', () => ({
@@ -27,9 +27,13 @@ vi.mock('@tanstack/react-start', () => ({
 async function load() {
   start.createCsrfMiddleware.mockReturnValue(start.csrfMiddleware)
   await import('./start')
-  const [options]: [{ filter: CsrfFilter }] =
-    start.createCsrfMiddleware.mock.calls[0]
-  const [factory]: [() => StartOptions] = start.createStart.mock.calls[0]
+  const csrfCall = start.createCsrfMiddleware.mock.calls[0]
+  const startCall = start.createStart.mock.calls[0]
+  if (!csrfCall || !startCall) {
+    throw new Error('start.ts did not build its instance')
+  }
+  const [options] = csrfCall
+  const [factory] = startCall
   return { startInstance: factory(), filter: options.filter }
 }
 

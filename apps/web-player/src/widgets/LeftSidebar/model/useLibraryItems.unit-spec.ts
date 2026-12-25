@@ -111,10 +111,11 @@ describe('useLibraryItems', () => {
   it('recomputes the list when the selected types change', () => {
     fakeLibrary.playlistItems = [libraryItem('p1')]
     fakeLibrary.artists = [{ avatar: null, id: 'ar1', username: 'Zed' }]
+    const noTypes: LibraryItemType[] = []
     const { rerender, result } = renderHook(
       ({ selectedTypes }: { selectedTypes: LibraryItemType[] }) =>
         useLibraryItems({ selectedTypes, sort: 'title' }),
-      { initialProps: { selectedTypes: [] } },
+      { initialProps: { selectedTypes: noTypes } },
     )
 
     rerender({ selectedTypes: ['artist'] })

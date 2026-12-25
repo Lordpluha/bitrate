@@ -11,7 +11,7 @@ import {
   type Pixel,
   pixels,
   resetFakes,
-} from './useImageColor.fixtures'
+} from './useImageColor.fixture'
 
 type Props = { src: string | undefined }
 

@@ -117,17 +117,23 @@ describe('useLandingSignal light', () => {
     document.documentElement.removeAttribute('data-unrelated')
   })
 
-  it('stops following the page after unmount', async () => {
+  it('cancels a pending light frame on unmount', () => {
     const view = mountSignal()
     window.dispatchEvent(new Event('scroll'))
     view.unmount()
     expect(cancelAnimationFrame).toHaveBeenCalledWith(1)
+  })
+
+  it('stops following the page after unmount', async () => {
+    const view = mountSignal()
+    view.unmount()
+    // No frame is pending, so any listener left behind would request one.
     window.dispatchEvent(new Event('scroll'))
     window.dispatchEvent(new Event('resize'))
     signal.preference.dispatchEvent(new Event('change'))
     document.documentElement.setAttribute('data-motion', 'reduced')
     await act(async () => {})
     document.documentElement.removeAttribute('data-motion')
-    expect(requestAnimationFrame).toHaveBeenCalledTimes(1)
+    expect(requestAnimationFrame).not.toHaveBeenCalled()
   })
 })

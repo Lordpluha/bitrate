@@ -102,7 +102,9 @@ describe('fetchWithAuthRefresh', () => {
   })
 
   it('treats a refresh that cannot reach the API as refused', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const errorLog = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined)
     const location = stubWindowAt('/main')
     const calls = stubFetch((call) => {
       if (call.url === REFRESH_URL) throw new TypeError('Failed to fetch')
@@ -115,6 +117,10 @@ describe('fetchWithAuthRefresh', () => {
     expect(response.status).toBe(401)
     expect(callsTo(calls, PLAYER_URL)).toHaveLength(1)
     expect(location.href).toBe('/auth/login')
+    expect(errorLog).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.any(TypeError),
+    )
   })
 
   it('leaves a visitor on a public page where they are', async () => {

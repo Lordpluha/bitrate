@@ -130,6 +130,7 @@ describe('mountParticles2d', () => {
     expect(fills).toEqual(fills.map((_, i) => inkOf(i)))
     const changes = fills.filter((f, i) => i === 0 || f !== fills[i - 1])
     expect(recorder.fillWrites).toBe(changes.length)
+    expect(recorder.dots.every((d) => d.arcs === 1)).toBe(true)
   })
 
   it('only resizes on window resize while animating, and stops on dispose', () => {
@@ -142,6 +143,9 @@ describe('mountParticles2d', () => {
 
     harness.dispose()
     expect(ticker.fns.size).toBe(0)
+    vi.stubGlobal('innerWidth', 600)
+    window.dispatchEvent(new Event('resize'))
+    expect(canvas.width).toBe(800)
   })
 
   describe('with reduced motion', () => {

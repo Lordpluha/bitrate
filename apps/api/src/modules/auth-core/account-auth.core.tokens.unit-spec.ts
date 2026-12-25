@@ -106,7 +106,7 @@ describe('AccountAuthCore tokens', () => {
       expect(ctx.store.markEmailVerified).toHaveBeenCalledWith('account-1')
     })
 
-    it.each([
+    it.each<[string, { accountId: string; expiresAt: Date } | null]>([
       ['unknown', null],
       ['expired', { accountId: 'account-1', expiresAt: new Date(NOW.getTime() - 1) }],
     ])('rejects an %s token', async (_label, record) => {

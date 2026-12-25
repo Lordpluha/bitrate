@@ -14,7 +14,7 @@ const EXPECTATIONS: readonly Expectation[] = [
   ['highlights the playing queue row', 'qrow', '[&.now]:bg-secondary'],
   ['positions the steps track', 'steps', 'relative'],
   ['draws the steps track', 'track', '[.steps_&]:bg-border'],
-  ['fills three quarters of the track', 'fill', '[.steps_&]:origin-left'],
+  ['fills three quarters of the track', 'fill', '[.steps_&]:origin-[left]'],
   ['centres each step label', 'step', '[justify-items:center]'],
   ['rounds each step badge', 'step', '[&_b]:rounded-[50%]'],
   ['fills done step badges', 'step', '[&.done_b]:bg-primary'],

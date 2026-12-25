@@ -7,24 +7,32 @@ type KeyInit = { key: string; shiftKey?: boolean }
 /** Presses a key on the document; returns whether the overlay prevented its default. */
 const press = (init: KeyInit) => !fireEvent.keyDown(document, init)
 
-const openWith = (buttons: number) => {
-  render(<OverlayHarness buttons={buttons} isOpen onClose={vi.fn()} />)
-  return screen.queryAllByRole('button')
+const button = (index: number) =>
+  screen.getByRole('button', { name: `button ${index}` })
+
+/** Opens an overlay with three buttons and returns them in tab order. */
+const openWithThree = () => {
+  render(<OverlayHarness buttons={3} isOpen onClose={vi.fn()} />)
+  return { first: button(0), middle: button(1), last: button(2) }
+}
+
+const openEmpty = () => {
+  render(<OverlayHarness buttons={0} isOpen onClose={vi.fn()} />)
 }
 
 describe('useOverlayFocus focus trap', () => {
   it('moves focus into the overlay when it opens', () => {
-    const [first] = openWith(3)
+    const { first } = openWithThree()
 
     expect(document.activeElement).toBe(first)
   })
 
   it('opens without error when the overlay has nothing focusable', () => {
-    expect(() => openWith(0)).not.toThrow()
+    expect(openEmpty).not.toThrow()
   })
 
   it('wraps Tab from the last element to the first', () => {
-    const [first, , last] = openWith(3)
+    const { first, last } = openWithThree()
     last.focus()
 
     expect(press({ key: 'Tab' })).toBe(true)
@@ -32,7 +40,7 @@ describe('useOverlayFocus focus trap', () => {
   })
 
   it('wraps Shift+Tab from the first element to the last', () => {
-    const [first, , last] = openWith(3)
+    const { first, last } = openWithThree()
     first.focus()
 
     expect(press({ key: 'Tab', shiftKey: true })).toBe(true)
@@ -43,7 +51,7 @@ describe('useOverlayFocus focus trap', () => {
     ['Tab', { key: 'Tab' }],
     ['Shift+Tab', { key: 'Tab', shiftKey: true }],
   ])('leaves %s inside the overlay to the browser', (_label, init) => {
-    const [, middle] = openWith(3)
+    const { middle } = openWithThree()
     middle.focus()
 
     expect(press(init)).toBe(false)
@@ -51,7 +59,7 @@ describe('useOverlayFocus focus trap', () => {
   })
 
   it('leaves Shift+Tab from the last element to the browser', () => {
-    const [, , last] = openWith(3)
+    const { last } = openWithThree()
     last.focus()
 
     expect(press({ key: 'Tab', shiftKey: true })).toBe(false)
@@ -59,7 +67,7 @@ describe('useOverlayFocus focus trap', () => {
   })
 
   it('ignores keys other than Tab and Escape', () => {
-    const [, , last] = openWith(3)
+    const { last } = openWithThree()
     last.focus()
 
     expect(press({ key: 'ArrowDown' })).toBe(false)
@@ -67,7 +75,7 @@ describe('useOverlayFocus focus trap', () => {
   })
 
   it('keeps focus on the overlay itself when it has nothing focusable', () => {
-    openWith(0)
+    openEmpty()
 
     expect(press({ key: 'Tab' })).toBe(true)
     expect(document.activeElement).toBe(screen.getByTestId('overlay'))

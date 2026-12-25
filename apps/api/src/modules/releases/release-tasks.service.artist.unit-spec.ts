@@ -49,6 +49,7 @@ describe('ReleaseTasksService.listForArtist', () => {
       skip: 5,
       take: 5,
     })
+    expect(listedWhere()).toStrictEqual(OWNED)
     expect(harness.prisma.releaseTask.count).toHaveBeenNthCalledWith(1, { where: OWNED })
     expect(harness.prisma.releaseTask.groupBy).toHaveBeenCalledWith({
       by: ['status'],
@@ -62,12 +63,12 @@ describe('ReleaseTasksService.listForArtist', () => {
 
   it('treats OPEN as every task not yet done', async () => {
     await harness.service.listForArtist(OWNER, { status: 'OPEN' })
-    expect(listedWhere()).toEqual({ ...OWNED, status: { not: ReleaseTaskStatus.DONE } })
+    expect(listedWhere()).toStrictEqual({ ...OWNED, status: { not: ReleaseTaskStatus.DONE } })
   })
 
   it('filters by an exact status', async () => {
     await harness.service.listForArtist(OWNER, { status: ReleaseTaskStatus.IN_PROGRESS })
-    expect(listedWhere()).toEqual({ ...OWNED, status: ReleaseTaskStatus.IN_PROGRESS })
+    expect(listedWhere()).toStrictEqual({ ...OWNED, status: ReleaseTaskStatus.IN_PROGRESS })
     expect(harness.prisma.releaseTask.count).toHaveBeenNthCalledWith(1, {
       where: { ...OWNED, status: ReleaseTaskStatus.IN_PROGRESS },
     })

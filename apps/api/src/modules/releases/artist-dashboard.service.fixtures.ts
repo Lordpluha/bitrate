@@ -13,22 +13,22 @@ import type { CURRENT_RELEASE_SELECT, ReadinessRecord } from './orm'
 export const OWNER = 'artist-1'
 
 /** The arguments a dashboard query passes to Prisma, read loosely to route a fake answer. */
-export type QueryArgs = { where?: Record<string, unknown> } & Record<string, unknown>
+type QueryArgs = { where?: Record<string, unknown> } & Record<string, unknown>
 type QueryFn = (args: QueryArgs) => Promise<unknown>
 type QueryMock = jest.Mock<QueryFn>
 
 /** The Prisma delegates the dashboard reads. */
-export interface DashboardPrisma {
+interface DashboardPrisma {
   release: { groupBy: QueryMock; findMany: QueryMock; findFirst: QueryMock }
   artistTrackDraft: { count: QueryMock }
   releaseTask: { count: QueryMock; findMany: QueryMock }
 }
 
-export type DraftRow = ReadinessRecord & { id: string; title: string }
-export type CurrentRecord = Prisma.ReleaseGetPayload<{ select: typeof CURRENT_RELEASE_SELECT }>
+type DraftRow = ReadinessRecord & { id: string; title: string }
+type CurrentRecord = Prisma.ReleaseGetPayload<{ select: typeof CURRENT_RELEASE_SELECT }>
 type LeadDraft = CurrentRecord['trackDrafts'][number]
 
-export interface UpcomingRow {
+interface UpcomingRow {
   id: string
   title: string
   status: ReleaseStatus
@@ -36,7 +36,7 @@ export interface UpcomingRow {
   scheduledAt: Date | null
 }
 
-export interface NextTaskRow {
+interface NextTaskRow {
   id: string
   title: string
   status: string
@@ -45,7 +45,7 @@ export interface NextTaskRow {
 }
 
 /** The saved data each dashboard query answers with. */
-export interface DashboardData {
+interface DashboardData {
   byStatus: { status: ReleaseStatus; _count: { _all: number } }[]
   tracks: number
   activeCurrent: CurrentRecord | null

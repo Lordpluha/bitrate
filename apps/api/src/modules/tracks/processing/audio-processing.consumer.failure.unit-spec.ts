@@ -88,8 +88,8 @@ describe('AudioProcessingConsumer.onFailed', () => {
   it('stores a truncated failure message on the track', async () => {
     await h.consumer.onFailed(finishedJob(), new Error(LONG_MESSAGE))
 
-    const [[write]] = h.prisma.track.updateMany.mock.calls
-    const { processingError } = write.data as unknown as { processingError: string }
+    const write = h.prisma.track.updateMany.mock.calls[0]?.[0]
+    const { processingError } = write?.data as unknown as { processingError: string }
     expect(processingError).toHaveLength(2_048)
     expect(processingError.startsWith('HEAD')).toBe(true)
   })

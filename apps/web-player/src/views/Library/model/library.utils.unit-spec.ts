@@ -23,13 +23,13 @@ describe('includesQuery', () => {
 })
 
 describe('compareByTitleOrDate', () => {
-  it('orders by title alphabetically in title mode', () => {
+  it('orders by title alphabetically in title mode, ignoring dates', () => {
     expect(
       compareByTitleOrDate(
         'Alpha',
         'Beta',
-        '2026-01-02',
         '2026-01-01',
+        '2026-01-02',
         'title',
       ),
     ).toBeLessThan(0)
@@ -37,8 +37,8 @@ describe('compareByTitleOrDate', () => {
       compareByTitleOrDate(
         'Beta',
         'Alpha',
-        '2026-01-01',
         '2026-01-02',
+        '2026-01-01',
         'title',
       ),
     ).toBeGreaterThan(0)

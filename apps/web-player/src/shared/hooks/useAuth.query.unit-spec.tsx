@@ -36,6 +36,11 @@ const renderAuth = (client = new QueryClient()) => {
   return { client, ...renderHook(() => useAuth(), { wrapper }) }
 }
 
+const flush = () =>
+  act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  })
+
 /** A cached user the hook must not refetch until something invalidates it explicitly. */
 const renderWithStaleCachedUser = async () => {
   const client = new QueryClient()
@@ -45,11 +50,6 @@ const renderWithStaleCachedUser = async () => {
   await flush()
   return rendered
 }
-
-const flush = () =>
-  act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0))
-  })
 
 describe('useAuth current-user query', () => {
   beforeEach(() => {

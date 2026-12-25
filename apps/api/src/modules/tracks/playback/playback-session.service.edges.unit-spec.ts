@@ -161,6 +161,7 @@ describe('PlaybackSessionService edge cases', () => {
 
     it('paces a degraded session in memory without consulting Redis', async () => {
       await expect(service.charge({ ...gone, degraded: true }, 10_000)).resolves.toBeUndefined()
+      expect(redis.exists).not.toHaveBeenCalled()
     })
 
     it('ends a session whose budget expired and lost its clock', async () => {

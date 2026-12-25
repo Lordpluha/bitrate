@@ -9,9 +9,10 @@ import type { PlaybackSessionService } from '../tracks/playback/playback-session
 import { buildUser } from '../users/__tests__/fixtures/users.fixtures'
 import type { UsersPrivateService } from '../users/users.private.service'
 import type { UsersService } from '../users/users.service'
+import type { RegistrationDto } from './dtos'
 import { UserAuthService } from './user-auth.service'
 
-const REGISTRATION = {
+const REGISTRATION: RegistrationDto = {
   email: 'new@example.com',
   password: 'password123',
   username: 'new-user',

@@ -116,7 +116,7 @@ describe('ArtistMusicService.releases', () => {
   it('lists live releases newest first with the counts it maps', async () => {
     const { args } = await run(input())
 
-    expect(args?.where).toEqual(BASE_WHERE)
+    expect(args?.where).toStrictEqual(BASE_WHERE)
     expect(args).toMatchObject({
       orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
       skip: 0,

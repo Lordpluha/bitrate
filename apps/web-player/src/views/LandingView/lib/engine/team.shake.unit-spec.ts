@@ -94,8 +94,9 @@ describe('mountTeam: shaking the jar', () => {
   it('ignores a release without a hold', () => {
     h = mountTeamHarness()
     h.api.team()
+    /* no bubbling, so the window drop (a held bubble's release) stays out */
     h.ctx.state.dragging = true
-    on('pointerup')
+    h.jar.dispatchEvent(new PointerEvent('pointerup'))
     expect(h.ctx.state.dragging).toBe(true)
     expect(settleTweens()).toHaveLength(0)
   })

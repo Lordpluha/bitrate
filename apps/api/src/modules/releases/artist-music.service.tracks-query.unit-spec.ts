@@ -35,7 +35,7 @@ describe('ArtistMusicService.tracks query', () => {
       skip: 0,
       take: 20,
     })
-    expect(args?.where).toEqual(BASE_WHERE)
+    expect(args?.where).toStrictEqual(BASE_WHERE)
     expect(count).toEqual({ where: BASE_WHERE })
   })
 

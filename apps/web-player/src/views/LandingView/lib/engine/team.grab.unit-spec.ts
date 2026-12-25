@@ -140,7 +140,10 @@ describe('mountTeam: out of the open jar', () => {
     pointer({ target: window, type: 'pointerup' })
     h.tick(120)
     expect(ball(0).parentElement).toBe(h.pit)
-    expect(ball(0).nextElementSibling).toBe(h.hc)
+    /* back under the card: the bubble comes before it in the pit */
+    expect(
+      ball(0).compareDocumentPosition(h.hc) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     expect(ball(0).classList.contains('loose-ball')).toBe(false)
     expect(ball(0).style.width).toBe('84px')
     const b = at(0)

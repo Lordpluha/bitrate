@@ -34,7 +34,7 @@ describe('useSpotlight lifecycle', () => {
     expect(() => unmount()).not.toThrow()
   })
 
-  it('stops listening, cancels the pending frame and darkens the panel on unmount', () => {
+  it('cancels the pending frame and darkens the panel on unmount', () => {
     const { element, child } = panel()
     const { unmount } = renderHook(() => useSpotlight())
     pointerMove(child)
@@ -43,7 +43,15 @@ describe('useSpotlight lifecycle', () => {
     unmount()
     expect(cancelFrame).toHaveBeenCalledWith(2)
     expect(element.dataset.lit).toBeUndefined()
+  })
+
+  it('stops listening to the pointer on unmount', () => {
+    const { child } = panel()
+    const { unmount } = renderHook(() => useSpotlight())
     pointerMove(child)
-    expect(requestAnimationFrame).toHaveBeenCalledTimes(2)
+    flushFrames()
+    unmount()
+    pointerMove(child)
+    expect(requestAnimationFrame).toHaveBeenCalledTimes(1)
   })
 })

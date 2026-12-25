@@ -84,9 +84,9 @@ describe('mountPartners2d motion', () => {
     })
   })
 
-  it('stands still while another scene is on screen', () => {
+  it.each([0, 5])('stands still while scene %i is on screen', (index) => {
     const { harness, watched } = mount()
-    harness.ctx.state.index = 0
+    harness.ctx.state.index = index
     ticker.frame()
 
     expect(watched()).toEqual([null, null, null, null])

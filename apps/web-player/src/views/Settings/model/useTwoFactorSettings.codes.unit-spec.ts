@@ -81,7 +81,9 @@ describe.each(flows)('useTwoFactorSettings — $action', (flow) => {
       const { preventDefault } = await submit(code)
       expect(preventDefault).toHaveBeenCalled()
       expect(doubles.showApiErrorToast).toHaveBeenCalledTimes(1)
-      expect(doubles.showApiErrorToast.mock.calls[0]?.[0]).toBeInstanceOf(Error)
+      const [error] = doubles.showApiErrorToast.mock.calls[0] ?? []
+      expect(error).toBeInstanceOf(Error)
+      expect(error).toHaveProperty('message', 'Enter the 6-digit 2FA code.')
       expect(flow.fetcher).not.toHaveBeenCalled()
     },
   )

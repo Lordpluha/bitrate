@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mountPartners2d } from './fallback2d'
 import { engineHarness, ticker } from './fallback2d.fixture'
-import { partnerZone, pointerAt } from './fallback2d.partners.fixture'
+import {
+  expectPlacement,
+  partnerZone,
+  placement,
+  pointerAt,
+} from './fallback2d.partners.fixture'
 
 vi.mock('gsap', async () => {
   const { ticker } = await import('./fallback2d.fixture')
@@ -27,6 +32,8 @@ afterEach(() => {
 
 /** Bubble 0 starts at the zone's right edge, three quarters of its width from the centre. */
 const FIRST = { x: 1250, y: 400 } as const
+/** Bubble 0 held at FIRST for one frame: it stays put apart from its neighbours' collisions. */
+const HELD = [1206.937867, 344.861494] as const
 
 describe('mountPartners2d bubbles', () => {
   it('throws when the landing has no partner zone', () => {
@@ -106,6 +113,24 @@ describe('mountPartners2d dragging', () => {
     expect(capture).toHaveBeenCalledWith(7)
   })
 
+  it('keeps a grabbed bubble at a pointer that has not moved', () => {
+    const { zone } = mount()
+    pointerAt({ zone, type: 'pointerdown', ...FIRST })
+    ticker.frame()
+
+    expectPlacement({
+      actual: placement(zone.children[0]),
+      expected: HELD,
+    })
+  })
+
+  it('grabs nothing exactly on a bubble edge', () => {
+    const { harness, zone } = mount()
+    pointerAt({ zone, type: 'pointerdown', x: FIRST.x - 44, y: FIRST.y })
+
+    expect(harness.ctx.state.dragging).toBe(false)
+  })
+
   it('grabs nothing on empty space', () => {
     const { harness, zone, capture } = mount()
     pointerAt({ zone, type: 'pointerdown', x: 500, y: 400 })
@@ -120,6 +145,36 @@ describe('mountPartners2d dragging', () => {
     pointerAt({ zone, type })
 
     expect(harness.ctx.state.dragging).toBe(false)
+  })
+
+  it('stops listening once the signal aborts', () => {
+    const { harness, zone } = mount()
+    pointerAt({ zone, type: 'pointerdown', ...FIRST })
+    harness.abort()
+    pointerAt({ zone, type: 'pointermove', x: 600, y: 300 })
+    pointerAt({ zone, type: 'pointerup' })
+    pointerAt({ zone, type: 'pointercancel' })
+    pointerAt({ zone, type: 'pointerleave' })
+    ticker.frame()
+
+    expect(harness.ctx.state.dragging).toBe(true)
+    expectPlacement({
+      actual: placement(zone.children[0]),
+      expected: HELD,
+    })
+  })
+
+  it('keeps a free pointer once the signal aborts, even after it leaves', () => {
+    const { harness, zone } = mount()
+    pointerAt({ zone, type: 'pointermove', x: FIRST.x + 30, y: FIRST.y })
+    harness.abort()
+    pointerAt({ zone, type: 'pointerleave' })
+    ticker.frame()
+
+    expectPlacement({
+      actual: placement(zone.children[0]),
+      expected: [1177.821036, 341.30648],
+    })
   })
 
   it('ignores the pointer after unmount', () => {

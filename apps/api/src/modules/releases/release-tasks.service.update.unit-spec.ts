@@ -47,7 +47,7 @@ describe('ReleaseTasksService.update', () => {
   })
 
   it('changes only the status when only the status is sent', async () => {
-    await expect(updateData({ status: ReleaseTaskStatus.IN_PROGRESS })).resolves.toEqual({
+    await expect(updateData({ status: ReleaseTaskStatus.IN_PROGRESS })).resolves.toStrictEqual({
       status: ReleaseTaskStatus.IN_PROGRESS,
       completedAt: null,
       updatedAt: NOW,
@@ -55,7 +55,7 @@ describe('ReleaseTasksService.update', () => {
   })
 
   it('stamps the completion time when the task is done', async () => {
-    await expect(updateData({ status: ReleaseTaskStatus.DONE })).resolves.toEqual({
+    await expect(updateData({ status: ReleaseTaskStatus.DONE })).resolves.toStrictEqual({
       status: ReleaseTaskStatus.DONE,
       completedAt: NOW,
       updatedAt: NOW,
@@ -70,7 +70,7 @@ describe('ReleaseTasksService.update', () => {
         dueAt: '2026-11-20T09:00:00.000Z',
         assigneeContributorId: CONTRIBUTOR,
       }),
-    ).resolves.toEqual({
+    ).resolves.toStrictEqual({
       title: 'Mix',
       notes: 'Stems in drive',
       dueAt: new Date('2026-11-20T09:00:00.000Z'),
@@ -82,7 +82,12 @@ describe('ReleaseTasksService.update', () => {
   it('clears notes, deadline and assignee sent as null', async () => {
     await expect(
       updateData({ notes: null, dueAt: null, assigneeContributorId: null }),
-    ).resolves.toEqual({ notes: null, dueAt: null, assigneeContributorId: null, updatedAt: NOW })
+    ).resolves.toStrictEqual({
+      notes: null,
+      dueAt: null,
+      assigneeContributorId: null,
+      updatedAt: NOW,
+    })
     expect(harness.prisma.releaseContributor.findFirst).not.toHaveBeenCalled()
   })
 
