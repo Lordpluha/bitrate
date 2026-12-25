@@ -353,6 +353,26 @@ export interface paths {
     patch: operations['AdminArtistsController_updateVerification_v1']
     trace?: never
   }
+  '/api/v1/admin/artists/{id}/promotion': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    /**
+     * Turns AI promotion on or off for the artist.
+     * @description Takes effect on the artist’s next request. The deployment must also have PROMOTION_AI_ENABLED on for the artist to see it.
+     */
+    patch: operations['AdminArtistsController_updatePromotion_v1']
+    trace?: never
+  }
   '/api/v1/admin/artists/{id}/restore': {
     parameters: {
       query?: never
@@ -1379,6 +1399,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -1613,6 +1634,8 @@ export interface components {
       backgroundImage?: string | null
       /** @description Whether the artist account is verified. */
       verified: boolean
+      /** @description Whether the artist may use AI promotion (the per-artist rollout switch). */
+      promotionEnabled: boolean
       /** @description Recorded monthly listener count. */
       monthlyListeners: number
       /** @description The artist's declared country. */
@@ -1682,6 +1705,8 @@ export interface components {
       backgroundImage?: string | null
       /** @description Whether the artist account is verified. */
       verified: boolean
+      /** @description Whether the artist may use AI promotion (the per-artist rollout switch). */
+      promotionEnabled: boolean
       /** @description Recorded monthly listener count. */
       monthlyListeners: number
       /** @description The artist's declared country. */
@@ -1798,6 +1823,10 @@ export interface components {
     }
     UpdateArtistVerificationDto: {
       verified: boolean
+    }
+    UpdateArtistPromotionDto: {
+      /** @description Whether the artist may use AI promotion */
+      enabled: boolean
     }
     TakeDownReasonDto: {
       reason?: string
@@ -2276,6 +2305,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2338,6 +2368,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2391,6 +2422,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2437,6 +2469,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2570,6 +2603,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2626,6 +2660,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2710,6 +2745,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2756,6 +2792,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -2800,6 +2837,7 @@ export interface components {
         | 'artists:restore'
         | 'artists:revoke-sessions'
         | 'artists:export'
+        | 'artists:promotion'
         | 'tracks:read'
         | 'tracks:reprocess'
         | 'tracks:delete'
@@ -6309,6 +6347,162 @@ export interface operations {
       }
       /** @description Request timeout */
       408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  AdminArtistsController_updatePromotion_v1: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateArtistPromotionDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['AdminArtistEntity']
+        }
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example Invalid or expired token
+             * @enum {string}
+             */
+            message?:
+              | 'Access token required'
+              | 'Refresh token required'
+              | 'Invalid token requirement'
+              | 'Invalid or expired token'
+              | 'Staff not found'
+              | 'Session not found'
+            /** @example Unauthorized */
+            error?: string
+            /** @description Stable machine-readable error code (the message key); omitted while the staff errors are still untranslated literals. */
+            code?: string
+          }
+        }
+      }
+      /** @description Requires the artists:promotion permission */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Artist not found */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The artist is deactivated */
+      409: {
         headers: {
           [name: string]: unknown
         }

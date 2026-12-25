@@ -4,57 +4,30 @@ import { provideZonelessChangeDetection } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
-import { type Album, type AlbumDetail, AlbumRepository, type ListAlbumsQuery } from '@domain/album'
-import type { Page, TakeDownInput } from '@domain/shared'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { type Album, AlbumRepository } from '@domain/album'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { AlbumsPage } from './albums'
 import { provideTestTransloco } from '@testing/transloco'
+import { album as sharedAlbum, StubAlbumRepository } from '@testing/album'
 
-function album(overrides: Partial<Album> = {}): Album {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Night Signal',
-    artistId: '9f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    artistUsername: 'dj-test',
-    coverUrl: null,
-    type: 'ALBUM',
-    totalTracks: 2,
+/** An album with a release date. */
+const album = (overrides: Partial<Album> = {}): Album =>
+  sharedAlbum({
     releaseDate: new Date('2026-01-01T00:00:00.000Z'),
-    takenDownAt: null,
     createdAt: new Date('2026-09-01T00:00:00.000Z'),
     updatedAt: new Date('2026-09-01T00:00:00.000Z'),
     ...overrides,
-  }
-}
-
-const list = vi.fn<(query: ListAlbumsQuery) => Promise<Page<Album>>>()
-
-class StubAlbumRepository extends AlbumRepository {
-  override list(query: ListAlbumsQuery): Promise<Page<Album>> {
-    return list(query)
-  }
-
-  override getById(_id: string): Promise<AlbumDetail> {
-    throw new Error('not used')
-  }
-
-  override takeDown(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override restore(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-}
+  })
 
 const routes: Routes = [{ path: 'albums', component: AlbumsPage }]
 
 describe('AlbumsPage', () => {
   let harness: RouterTestingHarness
+  let albums: StubAlbumRepository
 
   beforeEach(async () => {
-    list.mockReset()
-    list.mockResolvedValue({
+    albums = new StubAlbumRepository()
+    albums.listMock.mockResolvedValue({
       items: [
         album(),
         album({
@@ -76,7 +49,7 @@ describe('AlbumsPage', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: AlbumRepository, useClass: StubAlbumRepository },
+        { provide: AlbumRepository, useValue: albums },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -86,7 +59,7 @@ describe('AlbumsPage', () => {
     await harness.navigateByUrl('/albums', AlbumsPage)
     await harness.fixture.whenStable()
 
-    expect(list).toHaveBeenCalledWith(
+    expect(albums.listMock).toHaveBeenCalledWith(
       expect.objectContaining({ page: 1, filter: expect.objectContaining({ status: 'active' }) }),
     )
     const rows = harness.routeNativeElement?.querySelectorAll('tbody tr') ?? []
@@ -111,7 +84,7 @@ describe('AlbumsPage', () => {
     )
     await harness.fixture.whenStable()
 
-    expect(list).toHaveBeenCalledWith({
+    expect(albums.listMock).toHaveBeenCalledWith({
       page: 2,
       limit: 20,
       filter: {
@@ -128,7 +101,7 @@ describe('AlbumsPage', () => {
     await harness.navigateByUrl('/albums?resourceStatus=bogus&sort=description&dir=asc', AlbumsPage)
     await harness.fixture.whenStable()
 
-    expect(list).toHaveBeenCalledWith(
+    expect(albums.listMock).toHaveBeenCalledWith(
       expect.objectContaining({
         filter: expect.objectContaining({ status: 'active', sort: undefined }),
       }),
@@ -136,7 +109,7 @@ describe('AlbumsPage', () => {
   })
 
   it('shows the empty message when nothing matches', async () => {
-    list.mockResolvedValue({ items: [], total: 0, page: 1, limit: 20 })
+    albums.listMock.mockResolvedValue({ items: [], total: 0, page: 1, limit: 20 })
 
     await harness.navigateByUrl('/albums', AlbumsPage)
     await harness.fixture.whenStable()
@@ -145,7 +118,7 @@ describe('AlbumsPage', () => {
   })
 
   it('reports a failed load instead of an empty list', async () => {
-    list.mockRejectedValue(new Error('boom'))
+    albums.listMock.mockRejectedValue(new Error('boom'))
 
     await harness.navigateByUrl('/albums', AlbumsPage)
     await harness.fixture.whenStable()
