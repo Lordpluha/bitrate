@@ -27,6 +27,14 @@ enum SupportMessageRole {
   OPERATOR
 }
 
+/// How the assistant's reply went, for the knowledge gaps view: `UNGROUNDED` answered without
+/// sources (often "I could not find that"), `HANDED_OFF` passed the user to an operator.
+enum SupportReplyOutcome {
+  ANSWERED
+  UNGROUNDED
+  HANDED_OFF
+}
+
 /// Whether a handed-off conversation still needs an operator.
 enum SupportTicketStatus {
   OPEN
@@ -72,8 +80,11 @@ model SupportMessage {
   text           String
   /// Knowledge sources shown under an assistant answer: `[{ chunkId, title, url? }]`.
   citations      Json?
+  /// Set on assistant replies written since the knowledge gaps view; null on older ones.
+  outcome        SupportReplyOutcome?
 
   @@index([conversationId, createdAt])
+  @@index([outcome, createdAt])
 }
 
 /// A conversation handed to an operator. One per conversation; reopened on a new handoff.

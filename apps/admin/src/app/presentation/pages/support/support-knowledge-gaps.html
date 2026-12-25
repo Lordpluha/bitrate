@@ -1,0 +1,110 @@
+<app-page-header
+  [eyebrow]="'knowledgeGaps.eyebrow' | transloco"
+  [title]="'knowledgeGaps.title' | transloco"
+  [subtitle]="'knowledgeGaps.subtitle' | transloco"
+/>
+
+<app-table-panel>
+  <app-panel-bar panelBar>
+    <app-filter-menu
+      [label]="'knowledgeGaps.filter.outcome' | transloco"
+      [options]="outcomeOptions()"
+      [value]="query.state().outcome"
+      [defaultValue]="null"
+      [disabled]="collection.loading() && collection.items().length === 0"
+      (valueChange)="setOutcome($event)"
+    />
+    <app-filter-menu
+      [label]="'support.filter.channel' | transloco"
+      [options]="channelOptions()"
+      [value]="query.state().channel"
+      [defaultValue]="null"
+      [disabled]="collection.loading() && collection.items().length === 0"
+      (valueChange)="setChannel($event)"
+    />
+    <app-filter-menu
+      [label]="'support.filter.audience' | transloco"
+      [options]="audienceOptions()"
+      [value]="query.state().audience"
+      [defaultValue]="null"
+      [disabled]="collection.loading() && collection.items().length === 0"
+      (valueChange)="setAudience($event)"
+    />
+    <app-filter-menu
+      [label]="'knowledgeGaps.filter.locale' | transloco"
+      [options]="localeOptions()"
+      [value]="query.state().locale"
+      [defaultValue]="null"
+      [disabled]="collection.loading() && collection.items().length === 0"
+      (valueChange)="setLocale($event)"
+    />
+    @if (range(); as r) {
+      <span class="ms-auto text-[0.8125rem] tabular-nums text-muted-foreground">
+        {{ 'ui.pagination.range' | transloco: r }}
+      </span>
+    }
+  </app-panel-bar>
+
+  @if (
+    collection.items().length === 0 && !collection.loading() && !collection.failure() && narrowed()
+  ) {
+    <app-state-message
+      class="min-h-[340px] p-5"
+      kind="noResults"
+      [title]="'knowledgeGaps.noResults.title' | transloco"
+      [description]="'knowledgeGaps.noResults.desc' | transloco"
+      [actionLabel]="'ui.clearFilters' | transloco"
+      (action)="clearFilters()"
+    />
+  } @else {
+    <app-collection-status
+      [loading]="collection.loading() && collection.items().length === 0"
+      [failure]="failureText()"
+      [isEmpty]="collection.items().length === 0"
+      [emptyMessage]="'knowledgeGaps.empty.title' | transloco"
+      [retryLabel]="'ui.tryAgain' | transloco"
+      (retry)="retry()"
+    />
+  }
+
+  @if (collection.items().length > 0 && !collection.failure()) {
+    <ul class="flex flex-col gap-2.5 p-3">
+      @for (gap of collection.items(); track gap.id) {
+        <li class="flex flex-col gap-2 rounded-[18px] border border-glass-line bg-card/50 p-3.5">
+          <span class="flex items-start gap-2.5">
+            <span class="min-w-0 flex-1 font-semibold">
+              {{ gap.question ?? ('knowledgeGaps.noQuestion' | transloco) }}
+            </span>
+            <span hlmBadge [variant]="outcomeBadge[gap.outcome]">
+              {{ outcomeLabel[gap.outcome] | transloco }}
+            </span>
+          </span>
+          <span class="whitespace-pre-line text-sm text-muted-foreground">{{ gap.reply }}</span>
+          <span class="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+            <span>
+              {{ channelLabel[gap.channel] | transloco }} ·
+              {{ audienceLabel[gap.audience] | transloco }} · {{ gap.locale | uppercase }} ·
+              {{ gap.createdAt | elapsed }}
+            </span>
+            @if (gap.inInbox) {
+              <a
+                class="ms-auto font-medium text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                [routerLink]="['/support', gap.conversationId]"
+                >{{ 'knowledgeGaps.openConversation' | transloco }}</a
+              >
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  }
+
+  <app-paginator
+    panelFooter
+    [page]="collection.page()"
+    [pageCount]="collection.pageCount()"
+    [total]="collection.total()"
+    [disabled]="collection.loading()"
+    (goTo)="goToPage($event)"
+  />
+</app-table-panel>

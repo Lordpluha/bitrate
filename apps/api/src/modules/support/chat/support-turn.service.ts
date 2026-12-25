@@ -2,6 +2,7 @@ import type { Citation, ConversationState, SupportEvent, TokenUsage } from '@bit
 import { Inject, Injectable, Logger } from '@nestjs/common'
 import type { SupportConversationRow } from './support-conversation-row'
 import { SUPPORT_TURN_DEPS, type SupportTurnDeps } from './support-turn-deps'
+import type { ReplyOutcome } from './support-turn-store'
 
 /** Why a turn went to an operator without (or despite) the model. */
 export type HandoffCause =
@@ -73,8 +74,10 @@ export class SupportTurnService {
         }
         if (event.type === 'done') {
           await budget.record(event.usage)
+          const outcome = replyOutcome(event)
           await store.completeTurn(conversation.id, {
             ...(answer === '' ? {} : { assistantText: answer }),
+            ...(outcome === undefined ? {} : { outcome }),
             citations,
             state,
             usage: event.usage,
@@ -108,6 +111,7 @@ export class SupportTurnService {
     const text = await this.deps.handoffText(conversation.locale)
     await this.deps.store.completeTurn(conversation.id, {
       assistantText: text,
+      outcome: 'handed-off',
       citations: [],
       state: 'waiting_operator',
       usage,
@@ -117,6 +121,13 @@ export class SupportTurnService {
     yield { type: 'text-delta', text }
     yield { type: 'done', outcome: 'handed-off', grounded: false, usage }
   }
+}
+
+/** The stored outcome of a finished turn; none when a person owned the conversation. */
+function replyOutcome(done: Extract<SupportEvent, { type: 'done' }>): ReplyOutcome | undefined {
+  if (done.outcome === 'forwarded') return undefined
+  if (done.outcome === 'handed-off') return 'handed-off'
+  return done.grounded ? 'answered' : 'ungrounded'
 }
 
 function describe(error: unknown): string {

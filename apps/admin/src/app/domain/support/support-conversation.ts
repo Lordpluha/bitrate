@@ -50,6 +50,8 @@ export type SupportInboxItem = {
 /** The conversation with its whole history, oldest message first. */
 export type SupportConversation = SupportInboxItem & {
   messages: SupportMessage[]
+  /** The user messages that brought an operator in; the chat highlights them. */
+  handoffQuestionIds: string[]
 }
 
 export type SupportInboxFilter = {

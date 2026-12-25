@@ -59,6 +59,15 @@ export const routes: Routes = [
           import('@presentation/pages/support/support-inbox').then((m) => m.SupportInbox),
       },
       {
+        path: 'support/knowledge-gaps',
+        title: 'Knowledge gaps',
+        canActivate: [requirePermission('support:read')],
+        loadComponent: () =>
+          import('@presentation/pages/support/support-knowledge-gaps').then(
+            (m) => m.SupportKnowledgeGaps,
+          ),
+      },
+      {
         path: 'support/:id',
         title: 'Support conversation',
         canActivate: [requirePermission('support:read')],
