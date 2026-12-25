@@ -21,4 +21,12 @@ describe('parseModelRef', () => {
   it('rejects a provider that has not passed due diligence', () => {
     expect(() => parseModelRef('openai:gpt-6.1-sol')).toThrow(/not approved/)
   })
+
+  it('trims the model part after the separator', () => {
+    expect(parseModelRef('mistral: mistral-large-4').modelId).toBe('mistral-large-4')
+  })
+
+  it.each(['claude-sonnet-5-5', ':claude'])('names the expected format for %j', (id) => {
+    expect(() => parseModelRef(id)).toThrow(/must look like "provider:model"/)
+  })
 })

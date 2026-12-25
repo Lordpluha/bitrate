@@ -73,6 +73,18 @@ describe('AdminArtistsService.exportCsv', () => {
     )
   })
 
+  it('orders newest first with an id tie-break when no sort is given', async () => {
+    prisma.artist.count.mockResolvedValue(1)
+    prisma.artist.findMany.mockResolvedValue([row()] as never)
+
+    await readCsvExport((await service.exportCsv({}, STAFF_ID)).stream)
+
+    expect(prisma.artist.findMany.mock.calls[0]?.[0]?.orderBy).toEqual([
+      { createdAt: 'desc' },
+      { id: 'desc' },
+    ])
+  })
+
   it('selects only the approved columns', async () => {
     prisma.artist.count.mockResolvedValue(1)
     prisma.artist.findMany.mockResolvedValue([row()] as never)

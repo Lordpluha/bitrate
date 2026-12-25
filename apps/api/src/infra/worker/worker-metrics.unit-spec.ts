@@ -10,6 +10,12 @@ function fakeQueue(name: string, counts: Record<string, number> | Error): QueueC
   }
 }
 
+/** Matches one completed-outcome duration bucket line, whatever order the labels render in. */
+function completedBucket(le: string, count: number): RegExp {
+  const labels = `(le="${le}",outcome="completed"|outcome="completed",le="${le}")`
+  return new RegExp(`^bitrate_worker_job_duration_seconds_bucket\\{${labels}\\} ${count}$`, 'm')
+}
+
 describe('WorkerMetrics', () => {
   it('exposes the queue states computed at scrape time, per queue', async () => {
     const queues = [
@@ -92,5 +98,44 @@ describe('WorkerMetrics', () => {
 
     expect(rendered).toContain('process_cpu_user_seconds_total')
     expect(rendered).not.toContain('bitrate_api_')
+  })
+
+  it('buckets job durations from a second up to half an hour', async () => {
+    const worker = new EventEmitter()
+    const metrics = new WorkerMetrics([])
+    metrics.observeWorker(worker)
+
+    worker.emit('completed', { processedOn: 0, finishedOn: 3_000 })
+
+    const rendered = await metrics.render()
+
+    expect(rendered).toMatch(completedBucket('1', 0))
+    expect(rendered).toMatch(completedBucket('5', 1))
+    expect(rendered).toMatch(completedBucket('1800', 1))
+  })
+
+  it('observes a job that finished in the same millisecond it started', async () => {
+    const worker = new EventEmitter()
+    const metrics = new WorkerMetrics([])
+    metrics.observeWorker(worker)
+
+    worker.emit('completed', { processedOn: 2_000, finishedOn: 2_000 })
+
+    expect(await metrics.render()).toContain(
+      'bitrate_worker_job_duration_seconds_count{outcome="completed"} 1',
+    )
+  })
+
+  it('counts but does not time a job whose clock ran backwards', async () => {
+    const worker = new EventEmitter()
+    const metrics = new WorkerMetrics([])
+    metrics.observeWorker(worker)
+
+    worker.emit('completed', { processedOn: 5_000, finishedOn: 4_000 })
+
+    const rendered = await metrics.render()
+
+    expect(rendered).toContain('bitrate_worker_jobs_total{outcome="completed"} 1')
+    expect(rendered).not.toContain('bitrate_worker_job_duration_seconds_count{outcome="completed"}')
   })
 })
