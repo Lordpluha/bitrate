@@ -1,4 +1,4 @@
-# ADR-0084: Notifications as the second deliberate service boundary
+# ADR-0089: Notifications as the second deliberate service boundary
 
 Status: Proposed
 
