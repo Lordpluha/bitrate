@@ -45,15 +45,15 @@ describe('ArtistEmailCodeService', () => {
       await service.consume('artist-1', code === '000000' ? '000001' : '000000')
 
       const issuedHash = evalArgs(0)[2]
-      expect(evalArgs(1)[4]).toBe(issuedHash)
-      expect(evalArgs(2)[4]).not.toBe(issuedHash)
+      expect(evalArgs(1)[3]).toBe(issuedHash)
+      expect(evalArgs(2)[3]).not.toBe(issuedHash)
     })
 
     it('binds the hash to the artist, so one code differs between artists', async () => {
       await service.consume('artist-1', '123456')
       await service.consume('artist-2', '123456')
 
-      expect(evalArgs(0)[4]).not.toBe(evalArgs(1)[4])
+      expect(evalArgs(0)[3]).not.toBe(evalArgs(1)[3])
     })
   })
 

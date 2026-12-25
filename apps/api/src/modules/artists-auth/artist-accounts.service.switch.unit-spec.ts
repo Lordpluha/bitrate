@@ -72,7 +72,12 @@ describe('switching to a saved artist account', () => {
   })
 
   it('refuses when the browser has no switcher credential', async () => {
-    await expect(switchTo(undefined)).rejects.toBeInstanceOf(NotFoundException)
+    /* called directly: `switchTo(undefined)` would fall back to the default browser token */
+    const missing = harness
+      .service()
+      .switchAccount(CURRENT, 'current-access', undefined, TARGET, { userAgent: 'UA' })
+
+    await expect(missing).rejects.toBeInstanceOf(NotFoundException)
     expect(prismaMock.$transaction).not.toHaveBeenCalled()
   })
 

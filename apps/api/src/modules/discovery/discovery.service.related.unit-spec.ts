@@ -1,6 +1,7 @@
 import type { CacheService } from '@infra/cache/cache.service'
-import { beforeEach, describe, expect, it } from '@jest/globals'
+import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { PUBLIC_ARTIST_SELECT } from '@modules/artists/orm'
+import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine.service'
 import type { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import { NotFoundException } from '@nestjs/common'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
@@ -20,6 +21,8 @@ describe('DiscoveryService related artists', () => {
       mockDeep<CacheService>(),
       mockDeep<PersonalTopService>(),
       mockDeep<NotInterestedService>(),
+      /* co-listening off: neighbours come from shared genres only */
+      { enabled: false, closestArtistIds: jest.fn() } as unknown as CoListeningEngine,
     )
   })
 
@@ -44,10 +47,10 @@ describe('DiscoveryService related artists', () => {
 
     const result = await service.getRelatedArtists('artist-1', 5)
 
-    expect(result).toBe(related)
+    expect(result).toEqual(related)
     expect(prisma.artist.findMany).toHaveBeenCalledWith({
       where: {
-        id: { not: 'artist-1' },
+        id: { notIn: ['artist-1'] },
         deletedAt: null,
         genres: { some: { genreId: { in: ['genre-1', 'genre-2'] } } },
       },
@@ -67,7 +70,10 @@ describe('DiscoveryService related artists', () => {
     await service.getRelatedArtists('artist-1')
 
     expect(prisma.artist.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { id: { not: 'artist-1' }, deletedAt: null }, take: 12 }),
+      expect.objectContaining({
+        where: { id: { notIn: ['artist-1'] }, deletedAt: null },
+        take: 12,
+      }),
     )
   })
 
