@@ -104,3 +104,93 @@ model TasteExclusion {
   @@id([userId, entityType, entityId])
   @@index([userId, createdAt(sort: Desc)])
 }
+
+/// Tracks the same listeners play: each track's closest neighbours by co-listening, rebuilt
+/// nightly from playback events (docs/specs/recommendations.md, stage 2). Every pair is stored in
+/// both directions. Owned by the `recommendations` module.
+model TrackSimilarity {
+  trackId        String   @db.Uuid
+  similarTrackId String   @db.Uuid
+  /// Between 0 and 1; higher is closer.
+  score          Float    @db.Real
+  /// Listeners who play both tracks.
+  coListeners    Int
+  computedAt     DateTime @db.Timestamptz(3)
+
+  track        Track @relation("SimilarFrom", fields: [trackId], references: [id], onDelete: Cascade)
+  similarTrack Track @relation("SimilarTo", fields: [similarTrackId], references: [id], onDelete: Cascade)
+
+  @@id([trackId, similarTrackId])
+  @@index([trackId, score(sort: Desc)])
+  /// Deleting a track removes the rows naming it as a neighbour.
+  @@index([similarTrackId])
+}
+
+/// Where a recommended track was shown.
+enum RecommendationSurface {
+  FEED
+  SIMILAR
+  RADIO
+  AUTOPLAY
+}
+
+/// What the listener did with a recommended track.
+enum RecommendationAction {
+  IMPRESSION
+  PLAY
+  SAVE
+  DISMISS
+}
+
+/// One impression of, or action on, a recommended track; the basis for CTR and save rate per
+/// surface (AC-12). Removed with playback events after 13 months.
+model RecommendationEvent {
+  id          String                @id @default(uuid(7)) @db.Uuid
+  userId      String                @db.Uuid
+  trackId     String                @db.Uuid
+  surface     RecommendationSurface
+  action      RecommendationAction
+  /// The reason kind shown with the track (`SIMILAR_TO_TRACK`, ...).
+  reasonKind  String?
+  /// 0-based position in the list.
+  position    Int
+  exploration Boolean               @default(false)
+  occurredAt  DateTime              @db.Timestamptz(3)
+  createdAt   DateTime              @default(now()) @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@index([userId, occurredAt(sort: Desc)])
+  @@index([surface, occurredAt])
+  @@index([occurredAt])
+}
+
+/// A genre the listener picked in the taste picker; seeds recommendations before they have
+/// listening history.
+model TasteGenre {
+  userId    String   @db.Uuid
+  genreId   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([userId, genreId])
+  @@index([genreId])
+}
+
+enum TasteOnboardingStatus {
+  DONE
+  SKIPPED
+}
+
+/// Whether the listener went through the taste picker after sign-up or skipped it. No row means
+/// the picker has not been shown yet.
+model TasteOnboarding {
+  userId    String                @id @db.Uuid
+  status    TasteOnboardingStatus
+  updatedAt DateTime              @updatedAt @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

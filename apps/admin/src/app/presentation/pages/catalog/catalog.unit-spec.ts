@@ -5,100 +5,26 @@ import { provideRouter, Router, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
 import { SessionStore } from '@application/session'
 import type { Permission } from '@domain/access'
-import type { BatchResult, Page, TakeDownInput } from '@domain/shared'
-import {
-  type ListTracksQuery,
-  type ProbeTrackAudioInput,
-  type ProcessingAttempt,
-  type Track,
-  type TrackAudioSource,
-  type TrackDetail,
-  TrackRepository,
-} from '@domain/track'
+import { type Track, TrackRepository } from '@domain/track'
 import { ExportRepository } from '@domain/export'
 import { FileSaver } from '@presentation/components'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CatalogPage } from './catalog'
 import { provideTestTransloco } from '@testing/transloco'
+import { StubExportRepository } from '@testing/export'
+import { track as sharedTrack, StubTrackRepository } from '@testing/track'
 
-function track(overrides: Partial<Track> = {}): Track {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Night Drive',
-    artistUsername: 'dj-test',
-    coverUrl: null,
+/** A track the transcoder gave up on — what the catalog's failed filter shows. */
+const track = (overrides: Partial<Track> = {}): Track =>
+  sharedTrack({
     processingStatus: 'FAILED',
     processingError: 'timed out',
     processingAttempts: 3,
-    processingStartedAt: null,
-    processingFinishedAt: null,
-    updatedAt: new Date('2026-09-01T09:59:00.000Z'),
-    takenDownAt: null,
-    createdAt: new Date('2026-09-01T09:59:00.000Z'),
     ...overrides,
-  }
-}
+  })
 
-const list = vi.fn<(query: ListTracksQuery) => Promise<Page<Track>>>()
-const takeDownMany = vi.fn<(ids: readonly string[]) => Promise<BatchResult>>()
-
-class StubTrackRepository extends TrackRepository {
-  override list(query: ListTracksQuery): Promise<Page<Track>> {
-    return list(query)
-  }
-
-  override getById(_id: string): Promise<TrackDetail> {
-    throw new Error('not used')
-  }
-
-  override reprocess(_id: string): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override takeDown(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override takeDownMany(ids: readonly string[]): Promise<BatchResult> {
-    return takeDownMany(ids)
-  }
-
-  override restore(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override listProcessingAttempts(
-    _trackId: string,
-    _page: number,
-  ): Promise<Page<ProcessingAttempt>> {
-    throw new Error('not used')
-  }
-
-  override probeAudio(_input: ProbeTrackAudioInput): Promise<TrackAudioSource> {
-    throw new Error('not used')
-  }
-}
-
-const exportTracks = vi.fn<ExportRepository['exportTracks']>()
-
-/** Only the export this page uses is exercised; the others fail loudly if reached. */
-class StubExportRepository extends ExportRepository {
-  override exportUsers(): ReturnType<ExportRepository['exportUsers']> {
-    throw new Error('not used')
-  }
-
-  override exportArtists(): ReturnType<ExportRepository['exportArtists']> {
-    throw new Error('not used')
-  }
-
-  override exportTracks(...args: Parameters<ExportRepository['exportTracks']>) {
-    return exportTracks(...args)
-  }
-
-  override exportReports(): ReturnType<ExportRepository['exportReports']> {
-    throw new Error('not used')
-  }
-}
+let tracks: StubTrackRepository
+let exports: StubExportRepository
 
 const routes: Routes = [{ path: 'catalog', component: CatalogPage }]
 const ATTENTION_NOTE = 'Ordered by what needs attention'
@@ -107,8 +33,9 @@ describe('CatalogPage — attention-first default', () => {
   let harness: RouterTestingHarness
 
   beforeEach(async () => {
-    list.mockReset()
-    list.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
+    tracks = new StubTrackRepository()
+    exports = new StubExportRepository()
+    tracks.listMock.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
 
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
@@ -117,8 +44,8 @@ describe('CatalogPage — attention-first default', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: TrackRepository, useClass: StubTrackRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: TrackRepository, useValue: tracks },
+        { provide: ExportRepository, useValue: exports },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -149,7 +76,7 @@ describe('CatalogPage — attention-first default', () => {
     await harness.fixture.whenStable()
 
     expect(harness.routeNativeElement?.textContent).toContain(ATTENTION_NOTE)
-    expect(list).toHaveBeenLastCalledWith(
+    expect(tracks.listMock).toHaveBeenLastCalledWith(
       expect.objectContaining({ filter: expect.objectContaining({ sort: undefined }) }),
     )
   })
@@ -163,8 +90,9 @@ describe('CatalogPage — search box', () => {
   let harness: RouterTestingHarness
 
   beforeEach(async () => {
-    list.mockReset()
-    list.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
+    tracks = new StubTrackRepository()
+    exports = new StubExportRepository()
+    tracks.listMock.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
 
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
@@ -173,8 +101,8 @@ describe('CatalogPage — search box', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: TrackRepository, useClass: StubTrackRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: TrackRepository, useValue: tracks },
+        { provide: ExportRepository, useValue: exports },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -230,9 +158,9 @@ describe('CatalogPage — batch take-down', () => {
     )
 
   beforeEach(async () => {
-    list.mockReset()
-    takeDownMany.mockReset()
-    list.mockResolvedValue({
+    tracks = new StubTrackRepository()
+    exports = new StubExportRepository()
+    tracks.listMock.mockResolvedValue({
       items: [
         track({ id: FIRST, title: 'Night Drive' }),
         track({ id: SECOND, title: 'Day Drive' }),
@@ -249,8 +177,8 @@ describe('CatalogPage — batch take-down', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: TrackRepository, useClass: StubTrackRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: TrackRepository, useValue: tracks },
+        { provide: ExportRepository, useValue: exports },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -266,7 +194,7 @@ describe('CatalogPage — batch take-down', () => {
 
   it('lists every selected title in the confirm dialog and summarises per-row results', async () => {
     operator(['tracks:read', 'tracks:delete'])
-    takeDownMany.mockResolvedValue({
+    tracks.takeDownManyMock.mockResolvedValue({
       items: [
         { id: FIRST, outcome: 'succeeded' },
         { id: SECOND, outcome: 'failed', failure: { code: 'NOT_FOUND', message: 'Track gone' } },
@@ -293,7 +221,7 @@ describe('CatalogPage — batch take-down', () => {
     button(confirm, 'Take down tracks')?.click()
     await harness.fixture.whenStable()
 
-    expect(takeDownMany).toHaveBeenCalledWith([FIRST, SECOND])
+    expect(tracks.takeDownManyMock).toHaveBeenCalledWith([FIRST, SECOND])
     expect(dialog()?.textContent).toContain('1 succeeded, 1 failed')
     expect(dialog()?.textContent).toContain('Track gone')
   })
@@ -317,10 +245,10 @@ describe('CatalogPage — CSV export', () => {
     ).find((candidate) => candidate.textContent?.trim().startsWith('Export CSV'))
 
   beforeEach(async () => {
-    list.mockReset()
-    exportTracks.mockReset()
-    list.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
-    exportTracks.mockResolvedValue({
+    tracks = new StubTrackRepository()
+    exports = new StubExportRepository()
+    tracks.listMock.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
+    exports.exportTracksMock.mockResolvedValue({
       blob: new Blob(['id\r\n']),
       filename: 'export.csv',
       truncated: false,
@@ -333,8 +261,8 @@ describe('CatalogPage — CSV export', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: TrackRepository, useClass: StubTrackRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: TrackRepository, useValue: tracks },
+        { provide: ExportRepository, useValue: exports },
         { provide: FileSaver, useValue: { save: vi.fn() } },
       ],
     })
@@ -365,8 +293,8 @@ describe('CatalogPage — CSV export', () => {
     exportButton()?.click()
     await harness.fixture.whenStable()
 
-    expect(exportTracks).toHaveBeenCalledTimes(1)
-    expect(exportTracks).toHaveBeenCalledWith(
+    expect(exports.exportTracksMock).toHaveBeenCalledTimes(1)
+    expect(exports.exportTracksMock).toHaveBeenCalledWith(
       expect.objectContaining({ query: 'x', sort: { field: 'title', direction: 'asc' } }),
     )
   })
@@ -390,7 +318,7 @@ describe('CatalogPage — figures and states', () => {
   }
   /** The list's own page, and one-row answers for the KPI counts. */
   const serve = (rows: Track[]) =>
-    list.mockImplementation(({ limit, filter }) =>
+    tracks.listMock.mockImplementation(({ limit, filter }) =>
       Promise.resolve(
         limit === 1
           ? {
@@ -404,7 +332,8 @@ describe('CatalogPage — figures and states', () => {
     )
 
   beforeEach(async () => {
-    list.mockReset()
+    tracks = new StubTrackRepository()
+    exports = new StubExportRepository()
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
       providers: [
@@ -412,8 +341,8 @@ describe('CatalogPage — figures and states', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: TrackRepository, useClass: StubTrackRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: TrackRepository, useValue: tracks },
+        { provide: ExportRepository, useValue: exports },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -450,7 +379,7 @@ describe('CatalogPage — figures and states', () => {
   })
 
   it('reports a failed load as an alert with Try again, and a dash in every figure', async () => {
-    list.mockRejectedValue(new Error('down'))
+    tracks.listMock.mockRejectedValue(new Error('down'))
     await open()
 
     expect(host().querySelector('[role="alert"]')?.textContent).toContain(

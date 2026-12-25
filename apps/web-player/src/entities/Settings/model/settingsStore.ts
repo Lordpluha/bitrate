@@ -23,6 +23,7 @@ export type SettingsState = SettingsSnapshot & {
 }
 
 export const initialSettings: SettingsSnapshot = {
+  autoplay: true,
   compactLibrary: false,
   language: 'en',
   nowPlayingPanel: true,
@@ -54,6 +55,8 @@ export const selectCompactLibrary = (state: SettingsState) =>
 
 export const selectNowPlayingPanel = (state: SettingsState) =>
   state.nowPlayingPanel
+
+export const selectAutoplay = (state: SettingsState) => state.autoplay
 
 export const selectSingleKeyShortcuts = (state: SettingsState) =>
   state.singleKeyShortcuts

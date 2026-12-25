@@ -42,6 +42,8 @@ export const apiQueryKeys = {
     artistCharts: (scope: string, page: number, limit: number) =>
       ['discovery', 'artist-charts', { scope, page, limit }] as const,
     feed: ['discovery', 'feed'] as const,
+    similarTracks: (trackId: string) =>
+      ['discovery', 'similar-tracks', trackId] as const,
     topArtists: (range: string, page: number, limit: number) =>
       ['discovery', 'top-artists', { range, page, limit }] as const,
     topTracks: (range: string, page: number, limit: number) =>
@@ -70,6 +72,9 @@ export const apiQueryKeys = {
       ['me', 'notifications', { page, limit }] as const,
     playerDevices: ['me', 'player', 'devices'] as const,
     settings: ['me', 'settings'] as const,
+    tastePicker: (genres: readonly string[]) =>
+      ['me', 'taste-picker', { genres }] as const,
+    tastePickerAll: ['me', 'taste-picker'] as const,
     subscription: ['me', 'subscription'] as const,
   },
   search: {
