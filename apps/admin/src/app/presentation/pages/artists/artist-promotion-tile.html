@@ -1,0 +1,18 @@
+@let a = artist();
+<app-tile
+  icon="lucideTrendingUp"
+  [title]="'artist.promotion.title' | transloco"
+  [meta]="'artist.promotion.meta' | transloco"
+  [span]="2"
+>
+  <div>
+    <app-kv-row [label]="'artist.promotion.state' | transloco">
+      <span hlmBadge [variant]="a.promotionEnabled ? 'info' : 'secondary'">{{
+        (a.promotionEnabled ? 'artist.promotion.on' : 'artist.promotion.off') | transloco
+      }}</span>
+    </app-kv-row>
+    <app-kv-row [label]="'artist.promotion.takesEffect' | transloco">{{
+      'artist.promotion.nextRequest' | transloco
+    }}</app-kv-row>
+  </div>
+</app-tile>

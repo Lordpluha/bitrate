@@ -44,6 +44,7 @@ export function toArtist(dto: ArtistDto): Artist {
     username: dto.username,
     email: dto.email,
     verified: dto.verified,
+    promotionEnabled: dto.promotionEnabled,
     monthlyListeners: dto.monthlyListeners,
     country: dto.country,
     createdAt: new Date(dto.createdAt),

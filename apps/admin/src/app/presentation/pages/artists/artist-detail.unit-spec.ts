@@ -8,6 +8,7 @@ import {
   ListArtistTracksUseCase,
   RestoreArtistUseCase,
   RevokeArtistSessionsUseCase,
+  ToggleArtistPromotionUseCase,
   ToggleArtistVerificationUseCase,
 } from '@application/artists'
 import { SessionStore } from '@application/session'
@@ -32,6 +33,7 @@ function detail(overrides: Partial<ArtistDetail> = {}): ArtistDetail {
     username: 'dj-test',
     email: 'dj@example.com',
     verified: false,
+    promotionEnabled: false,
     monthlyListeners: 100,
     country: null,
     createdAt: new Date('2026-09-01T09:59:00.000Z'),
@@ -55,6 +57,7 @@ function create(): void {
       { provide: RestoreArtistUseCase, useValue: { execute: vi.fn() } },
       { provide: RevokeArtistSessionsUseCase, useValue: { execute: vi.fn() } },
       { provide: ToggleArtistVerificationUseCase, useValue: { execute: vi.fn() } },
+      { provide: ToggleArtistPromotionUseCase, useValue: { execute: vi.fn() } },
       {
         provide: ListArtistTracksUseCase,
         useValue: {

@@ -26,6 +26,10 @@ class StubArtistRepository extends ArtistRepository {
     throw new Error('not used')
   }
 
+  override setPromotion(): Promise<never> {
+    throw new Error('not used')
+  }
+
   override deactivate(): Promise<void> {
     throw new Error('not used')
   }

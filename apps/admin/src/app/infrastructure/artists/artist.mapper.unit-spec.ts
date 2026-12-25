@@ -7,6 +7,7 @@ const dto: ArtistDto = {
   username: 'dj-test',
   email: 'dj@example.com',
   verified: true,
+  promotionEnabled: false,
   monthlyListeners: 1200,
   country: 'UA',
   createdAt: '2026-09-01T09:59:00.000Z',
@@ -26,6 +27,11 @@ describe('toArtist', () => {
 
     expect(artist.deactivatedAt?.toISOString()).toBe('2026-09-10T08:00:00.000Z')
     expect(artist).not.toHaveProperty('deletedAt')
+  })
+
+  it('keeps the AI promotion switch as the API reports it', () => {
+    expect(toArtist({ ...dto, promotionEnabled: true }).promotionEnabled).toBe(true)
+    expect(toArtist(dto).promotionEnabled).toBe(false)
   })
 
   it('keeps a null deactivation as null rather than an epoch Date', () => {
