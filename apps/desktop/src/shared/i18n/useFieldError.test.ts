@@ -43,8 +43,9 @@ describe('useFieldError', () => {
   })
 
   it('shows nothing for an error without a message', () => {
-    expect(renderFieldError()(fieldError())).toBeUndefined()
-    expect(renderFieldError()(fieldError(''))).toBeUndefined()
+    const text = renderFieldError()
+    expect(text(fieldError())).toBeUndefined()
+    expect(text(fieldError(''))).toBeUndefined()
   })
 
   it('translates a message key into the interface language', () => {

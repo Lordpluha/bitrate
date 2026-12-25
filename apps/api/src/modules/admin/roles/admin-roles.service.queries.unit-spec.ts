@@ -97,12 +97,12 @@ describe('AdminRolesService queries and removal', () => {
   it('rejects a name taken by another role on create', async () => {
     prisma.role.findUnique.mockImplementation(((args: Prisma.RoleFindUniqueArgs) =>
       Promise.resolve(args.where.name === 'Taken' ? buildRole() : null)) as never)
+    const created = buildRole({ id: 'role-new', name: 'Free' })
+    prisma.role.create.mockResolvedValue(created as never)
 
     await expect(service.create({ name: 'Taken', permissions: [] } as never)).rejects.toThrow(
       ConflictException,
     )
-    await expect(
-      service.create({ name: 'Free', permissions: [] } as never),
-    ).resolves.toBeUndefined()
+    await expect(service.create({ name: 'Free', permissions: [] } as never)).resolves.toBe(created)
   })
 })

@@ -7,6 +7,7 @@ import { AdminPlaylistsService } from './admin-playlists.service'
 import { PLAYLIST_ROW_SELECT } from './orm'
 
 const STAFF_ID = 'staff-1'
+const DELETED_AT = new Date('2026-02-01T08:00:00.000Z')
 const AUDIT_CONTEXT = { requestId: 'req-1', ipAddress: '10.0.0.1' }
 
 /** Which rows the service reads, and the audit trail it reads back, for each operator action. */
@@ -79,26 +80,11 @@ describe('AdminPlaylistsService queries', () => {
   })
 
   describe('softDelete', () => {
-    it('reads the deletion state of exactly the target playlist', async () => {
-      prisma.playlist.findFirst.mockResolvedValue(buildPlaylistWithOwner() as never)
-      transaction.playlist.updateMany.mockResolvedValue({ count: 1 })
-      transaction.playlist.findFirstOrThrow.mockResolvedValue(
-        buildPlaylistWithOwner({ deletedAt: new Date() }) as never,
-      )
-
-      await service.softDelete('playlist-1', STAFF_ID)
-
-      expect(prisma.playlist.findFirst).toHaveBeenCalledWith({
-        where: { id: 'playlist-1' },
-        select: { deletedAt: true },
-      })
-    })
-
     it('reloads exactly the taken-down playlist as an operator row', async () => {
       prisma.playlist.findFirst.mockResolvedValue(buildPlaylistWithOwner() as never)
       transaction.playlist.updateMany.mockResolvedValue({ count: 1 })
       transaction.playlist.findFirstOrThrow.mockResolvedValue(
-        buildPlaylistWithOwner({ deletedAt: new Date() }) as never,
+        buildPlaylistWithOwner({ deletedAt: DELETED_AT }) as never,
       )
 
       await service.softDelete('playlist-1', STAFF_ID)
@@ -111,9 +97,24 @@ describe('AdminPlaylistsService queries', () => {
   })
 
   describe('restore', () => {
+    it('reads the deletion state of exactly the target playlist', async () => {
+      prisma.playlist.findFirst.mockResolvedValue(
+        buildPlaylistWithOwner({ deletedAt: DELETED_AT }) as never,
+      )
+      transaction.playlist.updateMany.mockResolvedValue({ count: 1 })
+      transaction.playlist.findFirstOrThrow.mockResolvedValue(buildPlaylistWithOwner() as never)
+
+      await service.restore('playlist-1', STAFF_ID)
+
+      expect(prisma.playlist.findFirst).toHaveBeenCalledWith({
+        where: { id: 'playlist-1' },
+        select: { deletedAt: true },
+      })
+    })
+
     it('audits the restore with the operator, reason and request context', async () => {
       prisma.playlist.findFirst.mockResolvedValue(
-        buildPlaylistWithOwner({ deletedAt: new Date() }) as never,
+        buildPlaylistWithOwner({ deletedAt: DELETED_AT }) as never,
       )
       transaction.playlist.updateMany.mockResolvedValue({ count: 1 })
       transaction.playlist.findFirstOrThrow.mockResolvedValue(buildPlaylistWithOwner() as never)

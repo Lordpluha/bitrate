@@ -81,7 +81,7 @@ describe('AdminReleasesService queue and decisions', () => {
         page: 2,
         limit: 5,
       })
-      const where = { deletedAt: null, status: 'SUBMITTED' }
+      const where: Prisma.ReleaseWhereInput = { deletedAt: null, status: 'SUBMITTED' }
       expect(prisma.release.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where,

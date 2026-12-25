@@ -1,7 +1,10 @@
 import { fireEvent, render, renderHook, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { useTrackContextMenu } from './useTrackContextMenu'
-import { ContextMenuHarness } from './useTrackContextMenu.fixtures'
+import {
+  ContextMenuHarness,
+  catchWindowErrors,
+} from './useTrackContextMenu.fixtures'
 
 describe('useTrackContextMenu closing', () => {
   it('focuses the first item when the menu opens', () => {
@@ -11,10 +14,14 @@ describe('useTrackContextMenu closing', () => {
   })
 
   it('opens without a mounted menu or without items', () => {
-    expect(() => renderHook(() => useTrackContextMenu(vi.fn()))).not.toThrow()
-    expect(() =>
-      render(<ContextMenuHarness itemCount={0} onClose={vi.fn()} />),
-    ).not.toThrow()
+    expect(
+      catchWindowErrors(() => renderHook(() => useTrackContextMenu(vi.fn()))),
+    ).toEqual([])
+    expect(
+      catchWindowErrors(() =>
+        render(<ContextMenuHarness itemCount={0} onClose={vi.fn()} />),
+      ),
+    ).toEqual([])
   })
 
   it('closes on Escape but not on other keys', () => {

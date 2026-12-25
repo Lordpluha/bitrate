@@ -91,7 +91,7 @@ describe('releaseWorkspaceSchema fields', () => {
     },
   )
 
-  it('refuses a review time without a date', () => {
+  it('refuses a review date without a time of day', () => {
     expect(
       parse({ latestReview: { ...review, createdAt: '2026-01-01' } }).success,
     ).toBe(false)

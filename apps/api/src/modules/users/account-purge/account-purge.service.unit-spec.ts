@@ -51,4 +51,28 @@ describe('AccountPurgeService', () => {
 
     expect(storage.deleteObject).not.toHaveBeenCalled()
   })
+
+  it('locks only the account that still matches the caller condition', async () => {
+    const where = { deletedAt: { lt: new Date('2026-12-01T00:00:00.000Z') } }
+
+    await service.purge({ userId: USER, where })
+
+    expect(prisma.user.findFirst).toHaveBeenCalledWith({
+      where: { ...where, id: USER },
+      select: { avatar: true },
+    })
+    expect(prisma.user.updateMany).toHaveBeenCalledWith({
+      where: { ...where, id: USER },
+      data: { updatedAt: expect.any(Date) },
+    })
+  })
+
+  it('does nothing for an account that is already gone', async () => {
+    prisma.user.findFirst.mockResolvedValue(null)
+
+    await expect(service.purge({ userId: USER })).resolves.toBe(false)
+    expect(prisma.$transaction).not.toHaveBeenCalled()
+    expect(playback.revokeUser).not.toHaveBeenCalled()
+    expect(storage.deleteObject).not.toHaveBeenCalled()
+  })
 })

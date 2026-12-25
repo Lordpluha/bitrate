@@ -48,9 +48,17 @@ describe('releaseRoadmap preparation', () => {
       'release.roadmap.afterSubmission',
       'release.roadmap.deliverySoon',
     ])
-    expect(steps.find((item) => item.key === 'audio')?.anchor).toBe(
+    expect(steps.map((item) => item.anchor)).toEqual([
+      undefined,
+      undefined,
+      'release-preparation-heading',
       'release-tracks-heading',
-    )
+      'release-credits-heading',
+      'release-rights-heading',
+      'release-readiness-heading',
+      undefined,
+      undefined,
+    ])
   })
 
   it('marks the first unfinished step current and the rest to do', () => {

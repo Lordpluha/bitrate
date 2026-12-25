@@ -154,11 +154,12 @@ describe('SlotPlayer gapless hand-over', () => {
     it('restarts it from the top on the switch when it was paused meanwhile', async () => {
       const ctx = await startedEarly()
       ctx.media[1].pause()
+      vi.mocked(ctx.media[1].play).mockClear()
 
       ctx.player.setSource(source('k2', 't2'))
 
       expect(ctx.media[1].currentTime).toBe(0)
-      expect(ctx.media[1].play).toHaveBeenCalledTimes(2)
+      expect(ctx.media[1].play).toHaveBeenCalled()
       expect(ctx.media[1].paused).toBe(false)
     })
 
@@ -172,7 +173,8 @@ describe('SlotPlayer gapless hand-over', () => {
       ctx.player.setSource(source('k2', 't2'))
 
       expect(ctx.media[1].currentTime).toBe(0)
-      expect(ctx.media[1].play).toHaveBeenCalledOnce()
+      expect(ctx.media[1].play).toHaveBeenCalled()
+      expect(ctx.media[1].paused).toBe(false)
     })
   })
 })

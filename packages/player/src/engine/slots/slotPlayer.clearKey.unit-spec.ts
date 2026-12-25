@@ -1,14 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { canPlayThroughMse, probeClearKeyCbcs, startClearKeySession } from '../cmaf'
 import { FakeLoader } from './__tests__/slotPlayer.loader.fixture'
-import {
-  cmafManifest,
-  encryptedManifest,
-  KEY_ID,
-  setup,
-  settle,
-  source,
-} from './__tests__/slotPlayer.fixture'
+import { cmafManifest, setup, settle, source } from './__tests__/slotPlayer.fixture'
 import type { TrackManifest } from '../../contract'
 
 vi.mock('../cmaf', async (importOriginal) => {
@@ -21,6 +14,22 @@ vi.mock('../cmaf', async (importOriginal) => {
     probeClearKeyCbcs: vi.fn(async () => null),
     startClearKeySession: vi.fn(),
   }
+})
+
+const KEY_ID = '0123456789abcdef0123456789abcdef'
+
+/** Every rendition of `manifest` encrypted, except the bitrates listed as clear. */
+const encryptedManifest = (
+  manifest: TrackManifest,
+  clearBitrates: readonly number[] = [],
+): TrackManifest => ({
+  ...manifest,
+  renditions: manifest.renditions.map((rendition) => ({
+    ...rendition,
+    encryption: clearBitrates.includes(rendition.bitrate)
+      ? null
+      : { scheme: 'cbcs' as const, keyId: KEY_ID },
+  })),
 })
 
 /** What `navigator.requestMediaKeySystemAccess` resolved; only its identity matters here. */

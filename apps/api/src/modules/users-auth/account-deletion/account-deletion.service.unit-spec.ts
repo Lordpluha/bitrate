@@ -38,6 +38,27 @@ describe('AccountDeletionService', () => {
     expect(playback.revokeUser).toHaveBeenCalledWith(USER)
   })
 
+  it('checks the given password against the stored hash of that account only', async () => {
+    account('hash')
+    token.verifyPassword.mockResolvedValue(true)
+
+    await service.request(USER, { password: 'secret' })
+
+    expect(prisma.user.findUniqueOrThrow).toHaveBeenCalledWith({
+      where: { id: USER },
+      select: { password: true, username: true },
+    })
+    expect(token.verifyPassword).toHaveBeenCalledWith('secret', 'hash')
+  })
+
+  it('deactivates only that account, and only while it is still active', async () => {
+    account(null)
+
+    await service.request(USER, { username: 'vlad' })
+
+    expect(prisma.user.updateMany.mock.calls[0]?.[0].where).toEqual({ id: USER, deletedAt: null })
+  })
+
   it.each([
     ['a wrong password', { password: 'nope' }],
     ['no password', {}],

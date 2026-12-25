@@ -62,12 +62,14 @@ describe('WorkerHttpService shutdown', () => {
         }),
     )
     await service.onApplicationBootstrap()
-    const pending = get('/health/ready').catch((error: unknown) => error)
+    const pending = get('/health/ready')
+    // fetch errors come from Node's realm, so `toThrow` is used rather than `instanceof Error`.
+    pending.catch(() => undefined)
     await started
 
     await service.onApplicationShutdown()
 
-    expect(await pending).toBeInstanceOf(Error)
+    await expect(pending).rejects.toThrow()
     finishPing(true)
   })
 })

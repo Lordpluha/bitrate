@@ -43,7 +43,7 @@ describe('createQueryClient defaults', () => {
   })
 
   it('never retries a mutation', async () => {
-    expect(client.defaultMutationOptions({}).retry).toBe(false)
+    expect(client.getDefaultOptions().mutations?.retry).toBe(false)
     const mutationFn = await mutate(undefined, 'reject')
     expect(mutationFn).toHaveBeenCalledOnce()
   })

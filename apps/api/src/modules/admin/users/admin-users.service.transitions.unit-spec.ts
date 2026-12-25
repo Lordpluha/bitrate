@@ -9,21 +9,13 @@ import { ADMIN_USER_SAFE_SELECT } from './orm'
 const STAFF_ID = 'staff-1'
 const AUDIT_CONTEXT = { requestId: 'req-1', ipAddress: '10.0.0.1' }
 
-/** The audit row the transaction wrote, as Prisma received it. */
-type AuditRowData = {
-  staffId: string
-  ipAddress: string | null
-  metadata: { reason: string | null; requestId?: string }
-}
-
 describe('AdminUsersService transitions', () => {
   let service: AdminUsersService
   let prisma: PrismaMock
   let playbackSessions: { revokeUser: jest.Mock<(userId: string) => Promise<void>> }
   let transaction: DeepMockProxy<Prisma.TransactionClient>
 
-  const auditRow = (): AuditRowData | undefined =>
-    (transaction.auditLog.create.mock.calls[0]?.[0] as { data: AuditRowData } | undefined)?.data
+  const auditRow = () => transaction.auditLog.create.mock.calls[0]?.[0]?.data
 
   beforeEach(() => {
     resetPrismaMock()

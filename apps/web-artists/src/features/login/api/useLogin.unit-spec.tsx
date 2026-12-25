@@ -13,6 +13,7 @@ type Options = Parameters<typeof useLogin>[0]
 
 const credentials = { email: 'artist@example.com', password: 'secret' }
 const artistKey = ['auth', 'artist']
+const otherKey = ['releases']
 
 function respond(data: unknown, error?: unknown) {
   post.mockResolvedValue({ data, error, response: new Response(null) })
@@ -21,6 +22,7 @@ function respond(data: unknown, error?: unknown) {
 function login(options?: Options) {
   const client = new QueryClient()
   client.setQueryData(artistKey, { id: 'artist-1' })
+  client.setQueryData(otherKey, [])
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   )
@@ -51,6 +53,7 @@ describe('useLogin', () => {
     const { client, result } = login({ onSuccess })
     await result
     expect(client.getQueryState(artistKey)?.isInvalidated).toBe(true)
+    expect(client.getQueryState(otherKey)?.isInvalidated).toBe(false)
     expect(onSuccess).toHaveBeenCalledWith(undefined)
   })
 

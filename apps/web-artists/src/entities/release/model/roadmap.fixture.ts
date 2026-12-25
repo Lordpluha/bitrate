@@ -1,9 +1,9 @@
 import type { I18n } from '@shared/i18n'
-import { workspaceBody } from '../api/useReleaseWorkspace.fixture'
 import {
   type ReleaseWorkspace,
   releaseWorkspaceSchema,
 } from './workspace.schema'
+import { workspace } from './workspace.schema.fixture'
 
 type Blocker = ReleaseWorkspace['readiness']['blockers'][number]
 type TrackDraft = ReleaseWorkspace['trackDrafts'][number]
@@ -75,7 +75,7 @@ export function roadmapRelease({
   scheduledAt = null,
   cover = '/covers/night.jpg',
 }: ReleaseInput = {}): ReleaseWorkspace {
-  const base = releaseWorkspaceSchema.parse(workspaceBody(status))
+  const base = releaseWorkspaceSchema.parse({ ...workspace(), status })
   return {
     ...base,
     scheduledAt,

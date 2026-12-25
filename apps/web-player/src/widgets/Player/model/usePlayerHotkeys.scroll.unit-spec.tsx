@@ -1,16 +1,27 @@
 import { usePlayerStore } from '@entities/Player'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   pressKey,
   renderPlayerHotkeys,
   stubScroll,
 } from './usePlayerHotkeys.fixture'
 
-/** A focused area inside the page; the page itself cannot scroll. */
+/**
+ * A focused area inside the page; the page itself cannot scroll. jsdom's CSS parser drops
+ * some overflow values (such as `overlay`), so the area's computed overflow is stubbed.
+ */
 const mountArea = (overflowY: string) => {
   const area = document.createElement('div')
-  area.style.overflowY = overflowY
   document.body.append(area)
+  const computeStyle = window.getComputedStyle.bind(window)
+  vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
+    const style = computeStyle(element)
+    if (element !== area) return style
+    return new Proxy(style, {
+      get: (target, key) =>
+        key === 'overflowY' ? overflowY : Reflect.get(target, key),
+    })
+  })
   return area
 }
 
@@ -25,6 +36,7 @@ describe('usePlayerHotkeys vertical arrows inside a scroll area', () => {
   })
 
   afterEach(() => {
+    vi.restoreAllMocks()
     document.body.replaceChildren()
   })
 

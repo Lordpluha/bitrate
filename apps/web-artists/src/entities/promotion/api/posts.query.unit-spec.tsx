@@ -37,7 +37,7 @@ const ref = {
 async function readsAfterOneInterval(posts: StepPosts) {
   respondPromotion('GET', 200, posts)
   const { result } = renderPromotionHook(() => useStepPosts(ref))
-  await advance(0)
+  await advance(10)
   expect(result.current.isSuccess).toBe(true)
   await advance(PLAN_POLL_MS)
   return vi.mocked(clientFetchClient.GET).mock.calls.length
@@ -51,7 +51,7 @@ describe('useStepPosts', () => {
     const posts = stepPosts()
     respondPromotion('GET', 200, posts)
     const { result, queryClient } = renderPromotionHook(() => useStepPosts(ref))
-    await advance(0)
+    await advance(10)
 
     expect(result.current.data).toEqual(posts)
     expect(clientFetchClient.GET).toHaveBeenCalledWith(
@@ -75,7 +75,7 @@ describe('useStepPosts', () => {
   it('reports malformed drafts with the load key', async () => {
     respondPromotion('GET', 200, { stepId })
     const { result } = renderPromotionHook(() => useStepPosts(ref))
-    await advance(0)
+    await advance(10)
 
     expect(result.current.error?.message).toBe('promotion.error.loadPosts')
   })

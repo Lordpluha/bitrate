@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { ContextMenuHarness } from './useTrackContextMenu.fixtures'
+import {
+  ContextMenuHarness,
+  catchWindowErrors,
+} from './useTrackContextMenu.fixtures'
 
 const item = (index: number) =>
   screen.getByRole('menuitem', { name: `Item ${index}` })
@@ -47,6 +50,6 @@ describe('useTrackContextMenu keyboard navigation', () => {
   it('ignores navigation keys in a menu without items', () => {
     render(<ContextMenuHarness itemCount={0} onClose={vi.fn()} />)
 
-    expect(() => press('ArrowDown')).not.toThrow()
+    expect(catchWindowErrors(() => press('ArrowDown'))).toEqual([])
   })
 })

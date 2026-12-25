@@ -132,19 +132,22 @@ describe('AdminAuthGuard — route metadata', () => {
   })
 })
 
-describe('AdminAuth — Swagger 401 response', () => {
+/** Reads the 401 schema `AdminAuth` attached to the controller class. */
+const unauthorizedSchema = () => {
   const responses = Reflect.getMetadata(DECORATORS.API_RESPONSE, AccessController) as Record<
     string,
-    UnauthorizedResponseDoc
+    UnauthorizedResponseDoc | undefined
   >
-  const { schema } = responses[HttpStatus.UNAUTHORIZED]
+  return responses[HttpStatus.UNAUTHORIZED]?.schema
+}
 
+describe('AdminAuth — Swagger 401 response', () => {
   it('documents an object body', () => {
-    expect(schema.type).toBe('object')
+    expect(unauthorizedSchema()?.type).toBe('object')
   })
 
   it('documents every field of the error body', () => {
-    expect(schema.properties).toMatchObject({
+    expect(unauthorizedSchema()?.properties).toMatchObject({
       statusCode: { type: 'number', example: HttpStatus.UNAUTHORIZED },
       message: {
         type: 'string',

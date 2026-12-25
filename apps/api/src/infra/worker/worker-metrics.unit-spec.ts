@@ -10,6 +10,12 @@ function fakeQueue(name: string, counts: Record<string, number> | Error): QueueC
   }
 }
 
+/** Matches one completed-outcome duration bucket line, whatever order the labels render in. */
+function completedBucket(le: string, count: number): RegExp {
+  const labels = `(le="${le}",outcome="completed"|outcome="completed",le="${le}")`
+  return new RegExp(`^bitrate_worker_job_duration_seconds_bucket\\{${labels}\\} ${count}$`, 'm')
+}
+
 describe('WorkerMetrics', () => {
   it('exposes the queue states computed at scrape time, per queue', async () => {
     const queues = [
@@ -103,15 +109,9 @@ describe('WorkerMetrics', () => {
 
     const rendered = await metrics.render()
 
-    expect(rendered).toContain(
-      'bitrate_worker_job_duration_seconds_bucket{le="1",outcome="completed"} 0',
-    )
-    expect(rendered).toContain(
-      'bitrate_worker_job_duration_seconds_bucket{le="5",outcome="completed"} 1',
-    )
-    expect(rendered).toContain(
-      'bitrate_worker_job_duration_seconds_bucket{le="1800",outcome="completed"} 1',
-    )
+    expect(rendered).toMatch(completedBucket('1', 0))
+    expect(rendered).toMatch(completedBucket('5', 1))
+    expect(rendered).toMatch(completedBucket('1800', 1))
   })
 
   it('observes a job that finished in the same millisecond it started', async () => {

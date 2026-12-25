@@ -111,7 +111,7 @@ describe('AdminGenresService queries', () => {
 
     it.each([
       { tracks: 0, albums: 1, artists: 1 },
-      { tracks: 1, albums: 1, artists: 0 },
+      { tracks: 1, albums: 0, artists: 1 },
     ])('refuses while any reference remains (%o)', async (counts) => {
       prisma.genre.findUnique.mockResolvedValue(buildAdminGenre(counts) as never)
 

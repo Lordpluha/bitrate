@@ -25,7 +25,10 @@ const result = (fields: ResultFields) => ({
 const parse = (data: Partial<Record<ResultFields['type'], ResultFields[]>>) =>
   searchResponseSchema.parse({
     data: Object.fromEntries(
-      Object.entries(data).map(([type, items]) => [type, items.map(result)]),
+      Object.entries(data).map(([type, items = []]) => [
+        type,
+        items.map(result),
+      ]),
     ),
     totals: {},
     total: 1,

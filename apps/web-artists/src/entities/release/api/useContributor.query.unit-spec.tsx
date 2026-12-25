@@ -25,7 +25,9 @@ async function mountLoaded() {
   return rendered
 }
 
-const settle = () => act(() => Promise.resolve())
+/** Lets the client's async focus/online listeners run before asserting nothing refetched. */
+const settle = () =>
+  act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)))
 
 beforeEach(() => {
   vi.clearAllMocks()

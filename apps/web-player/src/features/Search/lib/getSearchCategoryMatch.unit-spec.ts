@@ -45,7 +45,7 @@ describe('matchBrowseCategory', () => {
     )
   })
 
-  it('matches a lowercase query against the slug alone', () => {
+  it('matches by slug alone, ignoring case', () => {
     const withAcronym = [{ name: 'Electronic Dance', slug: 'edm' }]
 
     expect(

@@ -111,22 +111,6 @@ export const ladderManifest = (bitrates: readonly number[]): TrackManifest => ({
 /** The production ladder, lowest first. */
 export const cmafManifest = ladderManifest([128, 192, 320])
 
-export const KEY_ID = '0123456789abcdef0123456789abcdef'
-
-/** Every rendition of `manifest` encrypted, except the bitrates listed as clear. */
-export const encryptedManifest = (
-  manifest: TrackManifest,
-  clearBitrates: readonly number[] = [],
-): TrackManifest => ({
-  ...manifest,
-  renditions: manifest.renditions.map((rendition) => ({
-    ...rendition,
-    encryption: clearBitrates.includes(rendition.bitrate)
-      ? null
-      : { scheme: 'cbcs' as const, keyId: KEY_ID },
-  })),
-})
-
 export const renditionUrl = ({ trackId, bitrate }: { trackId: string; bitrate: number }) =>
   `https://api.test/tracks/${trackId}/cmaf/${bitrate}`
 

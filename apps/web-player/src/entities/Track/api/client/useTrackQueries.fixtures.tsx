@@ -31,8 +31,6 @@ export const apiTrack = (id: string) => ({
   updatedAt: '2026-01-01T00:00:00.000Z',
 })
 
-export type ApiTrack = ReturnType<typeof apiTrack>
-
 export const ok = (data: unknown) => ({
   data,
   response: { ok: true, status: 200 },

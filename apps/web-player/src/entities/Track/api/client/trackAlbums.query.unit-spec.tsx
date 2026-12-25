@@ -74,14 +74,17 @@ describe('useTrackAlbums', () => {
     expect(result.current.data?.get('t149')).toEqual(album)
   })
 
-  it('fails when the API refuses the request', async () => {
+  it('fails when the API refuses the request, whatever the body', async () => {
     api.GET.mockResolvedValue({
-      data: undefined,
+      data: { data: [{ album, trackId: 't1' }] },
       response: { ok: false, status: 500 },
     })
     const { result } = renderAlbums(['t1'])
 
     await waitFor(() => expect(result.current.isError).toBe(true))
+    expect(result.current.error?.message).toBe(
+      'Failed to load the tracks’ albums',
+    )
   })
 
   it('fails on a payload of an unexpected shape', async () => {

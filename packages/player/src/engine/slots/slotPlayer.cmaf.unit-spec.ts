@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { canPlayThroughMse } from '../cmaf'
 import { FakeLoader } from './__tests__/slotPlayer.loader.fixture'
 import {
@@ -23,10 +23,6 @@ describe('SlotPlayer with MSE', () => {
   beforeEach(() => {
     FakeLoader.reset()
     vi.mocked(canPlayThroughMse).mockReturnValue(true)
-  })
-
-  afterEach(() => {
-    vi.restoreAllMocks()
   })
 
   it('streams the track being heard through an active loader instead of a file', async () => {
@@ -167,6 +163,8 @@ describe('SlotPlayer with MSE', () => {
       })
       player.setSource(source('k1'))
       await settle()
+      /** Opening without a pin hands the loader its own choice once; only the pin counts. */
+      FakeLoader.last().setAutoBitrate.mockClear()
 
       player.setBitrate(pin)
 
@@ -179,6 +177,7 @@ describe('SlotPlayer with MSE', () => {
       const { player } = setup()
       player.setSource(source('k1'))
       await settle()
+      FakeLoader.last().setAutoBitrate.mockClear()
 
       player.setBitrate(null)
 

@@ -72,4 +72,52 @@ describe('resolveRange', () => {
       UnsatisfiableRangeError,
     )
   })
+
+  const unsatisfiable = (header: string | undefined, fileSize: number) => {
+    try {
+      resolveRange(header, fileSize)
+    } catch (error) {
+      if (error instanceof UnsatisfiableRangeError) return error
+      throw error
+    }
+    throw new Error('expected an UnsatisfiableRangeError')
+  }
+
+  it('reports an empty file as unsatisfiable, even without a Range header', () => {
+    expect(unsatisfiable(undefined, 0).fileSize).toBe(0)
+  })
+
+  it('never reports a negative representation size', () => {
+    expect(unsatisfiable(undefined, -5).fileSize).toBe(0)
+  })
+
+  it('accepts a single-byte range at the very start', () => {
+    expect(resolveRange('bytes=0-0', FILE_SIZE)).toEqual({
+      start: 0,
+      end: 0,
+      contentLength: 1,
+      isPartial: true,
+    })
+  })
+
+  it('accepts a single-byte range in the middle', () => {
+    expect(resolveRange('bytes=5-5', FILE_SIZE)).toMatchObject({
+      start: 5,
+      end: 5,
+      contentLength: 1,
+    })
+  })
+
+  it('ignores whitespace around the header value', () => {
+    expect(resolveRange('  bytes=100-199 ', FILE_SIZE)).toMatchObject({ start: 100, end: 199 })
+  })
+
+  it.each([
+    ['xbytes=0-10', 'leading garbage'],
+    ['bytes=0-10,20-30', 'multiple windows'],
+    ['bytes=0-999999999999999999999', 'unsafe end'],
+    ['bytes=-999999999999999999999', 'unsafe suffix'],
+  ])('rejects %s as unsatisfiable (%s) with the file size', (header) => {
+    expect(unsatisfiable(header, FILE_SIZE).fileSize).toBe(FILE_SIZE)
+  })
 })

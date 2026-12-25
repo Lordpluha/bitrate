@@ -30,3 +30,22 @@ export const ContextMenuHarness = ({
     </div>
   )
 }
+
+// React 19 reports errors from effects and event handlers on window
+// instead of throwing them to the caller, so tests watch for them here.
+export const catchWindowErrors = (run: () => void) => {
+  const errors: unknown[] = []
+  const onError = (event: ErrorEvent) => {
+    event.preventDefault()
+    errors.push(event.error)
+  }
+  window.addEventListener('error', onError)
+  try {
+    run()
+  } catch (error) {
+    errors.push(error)
+  } finally {
+    window.removeEventListener('error', onError)
+  }
+  return errors
+}
