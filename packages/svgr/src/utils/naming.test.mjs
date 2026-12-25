@@ -50,4 +50,8 @@ describe('toPascalCase', () => {
   it('handles a single character name', () => {
     expect(toPascalCase('a.svg')).toBe('A')
   })
+
+  it('removes only the trailing .svg extension, not an inner ".svg"', () => {
+    expect(toPascalCase('my.svg-icon.svg')).toBe('MySvgIcon')
+  })
 })
