@@ -1,3 +1,4 @@
+import type { PromotionProfile } from '@entities/promotion'
 import { describe, expect, it } from 'vitest'
 import {
   profileFormDefaults,
@@ -60,6 +61,93 @@ describe('promotion profile form', () => {
       channels: [],
       weeklyHours: 2,
       examples: ['', '', ''],
+    })
+  })
+})
+
+const saved: PromotionProfile = {
+  goal: 'STREAMS',
+  channels: ['TIKTOK'],
+  weeklyHours: 5,
+  countries: ['UA', 'PL'],
+  audience: 'Night owls',
+  voiceWords: ['calm', 'warm'],
+  voiceExamples: ['First example'],
+  updatedAt: '2026-12-01T10:00:00Z',
+}
+
+describe('promotion profile form defaults', () => {
+  it('fills every field of a blank form', () => {
+    expect(profileFormDefaults(null)).toEqual({
+      goal: 'BUZZ',
+      channels: [],
+      weeklyHours: 2,
+      countries: '',
+      audience: '',
+      voiceWords: '',
+      examples: ['', '', ''],
+    })
+  })
+
+  it('fills the form from a saved profile', () => {
+    expect(profileFormDefaults(saved)).toEqual({
+      goal: 'STREAMS',
+      channels: ['TIKTOK'],
+      weeklyHours: 5,
+      countries: 'UA, PL',
+      audience: 'Night owls',
+      voiceWords: 'calm, warm',
+      examples: ['First example', '', ''],
+    })
+  })
+})
+
+describe('promotion profile list fields', () => {
+  it('accepts empty lists and ignores blank entries', () => {
+    const values = profileFormSchema.parse({
+      ...valid,
+      countries: 'ua, , pl,',
+      voiceWords: '',
+    })
+    expect(toProfileInput(values)).toMatchObject({
+      countries: ['UA', 'PL'],
+      voiceWords: [],
+    })
+  })
+
+  it('accepts up to five country codes, not six', () => {
+    expect(issues({ ...valid, countries: 'ua, pl, de, fr, it' })).toEqual([])
+    expect(issues({ ...valid, countries: 'ua, pl, de, fr, it, es' })).toEqual([
+      'promotion.profile.countriesError',
+    ])
+  })
+
+  it('refuses a list where only some entries are country codes', () => {
+    expect(issues({ ...valid, countries: 'ua, Poland' })).toEqual([
+      'promotion.profile.countriesError',
+    ])
+  })
+
+  it('accepts voice words up to 30 characters, not longer', () => {
+    expect(issues({ ...valid, voiceWords: `calm, ${'w'.repeat(30)}` })).toEqual(
+      [],
+    )
+    expect(issues({ ...valid, voiceWords: `calm, ${'w'.repeat(31)}` })).toEqual(
+      ['promotion.profile.voiceWordsError'],
+    )
+  })
+})
+
+describe('promotion profile API body', () => {
+  it('trims the audience and examples, and sends a blank audience as null', () => {
+    const values = profileFormSchema.parse({
+      ...valid,
+      audience: '   ',
+      examples: ['  First  ', ' ', 'Second '],
+    })
+    expect(toProfileInput(values)).toMatchObject({
+      audience: null,
+      voiceExamples: ['First', 'Second'],
     })
   })
 })

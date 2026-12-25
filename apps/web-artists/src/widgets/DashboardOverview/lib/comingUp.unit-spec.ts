@@ -69,6 +69,16 @@ describe('nextPremieres', () => {
     ])
   })
 
+  it('skips a premiere happening at this very moment', () => {
+    const items = comingUp([
+      planned(1, '2026-11-04T12:00:00.000Z'),
+      planned(2, '2026-11-06T09:00:00.000Z'),
+    ])
+    expect(nextPremieres(items, now).map((item) => item.title)).toEqual([
+      'Release 2',
+    ])
+  })
+
   it('finds nothing once every date has passed', () => {
     const items = comingUp([planned(1, '2026-11-04T11:00:00.000Z')])
     expect(nextPremieres(items, now)).toEqual([])

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   clientLocale,
   LOCALE_COOKIE,
@@ -39,10 +39,22 @@ describe('resolveLocale', () => {
     expect(resolveLocale({ acceptLanguage: 'de-DE,fr;q=0.8' })).toBe('en')
     expect(resolveLocale({})).toBe('en')
   })
+
+  it('reads language tags with spaces after the commas', () => {
+    expect(resolveLocale({ acceptLanguage: 'de, pl;q=0.9, en;q=0.5' })).toBe(
+      'pl',
+    )
+  })
+
+  it('reads a quality written with a space after the semicolon', () => {
+    expect(resolveLocale({ acceptLanguage: 'en; q=0.5, pl;q=0.9' })).toBe('pl')
+  })
 })
 
 describe('clientLocale', () => {
   afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
     document.documentElement.lang = ''
   })
 
@@ -56,5 +68,24 @@ describe('clientLocale', () => {
     expect(clientLocale()).toBe(
       resolveLocale({ acceptLanguage: navigator.languages.join(',') }),
     )
+  })
+
+  it('uses the saved cookie before the page sets a language', () => {
+    vi.spyOn(document, 'cookie', 'get').mockReturnValue(`${LOCALE_COOKIE}=uk`)
+    vi.stubGlobal('navigator', { languages: ['pl'] })
+
+    expect(clientLocale()).toBe('uk')
+  })
+
+  it('uses the browser languages when no cookie is saved', () => {
+    vi.stubGlobal('navigator', { languages: ['de-DE', 'pl'] })
+
+    expect(clientLocale()).toBe('pl')
+  })
+
+  it('is English outside the browser', () => {
+    vi.stubGlobal('document', undefined)
+
+    expect(clientLocale()).toBe('en')
   })
 })
