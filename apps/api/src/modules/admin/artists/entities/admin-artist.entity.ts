@@ -30,6 +30,10 @@ export class AdminArtistEntity {
   @ApiProperty()
   verified: boolean
 
+  /** Whether the artist may use AI promotion (the per-artist rollout switch). */
+  @ApiProperty()
+  promotionEnabled: boolean
+
   /** Recorded monthly listener count. */
   @ApiProperty()
   monthlyListeners: number

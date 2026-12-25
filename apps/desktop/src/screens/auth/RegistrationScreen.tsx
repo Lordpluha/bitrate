@@ -4,6 +4,7 @@ import { useFieldError } from '@/shared/i18n/useFieldError'
 import { useRegistrationForm } from '@/features/auth/model/useRegistrationForm'
 import { AuthFailure } from '@/features/auth/ui/AuthFailure'
 import { LegalConsent } from '@/features/auth/ui/LegalConsent'
+import { SocialSignIn } from '@/features/auth/ui/SocialSignIn'
 import { ROUTES } from '@/shared/config/routes'
 import { useT } from '@/shared/i18n/useT'
 import { AppLink } from '@/shared/ui/AppLink'
@@ -84,6 +85,10 @@ export const RegistrationScreen = () => {
         </div>
         <SubmitButton pending={submit.isPending}>{t('auth.registration.submit')}</SubmitButton>
       </form>
+      <SocialSignIn
+        accepted={form.watch('acceptLegal')}
+        onConsentMissing={() => void form.trigger('acceptLegal', { shouldFocus: true })}
+      />
       <p className="flex gap-1.5 text-[13px] text-muted-foreground">
         {t('auth.registration.haveAccount')}
         <AppLink className="font-semibold text-primary hover:underline" href={ROUTES.login}>
