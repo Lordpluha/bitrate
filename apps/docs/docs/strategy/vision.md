@@ -250,7 +250,7 @@ Concretely, and for now:
   if they are ever built, they are separate products, possibly under another brand
   ([ADR-0066](../architecture/0066-music-only-product-boundary.md)). Music video clips exist only
   as attachments of a track, never as a video product
-  ([ADR-0084](../architecture/0084-music-video-clips-as-track-attachments.md)).
+  ([ADR-0087](../architecture/0087-music-video-clips-as-track-attachments.md)).
 
 ## The mobile question
 

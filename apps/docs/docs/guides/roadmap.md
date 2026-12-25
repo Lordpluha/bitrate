@@ -252,7 +252,7 @@ Podcasts and audiobooks are out of scope for Bitrate — see
 [ADR-0066](../architecture/0066-music-only-product-boundary.md).
 
 - [ ] Music videos — moved forward as clips attached to tracks, see
-  [ADR-0084](../architecture/0084-music-video-clips-as-track-attachments.md)
+  [ADR-0087](../architecture/0087-music-video-clips-as-track-attachments.md)
 - [ ] Radio stations
 
 ### AI & Recommendations

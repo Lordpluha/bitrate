@@ -2,7 +2,7 @@
 
 > Status: **approved — the owner confirmed the decisions, the four clarification defaults and the
 > plan in chat on 2026-12-07 ("подтверждаю - делай").** Implementation starts with stage 1. Architecture record:
-> [ADR-0084](../architecture/0084-music-video-clips-as-track-attachments.md).
+> [ADR-0087](../architecture/0087-music-video-clips-as-track-attachments.md).
 
 ## Goal and boundaries
 
@@ -182,7 +182,7 @@ All additions are new tables, endpoints and enum values. Existing clients ignore
 
 Decisions from the owner's answers in the planning interview, 2026-12-07:
 
-- **D1.** A new ADR (0084) frames clips as track attachments and amends the vision and roadmap
+- **D1.** A new ADR (0087) frames clips as track attachments and amends the vision and roadmap
   lines.
 - **D2.** Both sources (YouTube link and upload) ship in one phase.
 - **D3.** A separate viewing mode: audio pauses and the clip plays with its own sound.
@@ -220,7 +220,7 @@ Clarifications, confirmed as defaults:
 Each stage is one PR off `develop`. Stages 2–4 are sequential; 5–9 can run in parallel once
 their API stage is merged.
 
-0. **Docs.** This spec and ADR-0084; amend `vision.md`, `roadmap.md` and `product-backlog.md`
+0. **Docs.** This spec and ADR-0087; amend `vision.md`, `roadmap.md` and `product-backlog.md`
    (this PR).
 1. **Designs (Pencil), before code.**
    - web-artists `release-draft` clip editor (uses `artist.lib.pen`);
