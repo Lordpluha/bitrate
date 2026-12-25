@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toStaffMember } from './staff-member.mapper'
+import { toStaffMember, toWireStaffSort } from './staff-member.mapper'
 import { staffMemberDto, staffMemberPageDto } from './staff-member.dto'
 
 const ROLE = {
@@ -78,5 +78,13 @@ describe('toStaffMember', () => {
     })
 
     expect(page.data.map(toStaffMember)).toHaveLength(1)
+  })
+})
+
+describe('toWireStaffSort', () => {
+  it('maps every domain sort column onto its wire spelling', () => {
+    expect(toWireStaffSort('username')).toBe('username')
+    expect(toWireStaffSort('email')).toBe('email')
+    expect(toWireStaffSort('createdAt')).toBe('createdAt')
   })
 })

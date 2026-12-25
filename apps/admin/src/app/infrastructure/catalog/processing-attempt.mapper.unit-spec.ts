@@ -69,4 +69,67 @@ describe('toProcessingAttempt', () => {
 
     expect(attempt.finishedAt).toBeNull()
   })
+
+  it('carries every optional diagnostic through when the API sends it', () => {
+    expect(toProcessingAttempt(dto)).toMatchObject({
+      durationMs: 600_000,
+      stepDetail: '192k',
+      errorName: 'FfmpegError',
+      errorMessage: 'killed',
+      errorStack: 'FfmpegError: killed',
+      retryable: true,
+      commandSummary: 'ffmpeg …',
+      stderrTail: 'frame=1',
+      signal: 'SIGKILL',
+      inputBytes: 1024,
+      inputCodec: 'pcm_s16le',
+      inputContainer: 'wav',
+      inputBitrateKbps: 1411,
+      inputDurationSec: 180,
+      workerRelease: 'v1.2.3',
+    })
+  })
+
+  it.each([null, undefined])('reads every %s optional diagnostic as null', (absent) => {
+    const attempt = toProcessingAttempt({
+      ...dto,
+      durationMs: absent,
+      failedStep: absent,
+      stepDetail: absent,
+      errorCode: absent,
+      errorName: absent,
+      errorMessage: absent,
+      errorStack: absent,
+      retryable: absent,
+      commandSummary: absent,
+      stderrTail: absent,
+      signal: absent,
+      inputBytes: absent,
+      inputCodec: absent,
+      inputContainer: absent,
+      inputBitrateKbps: absent,
+      inputDurationSec: absent,
+      workerRelease: absent,
+    })
+
+    expect(attempt).toMatchObject({
+      durationMs: null,
+      failedStep: null,
+      stepDetail: null,
+      errorCode: null,
+      errorName: null,
+      errorMessage: null,
+      errorStack: null,
+      retryable: null,
+      commandSummary: null,
+      stderrTail: null,
+      signal: null,
+      inputBytes: null,
+      inputCodec: null,
+      inputContainer: null,
+      inputBitrateKbps: null,
+      inputDurationSec: null,
+      workerRelease: null,
+    })
+  })
 })

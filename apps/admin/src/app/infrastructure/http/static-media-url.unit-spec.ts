@@ -22,6 +22,18 @@ describe('toStaticMediaUrl', () => {
     )
   })
 
+  it('passes a plain http URL through, whatever its case', () => {
+    expect(toStaticMediaUrl('HTTP://cdn.example.com/a.jpg', 'tracks/covers')).toBe(
+      'HTTP://cdn.example.com/a.jpg',
+    )
+  })
+
+  it('treats a file name that only contains a URL as a file name', () => {
+    expect(toStaticMediaUrl('mirror-https://x.jpg', 'tracks/covers')).toBe(
+      `${API_BASE_URL}/static/tracks/covers/${encodeURIComponent('mirror-https://x.jpg')}`,
+    )
+  })
+
   it.each([null, undefined, '', '   '])('maps %j to null', (value) => {
     expect(toStaticMediaUrl(value, 'albums/covers')).toBeNull()
   })

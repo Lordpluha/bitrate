@@ -124,4 +124,29 @@ describe('HttpGenreRepository', () => {
     const error = await removed.catch((caught: unknown) => caught)
     expect((error as GenreWriteError).reason).toBe('not-found')
   })
+
+  it('sends neither sort nor order when no sort is set', async () => {
+    const page = repository.list({ page: 1, filter: {} })
+
+    const request = http.expectOne((candidate) => candidate.url === BASE)
+    expect(request.request.params.has('sort')).toBe(false)
+    expect(request.request.params.has('order')).toBe(false)
+    request.flush({ data: [], total: 0, page: 1, limit: 20 })
+
+    await expect(page).resolves.toMatchObject({ items: [] })
+  })
+
+  it('loads one genre by id and maps it', async () => {
+    const loaded = repository.get(GENRE_RESPONSE.id)
+
+    const request = http.expectOne(`${BASE}/${GENRE_RESPONSE.id}`)
+    expect(request.request.method).toBe('GET')
+    request.flush(GENRE_RESPONSE)
+
+    await expect(loaded).resolves.toMatchObject({
+      id: GENRE_RESPONSE.id,
+      slug: 'synthwave',
+      createdAt: new Date('2026-09-01T00:00:00.000Z'),
+    })
+  })
 })

@@ -40,6 +40,27 @@ describe('HttpRoleRepository', () => {
 
   afterEach(() => http.verify())
 
+  it('lists roles and maps each one into the domain', async () => {
+    const listed = repository.list()
+
+    http.expectOne(BASE).flush([ROLE_RESPONSE])
+
+    const roles = await listed
+    expect(roles).toHaveLength(1)
+    expect(roles[0]).toMatchObject({ id: ROLE_RESPONSE.id, name: 'Catalog reviewer' })
+    expect(roles[0]?.createdAt).toEqual(new Date(ROLE_RESPONSE.createdAt))
+  })
+
+  it('loads one role by id and maps it into the domain', async () => {
+    const loaded = repository.get(ROLE_RESPONSE.id)
+
+    http.expectOne(`${BASE}/${ROLE_RESPONSE.id}`).flush(ROLE_RESPONSE)
+
+    const role = await loaded
+    expect(role).toMatchObject({ id: ROLE_RESPONSE.id, permissions: ['tracks:read'] })
+    expect(role.updatedAt).toEqual(new Date(ROLE_RESPONSE.updatedAt))
+  })
+
   it('creates a role and maps the response', async () => {
     const created = repository.create({ name: 'Catalog reviewer', permissions: ['tracks:read'] })
 
