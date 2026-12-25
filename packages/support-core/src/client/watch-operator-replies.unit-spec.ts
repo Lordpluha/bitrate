@@ -71,6 +71,18 @@ describe('watchOperatorReplies', () => {
     expect(onState).toHaveBeenCalledTimes(1)
   })
 
+  it('stops reloading once stopped', async () => {
+    const load = vi.fn(async () => view('operator'))
+    const stop = watchOperatorReplies({ load, onState: vi.fn(), intervalMs: 1000 })
+
+    await vi.advanceTimersByTimeAsync(1000)
+    stop()
+    await vi.advanceTimersByTimeAsync(3000)
+
+    expect(load).toHaveBeenCalledTimes(1)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
   it('drops a load that finishes after stop', async () => {
     let finish: (value: SupportConversationView) => void = () => {}
     const load = vi.fn(

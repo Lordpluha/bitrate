@@ -55,4 +55,27 @@ describe('parseHelpArticle', () => {
     const draft = article.replace('30 days', '[[DAYS]] days')
     expect(() => parseHelpArticle('listener/en/delete-account.md', draft)).toThrow(/placeholder/)
   })
+
+  it('trims the body', () => {
+    const doc = parseHelpArticle('listener/en/delete-account.md', article)
+    expect(doc.body).toBe(
+      'To delete a listener account, email us with the subject **"Delete my account"**.\n\nWe delete the account within **30 days**.',
+    )
+  })
+
+  it('leaves the url out when the article lists no sources', () => {
+    const noSources = article.replace(/^sources:\n.*\n/m, '')
+    const doc = parseHelpArticle('listener/en/delete-account.md', noSources)
+    expect('url' in doc).toBe(false)
+  })
+
+  it('rejects an empty quoted title', () => {
+    const empty = article.replace(/^title: .*$/m, 'title: ""')
+    expect(() => parseHelpArticle('listener/en/delete-account.md', empty)).toThrow(/title/)
+  })
+
+  it('rejects a path that is not a Markdown file under audience and locale', () => {
+    expect(() => parseHelpArticle('listener/en/delete-account.txt', article)).toThrow(/slug/)
+    expect(() => parseHelpArticle('listener/en', article)).toThrow(KnowledgeSourceError)
+  })
 })
