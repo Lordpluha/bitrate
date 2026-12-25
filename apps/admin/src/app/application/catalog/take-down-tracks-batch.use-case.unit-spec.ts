@@ -46,6 +46,6 @@ describe('TakeDownTracksBatchUseCase', () => {
     const many = Array.from({ length: 100 }, (_, i) => track({ id: `t${i}` }))
 
     await expect(useCase.execute(many)).resolves.toBe(RESULT)
-    expect(takeDownMany).toHaveBeenCalledWith(many.map((row) => row.id))
+    expect(tracks.takeDownManyMock).toHaveBeenCalledWith(many.map((row) => row.id))
   })
 })

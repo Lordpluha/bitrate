@@ -56,6 +56,6 @@ describe('AdvanceReportsBatchUseCase', () => {
     const many = Array.from({ length: 100 }, (_, i) => report({ id: `r${i}` }))
 
     await expect(useCase.execute({ reports: many, action: 'resolve' })).resolves.toBe(RESULT)
-    expect(resolveMany).toHaveBeenCalledWith(many.map((row) => row.id))
+    expect(reports.resolveManyMock).toHaveBeenCalledWith(many.map((row) => row.id))
   })
 })
