@@ -1,10 +1,22 @@
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { resolvePath } from './resolve-path.mjs'
 
+/**
+ * Walks up from `dir` to the directory holding `pnpm-workspace.yaml`. A fixed `../..` depth breaks
+ * when the tests run from a copy nested deeper in the repo, such as Stryker's sandbox.
+ */
+function findWorkspaceRoot(dir) {
+  if (fs.existsSync(path.join(dir, 'pnpm-workspace.yaml'))) return dir
+  const parent = path.dirname(dir)
+  if (parent === dir) throw new Error('pnpm-workspace.yaml not found above the test file')
+  return findWorkspaceRoot(parent)
+}
+
 /** This repo's root, derived from this file so the tests survive a rename or a clone elsewhere. */
-const workspaceRoot = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../..')
+const workspaceRoot = findWorkspaceRoot(fileURLToPath(new URL('.', import.meta.url)))
 
 describe('resolvePath', () => {
   describe('absolute paths', () => {

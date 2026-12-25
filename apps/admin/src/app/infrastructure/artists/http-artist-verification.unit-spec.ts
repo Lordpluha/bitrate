@@ -13,6 +13,7 @@ const ARTIST_RESPONSE = {
   username: 'dj-test',
   email: 'dj@example.com',
   verified: true,
+  promotionEnabled: false,
   monthlyListeners: 1200,
   country: 'UA',
   createdAt: '2026-09-01T00:00:00.000Z',
