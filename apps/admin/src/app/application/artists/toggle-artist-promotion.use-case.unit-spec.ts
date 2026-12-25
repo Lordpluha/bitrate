@@ -1,76 +1,24 @@
 import { TestBed } from '@angular/core/testing'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { type Artist, ArtistRepository, type SetArtistPromotionInput } from '@domain/artist'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { ArtistRepository } from '@domain/artist'
 import { ActionNotAllowedError } from '@domain/shared'
+import { artist, StubArtistRepository } from '@testing/artist'
 import { ToggleArtistPromotionUseCase } from './toggle-artist-promotion.use-case'
 
-const setPromotion = vi.fn<(input: SetArtistPromotionInput) => Promise<Artist>>()
-
-class StubArtistRepository extends ArtistRepository {
-  override list(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override getById(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override setVerification(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override setPromotion(input: SetArtistPromotionInput): Promise<Artist> {
-    return setPromotion(input)
-  }
-
-  override deactivate(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override restore(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override revokeSessions(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override listTracks(): Promise<never> {
-    throw new Error('not used')
-  }
-
-  override listAlbums(): Promise<never> {
-    throw new Error('not used')
-  }
-}
-
-function artist(overrides: Partial<Artist> = {}): Artist {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    username: 'dj-test',
-    email: 'dj@example.com',
-    verified: false,
-    promotionEnabled: false,
-    monthlyListeners: 0,
-    country: null,
-    createdAt: new Date('2026-09-01T09:59:00.000Z'),
-    deactivatedAt: null,
-    ...overrides,
-  }
-}
+let artists: StubArtistRepository
 
 function create(): ToggleArtistPromotionUseCase {
   TestBed.resetTestingModule()
   TestBed.configureTestingModule({
-    providers: [{ provide: ArtistRepository, useClass: StubArtistRepository }],
+    providers: [{ provide: ArtistRepository, useValue: artists }],
   })
   return TestBed.inject(ToggleArtistPromotionUseCase)
 }
 
 describe('ToggleArtistPromotionUseCase', () => {
   beforeEach(() => {
-    setPromotion.mockReset()
-    setPromotion.mockImplementation((input) =>
+    artists = new StubArtistRepository()
+    artists.setPromotionMock.mockImplementation((input) =>
       Promise.resolve(artist({ promotionEnabled: input.enabled })),
     )
   })
@@ -81,7 +29,7 @@ describe('ToggleArtistPromotionUseCase', () => {
   ])('turns AI promotion from %s to %s', async (current, next) => {
     const updated = await create().execute(artist({ promotionEnabled: current }))
 
-    expect(setPromotion).toHaveBeenCalledWith({
+    expect(artists.setPromotionMock).toHaveBeenCalledWith({
       id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
       enabled: next,
     })
@@ -92,6 +40,6 @@ describe('ToggleArtistPromotionUseCase', () => {
     expect(() => create().execute(artist({ deactivatedAt: new Date() }))).toThrow(
       ActionNotAllowedError,
     )
-    expect(setPromotion).not.toHaveBeenCalled()
+    expect(artists.setPromotionMock).not.toHaveBeenCalled()
   })
 })

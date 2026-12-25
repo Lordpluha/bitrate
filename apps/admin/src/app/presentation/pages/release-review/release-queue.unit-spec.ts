@@ -3,70 +3,17 @@ import { provideZonelessChangeDetection } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, Router, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
-import {
-  type ListReleaseSubmissionsQuery,
-  type ReleaseChangesRequest,
-  type ReleaseDecisionRequest,
-  ReleaseReviewRepository,
-  type ReleaseSubmission,
-  type ReleaseSubmissionDetail,
-  type SubmissionReview,
-} from '@domain/release-review'
-import type { Page } from '@domain/shared'
+import { ReleaseReviewRepository, type ReleaseSubmission } from '@domain/release-review'
+import { releaseSubmission as submission, StubReleaseRepository } from '@testing/release-review'
 import { provideTestTransloco } from '@testing/transloco'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { ReleaseQueuePage } from './release-queue'
-
-const list = vi.fn<(query: ListReleaseSubmissionsQuery) => Promise<Page<ReleaseSubmission>>>()
-
-class StubReleaseRepository extends ReleaseReviewRepository {
-  override list(query: ListReleaseSubmissionsQuery): Promise<Page<ReleaseSubmission>> {
-    return list(query)
-  }
-
-  override getById(_id: string): Promise<ReleaseSubmissionDetail> {
-    throw new Error('not used')
-  }
-
-  override audioUrl(): string {
-    throw new Error('not used')
-  }
-
-  override approve(_input: ReleaseDecisionRequest): Promise<SubmissionReview> {
-    throw new Error('not used')
-  }
-
-  override requestChanges(_input: ReleaseChangesRequest): Promise<SubmissionReview> {
-    throw new Error('not used')
-  }
-  override retryPublishing(_id: string): Promise<void> {
-    throw new Error('not used')
-  }
-  override takeDown(_id: string): Promise<void> {
-    throw new Error('not used')
-  }
-}
-
-function submission(overrides: Partial<ReleaseSubmission> = {}): ReleaseSubmission {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Static Lines',
-    kind: 'EP',
-    status: 'SUBMITTED',
-    coverUrl: null,
-    submittedAt: new Date('2026-10-20T09:00:00.000Z'),
-    updatedAt: new Date('2026-10-20T09:00:00.000Z'),
-    artistId: '3f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    artistUsername: 'kite.harbor',
-    trackCount: 5,
-    ...overrides,
-  }
-}
 
 const routes: Routes = [{ path: 'releases', component: ReleaseQueuePage }]
 
 describe('ReleaseQueuePage', () => {
   let harness: RouterTestingHarness
+  let releases: StubReleaseRepository
 
   const host = () => harness.routeNativeElement as HTMLElement
   const tile = (label: string) =>
@@ -83,7 +30,7 @@ describe('ReleaseQueuePage', () => {
   }
   /** The queue's own page, and one-row answers for the KPI counts. */
   const serve = (rows: ReleaseSubmission[]) =>
-    list.mockImplementation(({ limit, filter }) =>
+    releases.listMock.mockImplementation(({ limit, filter }) =>
       Promise.resolve(
         limit === 1
           ? {
@@ -97,7 +44,7 @@ describe('ReleaseQueuePage', () => {
     )
 
   beforeEach(async () => {
-    list.mockReset()
+    releases = new StubReleaseRepository()
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
       providers: [
@@ -105,7 +52,7 @@ describe('ReleaseQueuePage', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: ReleaseReviewRepository, useClass: StubReleaseRepository },
+        { provide: ReleaseReviewRepository, useValue: releases },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -135,7 +82,7 @@ describe('ReleaseQueuePage', () => {
   it('opens on what awaits review, and narrows by status from the filter', async () => {
     serve([submission()])
     await open()
-    expect(list).toHaveBeenCalledWith(
+    expect(releases.listMock).toHaveBeenCalledWith(
       expect.objectContaining({ limit: 20, filter: { query: undefined, status: 'SUBMITTED' } }),
     )
 
@@ -169,7 +116,7 @@ describe('ReleaseQueuePage', () => {
   })
 
   it('reports a failed load as an alert with Try again', async () => {
-    list.mockRejectedValue(new Error('down'))
+    releases.listMock.mockRejectedValue(new Error('down'))
     await open()
 
     expect(host().querySelector('[role="alert"]')?.textContent).toContain('Couldn’t load releases')

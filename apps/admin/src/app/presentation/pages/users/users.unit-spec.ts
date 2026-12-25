@@ -5,94 +5,22 @@ import { TestBed } from '@angular/core/testing'
 import { provideRouter, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
 import { SessionStore } from '@application/session'
-import type { BatchResult, Page, TakeDownInput } from '@domain/shared'
-import {
-  type ListeningHistoryEntry,
-  type ListUsersQuery,
-  type User,
-  type UserDetail,
-  UserRepository,
-} from '@domain/user'
+import { type User, UserRepository } from '@domain/user'
 import type { Permission } from '@domain/access'
 import { ExportRepository } from '@domain/export'
 import { FileSaver } from '@presentation/components'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { UsersPage } from './users'
+import { StubExportRepository } from '@testing/export'
 import { provideTestTransloco } from '@testing/transloco'
+import { StubUserRepository, user as sharedUser } from '@testing/user'
 
 function user(overrides: Partial<User> = {}): User {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    username: 'listener-1',
-    email: 'listener@example.com',
-    emailVerifiedAt: null,
-    createdAt: new Date('2026-09-01T09:59:00.000Z'),
-    deactivatedAt: null,
-    ...overrides,
-  }
+  return sharedUser({ username: 'listener-1', ...overrides })
 }
 
-const list = vi.fn<(query: ListUsersQuery) => Promise<Page<User>>>()
-const deactivateMany = vi.fn<(ids: readonly string[]) => Promise<BatchResult>>()
-
-/** A stub of the port — only `list` is exercised by this page's specs. */
-class StubUserRepository extends UserRepository {
-  override list(query: ListUsersQuery): Promise<Page<User>> {
-    return list(query)
-  }
-
-  override getById(_id: string): Promise<UserDetail> {
-    throw new Error('not used')
-  }
-
-  override deactivate(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override deactivateMany(ids: readonly string[]): Promise<BatchResult> {
-    return deactivateMany(ids)
-  }
-
-  override purge(): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override restore(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override revokeSessions(_input: TakeDownInput): Promise<number> {
-    throw new Error('not used')
-  }
-
-  override listListeningHistory(
-    _userId: string,
-    _page: number,
-  ): Promise<Page<ListeningHistoryEntry>> {
-    throw new Error('not used')
-  }
-}
-
-const exportUsers = vi.fn<ExportRepository['exportUsers']>()
-
-/** Only the export this page uses is exercised; the others fail loudly if reached. */
-class StubExportRepository extends ExportRepository {
-  override exportUsers(...args: Parameters<ExportRepository['exportUsers']>) {
-    return exportUsers(...args)
-  }
-
-  override exportArtists(): ReturnType<ExportRepository['exportArtists']> {
-    throw new Error('not used')
-  }
-
-  override exportTracks(): ReturnType<ExportRepository['exportTracks']> {
-    throw new Error('not used')
-  }
-
-  override exportReports(): ReturnType<ExportRepository['exportReports']> {
-    throw new Error('not used')
-  }
-}
+let users: StubUserRepository
+let exporter: StubExportRepository
 
 const routes: Routes = [{ path: 'users', component: UsersPage }]
 
@@ -114,8 +42,9 @@ describe('UsersPage', () => {
   let harness: RouterTestingHarness
 
   beforeEach(async () => {
-    list.mockReset()
-    list.mockResolvedValue({ items: [user()], total: 1, page: 1, limit: 20 })
+    users = new StubUserRepository()
+    exporter = new StubExportRepository()
+    users.listMock.mockResolvedValue({ items: [user()], total: 1, page: 1, limit: 20 })
 
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
@@ -124,8 +53,8 @@ describe('UsersPage', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: UserRepository, useClass: StubUserRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: UserRepository, useValue: users },
+        { provide: ExportRepository, useValue: exporter },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -149,7 +78,7 @@ describe('UsersPage', () => {
 
     const location = TestBed.inject(Location)
     expect(location.path()).toBe('/users?status=deactivated')
-    expect(list).toHaveBeenLastCalledWith(
+    expect(users.listMock).toHaveBeenLastCalledWith(
       expect.objectContaining({
         page: 1,
         filter: expect.objectContaining({ status: 'deactivated' }),
@@ -187,8 +116,7 @@ describe('UsersPage', () => {
       )
 
     beforeEach(() => {
-      deactivateMany.mockReset()
-      list.mockResolvedValue({
+      users.listMock.mockResolvedValue({
         items: [
           user({ id: FIRST, username: 'first' }),
           user({ id: SECOND, username: 'second' }),
@@ -235,7 +163,7 @@ describe('UsersPage', () => {
 
     it('confirms against every selected row, then shows a per-row result and reloads', async () => {
       operator(['users:read', 'users:delete'])
-      deactivateMany.mockResolvedValue({
+      users.deactivateManyMock.mockResolvedValue({
         items: [
           { id: FIRST, outcome: 'succeeded' },
           {
@@ -259,14 +187,14 @@ describe('UsersPage', () => {
         li.textContent?.trim(),
       )
       expect(listed).toEqual(['first', 'second'])
-      expect(deactivateMany).not.toHaveBeenCalled()
+      expect(users.deactivateManyMock).not.toHaveBeenCalled()
 
-      list.mockClear()
+      users.listMock.mockClear()
       button(confirm, 'Deactivate listeners')?.click()
       await harness.fixture.whenStable()
 
-      expect(deactivateMany).toHaveBeenCalledWith([FIRST, SECOND])
-      expect(list.mock.calls.filter(([query]) => query.limit !== 1)).toHaveLength(1)
+      expect(users.deactivateManyMock).toHaveBeenCalledWith([FIRST, SECOND])
+      expect(users.listMock.mock.calls.filter(([query]) => query.limit !== 1)).toHaveLength(1)
       const summary = dialog()
       expect(summary?.textContent).toContain('1 succeeded, 1 failed')
       expect(summary?.textContent).toContain('second')
@@ -309,10 +237,10 @@ describe('UsersPage — CSV export', () => {
     ).find((candidate) => candidate.textContent?.trim().startsWith('Export CSV'))
 
   beforeEach(async () => {
-    list.mockReset()
-    exportUsers.mockReset()
-    list.mockResolvedValue({ items: [user()], total: 1, page: 1, limit: 20 })
-    exportUsers.mockResolvedValue({
+    users = new StubUserRepository()
+    exporter = new StubExportRepository()
+    users.listMock.mockResolvedValue({ items: [user()], total: 1, page: 1, limit: 20 })
+    exporter.exportUsersMock.mockResolvedValue({
       blob: new Blob(['id\r\n']),
       filename: 'export.csv',
       truncated: false,
@@ -325,8 +253,8 @@ describe('UsersPage — CSV export', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: UserRepository, useClass: StubUserRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: UserRepository, useValue: users },
+        { provide: ExportRepository, useValue: exporter },
         { provide: FileSaver, useValue: { save: vi.fn() } },
       ],
     })
@@ -357,8 +285,8 @@ describe('UsersPage — CSV export', () => {
     exportButton()?.click()
     await harness.fixture.whenStable()
 
-    expect(exportUsers).toHaveBeenCalledTimes(1)
-    expect(exportUsers).toHaveBeenCalledWith({
+    expect(exporter.exportUsersMock).toHaveBeenCalledTimes(1)
+    expect(exporter.exportUsersMock).toHaveBeenCalledWith({
       query: 'ann',
       status: 'all',
       sort: { field: 'email', direction: 'desc' },
