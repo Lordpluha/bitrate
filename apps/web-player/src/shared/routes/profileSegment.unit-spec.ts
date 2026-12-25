@@ -13,6 +13,15 @@ describe('isEntityIdSegment', () => {
     expect(isEntityIdSegment('Luma Vale')).toBe(false)
     expect(isEntityIdSegment('0199a3b2-7c4d-7e8f-9a0b')).toBe(false)
   })
+
+  it('rejects an id with extra characters on either side', () => {
+    expect(isEntityIdSegment('x0199a3b2-7c4d-7e8f-9a0b-1c2d3e4f5a6b')).toBe(
+      false,
+    )
+    expect(isEntityIdSegment('0199a3b2-7c4d-7e8f-9a0b-1c2d3e4f5a6bx')).toBe(
+      false,
+    )
+  })
 })
 
 describe('decodeRouteSegment', () => {

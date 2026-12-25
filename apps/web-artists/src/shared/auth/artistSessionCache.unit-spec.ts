@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { ArtistSessionResult } from './artistSession.types'
 import {
   ARTIST_SESSION_CACHE_MS,
@@ -89,5 +89,49 @@ describe('artist session cache', () => {
     await Promise.all([cache.load(), cache.load()])
     await cache.load()
     expect(loadSession).toHaveBeenCalledTimes(3)
+  })
+
+  it('keeps a newer check shared when a check cleared by sign-out settles', async () => {
+    const { cache, loadSession } = setup()
+    let settleOld: (result: ArtistSessionResult) => void = () => {}
+    loadSession
+      .mockImplementationOnce(
+        () => new Promise((resolve) => (settleOld = resolve)),
+      )
+      .mockImplementationOnce(() => new Promise(() => {}))
+    const stale = cache.load()
+    cache.clear()
+    void cache.load()
+    settleOld({ status: 'unauthenticated' })
+    await stale
+    void cache.load()
+    expect(loadSession).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('artist session cache environment detection', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  function setupDefault() {
+    const loadSession = vi.fn<() => Promise<ArtistSessionResult>>()
+    loadSession.mockResolvedValue(authenticated)
+    return { cache: createArtistSessionCache(loadSession), loadSession }
+  }
+
+  it('reuses a check in the browser by default', async () => {
+    const { cache, loadSession } = setupDefault()
+    await cache.load()
+    await cache.load()
+    expect(loadSession).toHaveBeenCalledTimes(1)
+  })
+
+  it('never caches on the server by default', async () => {
+    vi.stubGlobal('window', undefined)
+    const { cache, loadSession } = setupDefault()
+    await cache.load()
+    await cache.load()
+    expect(loadSession).toHaveBeenCalledTimes(2)
   })
 })

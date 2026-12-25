@@ -23,4 +23,28 @@ describe('costMicroUsd', () => {
       }),
     ).toBe(1)
   })
+
+  it.each([
+    ['anthropic:claude-opus-5-5', 4_000 + 2_000 + 200_000],
+    ['mistral:mistral-large-4', 700 + 700 + 21_000],
+    ['mistral:mistral-small-4', 150 + 150 + 6_000],
+  ])('prices %s from its own price list entry', (id, expected) => {
+    expect(
+      costMicroUsd(parseModelRef(id), {
+        inputTokens: 1_000,
+        cachedInputTokens: 10_000,
+        outputTokens: 10_000,
+      }),
+    ).toBe(expected)
+  })
+
+  it('refuses to price a model that has no price', () => {
+    expect(() =>
+      costMicroUsd(parseModelRef('mistral:mistral-medium-9'), {
+        inputTokens: 1,
+        cachedInputTokens: 0,
+        outputTokens: 0,
+      }),
+    ).toThrow('No price for model "mistral:mistral-medium-9"')
+  })
 })

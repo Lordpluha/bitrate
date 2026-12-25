@@ -47,9 +47,7 @@ describe('AdminReleasesService audited operations', () => {
     it('refuses a missing release without touching publishing', async () => {
       prisma.release.findFirst.mockResolvedValue(null)
 
-      await expect(service.takeDown(RELEASE_ID, STAFF_ID, AUDIT)).rejects.toThrow(
-        NotFoundException,
-      )
+      await expect(service.takeDown(RELEASE_ID, STAFF_ID, AUDIT)).rejects.toThrow(NotFoundException)
       expect(publishing.takeDown).not.toHaveBeenCalled()
       expect(transaction.auditLog.create).not.toHaveBeenCalled()
     })

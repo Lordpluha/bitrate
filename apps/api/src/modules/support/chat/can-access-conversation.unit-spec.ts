@@ -19,6 +19,11 @@ describe('canAccessConversation', () => {
     expect(canAccessConversation(owned, { token })).toBe(false)
   })
 
+  it('refuses a conversation with neither owner nor guest token', () => {
+    const orphan = { userId: null, guestTokenHash: null }
+    expect(canAccessConversation(orphan, { token })).toBe(false)
+  })
+
   it('creates distinct, URL-safe tokens', () => {
     const second = createGuestToken()
     expect(second).not.toBe(token)

@@ -81,6 +81,34 @@ describe('usePlayCollection', () => {
     )
   })
 
+  it('loads a playlist through the playlist query only', async () => {
+    remote.album.mockResolvedValue({ tracks: [{ id: 'wrong' }] })
+    remote.playlist.mockResolvedValue({ tracks })
+    const { result } = renderHook(() => usePlayCollection(), { wrapper })
+
+    await act(() =>
+      result.current({ id: 'p2', kind: 'playlist', title: 'Night Drive' }),
+    )
+
+    expect(remote.playlist).toHaveBeenCalledWith('p2')
+    expect(remote.album).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['album', remote.album],
+    ['playlist', remote.playlist],
+  ] as const)(
+    'does nothing for a %s without a track list',
+    async (kind, load) => {
+      load.mockResolvedValue({})
+      const { result } = renderHook(() => usePlayCollection(), { wrapper })
+
+      await act(() => result.current({ id: 'x1', kind, title: 'Bare' }))
+
+      expect(player.playPlaylist).not.toHaveBeenCalled()
+    },
+  )
+
   it('does nothing for an empty collection', async () => {
     remote.album.mockResolvedValue({ tracks: [] })
     const { result } = renderHook(() => usePlayCollection(), { wrapper })

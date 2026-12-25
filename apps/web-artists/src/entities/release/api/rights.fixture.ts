@@ -40,7 +40,10 @@ export function respond(
 }
 
 /** The request options every rights write sends for this release. */
-export function requestFor(body: unknown, path: Record<string, string> = { id }) {
+export function requestFor(
+  body: unknown,
+  path: Record<string, string> = { id },
+) {
   return {
     params: { path },
     body,

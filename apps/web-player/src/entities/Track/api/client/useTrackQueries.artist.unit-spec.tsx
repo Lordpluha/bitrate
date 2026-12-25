@@ -1,7 +1,13 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiRequestError } from '@/shared/api/errors'
-import { apiTrack, createWrapper, ok, page, refused } from './useTrackQueries.fixtures'
+import {
+  apiTrack,
+  createWrapper,
+  ok,
+  page,
+  refused,
+} from './useTrackQueries.fixtures'
 
 const api = vi.hoisted(() => ({ GET: vi.fn() }))
 
@@ -93,10 +99,9 @@ describe('useArtistTracks', () => {
   it('keeps the artist tracks fresh for a few minutes', async () => {
     api.GET.mockResolvedValue(ok(page(['t1'], 1, 1)))
     const { wrapper } = createWrapper()
-    const { rerender, result } = renderHook(
-      () => useArtistTracks('artist-1'),
-      { wrapper },
-    )
+    const { rerender, result } = renderHook(() => useArtistTracks('artist-1'), {
+      wrapper,
+    })
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
 
     vi.spyOn(Date, 'now').mockReturnValue(Date.now() + FIVE_MINUTES - 1_000)

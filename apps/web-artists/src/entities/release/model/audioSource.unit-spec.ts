@@ -65,4 +65,44 @@ describe('playableAudioUrl', () => {
       playableAudioUrl(URL, { probe, refresh: vi.fn() }),
     ).rejects.toThrow('media.player.failed')
   })
+
+  it('asks the artist to sign in again when the renewed session is still refused', async () => {
+    const probe = probeWith(401, 401)
+    const refresh = vi.fn(async () => true)
+
+    await expect(playableAudioUrl(URL, { probe, refresh })).rejects.toThrow(
+      'media.player.sessionExpired',
+    )
+    expect(probe).toHaveBeenCalledTimes(2)
+  })
+
+  it.each([300, 199])(
+    'reports a non-2xx answer (%i) as failed',
+    async (status) => {
+      const response = new Response(null, { status: 200 })
+      Object.defineProperty(response, 'status', { value: status })
+      const probe = vi.fn(async () => response)
+
+      await expect(
+        playableAudioUrl(URL, { probe, refresh: vi.fn() }),
+      ).rejects.toThrow('media.player.failed')
+    },
+  )
+
+  it('accepts the last success status', async () => {
+    await expect(
+      playableAudioUrl(URL, { probe: probeWith(299), refresh: vi.fn() }),
+    ).resolves.toBe(URL)
+  })
+
+  it('keeps the network failure as the cause', async () => {
+    const offline = new TypeError('Failed to fetch')
+    const probe = vi.fn(async () => {
+      throw offline
+    })
+
+    await expect(
+      playableAudioUrl(URL, { probe, refresh: vi.fn() }),
+    ).rejects.toMatchObject({ cause: offline })
+  })
 })

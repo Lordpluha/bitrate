@@ -19,6 +19,13 @@ const pagedBy = (pages: Record<number, unknown>) =>
     Promise.resolve(ok(pages[init.params.query.page])),
   )
 
+const statusOfFailure = (request: Promise<unknown>) =>
+  request.then(
+    () => undefined,
+    (error: unknown) =>
+      error instanceof ApiRequestError ? error.status : undefined,
+  )
+
 afterEach(() => {
   vi.clearAllMocks()
 })
@@ -39,10 +46,7 @@ describe('getTrackById', () => {
   it('throws the API status when the request is refused', async () => {
     api.GET.mockResolvedValue(refused(apiTrack('t1')))
 
-    await expect(getTrackById('t1')).rejects.toMatchObject({
-      constructor: ApiRequestError,
-      status: 503,
-    })
+    expect(await statusOfFailure(getTrackById('t1'))).toBe(503)
   })
 })
 
@@ -64,10 +68,7 @@ describe('getAllTracksByArtist', () => {
   it('throws the API status when a page is refused', async () => {
     api.GET.mockResolvedValue(refused(page(['t1'], 1, 1)))
 
-    await expect(getAllTracksByArtist('artist-9')).rejects.toMatchObject({
-      constructor: ApiRequestError,
-      status: 503,
-    })
+    expect(await statusOfFailure(getAllTracksByArtist('artist-9'))).toBe(503)
   })
 })
 
@@ -89,9 +90,6 @@ describe('getAllLikedTracks', () => {
   it('throws the API status when a page is refused', async () => {
     api.GET.mockResolvedValue(refused(page(['t1'], 1, 1)))
 
-    await expect(getAllLikedTracks()).rejects.toMatchObject({
-      constructor: ApiRequestError,
-      status: 503,
-    })
+    expect(await statusOfFailure(getAllLikedTracks())).toBe(503)
   })
 })

@@ -27,6 +27,13 @@ describe('collectPages', () => {
     ])
   })
 
+  it('reads no page past the one that reaches the limit', async () => {
+    const readPage = listOf(9)
+
+    expect(await collectPages({ maxItems: 2, readPage })).toEqual([0, 1])
+    expect(readPage).toHaveBeenCalledOnce()
+  })
+
   it('stops when the list shrinks while it is read', async () => {
     const readPage = vi.fn(async () => ({ data: [], total: 4 }))
 

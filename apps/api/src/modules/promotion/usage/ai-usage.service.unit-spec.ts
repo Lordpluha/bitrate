@@ -44,6 +44,7 @@ describe('AiUsageService', () => {
     expect(prisma.aiUsage.aggregate).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { artistId: 'artist-1', createdAt: { gte: new Date('2026-11-01T00:00:00Z') } },
+        _sum: { costMicroUsd: true },
       }),
     )
   })

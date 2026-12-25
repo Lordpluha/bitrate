@@ -39,6 +39,15 @@ describe('groupCalendar', () => {
     expect(groups.later.map((e) => e.stepId)).toEqual(['next'])
   })
 
+  it('keeps a step due exactly at the start of today in this week', () => {
+    const groups = groupCalendar(
+      [entry('midnight', '2026-11-24T00:00:00Z')],
+      now,
+    )
+    expect(groups.earlier).toEqual([])
+    expect(groups.thisWeek.map((e) => e.stepId)).toEqual(['midnight'])
+  })
+
   it('counts each release plan once', () => {
     const plans = activePlans([
       entry('a', '2026-11-25T00:00:00Z'),

@@ -105,6 +105,16 @@ describe('getSignInFailure', () => {
     },
   )
 
+  it('reports a rejection that is not an object as a failed sign-in', () => {
+    expect(
+      getSignInFailure({
+        oauthError: null,
+        submitError: 'Network down',
+        t: (key) => key,
+      }),
+    ).toEqual({ message: expect.any(String), title: 'auth.login.failed' })
+  })
+
   it('does not offer to keep an account after any other failure', () => {
     expect(
       getSignInFailure({

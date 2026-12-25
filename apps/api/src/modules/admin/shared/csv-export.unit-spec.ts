@@ -124,6 +124,19 @@ describe('createCsvExportStream', () => {
     expect(fetchPage).toHaveBeenCalledTimes(1)
   })
 
+  it('emits a byte stream rather than an object stream, so it can be piped to the response', async () => {
+    const stream = createCsvExportStream<Row>({
+      columns: ['id'],
+      limit: 1,
+      fetchPage: async () => [],
+    })
+
+    expect(stream.readableObjectMode).toBe(false)
+    const chunks: unknown[] = []
+    for await (const chunk of stream) chunks.push(chunk)
+    expect(chunks.every((chunk) => Buffer.isBuffer(chunk))).toBe(true)
+  })
+
   it('caps exports at 50 000 rows', () => {
     expect(CSV_EXPORT_MAX_ROWS).toBe(50_000)
   })

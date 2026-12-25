@@ -15,6 +15,18 @@ describe('mediaUrl', () => {
     ).toBe('/api-media/static/tracks/covers/t.webp?v=2')
   })
 
+  it('treats plain http on the API host like https', () => {
+    expect(mediaUrl('http://localhost:3000/static/users/avatars/u.png', 'users/avatars')).toBe(
+      '/api-media/static/users/avatars/u.png',
+    )
+  })
+
+  it('treats a key that only contains a URL as a key', () => {
+    expect(mediaUrl('mirror-https://cdn.example.com/a.webp', 'albums/covers')).toBe(
+      `/api-media/static/albums/covers/${encodeURIComponent('mirror-https://cdn.example.com/a.webp')}`,
+    )
+  })
+
   it('keeps external images as they are', () => {
     expect(mediaUrl('https://lh3.googleusercontent.com/a/x', 'users/avatars')).toBe(
       'https://lh3.googleusercontent.com/a/x',

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { type CradleState, cradleX, stepCradle } from './cradlePhysics'
+import {
+  angleFor,
+  type CradleState,
+  cradleX,
+  stepCradle,
+} from './cradlePhysics'
 
 const run = (
   s: CradleState,
@@ -35,5 +40,36 @@ describe('stepCradle', () => {
     })
     for (let i = 0; i < 4; i++)
       expect(cradleX(s, i + 1) - cradleX(s, i)).toBeGreaterThanOrEqual(1.99)
+  })
+})
+
+describe('stepCradle pendulum', () => {
+  it('slows a freely swinging ball with air friction', () => {
+    const s: CradleState = { a: [0, 0, 0, 0, 0], w: [0, 0, 1, 0, 0] }
+    stepCradle({ s, dt: 0.001 })
+    expect(s.w[2]).toBeCloseTo(0.99996, 9)
+    expect(s.a[2]).toBeCloseTo(0.00099996, 9)
+  })
+
+  it('keeps exactly one state entry per ball', () => {
+    const s: CradleState = { a: [0.2, 0, 0, 0, 0], w: [0, 0, 0, 0, 0] }
+    stepCradle({ s, dt: 1 / 60 })
+    expect(s.a).toHaveLength(5)
+    expect(s.w).toHaveLength(5)
+  })
+})
+
+describe('angleFor', () => {
+  it('puts a ball at the requested row position', () => {
+    expect(angleFor(2, 0)).toBe(0)
+    expect(angleFor(0, -4.08)).toBe(0)
+    expect(angleFor(2, 2.1)).toBeCloseTo(Math.asin(0.5), 12)
+    const s: CradleState = { a: [0, 0, 0, angleFor(3, 1.5), 0], w: [] }
+    expect(cradleX(s, 3)).toBeCloseTo(1.5, 12)
+  })
+
+  it('clamps the swing to what the strings allow', () => {
+    expect(angleFor(2, 10)).toBeCloseTo(Math.asin(0.95), 12)
+    expect(angleFor(2, -10)).toBeCloseTo(-Math.asin(0.95), 12)
   })
 })

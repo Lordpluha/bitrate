@@ -17,6 +17,17 @@ const step = (id: string, offsetDays: number, state = 'APPROVED') => ({
   aiGenerated: true,
 })
 
+const FROM = new Date('2026-11-20T00:00:00Z')
+const TO = new Date('2026-12-20T00:00:00Z')
+
+const release = (id: string) => ({
+  id,
+  title: `Release ${id}`,
+  cover: null,
+  scheduledAt: DATE,
+  promotionPlans: [{ steps: [step(`${id}-1`, -7)] }],
+})
+
 describe('PromotionCalendarService', () => {
   let prisma: PrismaMock
   let service: PromotionCalendarService
@@ -75,5 +86,45 @@ describe('PromotionCalendarService', () => {
         }),
       }),
     )
+  })
+
+  it('selects the release fields an entry shows, with steps in plan order', async () => {
+    prisma.release.findMany.mockResolvedValue([] as never)
+    await service.calendar(ARTIST, new Date(), new Date())
+    expect(prisma.release.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        select: expect.objectContaining({
+          id: true,
+          title: true,
+          cover: true,
+          scheduledAt: true,
+          promotionPlans: expect.objectContaining({
+            select: { steps: expect.objectContaining({ orderBy: { position: 'asc' } }) },
+          }),
+        }),
+      }),
+    )
+  })
+
+  it('skips releases without a date or without a plan', async () => {
+    prisma.release.findMany.mockResolvedValue([
+      { ...release('undated'), scheduledAt: null },
+      { ...release('unplanned'), promotionPlans: [] },
+      release('dated'),
+    ] as never)
+    const entries = await service.calendar(ARTIST, FROM, TO)
+    expect(entries.map((entry) => entry.releaseId)).toEqual(['dated'])
+  })
+
+  it('includes a step due at the start of the window and leaves out one due at its end', async () => {
+    prisma.release.findMany.mockResolvedValue([
+      { ...release('r'), promotionPlans: [{ steps: [step('start', -7), step('end', 3)] }] },
+    ] as never)
+    const entries = await service.calendar(
+      ARTIST,
+      new Date('2026-12-03T18:00:00Z'),
+      new Date('2026-12-13T18:00:00Z'),
+    )
+    expect(entries.map((entry) => entry.stepId)).toEqual(['start'])
   })
 })

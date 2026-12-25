@@ -63,4 +63,38 @@ describe('derivePresence', () => {
       derivePresence({ deviceSeenAt: null, now, player: null, sharesListening: true }),
     ).toEqual({ lastActiveAt: null, nowPlaying: null, status: 'offline' })
   })
+
+  it('keeps the newer player activity over an older device sighting', () => {
+    expect(
+      derivePresence({
+        deviceSeenAt: minutesAgo(40),
+        now,
+        player: { isPlaying: false, track, updatedAt: minutesAgo(1) },
+        sharesListening: true,
+      }).lastActiveAt,
+    ).toEqual(minutesAgo(1))
+  })
+
+  it('turns away at exactly 2 minutes and offline at exactly 15 minutes', () => {
+    const at = (minutes: number) =>
+      derivePresence({
+        deviceSeenAt: minutesAgo(minutes),
+        now,
+        player: null,
+        sharesListening: true,
+      }).status
+    expect(at(2)).toBe('away')
+    expect(at(15)).toBe('offline')
+  })
+
+  it('stops reporting the track once the playing state is exactly 2 minutes old', () => {
+    expect(
+      derivePresence({
+        deviceSeenAt: minutesAgo(1),
+        now,
+        player: { isPlaying: true, track, updatedAt: minutesAgo(2) },
+        sharesListening: true,
+      }).nowPlaying,
+    ).toBeNull()
+  })
 })

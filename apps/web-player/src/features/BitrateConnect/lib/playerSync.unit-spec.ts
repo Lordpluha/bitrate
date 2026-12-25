@@ -50,6 +50,15 @@ describe('toServerPlayerUpdate', () => {
       }).repeatMode,
     ).toBe('track')
   })
+
+  it('sends no track when nothing is loaded', () => {
+    expect(
+      toServerPlayerUpdate({
+        deviceId: 'd',
+        snapshot: snapshot({ currentTrack: null }),
+      }).currentTrackId,
+    ).toBeNull()
+  })
 })
 
 describe('toServerQueue', () => {
@@ -83,6 +92,14 @@ describe('toServerQueue', () => {
       }),
     ).toEqual({ trackIds: ['solo'] })
   })
+
+  it('is empty with neither a list nor a current track', () => {
+    expect(
+      toServerQueue({
+        snapshot: snapshot({ playlist: [], currentTrack: null }),
+      }),
+    ).toEqual({ trackIds: [] })
+  })
 })
 
 describe('fromServerPlayer', () => {
@@ -105,6 +122,7 @@ describe('fromServerPlayer', () => {
       isShuffled: true,
       repeatMode: 'one',
     })
+    expect(session?.queue).toEqual([])
     expect(session?.currentTrack?.id).toBe('b')
     expect(session?.playlist?.map(({ id }) => id)).toEqual(['a', 'b', 'c'])
   })
