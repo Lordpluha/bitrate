@@ -87,6 +87,7 @@ export const DATA_OWNERS = {
   playbackEvent: ['recommendations'],
   notInterested: ['recommendations'],
   tasteExclusion: ['recommendations'],
+  trackSimilarity: ['recommendations'],
   /** `notifications` creates rows from queued domain events; `me` marks them read. */
   notification: ['me', 'notifications'],
   playerDevice: ['me'],
