@@ -89,6 +89,7 @@ how to apply it day to day.
 | [0082](./0082-production-monitoring.md) | Production monitoring in the cluster: Prometheus, Loki on R2, Grafana behind its own Cloudflare tunnel and Access |
 | [0083](./0083-mutation-testing.md) | Mutation testing with Stryker: an 80% minimum on the changed lines of a pull request and on each workspace touched on `develop` |
 | [0084](./0084-co-listening-item-similarity.md) | Stage-2 recommendations: item-to-item co-listening similarity rebuilt nightly in the API, served from weighted sources behind `RECOMMENDATIONS_ENGINE` |
+| [0089](./0089-notifications-service-boundary.md) | Notifications as the second deliberate service boundary: self-contained events, then its own process; own data only on a trigger (Proposed) |
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.
