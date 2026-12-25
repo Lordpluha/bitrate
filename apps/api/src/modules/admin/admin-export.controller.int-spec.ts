@@ -6,6 +6,7 @@ import { Reflector } from '@nestjs/core'
 import { Test } from '@nestjs/testing'
 import { StubAdminAuthGuard } from '@test/mocks/stub-admin-auth.guard'
 import request from 'supertest'
+import { AdminArtistPromotionService } from './artists/admin-artist-promotion.service'
 import { AdminArtistsController } from './artists/admin-artists.controller'
 import { AdminArtistsService } from './artists/admin-artists.service'
 import { AdminModerationController } from './moderation/admin-moderation.controller'
@@ -80,6 +81,7 @@ const buildApp = async (testCase: ExportCase, permissions: Permission[]) => {
   const module = await Test.createTestingModule({
     controllers: [testCase.controller],
     providers: [
+      { provide: AdminArtistPromotionService, useValue: {} },
       { provide: AdminTrackAudioService, useValue: {} },
       { provide: AdminTrackListService, useValue: {} },
       { provide: AdminTracksService, useValue: {} },

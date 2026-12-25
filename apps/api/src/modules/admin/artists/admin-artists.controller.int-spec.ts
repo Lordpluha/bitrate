@@ -6,6 +6,7 @@ import { Test, type TestingModule } from '@nestjs/testing'
 import { StubAdminAuthGuard } from '@test/mocks/stub-admin-auth.guard'
 import request from 'supertest'
 import { buildAdminArtist } from './__tests__/fixtures/admin-artists.fixtures'
+import { AdminArtistPromotionService } from './admin-artist-promotion.service'
 import { AdminArtistsController } from './admin-artists.controller'
 import { AdminArtistsService } from './admin-artists.service'
 import {
@@ -28,11 +29,17 @@ const makeServiceMock = () =>
 
 const buildApp = async (permissions: Permission[]) => {
   const service = makeServiceMock()
+  const promotion = {
+    setPromotion: jest.fn(),
+  } as unknown as jest.Mocked<AdminArtistPromotionService>
   const reflector = new Reflector()
 
   const module: TestingModule = await Test.createTestingModule({
     controllers: [AdminArtistsController],
-    providers: [{ provide: AdminArtistsService, useValue: service }],
+    providers: [
+      { provide: AdminArtistsService, useValue: service },
+      { provide: AdminArtistPromotionService, useValue: promotion },
+    ],
   })
     .overrideGuard(AdminAuthGuard)
     .useValue(new StubAdminAuthGuard(reflector, permissions))
@@ -40,7 +47,7 @@ const buildApp = async (permissions: Permission[]) => {
 
   const app = module.createNestApplication()
   await app.init()
-  return { app, service }
+  return { app, service, promotion }
 }
 
 describe('AdminArtistsController (int)', () => {
@@ -333,6 +340,44 @@ describe('AdminArtistsController (int)', () => {
       )
 
       expect(res.status).toBe(404)
+    })
+  })
+
+  describe('AI promotion switch', () => {
+    const PATH = '/admin/artists/f47ac10b-58cc-4372-a567-0e02b2c3d479/promotion'
+
+    it('PATCH /admin/artists/:id/promotion returns 403 without artists:promotion', async () => {
+      const { app, promotion } = await buildApp(['artists:read', 'artists:verify'])
+      await request(app.getHttpServer()).patch(PATH).send({ enabled: true }).expect(403)
+      expect(promotion.setPromotion).not.toHaveBeenCalled()
+      await app.close()
+    })
+
+    it('PATCH /admin/artists/:id/promotion returns 200 with the updated artist', async () => {
+      const { app, promotion } = await buildApp(['artists:read', 'artists:promotion'])
+      promotion.setPromotion.mockResolvedValue(buildAdminArtist({ promotionEnabled: true }))
+      const res = await request(app.getHttpServer()).patch(PATH).send({ enabled: true }).expect(200)
+      expect(res.body.promotionEnabled).toBe(true)
+      expect(promotion.setPromotion).toHaveBeenCalledWith('f47ac10b-58cc-4372-a567-0e02b2c3d479', {
+        enabled: true,
+      })
+      await app.close()
+    })
+
+    it('PATCH /admin/artists/:id/promotion returns 400 for an invalid body', async () => {
+      const { app, promotion } = await buildApp(['artists:promotion'])
+      await request(app.getHttpServer()).patch(PATH).send({ enabled: 'yes' }).expect(400)
+      expect(promotion.setPromotion).not.toHaveBeenCalled()
+      await app.close()
+    })
+
+    it('PATCH /admin/artists/:id/promotion returns 409 for a deactivated artist', async () => {
+      const { app, promotion } = await buildApp(['artists:promotion'])
+      promotion.setPromotion.mockRejectedValue(
+        new ArtistAlreadyDeletedException('f47ac10b-58cc-4372-a567-0e02b2c3d479'),
+      )
+      await request(app.getHttpServer()).patch(PATH).send({ enabled: true }).expect(409)
+      await app.close()
     })
   })
 })
