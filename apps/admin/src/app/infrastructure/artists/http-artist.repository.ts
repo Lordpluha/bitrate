@@ -10,6 +10,7 @@ import {
   type ArtistDetail,
   type ArtistTrack,
   type ListArtistsQuery,
+  type SetArtistPromotionInput,
   type SetArtistVerificationInput,
 } from '@domain/artist'
 import type { Page, TakeDownInput } from '@domain/shared'
@@ -54,6 +55,14 @@ export class HttpArtistRepository extends ArtistRepository {
   override async setVerification({ id, verified }: SetArtistVerificationInput): Promise<Artist> {
     const response = await firstValueFrom(
       this.http.patch<unknown>(`${this.base}/${id}/verification`, { verified }),
+    )
+
+    return toArtist(artistDto.parse(response))
+  }
+
+  override async setPromotion({ id, enabled }: SetArtistPromotionInput): Promise<Artist> {
+    const response = await firstValueFrom(
+      this.http.patch<unknown>(`${this.base}/${id}/promotion`, { enabled }),
     )
 
     return toArtist(artistDto.parse(response))

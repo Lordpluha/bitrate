@@ -18,6 +18,8 @@ interface TracksListProps {
   isPlaybackContextActive?: boolean
   onPlayTrack?: (track: TrackEntity, index: number) => void
   onRemoveTrack?: (trackId: string) => void
+  /** Starts a station seeded by the track; the menu offers it only when set. */
+  onStartRadio?: (track: TrackEntity) => void
   removable?: boolean
   /** Albums leave out the Date added column. */
   showDateAdded?: boolean
@@ -35,6 +37,7 @@ export const TracksList = ({
   layout = 'table',
   onPlayTrack,
   onRemoveTrack,
+  onStartRadio,
   removable = false,
   showDateAdded = true,
   tracks,
@@ -82,6 +85,7 @@ export const TracksList = ({
             key={track.id}
             onPlayTrack={onPlayTrack}
             onRemoveTrack={onRemoveTrack}
+            onStartRadio={onStartRadio}
             removable={removable}
             showDateAdded={showDateAdded}
             track={track}
