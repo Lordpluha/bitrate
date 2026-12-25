@@ -29,6 +29,29 @@ describe('collectRegistrationErrors', () => {
     ])
   })
 
+  it('keeps a single-message rule that differs from the headline message', () => {
+    expect(
+      collectRegistrationErrors({
+        email: {
+          message: 'Enter a valid email',
+          type: 'invalid_string',
+          types: { custom: 'This email is already taken' },
+        },
+      }),
+    ).toEqual(['Enter a valid email', 'This email is already taken'])
+  })
+
+  it('skips a missing headline, empty messages and flag-only rules', () => {
+    expect(
+      collectRegistrationErrors({
+        fullName: {
+          type: 'custom',
+          types: { custom: '', required: true, too_small: 'Name is too short' },
+        },
+      }),
+    ).toEqual(['Name is too short'])
+  })
+
   it('is empty when the form is valid', () => {
     expect(collectRegistrationErrors({})).toEqual([])
   })

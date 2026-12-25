@@ -1,107 +1,17 @@
-import type {
-  BitratePlayerElement,
-  BitratePlayerSource,
-} from '@bitrate/player/contract'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { act, renderHook } from '@testing-library/react'
-import type { PropsWithChildren } from 'react'
+import { act } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { TrackEntity } from '@/entities/Track/models/schema/Track.entity'
 
 const { showApiErrorToast } = vi.hoisted(() => ({
   showApiErrorToast: vi.fn(),
 }))
 vi.mock('@/shared/api/feedback', () => ({ showApiErrorToast }))
 
+import {
+  emit,
+  renderPlayer,
+  startPlaylist,
+} from './__tests__/useStreamingPlayer.fixtures'
 import { usePlayerStore } from './playerStore'
-import { useStreamingPlayer } from './useStreamingPlayer'
-
-/**
- * The store ↔ element binding: the store decides what plays, the element plays it and reports
- * back. The element is a scripted stand-in — its own behaviour is covered in `@bitrate/player`.
- */
-const createTrack = (id: string): TrackEntity => ({
-  id,
-  title: id,
-  duration: 200,
-  artistId: 'artist-id',
-  cover: '/cover.jpg',
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-  releaseDate: null,
-  lyrics: null,
-  processingStatus: 'READY' as const,
-  processingError: null,
-  processingAttempts: 0,
-  processingStartedAt: null,
-  processingFinishedAt: null,
-  explicit: false,
-  popularity: 0,
-  playCount: 0,
-  isrc: null,
-  previewUrl: null,
-  trackNumber: null,
-  discNumber: 1,
-  language: null,
-  deletedAt: null,
-  fragmentTimescale: null,
-  durationTicks: null,
-  publishedAt: '2026-01-01T00:00:00.000Z',
-})
-
-type FakeElement = EventTarget & {
-  streaming: unknown
-  source: BitratePlayerSource | null
-  next: BitratePlayerSource | null
-  volume: number
-  play: ReturnType<typeof vi.fn>
-  pause: ReturnType<typeof vi.fn>
-  seek: ReturnType<typeof vi.fn>
-}
-
-const fakeElement = (): FakeElement =>
-  Object.assign(new EventTarget(), {
-    next: null,
-    pause: vi.fn(),
-    play: vi.fn(async () => undefined),
-    seek: vi.fn(),
-    source: null,
-    streaming: null,
-    volume: 1,
-  })
-
-const emit = (element: FakeElement, type: string, detail?: unknown) => {
-  act(() => {
-    element.dispatchEvent(new CustomEvent(type, { detail }))
-  })
-}
-
-const renderPlayer = () => {
-  const client = new QueryClient()
-  const wrapper = ({ children }: PropsWithChildren) => (
-    <QueryClientProvider client={client}>{children}</QueryClientProvider>
-  )
-  const view = renderHook(() => useStreamingPlayer(), { wrapper })
-  const element = fakeElement()
-  act(() => {
-    view.result.current.bindElement(element as unknown as BitratePlayerElement)
-  })
-  return { element, ...view }
-}
-
-const startPlaylist = () => {
-  const tracks = ['a', 'b'].map(createTrack)
-  const [first] = tracks
-  if (!first) throw new Error('fixture has no tracks')
-  act(() => {
-    usePlayerStore.getState().playPlaylist({
-      currentPlaylistId: 'p1',
-      currentPlaylistName: 'Mix',
-      startTrack: first,
-      tracks,
-    })
-  })
-}
 
 describe('useStreamingPlayer', () => {
   beforeEach(() => {
@@ -120,6 +30,10 @@ describe('useStreamingPlayer', () => {
     expect(element.source).toMatchObject({
       key: expect.stringContaining('p1:a:'),
       trackId: 'a',
+    })
+    expect(element.source?.duration).toBe(200)
+    expect(element.streaming).toMatchObject({
+      resolveManifest: expect.any(Function),
     })
     expect(element.source).not.toHaveProperty('progressiveUrl')
     expect(element.next).toMatchObject({ trackId: 'b' })
@@ -179,6 +93,7 @@ describe('useStreamingPlayer', () => {
 
     expect(usePlayerStore.getState().currentTrack?.id).toBe('b')
     expect(element.source?.key).toBe(prefetched)
+    expect(element.seek).not.toHaveBeenCalled()
   })
 
   it('ignores the end of a play that is no longer current', () => {
@@ -198,6 +113,7 @@ describe('useStreamingPlayer', () => {
     emit(element, 'ended', { key: element.source?.key })
 
     expect(usePlayerStore.getState().isPlaying).toBe(false)
+    expect(element.seek).not.toHaveBeenCalled()
   })
 
   it('restarts the play in place when repeat-one is on', () => {

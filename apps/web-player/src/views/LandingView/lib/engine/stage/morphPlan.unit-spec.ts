@@ -18,4 +18,8 @@ describe('planMorph', () => {
   it('starts a fresh morph from a settled shape', () => {
     expect(planMorph({ a: 0, b: 2, mix: 1 }, 4)).toBe('start')
   })
+
+  it('morphs forward again, not backwards, when a settled shape returns to its previous one', () => {
+    expect(planMorph({ a: 0, b: 2, mix: 1 }, 0)).toBe('start')
+  })
 })

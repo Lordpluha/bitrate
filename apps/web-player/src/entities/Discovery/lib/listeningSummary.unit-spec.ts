@@ -63,4 +63,23 @@ describe('summarizeListening', () => {
       }),
     ).toBeNull()
   })
+
+  it('has nothing to summarise while only one of the top lists is filled', () => {
+    const i18n = createI18n({ locale: 'en' })
+
+    expect(
+      summarizeListening({
+        artists: page([artist], 1),
+        i18n,
+        tracks: page([], 0),
+      }),
+    ).toBeNull()
+    expect(
+      summarizeListening({
+        artists: page([], 0),
+        i18n,
+        tracks: page([track], 1),
+      }),
+    ).toBeNull()
+  })
 })

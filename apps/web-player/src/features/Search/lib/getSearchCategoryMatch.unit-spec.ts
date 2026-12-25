@@ -38,4 +38,18 @@ describe('matchBrowseCategory', () => {
     ).toBeUndefined()
     expect(matchBrowseCategory({ query: '  ', categories })).toBeUndefined()
   })
+
+  it('ignores spaces around the query', () => {
+    expect(matchBrowseCategory({ query: ' lo-fi ', categories })?.slug).toBe(
+      'lo-fi-beats',
+    )
+  })
+
+  it('matches by slug alone, ignoring case', () => {
+    const withAcronym = [{ name: 'Electronic Dance', slug: 'edm' }]
+
+    expect(
+      matchBrowseCategory({ query: 'EDM', categories: withAcronym })?.name,
+    ).toBe('Electronic Dance')
+  })
 })
