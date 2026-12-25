@@ -1,4 +1,4 @@
-# ADR-0084: Karaoke audio as pre-mixed variants, stems from the artist or ML
+# ADR-0088: Karaoke audio as pre-mixed variants, stems from the artist or ML
 
 Status: Proposed
 

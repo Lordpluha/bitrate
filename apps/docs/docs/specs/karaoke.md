@@ -4,7 +4,7 @@ Date: 2026-12-07
 
 Status: Draft
 
-Decision record: [ADR-0084](../architecture/0084-karaoke-audio-variants.md).
+Decision record: [ADR-0088](../architecture/0088-karaoke-audio-variants.md).
 
 ## Problem
 
@@ -36,7 +36,7 @@ Decided with the owner on 2026-12-07:
 - Word-level (syllable) timing and per-word highlighting. The data model leaves room for it.
 - Microphone input, pitch scoring, recording or sharing a performance.
 - Karaoke inside Jam. Jam itself is not built yet.
-- A continuous vocal slider, key (pitch) shift and tempo change. See ADR-0084.
+- A continuous vocal slider, key (pitch) shift and tempo change. See ADR-0088.
 - Duets and multiple singers, background-vocal lines.
 - Lyrics from third-party providers (Musixmatch, LyricFind). The artist is the source.
 - Translation or transliteration of lyrics.
@@ -145,7 +145,7 @@ pending.
 
 ### 3. Instrumental and audio variants
 
-Decision: [ADR-0084](../architecture/0084-karaoke-audio-variants.md). In short:
+Decision: [ADR-0088](../architecture/0088-karaoke-audio-variants.md). In short:
 
 - A track can have three **audio variants**: `ORIGINAL` (today's files), `INSTRUMENTAL`
   (no lead vocal) and `GUIDE` (instrumental plus the vocal at −12 dB). They are pre-mixed on
@@ -283,4 +283,4 @@ part of 2.
   coverage.
 - **ML for the whole catalogue regardless of lyrics:** spends CPU on tracks no one can sing.
 - **Karaoke as a Premium feature:** rejected by the owner. It stays free.
-- **A continuous vocal slider mixed on the client:** see ADR-0084.
+- **A continuous vocal slider mixed on the client:** see ADR-0088.
