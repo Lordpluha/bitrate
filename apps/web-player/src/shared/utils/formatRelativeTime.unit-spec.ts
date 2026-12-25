@@ -14,6 +14,15 @@ describe('formatRelativeTime', () => {
     )
   })
 
+  it('switches to minutes at exactly one minute', () => {
+    expect(formatRelativeTime({ date: ago(60_000), locale: 'en', now })).toBe(
+      '1 min. ago',
+    )
+    expect(formatRelativeTime({ date: ago(59_999), locale: 'en', now })).toBe(
+      'now',
+    )
+  })
+
   it('uses the largest whole unit that fits', () => {
     expect(
       formatRelativeTime({ date: ago(5 * 60_000), locale: 'en', now }),

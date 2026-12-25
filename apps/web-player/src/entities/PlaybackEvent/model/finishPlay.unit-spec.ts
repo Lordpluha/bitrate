@@ -51,11 +51,26 @@ describe('finishPlay', () => {
       }),
     ).toBeNull()
   })
+
+  it('reports a play heard for exactly the minimum', () => {
+    const body = finishPlay({
+      play: play({ listenedMs: MIN_REPORTED_MS }),
+      endReason: 'SKIPPED',
+      now: NOW,
+    })
+
+    expect(body?.listenedMs).toBe(MIN_REPORTED_MS)
+  })
 })
 
 describe('endReasonOnChange', () => {
   it('treats a play that reached the end as completed', () => {
     const last = { currentTime: 199.2, duration: 200, isPlaying: false }
+    expect(endReasonOnChange({ play: play({ last }) })).toBe('COMPLETED')
+  })
+
+  it('treats a play exactly at the end tolerance as completed', () => {
+    const last = { currentTime: 198, duration: 200, isPlaying: false }
     expect(endReasonOnChange({ play: play({ last }) })).toBe('COMPLETED')
   })
 

@@ -56,4 +56,51 @@ describe('requestTrackLicense (ADR-0077)', () => {
       requestTrackLicense({ message, trackId: 'track-id' }),
     ).rejects.toMatchObject({ status: 404 })
   })
+
+  it('sends the request as JSON with the token of the requested track', async () => {
+    playSessionToken.mockImplementation((input?: { trackId?: string }) =>
+      input?.trackId === 'track-id' ? 'own-token' : undefined,
+    )
+    fetchWithAuthRefresh.mockResolvedValue(
+      new Response(licence, { status: 200 }),
+    )
+
+    await requestTrackLicense({ message, trackId: 'track-id' })
+
+    expect(fetchWithAuthRefresh).toHaveBeenCalledWith(
+      expect.stringMatching(/\?t=own-token$/),
+      expect.objectContaining({
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+  })
+
+  it('passes the caller abort signal through', async () => {
+    const controller = new AbortController()
+    fetchWithAuthRefresh.mockResolvedValue(
+      new Response(licence, { status: 200 }),
+    )
+
+    await requestTrackLicense({
+      message,
+      signal: controller.signal,
+      trackId: 'track-id',
+    })
+
+    expect(fetchWithAuthRefresh).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ signal: controller.signal }),
+    )
+  })
+
+  it('keeps the session when the licence is granted at once', async () => {
+    fetchWithAuthRefresh.mockResolvedValue(
+      new Response(licence, { status: 200 }),
+    )
+
+    await requestTrackLicense({ message, trackId: 'track-id' })
+
+    expect(openPlaySession).not.toHaveBeenCalled()
+    expect(fetchWithAuthRefresh).toHaveBeenCalledTimes(1)
+  })
 })

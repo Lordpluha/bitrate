@@ -28,6 +28,14 @@ describe('translateMessage', () => {
   })
 })
 
+describe('createI18n interpolation', () => {
+  it('fills given placeholders and keeps the ones without a value', () => {
+    const { t } = createI18n({ locale: 'en' })
+
+    expect(t('artist.releaseMeta', { year: 2024 })).toBe('2024 · {type}')
+  })
+})
+
 describe('pickSupportedLocale', () => {
   it('matches a regional tag by its language', () => {
     expect(pickSupportedLocale(['uk-UA', 'en-US'])).toBe('uk')

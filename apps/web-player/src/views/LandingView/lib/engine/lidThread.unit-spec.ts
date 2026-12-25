@@ -34,4 +34,24 @@ describe('turnLid', () => {
     expect(strokes).toBeGreaterThanOrEqual(3)
     expect(turns).toBe(LID.offTurns)
   })
+
+  it('turns a sealed lid by only the grip share of the drag until the seal breaks', () => {
+    expect(turnLid({ turns: 0, dx: 30, span })).toBeCloseTo(
+      0.05 * LID.sealGrip,
+      10,
+    )
+  })
+
+  it('runs freely for the rest of a drag once the seal breaks', () => {
+    /* 0.01 turn breaks the seal and costs 0.01 / grip of the 0.1 drag; the rest turns freely */
+    const rest = 0.1 - 0.01 / LID.sealGrip
+    expect(turnLid({ turns: 0.07, dx: 60, span })).toBeCloseTo(
+      0.07 + 0.01 + rest,
+      10,
+    )
+  })
+
+  it('tightens a lid near the seal without any stiffness', () => {
+    expect(turnLid({ turns: 0.07, dx: -6, span })).toBeCloseTo(0.06, 10)
+  })
 })
