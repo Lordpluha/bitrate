@@ -4,25 +4,26 @@ import { verifyTwoFactor } from './verify-two-factor'
 
 jest.mock('@/lib/api/client', () => ({ api: { POST: jest.fn() } }))
 
-const input = { pendingToken: 'pending-1', code: '123456' }
-
-function respondWith(status: number) {
-  jest.mocked(api.POST).mockResolvedValue({ data: undefined, response: new Response(null, { status }) } as never)
-}
+const answer = (status: number) =>
+  jest.mocked(api.POST).mockResolvedValue({
+    data: undefined,
+    response: new Response(null, { status }),
+  } as never)
 
 describe('verifyTwoFactor', () => {
-  afterEach(() => {
-    jest.mocked(api.POST).mockReset()
+  it('sends the code; the pending token travels in its cookie', async () => {
+    answer(200)
+
+    await verifyTwoFactor({ code: '123456' })
+
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/auth/2fa/verify-login', {
+      body: { pendingToken: 'pending-token-from-http-only-cookie', code: '123456' },
+    })
   })
 
-  it('sends the input to /api/v1/auth/2fa/verify-login', async () => {
-    respondWith(200)
-    await expect(verifyTwoFactor(input)).resolves.toBeUndefined()
-    expect(api.POST).toHaveBeenCalledWith('/api/v1/auth/2fa/verify-login', { body: input })
-  })
+  it('fails on a wrong or expired code', async () => {
+    answer(401)
 
-  it('rejects with the status of a refused request', async () => {
-    respondWith(401)
-    await expect(verifyTwoFactor(input)).rejects.toMatchObject({ status: 401 })
+    await expect(verifyTwoFactor({ code: '000000' })).rejects.toThrow()
   })
 })

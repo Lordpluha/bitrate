@@ -3,36 +3,31 @@ import { TestBed } from '@angular/core/testing'
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router'
 import { RoleRepository, type Role } from '@domain/role'
 import { StaffRepository, type StaffMember } from '@domain/staff'
+import { role as sharedRole } from '@testing/role'
+import { staffMember } from '@testing/staff'
 import { provideTestTransloco } from '@testing/transloco'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { StaffDetailPage } from './staff-detail'
 
 function role(overrides: Partial<Role> = {}): Role {
-  return {
+  return sharedRole({
     id: 'role-moderator',
     name: 'MODERATOR',
-    description: null,
     builtIn: true,
     permissions: ['reports:read'],
     holders: 3,
-    divergentHolders: 0,
     createdAt: new Date('2026-01-01T00:00:00.000Z'),
     updatedAt: new Date('2026-01-01T00:00:00.000Z'),
     ...overrides,
-  }
+  })
 }
 
 function member(overrides: Partial<StaffMember> = {}): StaffMember {
-  return {
+  return staffMember({
     id: 'member-1',
-    email: 'ops@bitrate.me',
-    username: 'ops',
     role: { id: 'role-moderator', name: 'MODERATOR', permissions: ['reports:read'] },
-    permissions: ['reports:read'],
-    deactivatedAt: null,
-    createdAt: new Date('2026-09-01T00:00:00.000Z'),
     ...overrides,
-  }
+  })
 }
 
 function configure(input: { member: StaffMember; roles: Role[] }): void {
