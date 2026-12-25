@@ -22120,6 +22120,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -22134,6 +22135,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -22262,6 +22264,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -22276,6 +22279,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -22404,6 +22408,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -22418,6 +22423,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
@@ -22549,6 +22555,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
             /** @example Unauthorized */
             error?: string
             /**
@@ -22563,6 +22570,7 @@ export interface operations {
               | 'errors.auth.invalid_or_expired_token'
               | 'errors.auth.user_not_found'
               | 'errors.auth.session_not_found'
+              | 'errors.auth.invalid_oauth_code'
           }
         }
       }
