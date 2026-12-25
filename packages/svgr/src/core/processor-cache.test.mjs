@@ -15,8 +15,10 @@ vi.mock('glob', async (importOriginal) => {
   return { glob: vi.fn(actual.glob) }
 })
 
+// White, not black: SVGO strips the default black fill, leaving nothing to turn into
+// currentColor. White is not a default, so it survives and is replaced.
 const MONOCHROME_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <path fill="#000000" d="M12 2C6.48 2 2 6.48 2 12z"/>
+  <path fill="#ffffff" d="M12 2C6.48 2 2 6.48 2 12z"/>
 </svg>`
 
 const MULTICOLOR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
