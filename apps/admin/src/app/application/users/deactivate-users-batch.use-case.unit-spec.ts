@@ -41,4 +41,11 @@ describe('DeactivateUsersBatchUseCase', () => {
     expect(() => useCase.execute(many)).toThrow(ActionNotAllowedError)
     expect(users.deactivateManyMock).not.toHaveBeenCalled()
   })
+
+  it('accepts exactly 100 rows', async () => {
+    const many = Array.from({ length: 100 }, (_, i) => user({ id: `u${i}` }))
+
+    await expect(useCase.execute(many)).resolves.toBe(RESULT)
+    expect(users.deactivateManyMock).toHaveBeenCalledWith(many.map(({ id }) => id))
+  })
 })
