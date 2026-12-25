@@ -41,6 +41,7 @@ describe('ArtistWorkspaceService', () => {
         where: {
           artistId_page: { artistId: 'artist-1', page: ArtistWorkspacePage.RELEASE_DRAFT },
         },
+        select: { tiles: true, updatedAt: true },
       }),
     )
   })
@@ -82,6 +83,7 @@ describe('ArtistWorkspaceService', () => {
         where: { artistId_page: { artistId: 'artist-1', page: ArtistWorkspacePage.DASHBOARD } },
         create: { artistId: 'artist-1', page: ArtistWorkspacePage.DASHBOARD, tiles },
         update: { tiles },
+        select: { updatedAt: true },
       }),
     )
   })

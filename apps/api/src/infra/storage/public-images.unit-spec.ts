@@ -1,6 +1,11 @@
 import { describe, expect, it, jest } from '@jest/globals'
 import { BadRequestException } from '@nestjs/common'
-import { isPublicAssetKey, storePublicImage } from './public-images'
+import {
+  isPublicAssetKey,
+  removePublicImage,
+  storePublicImage,
+  validatePublicImage,
+} from './public-images'
 import type { StorageService } from './storage.types'
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0, 0, 0, 0, 0])
@@ -53,5 +58,52 @@ describe('isPublicAssetKey', () => {
     'tracks/covers/../x.png',
     'tracks/t1/generations/g/cmaf/192.m4a',
     'users/avatars/a.svg',
+    'users/avatars/.hidden.png',
+    'users/avatars/a.png.svg',
+    'x.png',
+    '/x.png',
   ])('rejects %s', (key) => expect(isPublicAssetKey(key)).toBe(false))
+})
+
+describe('validatePublicImage', () => {
+  it('accepts an image exactly at the size ceiling', () => {
+    expect(validatePublicImage(file(PNG, 'image/png', 10), { maxBytes: 10 })).toBe('image/png')
+  })
+
+  it('applies no ceiling when none is given', () => {
+    expect(validatePublicImage(file(PNG, 'image/png', 10_000_000))).toBe('image/png')
+  })
+})
+
+describe('removePublicImage', () => {
+  const deleteMock = () => {
+    const deleteObject = jest.fn(async () => undefined)
+    return { deleteObject, storage: { deleteObject } as unknown as StorageService }
+  }
+
+  it('deletes <folder>/<name> for a plain image file name', async () => {
+    const { deleteObject, storage } = deleteMock()
+
+    await removePublicImage(storage, 'users/avatars', 'a.png')
+
+    expect(deleteObject).toHaveBeenCalledWith('users/avatars/a.png')
+  })
+
+  it.each([null, undefined, '', '../../secrets.png', 'nested/a.png', 'a.svg'])(
+    'deletes nothing for %p',
+    async (name) => {
+      const { deleteObject, storage } = deleteMock()
+
+      await removePublicImage(storage, 'users/avatars', name)
+
+      expect(deleteObject).not.toHaveBeenCalled()
+    },
+  )
+
+  it('swallows a storage failure', async () => {
+    const deleteObject = jest.fn(() => Promise.reject(new Error('gone')))
+    const storage = { deleteObject } as unknown as StorageService
+
+    await expect(removePublicImage(storage, 'users/avatars', 'a.png')).resolves.toBeUndefined()
+  })
 })

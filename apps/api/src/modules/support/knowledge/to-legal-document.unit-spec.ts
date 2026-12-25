@@ -40,4 +40,20 @@ describe('toLegalDocument', () => {
       toLegalDocument('privacy-policy.md', privacy.replace('title: Privacy Policy\n', '')),
     ).toThrow(/title/)
   })
+
+  it('reads the title only from front matter that opens the text', () => {
+    expect(() =>
+      toLegalDocument('privacy-policy.md', 'Intro.\ntitle: Privacy Policy\n---\nBody.'),
+    ).toThrow(/title/)
+    expect(() =>
+      toLegalDocument('privacy-policy.md', '---\nid: privacy\n---\ntitle: In the body\n'),
+    ).toThrow(/title/)
+  })
+
+  it('accepts an opening fence with trailing whitespace', () => {
+    expect(toLegalDocument('privacy-policy.md', '--- \ntitle: Privacy\n---\nBody.')).toMatchObject({
+      title: 'Privacy',
+      body: 'Body.',
+    })
+  })
 })

@@ -79,4 +79,20 @@ describe('TasteExclusionsService', () => {
       limit: 20,
     })
   })
+
+  it('reads only the listener’s exclusions, newest first, for the requested page', async () => {
+    prisma.tasteExclusion.findMany.mockResolvedValue([])
+    prisma.tasteExclusion.count.mockResolvedValue(25)
+
+    await expect(service.list(USER, 2, 20)).resolves.toMatchObject({ total: 25, page: 2 })
+
+    expect(prisma.tasteExclusion.findMany).toHaveBeenCalledWith({
+      where: { userId: USER },
+      orderBy: [{ createdAt: 'desc' }, { entityId: 'asc' }],
+      skip: 20,
+      take: 20,
+      select: { entityType: true, entityId: true, createdAt: true },
+    })
+    expect(prisma.tasteExclusion.count).toHaveBeenCalledWith({ where: { userId: USER } })
+  })
 })

@@ -94,4 +94,44 @@ describe('pacedChunks', () => {
       collect(pacedChunks({ source: chunksOf(1000), startByte: 100, segments, charge })),
     ).rejects.toThrow('redis exploded')
   })
+
+  it('drops a chunk whose charge succeeded after the listener left', async () => {
+    const controller = new AbortController()
+    const charge = jest.fn((_audioMs: number) => {
+      controller.abort()
+      return Promise.resolve()
+    })
+
+    const sizes = await collect(
+      pacedChunks({
+        source: chunksOf(1000),
+        startByte: 100,
+        segments,
+        charge,
+        signal: controller.signal,
+      }),
+    )
+
+    expect(sizes).toEqual([])
+    expect(charge).toHaveBeenCalledTimes(1)
+  })
+
+  it('waits on a real timer between refused charges by default', async () => {
+    const events: string[] = []
+    const charge = jest
+      .fn((_audioMs: number) => {
+        events.push('charge')
+        return Promise.resolve()
+      })
+      .mockImplementationOnce(() => {
+        events.push('charge')
+        // Queued before the retry timer, so it fires first only if the retry waits on a timer.
+        setTimeout(() => events.push('timer'), 0)
+        return Promise.reject(new PlaybackPacingError(0))
+      })
+
+    await collect(pacedChunks({ source: chunksOf(1000), startByte: 100, segments, charge }))
+
+    expect(events).toEqual(['charge', 'timer', 'charge'])
+  })
 })

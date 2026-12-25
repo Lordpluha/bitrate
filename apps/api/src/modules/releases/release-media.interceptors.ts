@@ -62,7 +62,7 @@ export const ReleaseAudioInterceptor = () =>
             cb(null, `${randomUUID()}${RELEASE_AUDIO_EXTENSION_BY_MIME[file.mimetype] ?? ''}`),
         }),
         fileFilter: (_req, file, cb) => {
-          if (!(file.mimetype in RELEASE_AUDIO_EXTENSION_BY_MIME)) {
+          if (!Object.hasOwn(RELEASE_AUDIO_EXTENSION_BY_MIME, file.mimetype)) {
             return cb(new BadRequestException(RELEASE_ERRORS.AUDIO_TYPE_INVALID), false)
           }
           cb(null, true)

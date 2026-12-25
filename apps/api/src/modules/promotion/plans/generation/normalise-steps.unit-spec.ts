@@ -57,4 +57,27 @@ describe('normaliseSteps', () => {
       ['FOLLOWER_MESSAGE', 0],
     ])
   })
+  it('drops a countdown on release day itself', () => {
+    const steps = [step({ kind: 'COUNTDOWN', offsetDays: 0, channels: [] })]
+    expect(normaliseSteps({ steps }, ['INSTAGRAM'], 0)).toEqual([])
+  })
+
+  it('stores no channels on steps that are not posts', () => {
+    const steps = [
+      step({ kind: 'ACTION', channels: ['INSTAGRAM'] }),
+      step({ kind: 'COUNTDOWN', offsetDays: -3, channels: ['INSTAGRAM'] }),
+    ]
+    const rows = normaliseSteps({ steps }, ['INSTAGRAM'], 0)
+    expect(rows.map((r) => [r.kind, r.channels])).toEqual([
+      ['ACTION', []],
+      ['COUNTDOWN', []],
+    ])
+  })
+
+  it('trims the title and body', () => {
+    const steps = [step({ title: '  Share a hook \n', body: '\tA 15-second hook.  ' })]
+    const [row] = normaliseSteps({ steps }, ['INSTAGRAM'], 0)
+    expect(row?.title).toBe('Share a hook')
+    expect(row?.body).toBe('A 15-second hook.')
+  })
 })
