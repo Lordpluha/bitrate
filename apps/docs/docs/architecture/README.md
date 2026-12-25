@@ -88,6 +88,7 @@ how to apply it day to day.
 | [0081](./0081-single-node-k3s-production.md) | Production on single-node k3s: kustomize overlays, the compose nginx as edge, Secrets from the GitHub environment, SSH deploys switched by `DEPLOY_RUNTIME` |
 | [0082](./0082-production-monitoring.md) | Production monitoring in the cluster: Prometheus, Loki on R2, Grafana behind its own Cloudflare tunnel and Access |
 | [0083](./0083-mutation-testing.md) | Mutation testing with Stryker: an 80% minimum on the changed lines of a pull request and on each workspace touched on `develop` |
+| [0084](./0084-co-listening-item-similarity.md) | Stage-2 recommendations: item-to-item co-listening similarity rebuilt nightly in the API, served from weighted sources behind `RECOMMENDATIONS_ENGINE` |
 | [0084](./0084-notifications-service-boundary.md) | Notifications as the second deliberate service boundary: self-contained events, then its own process; own data only on a trigger (Proposed) |
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
