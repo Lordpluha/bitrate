@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   currentStage,
   releasePipeline,
+  releaseStageLabels,
   releaseStages,
   stageProgress,
+  stageProgressLabels,
 } from './stages'
 
 describe('release stages', () => {
@@ -67,5 +69,17 @@ describe('release stages', () => {
   it('counts only the required stages in the pipeline', () => {
     expect(releasePipeline).toEqual(['draft', 'review', 'deliver', 'launch'])
     expect(releaseStages.at(-1)).toBe('promotion')
+  })
+
+  it('labels every stage of the workspace', () => {
+    expect(Object.keys(releaseStageLabels).sort()).toEqual(
+      [...releaseStages].sort(),
+    )
+  })
+
+  it('labels every progress a stage can show', () => {
+    expect(Object.keys(stageProgressLabels).sort()).toEqual(
+      ['complete', 'current', 'optional', 'upcoming'].sort(),
+    )
   })
 })

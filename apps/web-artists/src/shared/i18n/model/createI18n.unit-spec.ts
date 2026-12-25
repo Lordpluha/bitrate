@@ -14,6 +14,12 @@ describe('createI18n', () => {
     ).toBe('Page 2 of 5')
   })
 
+  it('leaves a placeholder that has no value as it is', () => {
+    expect(createI18n({ locale: 'en' }).t('common.pageOf', { page: 2 })).toBe(
+      'Page 2 of {total}',
+    )
+  })
+
   it('translates a message that is a catalog key, as a form schema stores it', () => {
     expect(
       createI18n({ locale: 'pl' }).tMessage('settings.language.title'),

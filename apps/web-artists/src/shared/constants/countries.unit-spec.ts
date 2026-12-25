@@ -15,4 +15,10 @@ describe('countries', () => {
       countriesFor('uk').find((country) => country.code === 'PL')?.name,
     ).toBe('Польща')
   })
+
+  it('builds the list once per language and reuses it', () => {
+    const first = countriesFor('de')
+    expect(countriesFor('de')).toBe(first)
+    expect(countriesFor('fr')).not.toBe(first)
+  })
 })
