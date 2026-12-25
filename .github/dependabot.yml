@@ -113,6 +113,12 @@ updates:
       # needs a visual review, not a blind snapshot update.
       - dependency-name: "react-resizable-panels"
         versions: [">=4.24.2"]
+      # apps/mobile needs Babel 7 (Expo refuses 8) and ESLint 9 (`expo lint` crashes on 10).
+      # Only the major jump is held, so workspaces already on 8/10 keep getting updates.
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: "/apps/desktop/src-tauri"
