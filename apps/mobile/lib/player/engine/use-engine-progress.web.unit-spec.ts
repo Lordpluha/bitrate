@@ -30,14 +30,16 @@ class MockAudio {
 
 let mockAudio = new MockAudio()
 
+/** Declared outside the factory: jest-hoist rejects a type alias declared inside it. */
+type MockInitial<S> = S | (() => S)
+
 /** The shared fake runtime stores `useState`'s argument as is; this hook passes a lazy initializer. */
 jest.mock('react', () => {
-  type Initial<S> = S | (() => S)
   const { fakeHooks } = jest.requireActual<typeof import('@/hooks/use-debounced-value.fixture')>(
     '@/hooks/use-debounced-value.fixture',
   )
-  const isLazy = <S>(initial: Initial<S>): initial is () => S => typeof initial === 'function'
-  const useState = <S>(initial: Initial<S>) => fakeHooks.useState(isLazy(initial) ? initial() : initial)
+  const isLazy = <S>(initial: MockInitial<S>): initial is () => S => typeof initial === 'function'
+  const useState = <S>(initial: MockInitial<S>) => fakeHooks.useState(isLazy(initial) ? initial() : initial)
   return { ...jest.requireActual<typeof import('react')>('react'), useEffect: fakeHooks.useEffect, useState }
 })
 jest.mock('./web-audio', () => ({ webAudio: () => mockAudio }))

@@ -62,11 +62,31 @@ describe('PlaybackEventsRetentionConsumer', () => {
   it('reports how many expired events a run removed', async () => {
     const events = makeEvents()
     events.removeExpired.mockResolvedValue(1)
-    const consumer = new PlaybackEventsRetentionConsumer(events, makeQueue())
+    const consumer = new PlaybackEventsRetentionConsumer(
+      events,
+      makeRecommendationEvents(),
+      makeQueue(),
+    )
 
     await consumer.process({ name: PLAYBACK_EVENTS_RETENTION_JOB, data: {} } as Job)
 
     expect(Logger.prototype.log).toHaveBeenCalledTimes(1)
+    expect(Logger.prototype.log).toHaveBeenCalledWith('Removed 1 expired playback events')
+  })
+
+  it('reports how many expired recommendation events a run removed', async () => {
+    const recommendationEvents = makeRecommendationEvents()
+    recommendationEvents.removeExpired.mockResolvedValue(2)
+    const consumer = new PlaybackEventsRetentionConsumer(
+      makeEvents(),
+      recommendationEvents,
+      makeQueue(),
+    )
+
+    await consumer.process({ name: PLAYBACK_EVENTS_RETENTION_JOB, data: {} } as Job)
+
+    expect(Logger.prototype.log).toHaveBeenCalledTimes(1)
+    expect(Logger.prototype.log).toHaveBeenCalledWith('Removed 2 expired recommendation events')
   })
 
   it('removes expired recommendation events in the same job', async () => {

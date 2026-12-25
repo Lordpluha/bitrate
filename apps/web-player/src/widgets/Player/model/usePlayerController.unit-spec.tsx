@@ -25,6 +25,8 @@ vi.mock('@shared/utils/mediaUrl', () => ({
 vi.mock('next/navigation', async () => ({
   useRouter: (await import('./usePlayerController.fixture')).mocks.useRouter,
 }))
+/** Autoplay reads the query cache; the controller only has to start it. */
+vi.mock('@/features/Radio', () => ({ useContinuePlayback: vi.fn() }))
 vi.mock('./useFloatingPlayerWindow', async () => ({
   useFloatingPlayerWindow: (await import('./usePlayerController.fixture')).mocks
     .useFloatingPlayerWindow,

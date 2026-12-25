@@ -65,7 +65,9 @@ describe('useThemeStore', () => {
   })
 
   it('falls back to the default when nothing is stored', async () => {
+    // `setState` goes through persist and stores `light`; clear it so nothing is stored.
     useThemeStore.setState({ theme: 'light' })
+    window.localStorage.clear()
 
     await useThemeStore.persist.rehydrate()
 

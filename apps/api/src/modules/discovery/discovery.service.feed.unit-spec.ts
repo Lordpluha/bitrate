@@ -2,6 +2,7 @@ import { NS, TTL } from '@infra/cache/cache.constants'
 import type { CacheService } from '@infra/cache/cache.service'
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { PUBLIC_ALBUM_WHERE } from '@modules/albums/orm'
+import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine.service'
 import type { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import { PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import type { Prisma } from '@prisma/client'
@@ -27,7 +28,15 @@ describe('DiscoveryService feed', () => {
     cache.wrap.mockImplementation((_namespace, _key, _ttl, loader) => loader())
     personalTop = mockDeep<PersonalTopService>()
     notInterested = mockDeep<NotInterestedService>()
-    service = new DiscoveryService(prisma, cache, personalTop, notInterested)
+    /* the genre engine: co-listening is switched off */
+    const coListening = { enabled: false, personalTracks: jest.fn(), closestArtistIds: jest.fn() }
+    service = new DiscoveryService(
+      prisma,
+      cache,
+      personalTop,
+      notInterested,
+      coListening as unknown as CoListeningEngine,
+    )
     jest.spyOn(Date, 'now').mockReturnValue(NOW)
     prisma.queryRaw.mockResolvedValue([] as never)
     prisma.track.findMany.mockResolvedValue([])
@@ -50,7 +59,7 @@ describe('DiscoveryService feed', () => {
 
     expect(cache.wrap).toHaveBeenCalledWith(
       NS.RECOMMENDATIONS,
-      'feed:user-1:clean',
+      'feed:genre:user-1:clean',
       TTL.SHORT,
       expect.any(Function),
     )
@@ -61,7 +70,7 @@ describe('DiscoveryService feed', () => {
 
     expect(cache.wrap).toHaveBeenCalledWith(
       NS.RECOMMENDATIONS,
-      'feed:anonymous:all',
+      'feed:genre:anonymous:all',
       TTL.SHORT,
       expect.any(Function),
     )

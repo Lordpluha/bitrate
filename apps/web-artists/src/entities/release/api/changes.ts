@@ -71,6 +71,7 @@ export function submitReleaseChanges({
   if (title !== undefined) form.append('title', title)
   if (recordings?.length) form.append('recordings', JSON.stringify(recordings))
   if (cover) form.append('cover', cover)
+  // A 413 stays a response: `guardedWrite` turns a thrown send into "unconfirmed".
   return guardedWrite(
     async () => {
       const result = await uploadForm({
@@ -79,8 +80,6 @@ export function submitReleaseChanges({
         form,
         signal: AbortSignal.timeout(COVER_TIMEOUT_MS),
       })
-      if (result.status === 413)
-        throw new Error(messageKey('release.error.fileTooLarge'))
       return {
         response: new Response(null, { status: result.status }),
         data: result.ok ? result.data : undefined,
@@ -96,7 +95,10 @@ export function submitReleaseChanges({
     {
       invalid: messageKey('releaseChanges.error.invalid'),
       unconfirmed: messageKey('releaseChanges.error.unconfirmed'),
-      statusMessages: { 409: conflictMessage },
+      statusMessages: {
+        409: conflictMessage,
+        413: messageKey('release.error.fileTooLarge'),
+      },
     },
   )
 }
