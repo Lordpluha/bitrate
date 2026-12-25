@@ -89,7 +89,7 @@ export const ShouldSucceedOnSubmit: Story = {
 
     await step('Click the submit button', async () => {
       await userEvent.click(await canvas.findByRole('button', { name: /submit/i }))
-      expect(
+      await expect(
         await canvas.queryByText(/username must be at least 6 characters/i, {
           exact: true,
         }),
@@ -108,7 +108,7 @@ export const ShouldWarnOnSubmit: Story = {
 
     await step('Click the submit button', async () => {
       await userEvent.click(await canvas.findByRole('button', { name: /submit/i }))
-      expect(
+      await expect(
         await canvas.queryByText(/username must be at least 6 characters/i, {
           exact: true,
         }),

@@ -91,7 +91,7 @@ export const ShouldShowOnHover: Story = {
         const tooltipElement = canvasElement.ownerDocument.body.querySelector(
           '[data-radix-popper-content-wrapper]',
         )
-        expect(tooltipElement).toBeVisible()
+        return expect(tooltipElement).toBeVisible()
       })
     })
 
@@ -101,7 +101,7 @@ export const ShouldShowOnHover: Story = {
         const tooltipElement = canvasElement.ownerDocument.body.querySelector(
           '[role="tooltip"][data-state="closed"]',
         )
-        expect(tooltipElement).toBeInTheDocument()
+        return expect(tooltipElement).toBeInTheDocument()
       })
     })
   },
