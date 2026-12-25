@@ -36,6 +36,21 @@ describe('RedisSupportBudget', () => {
     expect(redis.ttls.get('bitrate:support:budget:2026-11')).toBeGreaterThan(31 * 86_400)
   })
 
+  it('prices prompt-cache reads and writes at their own rates', async () => {
+    const redis = new MemoryRedis()
+    const budget = new RedisSupportBudget(redis, 'anthropic:claude-haiku-5-5', 10, november)
+
+    await budget.record({
+      inputTokens: 10_000,
+      outputTokens: 0,
+      cacheReadTokens: 6_000,
+      cacheWriteTokens: 2_000,
+    })
+
+    // 2,000 uncached × 0.1 + 2,000 written × 0.125 + 6,000 read × 0.01 micro-dollars.
+    expect(redis.values.get('bitrate:support:budget:2026-11')).toBe(510)
+  })
+
   it('refuses once the month’s spend reaches the budget', async () => {
     const redis = new MemoryRedis()
     const budget = new RedisSupportBudget(redis, 'anthropic:claude-haiku-5-5', 0.001, november)
