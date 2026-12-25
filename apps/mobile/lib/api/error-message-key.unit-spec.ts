@@ -26,4 +26,8 @@ describe('errorMessageKey', () => {
       'auth.login.failed',
     )
   })
+
+  it('falls back for an error that is neither an API nor a network failure', () => {
+    expect(errorMessageKey({ error: new Error('boom'), fallback: 'auth.login.failed' })).toBe('auth.login.failed')
+  })
 })
