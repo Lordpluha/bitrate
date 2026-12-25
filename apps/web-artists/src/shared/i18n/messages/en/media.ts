@@ -46,6 +46,11 @@ export const media = {
   'media.genres.loadFailed':
     'Genres could not be loaded. Close this window and try again.',
   'media.genres.save': 'Save genres',
+  'media.genres.suggested': 'Suggested',
+  'media.genres.suggest': 'Add {genre}, {source}',
+  'media.genres.source.FILE_TAG': 'from the file tags',
+  'media.genres.source.RELEASE': 'used on this release',
+  'media.genres.source.ARTIST_HISTORY': 'one of your usual genres',
   'media.removeTitle': 'Remove track',
   'media.removeConfirm':
     'Remove {title} from the release? Its uploaded audio is deleted and its ISRC is freed. This cannot be undone.',

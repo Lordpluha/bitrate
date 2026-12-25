@@ -59,6 +59,8 @@ model ArtistTrackDraft {
   audioSha256      String?            @db.Char(64)
   /// Normalised peak levels (0–1) of the uploaded master, for drawing its waveform; empty until computed.
   waveform         Float[]            @default([])
+  /// Genre tags embedded in the uploaded master (ID3/Vorbis), as written; only ever suggested.
+  embeddedGenres   String[]           @default([])
   /// Zero-based order on its release; new recordings go last.
   position         Int                @default(0)
   isDemo           Boolean            @default(false)

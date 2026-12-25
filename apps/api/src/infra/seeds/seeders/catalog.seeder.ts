@@ -35,19 +35,18 @@ export class CatalogSeeder {
     return genres
   }
 
-  /** Creates the genre catalogue and links it to imported tracks and artists. */
+  /**
+   * Completes the genre catalogue and credits. Track genres come from the NCS import itself;
+   * artists inherit the genres of their tracks.
+   */
   async createCatalogMetadata() {
     const genres = await this.upsertGenres()
     const tracks = await this.prisma.track.findMany({ select: { id: true, artistId: true } })
     const artistByTrackId = new Map(tracks.map((track) => [track.id, track.artistId]))
+    const trackGenres = await this.prisma.trackGenre.findMany({
+      select: { trackId: true, genreId: true },
+    })
 
-    const trackGenres = tracks.flatMap((track) =>
-      faker.helpers
-        .arrayElements(genres, Math.min(genres.length, faker.number.int({ min: 1, max: 2 })))
-        .map((genre) => ({ trackId: track.id, genreId: genre.id })),
-    )
-
-    await this.prisma.trackGenre.createMany({ data: trackGenres, skipDuplicates: true })
     await this.prisma.trackArtist.createMany({
       data: tracks.map((track) => ({
         trackId: track.id,
@@ -69,7 +68,10 @@ export class CatalogSeeder {
     ]
     await this.prisma.artistGenre.createMany({ data: artistGenres, skipDuplicates: true })
 
-    this.logger.log(`✅ Linked ${tracks.length} tracks to ${genres.length} genres`)
+    const tagged = new Set(trackGenres.map(({ trackId }) => trackId)).size
+    this.logger.log(
+      `✅ ${tagged}/${tracks.length} tracks carry an NCS genre; ${genres.length} seed genres`,
+    )
   }
 
   /** Creates one "Complete Collection" album holding every track of an artist. */

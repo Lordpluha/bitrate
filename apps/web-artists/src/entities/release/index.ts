@@ -2,6 +2,7 @@ export {
   useAddCompilationTracks,
   useCompilationCatalogue,
 } from './api/compilation'
+export { useGenreSuggestions } from './api/genreSuggestions'
 export { useGenres, useSaveTrackGenres } from './api/genres'
 export {
   useContributor,
@@ -55,6 +56,7 @@ export {
 } from './model/contributor.schema'
 export {
   type GenreOption,
+  type GenreSuggestion,
   MAX_RECORDING_GENRES,
 } from './model/genre'
 export {

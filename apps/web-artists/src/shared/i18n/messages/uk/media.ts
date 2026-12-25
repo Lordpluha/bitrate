@@ -46,6 +46,11 @@ export const media = {
   'media.genres.loadFailed':
     'Не вдалося завантажити жанри. Закрийте вікно й спробуйте ще раз.',
   'media.genres.save': 'Зберегти жанри',
+  'media.genres.suggested': 'Пропозиції',
+  'media.genres.suggest': 'Додати {genre}, {source}',
+  'media.genres.source.FILE_TAG': 'з тегів файлу',
+  'media.genres.source.RELEASE': 'уже є в цьому релізі',
+  'media.genres.source.ARTIST_HISTORY': 'один із ваших звичних жанрів',
   'media.removeTitle': 'Вилучити трек',
   'media.removeConfirm':
     'Вилучити {title} з релізу? Завантажене аудіо буде видалено, а ISRC звільниться. Цю дію не можна скасувати.',

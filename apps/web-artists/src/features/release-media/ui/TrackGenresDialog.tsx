@@ -8,8 +8,9 @@ import {
 } from '@entities/release'
 import { useI18n } from '@shared/i18n'
 import { WorkspaceModal } from '@shared/ui/WorkspaceModal/WorkspaceModal'
-import { X } from 'lucide-react'
 import { useId, useState } from 'react'
+import { ChosenGenres } from './ChosenGenres'
+import { GenreSuggestions } from './GenreSuggestions'
 
 interface TrackGenresDialogProps {
   artistId: string
@@ -88,38 +89,21 @@ export function TrackGenresDialog({
         <p className="text-sm text-text-secondary">
           {t('media.genres.intro', { max: MAX_RECORDING_GENRES })}
         </p>
-        <section aria-labelledby={`${id}-chosen`} className="space-y-2">
-          <h3 className="text-sm font-medium" id={`${id}-chosen`}>
-            {t('media.genres.chosen')} ({chosen.length}/{MAX_RECORDING_GENRES})
-          </h3>
-          {chosen.length === 0 ? (
-            <p className="text-sm text-text-secondary">
-              {t('media.genres.none')}
-            </p>
-          ) : (
-            <ul className="flex flex-wrap gap-2">
-              {chosen.map((genre) => (
-                <li
-                  className="inline-flex items-center gap-1 rounded-full border border-border py-0.5 pr-1 pl-3 text-sm"
-                  key={genre.id}
-                >
-                  {genre.name}
-                  <Button
-                    aria-label={t('media.genres.remove', { genre: genre.name })}
-                    className="size-6"
-                    disabled={save.isPending}
-                    onClick={() => toggle(genre)}
-                    size="icon"
-                    type="button"
-                    variant="ghost"
-                  >
-                    <X aria-hidden="true" className="size-3.5" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        <ChosenGenres
+          chosen={chosen}
+          disabled={save.isPending}
+          headingId={`${id}-chosen`}
+          onRemove={toggle}
+        />
+        <GenreSuggestions
+          chosenIds={chosenIds}
+          disabled={save.isPending}
+          full={full}
+          headingId={`${id}-suggested`}
+          onPick={toggle}
+          releaseId={release.id}
+          trackId={trackId}
+        />
         <div className="space-y-2">
           <label className="block text-sm font-medium" htmlFor={`${id}-search`}>
             {t('media.genres.search')}
