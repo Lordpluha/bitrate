@@ -2,7 +2,7 @@
 
 # Stage 1: Base
 FROM node:26-alpine AS base
-RUN npm install -g pnpm@12.7.0
+RUN npm install -g pnpm@12.26.0
 WORKDIR /app
 
 # Stage 2: Dependencies
