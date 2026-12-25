@@ -19,6 +19,7 @@ const wirePermissionDto = contractEnum<WirePermission>()([
   'artists:restore',
   'artists:revoke-sessions',
   'artists:export',
+  'artists:promotion',
   'tracks:read',
   'tracks:reprocess',
   'tracks:delete',

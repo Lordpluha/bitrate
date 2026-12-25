@@ -1,21 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { role as sharedRole } from '@testing/role'
 import { canDeleteRole, canEditRole, canRenameRole } from './role-policy'
 import type { Role } from './role'
 
-function role(overrides: Partial<Role> = {}): Role {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    name: 'Catalog reviewer',
-    description: null,
-    builtIn: false,
-    permissions: ['tracks:read'],
-    holders: 0,
-    divergentHolders: 0,
-    createdAt: new Date('2026-09-01T00:00:00.000Z'),
-    updatedAt: new Date('2026-09-01T00:00:00.000Z'),
-    ...overrides,
-  }
-}
+const role = (overrides: Partial<Role> = {}): Role =>
+  sharedRole({ permissions: ['tracks:read'], ...overrides })
 
 const BUILT_IN_ADMIN = role({ name: 'ADMIN', builtIn: true })
 const BUILT_IN_MODERATOR = role({ name: 'MODERATOR', builtIn: true })

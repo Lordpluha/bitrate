@@ -16,6 +16,7 @@ export type Permission =
   | 'artists:restore'
   | 'artists:revoke-sessions'
   | 'artists:export'
+  | 'artists:promotion'
   | 'tracks:read'
   | 'tracks:reprocess'
   | 'tracks:delete'
@@ -59,6 +60,7 @@ export const PERMISSIONS = coveringTuple<Permission>()([
   'artists:restore',
   'artists:revoke-sessions',
   'artists:export',
+  'artists:promotion',
   'tracks:read',
   'tracks:reprocess',
   'tracks:delete',

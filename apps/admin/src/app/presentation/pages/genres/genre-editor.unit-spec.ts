@@ -11,25 +11,12 @@ import { SessionStore } from '@application/session'
 import type { Permission } from '@domain/access'
 import type { Genre } from '@domain/genre'
 import { ResourceNotFoundError } from '@domain/shared'
+import { genre } from '@testing/genre'
 import { provideTestTransloco } from '@testing/transloco'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GenreEditorPage } from './genre-editor'
 
 const GENRE_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301'
-
-function genre(overrides: Partial<Genre> = {}): Genre {
-  return {
-    id: GENRE_ID,
-    slug: 'dream-pop',
-    name: 'Dream pop',
-    description: 'Hazy, reverb-soaked pop.',
-    color: '#148a78',
-    counts: { tracks: 0, albums: 0, artists: 0 },
-    createdAt: new Date('2026-09-01T10:00:00.000Z'),
-    updatedAt: new Date('2026-09-01T10:00:00.000Z'),
-    ...overrides,
-  }
-}
 
 const getGenre = vi.fn<(id: string) => Promise<Genre>>()
 const createGenre = vi.fn<(input: unknown) => Promise<Genre>>()
