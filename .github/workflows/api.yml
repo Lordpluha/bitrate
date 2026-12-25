@@ -94,6 +94,7 @@ jobs:
       cache-write: true
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
+      gist-token: ${{ github.ref == 'refs/heads/develop' && secrets.COVERAGE_GIST_TOKEN || '' }}
 
   api-master:
     # Release builds are dispatched, never pushed into existence.

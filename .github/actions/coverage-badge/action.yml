@@ -1,0 +1,61 @@
+name: Coverage badge
+description: >-
+  Write the line coverage of an lcov report to a gist file as a shields.io endpoint JSON,
+  which the README coverage badges read.
+inputs:
+  lcov:
+    description: Path to the lcov.info report
+    required: true
+  label:
+    description: Badge label
+    required: true
+  gist-id:
+    description: ID of the public gist that holds the badge files
+    required: true
+  file:
+    description: Gist file name to write
+    required: true
+  token:
+    description: Token with the gist scope. Without it the step only reports the coverage.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Write coverage badge
+      shell: bash
+      env:
+        LCOV: ${{ inputs.lcov }}
+        LABEL: ${{ inputs.label }}
+        GIST_ID: ${{ inputs.gist-id }}
+        GIST_FILE: ${{ inputs.file }}
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        if [ ! -f "$LCOV" ]; then
+          echo "::warning::$LCOV not found, coverage badge not updated"
+          exit 0
+        fi
+        pct=$(awk -F: '/^LF:/ { found += $2 } /^LH:/ { hit += $2 } END { if (found > 0) printf "%.1f", hit * 100 / found }' "$LCOV")
+        if [ -z "$pct" ]; then
+          echo "::warning::$LCOV has no line data, coverage badge not updated"
+          exit 0
+        fi
+        whole=${pct%.*}
+        if [ "$whole" -ge 90 ]; then color=brightgreen
+        elif [ "$whole" -ge 80 ]; then color=green
+        elif [ "$whole" -ge 70 ]; then color=yellowgreen
+        elif [ "$whole" -ge 60 ]; then color=yellow
+        elif [ "$whole" -ge 50 ]; then color=orange
+        else color=red
+        fi
+        echo "$LABEL: $pct% lines"
+        if [ -z "$GH_TOKEN" ]; then
+          echo "::notice::No gist token, coverage badge not updated"
+          exit 0
+        fi
+        badge=$(jq -cn --arg label "$LABEL" --arg message "$pct%" --arg color "$color" \
+          '{schemaVersion: 1, label: $label, message: $message, color: $color}')
+        if ! jq -n --arg file "$GIST_FILE" --arg content "$badge" '{files: {($file): {content: $content}}}' \
+          | gh api --method PATCH "gists/$GIST_ID" --input - --silent; then
+          echo "::warning::Could not write $GIST_FILE to gist $GIST_ID, coverage badge not updated"
+        fi
