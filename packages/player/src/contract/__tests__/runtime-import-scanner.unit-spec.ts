@@ -19,6 +19,8 @@ describe('isForbiddenSpecifier', () => {
     '../element/index',
     '../embed',
     '../embed/index',
+    'element',
+    'embed',
     '@bitrate/player',
     '@bitrate/player/element',
     '@bitrate/player/engine',
@@ -26,7 +28,20 @@ describe('isForbiddenSpecifier', () => {
     expect(isForbiddenSpecifier(specifier)).toBe(true)
   })
 
-  it.each(['zod', 'vitest', '@bitrate/player/contract', '../lib/format', './types', 'node:fs'])(
+  it.each([
+    'zod',
+    'vitest',
+    '@bitrate/player/contract',
+    '../lib/format',
+    './types',
+    'node:fs',
+    'not-svelte',
+    'svelte-motion',
+    './legacy.svelte-preprocess',
+    '../elements',
+    '../embedded',
+    'vendor/@bitrate/player',
+  ])(
     'allows %s',
     (specifier) => {
       expect(isForbiddenSpecifier(specifier)).toBe(false)
@@ -77,6 +92,10 @@ describe('runtimeImportSpecifiers', () => {
 
   it('does not flag an unrelated dynamic import', () => {
     expect(runtimeImportSpecifiers("await import('zod')")).toEqual(['zod'])
+  })
+
+  it('skips a dynamic import whose specifier is not a string literal', () => {
+    expect(runtimeImportSpecifiers('await import(moduleName)')).toEqual([])
   })
 })
 
