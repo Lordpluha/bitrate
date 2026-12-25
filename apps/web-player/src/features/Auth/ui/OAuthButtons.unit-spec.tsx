@@ -1,22 +1,57 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { OAuthButtons } from './OAuthButtons'
 
 const GOOGLE = 'Continue with Google'
+const CONSENT_REQUIRED =
+  'You must accept the Terms of Use and Community Guidelines'
 
 describe('OAuthButtons', () => {
   describe('on its own (sign-in)', () => {
-    it('keeps the social buttons locked until the documents are accepted', () => {
+    it('does not leave until the documents are accepted, but explains why when clicked', async () => {
+      const user = userEvent.setup()
       render(<OAuthButtons />)
 
-      expect(
-        screen.getByRole('checkbox', { name: /at least 16 years old/i }),
-      ).not.toBeChecked()
-      expect(screen.getByRole('button', { name: GOOGLE })).toBeDisabled()
+      const checkbox = screen.getByRole('checkbox', {
+        name: /at least 16 years old/i,
+      })
+      expect(checkbox).not.toBeChecked()
       expect(
         screen.queryByRole('link', { name: GOOGLE }),
       ).not.toBeInTheDocument()
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+
+      const google = screen.getByRole('button', { name: GOOGLE })
+      expect(google).toBeEnabled()
+      await user.click(google)
+
+      expect(screen.getByRole('alert')).toHaveTextContent(CONSENT_REQUIRED)
+      expect(checkbox).toHaveAttribute('aria-invalid', 'true')
+      expect(checkbox).toHaveFocus()
+    })
+
+    it('explains the same for the other live providers', async () => {
+      const user = userEvent.setup()
+      render(<OAuthButtons />)
+
+      await user.click(
+        screen.getByRole('button', { name: 'Continue with Facebook' }),
+      )
+
+      expect(screen.getByRole('alert')).toHaveTextContent(CONSENT_REQUIRED)
+    })
+
+    it('drops the explanation once the box is ticked', async () => {
+      const user = userEvent.setup()
+      render(<OAuthButtons />)
+
+      await user.click(screen.getByRole('button', { name: GOOGLE }))
+      await user.click(
+        screen.getByRole('checkbox', { name: /at least 16 years old/i }),
+      )
+
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     })
 
     it('unlocks them, with the acceptance in the start URL, once ticked', async () => {
@@ -46,11 +81,20 @@ describe('OAuthButtons', () => {
   })
 
   describe('under a form that already has the checkbox (registration)', () => {
-    it('adds no second checkbox and stays locked while the form box is empty', () => {
-      render(<OAuthButtons accepted={false} />)
+    it('adds no second checkbox and asks the form to show its error when clicked unaccepted', async () => {
+      const user = userEvent.setup()
+      const onConsentMissing = vi.fn()
+      render(
+        <OAuthButtons accepted={false} onConsentMissing={onConsentMissing} />,
+      )
 
       expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
-      expect(screen.getByRole('button', { name: GOOGLE })).toBeDisabled()
+      expect(
+        screen.queryByRole('link', { name: GOOGLE }),
+      ).not.toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: GOOGLE }))
+
+      expect(onConsentMissing).toHaveBeenCalledTimes(1)
     })
 
     it('unlocks as soon as the form box is ticked', () => {

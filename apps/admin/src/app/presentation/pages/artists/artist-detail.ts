@@ -49,6 +49,8 @@ import { createDetailResource } from '@presentation/state'
 import { HlmBadgeImports } from '@spartan-ng/helm/badge'
 import { HlmButtonImports } from '@spartan-ng/helm/button'
 import { ArtistAlbums } from './artist-albums'
+import { ArtistPromotionAction } from './artist-promotion-action'
+import { ArtistPromotionTile } from './artist-promotion-tile'
 import { ArtistTracks } from './artist-tracks'
 
 /** The one action armed at a time — at most one confirm panel is ever open. */
@@ -72,6 +74,8 @@ const CONFIRM: Record<Exclude<ArmedAction, null>, { body: string; action: string
   selector: 'app-artist-detail',
   imports: [
     ArtistAlbums,
+    ArtistPromotionAction,
+    ArtistPromotionTile,
     ArtistTracks,
     ConfirmAction,
     HlmBadgeImports,
