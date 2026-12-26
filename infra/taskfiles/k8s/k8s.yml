@@ -8,7 +8,7 @@ includes:
 
 vars:
   # Images k8s:build produces for the local cluster, as bitrate/<name>:<TAG>.
-  IMAGES: postgres api web-player web-artists admin
+  IMAGES: postgres api web-player web-artists admin notifications-service
   TAG: dev
   # Generated into the `bitrate-env` Secret by the local overlay's secretGenerator.
   LOCAL_ENV_FILE: infra/k8s/overlays/local/.env
@@ -42,6 +42,9 @@ tasks:
         --build-arg NG_APP_API_URL=https://admin.bitrate.localhost
         -t bitrate/admin:{{.TAG}} .
       - >-
+        docker build -f apps/notifications-service/Dockerfile --target production
+        -t bitrate/notifications-service:{{.TAG}} .
+      - >-
         k3d image import -m direct
         {{range splitList " " .IMAGES}}bitrate/{{.}}:{{$.TAG}} {{end}}-c {{.K3D_CLUSTER}}
 
@@ -63,7 +66,7 @@ tasks:
   restart:
     desc: Restart app pods after a rebuild
     cmds:
-      - kubectl -n {{.K8S_NS}} rollout restart deployment api worker admin-api web-player web-artists admin
+      - kubectl -n {{.K8S_NS}} rollout restart deployment api worker admin-api web-player web-artists admin notifications-service
 
   down:
     desc: Delete the local cluster with all its data

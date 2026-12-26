@@ -3,9 +3,9 @@
 #   docker compose -f infra/docker-compose.dev.yaml up -d                   infra only (task infra:up)
 #   docker compose -f infra/docker-compose.dev.yaml --profile apps up -d    + every app (task dev:up)
 #
-# Without a profile only the infrastructure starts — postgres, postgres_test, redis and the
-# seaweedfs object store — for apps run natively with `pnpm dev`. The `apps` profile adds api,
-# worker, admin-api, web-player, web-artists and admin in containers; mobile, desktop, docs,
+# Without a profile only the infrastructure starts — postgres, postgres_test,
+# postgres_notifications, redis, rabbitmq and the seaweedfs object store — for apps run natively
+# with `pnpm dev`. The `apps` profile adds api, worker, admin-api, web-player, web-artists and admin in containers; mobile, desktop, docs,
 # nginx (`production`) and `observability` stay opt-in profiles of their own. Every variable has
 # a default, so the stack comes up on a clean checkout. CI uses this file too, through the
 # infra/docker-compose.ci.yaml overlay.
@@ -40,6 +40,8 @@ x-api-env: &api-env
   S3_ACCESS_KEY: ${S3_ACCESS_KEY:-bitrateDevAccessKey}
   S3_SECRET_KEY: ${S3_SECRET_KEY:-bitrateDevSecretKeyChangeMe0001}
   S3_FORCE_PATH_STYLE: "true"
+  # Set to amqp://admin:admin@rabbitmq:5672/bitrate to send notifications to notifications-service.
+  RABBITMQ_URL:
   # Support knowledge index (ADR-0075). The ingest runs only when OPENAI_API_KEY is set in the
   # shell or .env; without it the API logs that it skipped and moves on.
   QDRANT_URL: http://qdrant:6333
@@ -70,6 +72,26 @@ services:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin -d bitrate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bitrate-network
+
+  # Database of apps/notifications-service: every service has its own instance (ADR-0085).
+  postgres_notifications:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: notifications
+    ports:
+      - "127.0.0.1:${NOTIFICATIONS_POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - postgres_notifications_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d notifications"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -112,6 +134,32 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+    networks:
+      - bitrate-network
+
+  # Broker between the API and the services (ADR-0086). Loopback only. The `bitrate` vhost makes a
+  # client that reaches another project's broker on 5672 fail instead of using it.
+  rabbitmq:
+    image: rabbitmq:4.4-management-alpine
+    container_name: bitrate-rabbitmq
+    # RabbitMQ keys its data directory by hostname.
+    hostname: rabbitmq
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+      RABBITMQ_DEFAULT_VHOST: bitrate
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 20s
     networks:
       - bitrate-network
 
@@ -734,12 +782,31 @@ services:
     profiles:
       - production
 
+  # One address for the API and notifications-service, both run natively, the way the production
+  # edge combines them. Needed only with RABBITMQ_URL set; not started by default:
+  #   docker compose -f infra/docker-compose.dev.yaml up -d api-edge
+  api-edge:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${API_EDGE_PORT:-3080}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/dev/api-edge.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles:
+      - notifications
+
 volumes:
   postgres_data:
     driver: local
   postgres_test_data:
+  postgres_notifications_data:
     driver: local
   redis_data:
+    driver: local
+  rabbitmq_data:
     driver: local
   seaweedfs_data:
     driver: local

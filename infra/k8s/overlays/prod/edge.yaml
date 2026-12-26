@@ -89,6 +89,8 @@ spec:
             # links, which the image's envsubst step would render as extra copies.
             - { name: templates, mountPath: /etc/nginx/templates/prod.conf.template, subPath: prod.conf.template }
             - { name: snippets, mountPath: /etc/nginx/snippets }
+            # Routes of services split out of the API; deploy.sh creates the ConfigMap to turn them on.
+            - { name: services, mountPath: /etc/nginx/services }
             # The image renders templates/ into conf.d/ at start.
             - { name: conf-d, mountPath: /etc/nginx/conf.d }
             - { name: cache, mountPath: /var/cache/nginx }
@@ -100,6 +102,7 @@ spec:
         - { name: main, configMap: { name: nginx-main } }
         - { name: templates, configMap: { name: nginx-templates } }
         - { name: snippets, configMap: { name: nginx-snippets } }
+        - { name: services, configMap: { name: nginx-services, optional: true } }
         - { name: conf-d, emptyDir: {} }
         - { name: cache, emptyDir: {} }
         - { name: run, emptyDir: {} }

@@ -16,6 +16,10 @@ spec:
     - host: api.bitrate.localhost
       http:
         paths:
+          - path: /api/v1/me/notifications
+            pathType: Prefix
+            backend:
+              service: { name: notifications-service, port: { number: 3010 } }
           - path: /
             pathType: Prefix
             backend:

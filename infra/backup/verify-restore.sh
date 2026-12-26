@@ -13,6 +13,7 @@ export AWS_ACCESS_KEY_ID="$BACKUP_S3_ACCESS_KEY"
 export AWS_SECRET_ACCESS_KEY="$BACKUP_S3_SECRET_KEY"
 export AWS_DEFAULT_REGION=auto
 export RESTIC_CACHE_DIR=/work/restic-cache
+TAG="${BACKUP_TAG:-postgres}"
 restic() { /tools/restic -o s3.bucket-lookup=path --retry-lock 10m "$@"; }
 
 PGDATA=/work/pgdata
@@ -24,8 +25,8 @@ pg_ctl -D "$PGDATA" -o "-c listen_addresses='' -k $SOCK" -w start >/dev/null
 trap 'pg_ctl -D "$PGDATA" -m fast stop >/dev/null 2>&1 || true' EXIT
 createdb -h "$SOCK" -U verify restored
 
-restic snapshots --host bitrate --tag postgres --latest 1
-restic dump --host bitrate --tag postgres latest "/${POSTGRES_DB}.dump" \
+restic snapshots --host bitrate --tag "$TAG" --latest 1
+restic dump --host bitrate --tag "$TAG" latest "/${POSTGRES_DB}.dump" \
   | pg_restore -h "$SOCK" -U verify -d restored --no-owner --no-privileges --exit-on-error
 
 psql -h "$SOCK" -U verify -d restored -v ON_ERROR_STOP=1 -At <<'SQL'
