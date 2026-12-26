@@ -91,6 +91,7 @@ how to apply it day to day.
 | [0084](./0084-co-listening-item-similarity.md) | Stage-2 recommendations: item-to-item co-listening similarity rebuilt nightly in the API, served from weighted sources behind `RECOMMENDATIONS_ENGINE` |
 | [0085](./0085-independent-services-support-first.md) | Independent services as workspace packages with their own PostgreSQL, events and edge routes; support first, shared HS256 verification for now, operator routes proxied by the operator API |
 | [0086](./0086-rabbitmq-replaces-bullmq.md) | RabbitMQ 4.4 quorum queues replace BullMQ; at-least-once delivery with outbox and idempotent consumers; schedules on `@nestjs/schedule` + `@nestjs/locks`; support's queues first, the rest queue by queue |
+| [0090](./0090-notifications-service.md) | Notifications as the first extracted service: own database, self-contained events through an outbox in the API, staged production switch |
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.
