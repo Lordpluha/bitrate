@@ -36,12 +36,12 @@ jobs:
     uses: $/.github/workflows/release_publish_reusable.yml # zizmor: ignore[secrets-inherit]
 
     # The union of what the called jobs need; each job inside narrows to its own
-    # subset, so the six image jobs never hold `contents: write` and the deploy
+    # subset, so the seven image jobs never hold `contents: write` and the deploy
     # never holds `packages: write`.
     #
     #   contents: write       -- the annotated tag, the GitHub Release, and the
     #                            back-merge branch.
-    #   packages: write       -- the six images.
+    #   packages: write       -- the seven images.
     #   security-events: write -- each image build uploads its Trivy SARIF.
     #   pull-requests: write  -- the back-merge pull request.
     #   actions: read         -- deploy_reusable declares it for its image-wait
