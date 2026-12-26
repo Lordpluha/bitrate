@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { Counter, collectDefaultMetrics, Histogram, Registry } from '@prometheus-io/client'
+import { Counter, collectDefaultMetrics, Gauge, Histogram, Registry } from '@prometheus-io/client'
 
 export const PROMETHEUS_CONTENT_TYPE = Registry.PROMETHEUS_CONTENT_TYPE
 
@@ -33,6 +33,7 @@ export class MetricsService {
   private readonly httpRequestDurationSeconds: Histogram<keyof RouteLabels>
   private readonly playbackSessionDegradedTotal: Counter<'step'>
   private readonly playbackAbuseTotal: Counter<'level'>
+  private readonly notificationOutboxOldestSeconds: Gauge
 
   constructor() {
     collectDefaultMetrics({ register: this.registry })
@@ -63,6 +64,16 @@ export class MetricsService {
       labelNames: ['level'],
       registers: [this.registry],
     })
+    this.notificationOutboxOldestSeconds = new Gauge({
+      name: 'bitrate_api_notification_outbox_oldest_seconds',
+      help: 'Age of the oldest notification event not sent yet; 0 when all are sent.',
+      registers: [this.registry],
+    })
+  }
+
+  /** Reports how long the oldest unsent notification event has been waiting. */
+  setNotificationOutboxAge(ageMs: number): void {
+    this.notificationOutboxOldestSeconds.set(ageMs / 1000)
   }
 
   /** Counts a listener crossing a suspicious-activity threshold on opening play sessions. */

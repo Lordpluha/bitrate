@@ -447,6 +447,9 @@ importers:
       '@bitrate/ncs-parser':
         specifier: workspace:*
         version: link:../../packages/ncs-parser
+      '@bitrate/notification-client':
+        specifier: workspace:*
+        version: link:../../packages/notification-client
       '@bitrate/support-core':
         specifier: workspace:*
         version: link:../../packages/support-core
