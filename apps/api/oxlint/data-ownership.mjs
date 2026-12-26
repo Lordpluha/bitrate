@@ -93,6 +93,7 @@ export const DATA_OWNERS = {
   tasteOnboarding: ['recommendations'],
   /** `notifications` creates rows from queued domain events; `me` marks them read. */
   notification: ['me', 'notifications'],
+  notificationOutbox: ['notifications'],
   playerDevice: ['me'],
   playerQueueItem: ['me'],
   playerState: ['me'],

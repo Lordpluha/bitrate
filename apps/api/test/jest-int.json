@@ -13,6 +13,7 @@
   ],
   "moduleNameMapper": {
     "^@bitrate/support-core$": "<rootDir>/../../../packages/support-core/src/index.ts",
+    "^@bitrate/notification-(client|contracts)$": "<rootDir>/../../../packages/notification-$1/src/index.ts",
     "^(\\.{1,2}/.*)\\.js$": "$1",
     "^@sentry/nestjs$": "<rootDir>/../test/mocks/sentry-nestjs.ts",
     "^@sentry/nestjs/setup$": "<rootDir>/../test/mocks/sentry-nestjs-setup.ts",

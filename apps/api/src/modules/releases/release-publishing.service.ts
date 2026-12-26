@@ -345,18 +345,12 @@ export class ReleasePublishingService implements OnApplicationBootstrap {
         genreIds: trackGenres.map(({ genreId }) => genreId),
       })
       await tx.release.update({ where: { id: releaseId }, data: { albumId: album } })
+      await this.notifications.releasePublished(tx, { albumId: album })
       return album
     })
     if (!albumId) return
     this.logger.log(`Release ${releaseId} is live as album ${albumId}`)
     await this.dropCatalogueCaches()
-    try {
-      await this.notifications.releasePublished({ albumId })
-    } catch (error) {
-      this.logger.warn(
-        `Could not queue the release notification for ${releaseId}: ${messageOf(error)}`,
-      )
-    }
   }
 
   /**

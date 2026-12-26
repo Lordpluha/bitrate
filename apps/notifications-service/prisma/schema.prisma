@@ -1,0 +1,38 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NotificationType {
+  NEW_RELEASE
+  PLAYLIST_UPDATE
+  FOLLOW
+  SYSTEM
+  FRIEND_REQUEST
+  FRIEND_ACCEPTED
+}
+
+/// `userId` points at a user in the API's database, so there is no foreign key (ADR-0085).
+model Notification {
+  id        String           @id @default(uuid(7)) @db.Uuid
+  userId    String           @db.Uuid
+  type      NotificationType
+  title     String
+  body      String?          @db.Text
+  payload   Json?
+  /// What the notification is about, for example `follow-<followerId>`. A user never has two rows
+  /// with one key; null frees the key, so the same thing can notify them again.
+  dedupeKey String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, readAt])
+}

@@ -88,6 +88,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | Приложение | Валидация | Что читает |
 |---|---|---|
 | `apps/api` | Zod, `apps/api/env.schema.ts` — падает на старте | 31 переменная схемы + 3 в обход неё |
+| `apps/notifications-service` | Zod, `src/config/env.schema.ts` — падает на старте | переменные [своего раздела](#appsnotifications-service) |
 | `apps/web-player` | Zod, `apps/web-player/env.schema.ts` — падает на сборке | 6 переменных схемы + 5 сборочных |
 | `apps/web-artists` | Zod, `apps/web-artists/env.schema.ts` | 3 переменные схемы + 1 в обход неё |
 | `apps/desktop` | нет | только `TAURI_DEV_HOST`, и тот ставит Tauri |
@@ -157,6 +158,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `S3_PUBLIC_URL` | файлы | Публичный origin раздачи файлов |
 | `SMTP_HOST` | почта | SMTP-сервер. Без него письма сброса пароля пишутся в лог |
 | `METRICS_TOKEN` | наблюдаемость | Токен доступа к метрикам, минимум 32 символа |
+| `RABBITMQ_URL` | уведомления | Брокер notifications-service (ADR-0090). Нужен только публичному процессу API. С ним уведомления уходят в сервис, без него API хранит их сам |
 | `SENTRY_DSN` | наблюдаемость | DSN проекта API в Sentry. Без него SDK стартует отключённым |
 | `QDRANT_URL` | ассистент поддержки | Qdrant с индексом базы знаний (ADR-0075). Локально `http://localhost:6333` (`task infra:up`), в проде `http://qdrant:6333`. Без него индексация пропускается |
 | `QDRANT_API_KEY` | ассистент поддержки | Ключ Qdrant. Локально не нужен; в prod-compose обязателен, без него стек не поднимется |
@@ -190,6 +192,18 @@ Per-app файлы до контейнера тоже не доходят: ни 
 
 `instrument.ts` импортируется раньше `ConfigModule`, поэтому читает `process.env` напрямую —
 провалидировать эти две через схему нельзя без переноса инициализации Sentry.
+
+## `apps/notifications-service`
+
+| Переменная | Обязательна | Описание |
+|---|---|---|
+| `DATABASE_URL` | да | Собственная база сервиса, не база API |
+| `RABBITMQ_URL` | да | Брокер, тот же, что у API, вместе с vhost |
+| `JWT_SECRET` · `JWT_ACCESS_EXPIRES_IN` | да · `5m` | Должны совпадать со значениями API, иначе каждый запрос получит 401 |
+| `WEB_HOST` · `USER_WEB_HOST` | `http://localhost:3001` · нет | Origin web-player для CORS; `USER_WEB_HOST` важнее, как в API |
+| `PORT` | `3010` | HTTP-порт |
+| `TRUST_PROXY_HOPS` | `0` | Сколько прокси стоит перед сервисом |
+| `METRICS_TOKEN` · `SENTRY_DSN` | нет | Как в API; у сервиса свой проект Sentry |
 
 ## `apps/web-player`
 
@@ -290,6 +304,10 @@ Metro, а не конфигурация приложения.
 | `API_PORT` · `WEB_PORT` · `WEB_ARTISTS_PORT` · `DOCS_PORT` · `DESKTOP_PORT` | dev (Docker) | Проброс портов |
 | `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | dev (Docker) | Сервисы Expo за профилем |
 | `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | dev (Docker) | Порты reverse-proxy |
+| `RABBITMQ_PORT` · `RABBITMQ_UI_PORT` · `NOTIFICATIONS_POSTGRES_PORT` | dev (Docker) | Порты брокера и базы notifications-service |
+| `NOTIFICATIONS_SERVICE` | prod (k8s) | `off`, `idle`, `write` или `live`: насколько включён notifications-service, см. `infra/k8s/README.md` |
+| `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` | prod (k8s) | Нужны, когда сервис не `off`. Буквы и цифры, от 16 символов |
+| `NOTIFICATIONS_SENTRY_DSN` | prod (k8s) | `SENTRY_DSN` для notifications-service |
 
 ## Пустое значение — не то же самое, что отсутствие
 

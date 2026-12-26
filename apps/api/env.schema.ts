@@ -84,6 +84,13 @@ export const envSchema = z
     /** Optional: local development runs Redis without auth, production sets requirepass. */
     REDIS_PASSWORD: z.string().optional(),
 
+    /**
+     * Broker of notifications-service (ADR-0086). Set: notifications are published there and its
+     * routes serve them. Unset: BullMQ and this API's own table, as before the service. Only the
+     * public API process reads it: it relays the outbox for the others.
+     */
+    RABBITMQ_URL: z.url({ protocol: /^amqps?$/ }).optional(),
+
     // Sentry
     SENTRY_DSN: z.string().url().optional(),
 

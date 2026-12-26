@@ -1,0 +1,165 @@
+name: "[notifications-service] Reusable"
+
+on:
+  workflow_call:
+    inputs:
+      push-image:
+        description: Push docker image
+        required: true
+        type: boolean
+      tags:
+        description: Docker tags (multiline)
+        required: true
+        type: string
+      timeout-minutes:
+        description: Job timeout in minutes
+        required: false
+        default: 30
+        type: number
+      run-checks:
+        description: Lint, type-check and test (in parallel with the image build)
+        required: false
+        default: true
+        type: boolean
+      cache-to-registry:
+        description: Export build cache to GHCR registry
+        required: false
+        default: true
+        type: boolean
+    secrets:
+      turbo-token:
+        description: Turbo remote cache token for the turbo build inside the Dockerfile
+        required: false
+
+permissions:
+  contents: read
+  packages: write
+  # The image scan uploads its SARIF to code scanning.
+  security-events: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: lordpluha/${{ github.event.repository.name }}
+
+jobs:
+  build:
+    name: Notifications Service Build
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Docker + registries
+        uses: $/.github/actions/setup-docker
+        with:
+          ghcr: "true"
+          ghcr-registry: ${{ env.REGISTRY }}
+          ghcr-username: ${{ github.actor }}
+          ghcr-password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./apps/notifications-service/Dockerfile
+          push: ${{ inputs.push-image }}
+          # Loaded as well, so the scan below reads this exact image instead of a rebuild.
+          load: true
+          tags: ${{ inputs.tags }}
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/cache/notifications-service:buildcache
+          # Only develop/master export the cache: a PR that writes the shared ref replaces
+          # develop's layers with its own, and a gzip mode=max export cost minutes per run.
+          cache-to: ${{ inputs.cache-to-registry && format('type=registry,ref={0}/{1}/cache/notifications-service:buildcache,mode=max,compression=zstd,ignore-error=true', env.REGISTRY, env.IMAGE_PREFIX) || '' }}
+          secrets: |
+            turbo_token=${{ secrets.turbo-token }}
+          target: production
+
+      - name: Resolve image reference for scanning
+        id: scan-ref
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: echo "ref=$(printf '%s\n' "$TAGS" | sed -e 's/^[[:space:]]*//' -e '/^$/d' | head -n1)" >> "$GITHUB_OUTPUT"
+
+      - name: Scan image
+        uses: $/.github/actions/scan-image
+        with:
+          image-ref: ${{ steps.scan-ref.outputs.ref }}
+          service: notifications-service
+
+  checks:
+    # Nothing here uses the image, so the two jobs run side by side.
+    if: ${{ inputs.run-checks }}
+    name: Notifications Service Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/notifications
+      RABBITMQ_URL: amqp://test:test@localhost:5672/bitrate
+      JWT_SECRET: notifications-ci-secret-value
+      METRICS_TOKEN: notifications-ci-metrics-token-value
+
+    # The images infra/k8s/components/notifications runs.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: notifications
+        options: >-
+          --health-cmd "pg_isready -U test -d notifications"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+      rabbitmq:
+        image: rabbitmq:4.4.2-management-alpine
+        env:
+          RABBITMQ_DEFAULT_USER: test
+          RABBITMQ_DEFAULT_PASS: test
+          RABBITMQ_DEFAULT_VHOST: bitrate
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q check_port_connectivity"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 10
+          --health-start-period 20s
+        ports:
+          - 5672:5672
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js and pnpm
+        uses: $/.github/actions/setup-node-pnpm
+
+      - name: Run Biome check
+        run: pnpm exec biome ci apps/notifications-service packages/notification-client packages/notification-contracts
+
+      - name: Build the packages
+        run: pnpm --filter '@bitrate/notification-*' run build
+
+      # `precheck-types` generates the Prisma Client the lint and the tests need too.
+      - name: Check types
+        run: pnpm --filter @bitrate/notifications-service --filter '@bitrate/notification-*' run check-types
+
+      - name: Run lint
+        run: pnpm --filter @bitrate/notifications-service run lint
+
+      - name: Run migrations
+        run: pnpm --filter @bitrate/notifications-service run db:migration:deploy
+
+      # Broker, database and HTTP together: retries, the DLQ, sign-in and the data import.
+      - name: Run e2e tests
+        run: pnpm --filter @bitrate/notifications-service run test:e2e

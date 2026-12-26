@@ -1,7 +1,8 @@
 import type { StorageService } from '@infra/storage/storage.types'
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import type { NotificationsProducer } from '@modules/notifications'
 import type { PlaybackSessionService } from '@modules/tracks/playback'
-import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
+import { type PrismaMock, prismaMock, resetPrismaMock, untypedSpy } from '@test/mocks'
 import { mockDeep } from 'jest-mock-extended'
 import { AccountPurgeService } from './account-purge.service'
 
@@ -11,6 +12,7 @@ describe('AccountPurgeService', () => {
   let prisma: PrismaMock
   const storage = mockDeep<StorageService>()
   const playback = mockDeep<PlaybackSessionService>()
+  const notifications = mockDeep<NotificationsProducer>()
   let service: AccountPurgeService
 
   beforeEach(() => {
@@ -21,7 +23,7 @@ describe('AccountPurgeService', () => {
       run(prisma)) as never)
     prisma.user.findFirst.mockResolvedValue({ avatar: '/static/users/avatars/me.webp' } as never)
     prisma.user.updateMany.mockResolvedValue({ count: 1 })
-    service = new AccountPurgeService(prisma, storage, playback)
+    service = new AccountPurgeService(prisma, storage, playback, notifications)
   })
 
   it('deletes the account, keeps its acceptance records and ends playback', async () => {
@@ -32,6 +34,7 @@ describe('AccountPurgeService', () => {
       data: { formerUserId: USER, accountDeletedAt: expect.any(Date) },
     })
     expect(prisma.user.delete).toHaveBeenCalledWith({ where: { id: USER } })
+    expect(untypedSpy(notifications.userPurged)).toHaveBeenCalledWith(prisma, { userId: USER })
     expect(playback.revokeUser).toHaveBeenCalledWith(USER)
     expect(storage.deleteObject).toHaveBeenCalledTimes(1)
   })
@@ -41,6 +44,7 @@ describe('AccountPurgeService', () => {
 
     await expect(service.purge({ userId: USER })).resolves.toBe(false)
     expect(prisma.user.delete).not.toHaveBeenCalled()
+    expect(notifications.userPurged).not.toHaveBeenCalled()
     expect(storage.deleteObject).not.toHaveBeenCalled()
   })
 

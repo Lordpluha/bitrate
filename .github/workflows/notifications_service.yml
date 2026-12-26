@@ -1,0 +1,47 @@
+name: "[notifications-service] Checks"
+
+# `master` is absent on purpose, as in api.yml: a release builds this image through
+# release_images_reusable.yml (ADR-0029).
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'apps/notifications-service/**'
+      - 'packages/notification-client/**'
+      - 'packages/notification-contracts/**'
+      - 'turbo.json'
+      - '.github/workflows/notifications_service.yml'
+      - '.github/workflows/notifications_service_reusable.yml'
+  pull_request:
+    branches: [master, develop]
+    paths:
+      - 'apps/notifications-service/**'
+      - 'packages/notification-client/**'
+      - 'packages/notification-contracts/**'
+      - 'turbo.json'
+      - '.github/workflows/notifications_service.yml'
+      - '.github/workflows/notifications_service_reusable.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+  # The image scan inside the build uploads SARIF.
+  security-events: write
+
+jobs:
+  notifications-service:
+    uses: $/.github/workflows/notifications_service_reusable.yml
+    with:
+      # Only the develop branch publishes; a pull request and a hand run of another branch build.
+      push-image: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/develop' }}
+      tags: |
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/notifications-service:${{ github.ref == 'refs/heads/develop' && 'develop' || format('pr-{0}', github.sha) }}
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/notifications-service:${{ github.ref == 'refs/heads/develop' && 'develop' || 'pr' }}-${{ github.sha }}
+      cache-to-registry: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/develop' }}
+    secrets:
+      turbo-token: ${{ secrets.TURBO_TOKEN }}

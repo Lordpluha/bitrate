@@ -422,6 +422,7 @@ jobs:
           TRUST_PROXY_HOPS: ${{ vars.TRUST_PROXY_HOPS }}
           HEALTH_CHECK_TIMEOUT_MS: ${{ vars.HEALTH_CHECK_TIMEOUT_MS }}
           AUDIO_PROCESSING_WORKER_ENABLED: ${{ vars.AUDIO_PROCESSING_WORKER_ENABLED }}
+          NOTIFICATIONS_SERVICE: ${{ vars.NOTIFICATIONS_SERVICE }}
           PROMOTION_AI_ENABLED: ${{ vars.PROMOTION_AI_ENABLED }}
           PROMOTION_AI_MONTHLY_LIMIT_USD: ${{ vars.PROMOTION_AI_MONTHLY_LIMIT_USD }}
           SUPPORT_MONTHLY_BUDGET_USD: ${{ vars.SUPPORT_MONTHLY_BUDGET_USD }}
@@ -458,6 +459,9 @@ jobs:
           BACKUP_S3_SECRET_KEY: ${{ secrets.BACKUP_S3_SECRET_KEY }}
           RESTIC_PASSWORD: ${{ secrets.RESTIC_PASSWORD }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          NOTIFICATIONS_SENTRY_DSN: ${{ secrets.NOTIFICATIONS_SENTRY_DSN }}
+          NOTIFICATIONS_POSTGRES_PASSWORD: ${{ secrets.NOTIFICATIONS_POSTGRES_PASSWORD }}
+          RABBITMQ_PASSWORD: ${{ secrets.RABBITMQ_PASSWORD }}
           SENTRY_RELEASE: ${{ steps.release-id.outputs.release }}
           SENTRY_ENVIRONMENT: ${{ inputs.environment }}
           IMAGE_TAG: ${{ steps.image-tag.outputs.tag }}
@@ -501,6 +505,7 @@ jobs:
             RESTIC_PASSWORD
             TRUST_PROXY_HOPS HEALTH_CHECK_TIMEOUT_MS DEV_MAIL_LOG_TOKENS
             AUDIO_PROCESSING_WORKER_ENABLED
+            NOTIFICATIONS_SERVICE NOTIFICATIONS_POSTGRES_PASSWORD NOTIFICATIONS_SENTRY_DSN RABBITMQ_PASSWORD
             PROMOTION_AI_ENABLED PROMOTION_AI_MONTHLY_LIMIT_USD ANTHROPIC_API_KEY MISTRAL_API_KEY
             OPENAI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET SUPPORT_MONTHLY_BUDGET_USD
             PLAYBACK_KEY_ENCRYPTION_KEY
@@ -570,6 +575,17 @@ jobs:
           if [ -n "${TELEGRAM_WEBHOOK_SECRET:-}" ] && ! printf '%s' "${TELEGRAM_WEBHOOK_SECRET}" | grep -Eq '^[A-Za-z0-9_-]{16,256}$'; then
             bad+=("TELEGRAM_WEBHOOK_SECRET (16-256 characters of A-Z, a-z, 0-9, _ and -)")
           fi
+          # notifications-service (ADR-0085); both passwords end up inside connection URLs.
+          case "${NOTIFICATIONS_SERVICE:-off}" in
+            off) ;;
+            idle|write|live)
+              for name in RABBITMQ_PASSWORD NOTIFICATIONS_POSTGRES_PASSWORD; do
+                printf '%s' "${!name:-}" | grep -Eq '^[A-Za-z0-9]{16,}$' || \
+                  bad+=("${name} (letters and digits, at least 16: openssl rand -hex 24)")
+              done
+              ;;
+            *) bad+=("NOTIFICATIONS_SERVICE (off, idle, write or live)") ;;
+          esac
           # AI promotion needs its default provider's key once it is switched on (ADR-0076).
           if [ "${PROMOTION_AI_ENABLED:-false}" = "true" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
             bad+=("ANTHROPIC_API_KEY (required while PROMOTION_AI_ENABLED is true)")
@@ -803,6 +819,7 @@ jobs:
           TRUST_PROXY_HOPS: ${{ vars.TRUST_PROXY_HOPS }}
           HEALTH_CHECK_TIMEOUT_MS: ${{ vars.HEALTH_CHECK_TIMEOUT_MS }}
           AUDIO_PROCESSING_WORKER_ENABLED: ${{ vars.AUDIO_PROCESSING_WORKER_ENABLED }}
+          NOTIFICATIONS_SERVICE: ${{ vars.NOTIFICATIONS_SERVICE }}
           PROMOTION_AI_ENABLED: ${{ vars.PROMOTION_AI_ENABLED }}
           PROMOTION_AI_MONTHLY_LIMIT_USD: ${{ vars.PROMOTION_AI_MONTHLY_LIMIT_USD }}
           SUPPORT_MONTHLY_BUDGET_USD: ${{ vars.SUPPORT_MONTHLY_BUDGET_USD }}
@@ -839,6 +856,9 @@ jobs:
           BACKUP_S3_SECRET_KEY: ${{ secrets.BACKUP_S3_SECRET_KEY }}
           RESTIC_PASSWORD: ${{ secrets.RESTIC_PASSWORD }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          NOTIFICATIONS_SENTRY_DSN: ${{ secrets.NOTIFICATIONS_SENTRY_DSN }}
+          NOTIFICATIONS_POSTGRES_PASSWORD: ${{ secrets.NOTIFICATIONS_POSTGRES_PASSWORD }}
+          RABBITMQ_PASSWORD: ${{ secrets.RABBITMQ_PASSWORD }}
           # Not configuration a human sets anywhere: both are derived per deploy.
           # SENTRY_RELEASE names the released version being started, and
           # SENTRY_ENVIRONMENT is the name of the GitHub Environment this deploy
@@ -915,6 +935,13 @@ jobs:
             req REDIS_HOST
             opt REDIS_PORT
             req REDIS_PASSWORD
+
+            printf '\n# --- Notifications service (ADR-0085) ---\n'
+            # off, idle, write or live: see infra/k8s/README.md. Only the k8s runtime reads it.
+            opt NOTIFICATIONS_SERVICE
+            opt NOTIFICATIONS_POSTGRES_PASSWORD
+            opt RABBITMQ_PASSWORD
+            opt NOTIFICATIONS_SENTRY_DSN
 
             printf '\n# --- Auth ---\n'
             req JWT_SECRET

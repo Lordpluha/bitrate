@@ -4,6 +4,9 @@ Status: Accepted
 
 Date: 2026-12-21
 
+> Amended by [ADR-0090](./0090-notifications-service.md): notifications was extracted before support,
+> with ESM and Vitest and with its own contract package instead of `packages/events`.
+
 ## Context
 
 Three records say Bitrate does not split into services. The

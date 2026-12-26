@@ -257,10 +257,10 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
   /** A first upload is a new release for the artist's followers; best effort, never fails the job. */
   private async notifyTrackPublished(trackId: string) {
     try {
-      await this.notifications.trackPublished({ trackId })
+      await this.notifications.trackPublished(this.prisma, { trackId })
     } catch (error) {
       this.logger.warn(
-        `Could not queue the release notification for track ${trackId}: ${errorMessageOf(error)}`,
+        `Could not record the release notification for track ${trackId}: ${errorMessageOf(error)}`,
       )
     }
   }
