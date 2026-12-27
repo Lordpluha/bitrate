@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ReleaseTaskStatus } from '@prisma/client'
+import { untypedSpy } from '@test/mocks'
 import { TASK_SELECT } from './orm'
 import {
   createReleaseTasksHarness,
@@ -8,6 +9,9 @@ import {
   OWNER,
   TASK_ROW,
 } from './release-tasks.service.fixtures'
+
+/** One `groupBy` row: how many tasks have a status. */
+type StatusCount = { status: ReleaseTaskStatus; _count: { _all: number } }
 
 const OWNED = { release: { ownerArtistId: OWNER, deletedAt: null } }
 
@@ -18,10 +22,13 @@ beforeEach(() => {
   harness = createReleaseTasksHarness()
   harness.prisma.releaseTask.findMany.mockResolvedValue([TASK_ROW] as never)
   harness.prisma.releaseTask.count.mockResolvedValueOnce(7).mockResolvedValueOnce(2)
-  harness.prisma.releaseTask.groupBy.mockResolvedValue([
+  const groupBy = harness.prisma.releaseTask.groupBy as unknown as jest.Mock<
+    () => Promise<StatusCount[]>
+  >
+  groupBy.mockResolvedValue([
     { status: ReleaseTaskStatus.TODO, _count: { _all: 4 } },
     { status: ReleaseTaskStatus.DONE, _count: { _all: 3 } },
-  ] as never)
+  ])
 })
 
 afterEach(() => {
@@ -51,7 +58,7 @@ describe('ReleaseTasksService.listForArtist', () => {
     })
     expect(listedWhere()).toStrictEqual(OWNED)
     expect(harness.prisma.releaseTask.count).toHaveBeenNthCalledWith(1, { where: OWNED })
-    expect(harness.prisma.releaseTask.groupBy).toHaveBeenCalledWith({
+    expect(untypedSpy(harness.prisma.releaseTask.groupBy)).toHaveBeenCalledWith({
       by: ['status'],
       where: OWNED,
       _count: { _all: true },

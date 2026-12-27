@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from '@jest/globals'
 import { prismaMock, resetPrismaMock } from '@test/mocks'
 import { ArtistSearchService } from './artist-search.service'
 
-const newestFirst = [{ updatedAt: 'desc' }, { id: 'desc' }]
-const titleMatch = { contains: 'night', mode: 'insensitive' }
+const newestFirst = [{ updatedAt: 'desc' as const }, { id: 'desc' as const }]
+const titleMatch = { contains: 'night', mode: 'insensitive' as const }
 
 describe('ArtistSearchService.search', () => {
   let service: ArtistSearchService

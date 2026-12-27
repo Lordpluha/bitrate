@@ -1,5 +1,8 @@
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { ConvertAudioJob } from '@infra/queues/audio-processing.queue'
-import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { makeProcessingAttemptRecorderMock, prismaMock } from '@test/mocks'
 import type { Job } from 'bullmq'
 import { buildJob, jobData } from './__tests__/fixtures/audio-processing.fixtures'
@@ -20,7 +23,9 @@ describe('runConversionPhases', () => {
   const recorder = makeProcessingAttemptRecorderMock()
   const storage = { upload: jest.fn(), deletePrefix: jest.fn() }
 
-  beforeEach(() => {
+  let scratch: string
+
+  beforeEach(async () => {
     jest.clearAllMocks()
     generateMock.mockResolvedValue({
       timescale: 48_000,
@@ -28,6 +33,11 @@ describe('runConversionPhases', () => {
       renditions: [],
       contentKey: null,
     })
+    scratch = await mkdtemp(join(tmpdir(), 'audio-phases-spec-'))
+  })
+
+  afterEach(async () => {
+    await rm(scratch, { recursive: true, force: true })
   })
 
   it('abandons a generation superseded during encoding before uploading anything', async () => {
@@ -36,8 +46,8 @@ describe('runConversionPhases', () => {
 
     const outcome = await runConversionPhases(ctx, {
       job,
-      inputPath: '/tmp/source.mp3',
-      temporaryRoot: '/tmp/scratch',
+      inputPath: join(scratch, 'source.mp3'),
+      temporaryRoot: scratch,
       storage: storage as never,
       prisma: prismaMock,
       recorder,

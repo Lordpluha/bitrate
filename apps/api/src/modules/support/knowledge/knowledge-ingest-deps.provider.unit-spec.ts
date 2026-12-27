@@ -65,15 +65,17 @@ describe('knowledgeIngestDepsProvider', () => {
     jest.mocked(createKnowledgeEmbedder).mockReturnValue(embed)
 
     const deps = build(configured)
+    const { config } = deps
+    if (!config) throw new Error('The provider built no knowledge config')
 
-    expect(deps.config).toMatchObject({
+    expect(config).toMatchObject({
       qdrantUrl: 'http://qdrant:6333',
       embedModel: 'openai:text-embedding-3-small',
       knowledgeDir: '/knowledge',
     })
     expect(deps.store).toBeInstanceOf(QdrantKnowledgeStore)
-    expect(createQdrantClient).toHaveBeenCalledWith(deps.config)
-    expect(createKnowledgeEmbedder).toHaveBeenCalledWith(deps.config)
+    expect(createQdrantClient).toHaveBeenCalledWith(config)
+    expect(createKnowledgeEmbedder).toHaveBeenCalledWith(config)
     expect(deps.embed).toBe(embed)
   })
 })

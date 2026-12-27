@@ -1,6 +1,7 @@
 import { NS, TTL } from '@infra/cache/cache.constants'
 import type { CacheService } from '@infra/cache/cache.service'
 import { beforeEach, describe, expect, it } from '@jest/globals'
+import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine.service'
 import type { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
 import { type DeepMockProxy, mockDeep } from 'jest-mock-extended'
@@ -22,6 +23,7 @@ describe('DiscoveryService browse categories', () => {
       cache,
       mockDeep<PersonalTopService>(),
       mockDeep<NotInterestedService>(),
+      mockDeep<CoListeningEngine>(),
     )
   })
 

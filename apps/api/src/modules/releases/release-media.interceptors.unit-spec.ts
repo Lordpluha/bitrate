@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { getUploadTempDir } from '@modules/tracks/shared'
 import { BadRequestException } from '@nestjs/common'
-import { FileInterceptor, type MulterOptions } from '@nestjs/platform-express'
+import { FileInterceptor } from '@nestjs/platform-express'
 import { type DiskStorageOptions, diskStorage, memoryStorage } from 'multer'
 import { RELEASE_ERRORS } from './errors'
 import {
@@ -20,6 +20,7 @@ jest.mock('multer', () => ({
 }))
 jest.mock('@modules/tracks/shared', () => ({ getUploadTempDir: jest.fn() }))
 
+type MulterOptions = NonNullable<Parameters<typeof FileInterceptor>[1]>
 type FileFilter = NonNullable<MulterOptions['fileFilter']>
 type FilterFile = Parameters<FileFilter>[1]
 type Destination = Exclude<NonNullable<DiskStorageOptions['destination']>, string>

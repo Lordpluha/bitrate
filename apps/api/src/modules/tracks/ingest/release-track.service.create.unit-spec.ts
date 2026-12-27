@@ -10,6 +10,7 @@ import {
   type PrismaMock,
   prismaMock,
   resetPrismaMock,
+  untypedSpy,
 } from '@test/mocks'
 import { type DeepMockProxy, mockDeep } from 'jest-mock-extended'
 import type { AudioConversionProducer } from '../processing/audio-conversion.producer'
@@ -131,7 +132,7 @@ describe('ReleaseTrackService.createReleaseTrack', () => {
   it('links the new track inside the same transaction and returns its pending conversion', async () => {
     const result = await service.createReleaseTrack(OWNER, null, buildRecording(), attach)
 
-    expect(attach).toHaveBeenCalledWith(tx, 'track-1')
+    expect(untypedSpy(attach)).toHaveBeenCalledWith(tx, 'track-1')
     expect(result).toEqual({
       trackId: 'track-1',
       conversion: {
@@ -177,12 +178,8 @@ describe('ReleaseTrackService.createReleaseTrack', () => {
 describe('ReleaseTrackService.startReleaseConversion', () => {
   it('queues the conversion it is given', async () => {
     const conversions = mockDeep<AudioConversionProducer>()
-    const service = new ReleaseTrackService(
-      prismaMock,
-      makeCacheMock(),
-      conversions,
-      makeStorageMock(),
-    )
+    const cache = makeCacheMock()
+    const service = new ReleaseTrackService(prismaMock, cache, conversions, makeStorageMock())
     const conversion = {
       trackId: 'track-1',
       artistId: OWNER,

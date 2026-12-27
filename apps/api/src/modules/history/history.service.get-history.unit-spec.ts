@@ -6,7 +6,11 @@ import { HistoryService } from './history.service'
 /** A grouped history row as `groupBy` returns it. */
 type GroupRow = { trackId: string; _max: { listenedAt: Date } }
 
-const PUBLIC_TRACK = { processingStatus: 'READY', deletedAt: null, publishedAt: { not: null } }
+const PUBLIC_TRACK = {
+  processingStatus: 'READY' as const,
+  deletedAt: null,
+  publishedAt: { not: null },
+}
 
 const TRACK_SELECT = {
   id: true,

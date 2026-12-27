@@ -144,7 +144,7 @@ describe('ArtistMusicService.releases', () => {
     const { args } = await run(dto)
     const where = {
       ...BASE_WHERE,
-      title: { contains: 'night', mode: 'insensitive' },
+      title: { contains: 'night', mode: 'insensitive' as const },
       status: ReleaseStatus.DRAFT,
       type: AlbumType.EP,
     }

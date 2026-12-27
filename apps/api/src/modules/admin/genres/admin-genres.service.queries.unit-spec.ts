@@ -24,8 +24,8 @@ describe('AdminGenresService queries', () => {
 
       const where = {
         OR: [
-          { name: { contains: 'syn', mode: 'insensitive' } },
-          { slug: { contains: 'syn', mode: 'insensitive' } },
+          { name: { contains: 'syn', mode: 'insensitive' as const } },
+          { slug: { contains: 'syn', mode: 'insensitive' as const } },
         ],
       }
       expect(prisma.genre.findMany.mock.calls[0]?.[0]?.where).toEqual(where)

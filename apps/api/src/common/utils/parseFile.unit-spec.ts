@@ -9,9 +9,10 @@ describe('parseFileByPath', () => {
   it('parses a source file with parent links set', () => {
     const sourceFile = parseFileByPath(SOURCE)
 
-    const firstStatement = sourceFile.statements[0]
-    expect(firstStatement && ts.isImportDeclaration(firstStatement)).toBe(true)
-    expect(firstStatement?.parent).toBe(sourceFile)
+    // Searched rather than taken first: mutation runs prepend their own statements to the file.
+    const importStatement = sourceFile.statements.find(ts.isImportDeclaration)
+    expect(importStatement).toBeDefined()
+    expect(importStatement?.parent).toBe(sourceFile)
   })
 
   it('returns the same parsed file for repeated reads of one path', () => {

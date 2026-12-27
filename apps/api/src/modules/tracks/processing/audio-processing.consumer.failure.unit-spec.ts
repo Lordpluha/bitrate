@@ -89,9 +89,9 @@ describe('AudioProcessingConsumer.onFailed', () => {
     await h.consumer.onFailed(finishedJob(), new Error(LONG_MESSAGE))
 
     const write = h.prisma.track.updateMany.mock.calls[0]?.[0]
-    const { processingError } = write?.data as unknown as { processingError: string }
-    expect(processingError).toHaveLength(2_048)
-    expect(processingError.startsWith('HEAD')).toBe(true)
+    const data = write?.data as unknown as { processingError: string } | undefined
+    expect(data?.processingError).toHaveLength(2_048)
+    expect(data?.processingError.startsWith('HEAD')).toBe(true)
   })
 
   it('tags the report with the failed step and the job trigger', async () => {

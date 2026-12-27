@@ -11,10 +11,10 @@ export const TASK_ROW = { id: TASK, releaseId: RELEASE, title: 'Pitch playlists'
 
 /** The order a release checklist and the artist task list must use. */
 export const EXPECTED_ORDER = [
-  { status: 'asc' },
-  { dueAt: { sort: 'asc', nulls: 'last' } },
-  { createdAt: 'asc' },
-  { id: 'asc' },
+  { status: 'asc' as const },
+  { dueAt: { sort: 'asc' as const, nulls: 'last' as const } },
+  { createdAt: 'asc' as const },
+  { id: 'asc' as const },
 ]
 
 /** The release ownership lookup every task operation starts with. */

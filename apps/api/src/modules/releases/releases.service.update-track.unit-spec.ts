@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common'
+import { untypedSpy } from '@test/mocks'
 import { RELEASE_ERRORS } from './errors'
 import { GENRE_OPTION_SELECT } from './orm'
 import { lockOwnedDraft } from './release-draft-lock'
@@ -42,7 +43,7 @@ describe('ReleasesService.updateTrack', () => {
       track: TRACK,
     })
 
-    expect(lockOwnedDraft).toHaveBeenCalledWith(h.tx, OWNER, ID, VERSION)
+    expect(untypedSpy(lockOwnedDraft)).toHaveBeenCalledWith(h.tx, OWNER, ID, VERSION)
     expect(h.tx.artistTrackDraft.findFirst).toHaveBeenCalledWith({
       where: OWNED_TRACK,
       select: { sourceTrackId: true },

@@ -5,7 +5,10 @@ import { sendCsvExport } from './send-csv-export'
 
 describe('sendCsvExport', () => {
   beforeEach(() => {
-    jest.useFakeTimers({ now: new Date('2026-03-01T10:20:30.123Z'), toFake: ['Date'] })
+    jest.useFakeTimers({
+      now: new Date('2026-03-01T10:20:30.123Z'),
+      doNotFake: ['nextTick', 'queueMicrotask', 'setImmediate'],
+    })
   })
 
   afterEach(() => {

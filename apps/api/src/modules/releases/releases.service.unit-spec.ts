@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ConflictException, NotFoundException } from '@nestjs/common'
 import { AlbumType, ReleaseMasterOwner, ReleaseStatus } from '@prisma/client'
+import { untypedSpy } from '@test/mocks'
 import { RELEASE_ERRORS } from './errors'
 import { RELEASE_SUMMARY_SELECT } from './orm'
 import { creditArtistAlone } from './release-solo-credit'
@@ -40,7 +41,7 @@ describe('ReleasesService.createDraft', () => {
       },
       select: RELEASE_SUMMARY_SELECT,
     })
-    expect(creditArtistAlone).toHaveBeenCalledWith(h.tx, ID, ARTIST)
+    expect(untypedSpy(creditArtistAlone)).toHaveBeenCalledWith(h.tx, ID, ARTIST)
   })
 
   it('keeps a requested compilation format', async () => {

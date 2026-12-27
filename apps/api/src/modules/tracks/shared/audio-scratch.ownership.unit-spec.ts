@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { createJobScratchDir, removeStaleScratchDirs } from './audio-scratch'
 
 const PRIVATE_MODE = 0o700
+const GETUID = Object.getOwnPropertyDescriptor(process, 'getuid')
 
 /** Makes the process look like a different user than the one owning the test files. */
 async function actAsOtherUser(path: string) {
@@ -14,7 +15,7 @@ async function actAsOtherUser(path: string) {
 
 /** Simulates a platform (Windows) without POSIX user ids. */
 function withoutUserIds() {
-  jest.replaceProperty(process, 'getuid', undefined)
+  Object.defineProperty(process, 'getuid', { configurable: true, value: undefined })
 }
 
 let root: string
@@ -23,6 +24,7 @@ beforeEach(async () => {
 })
 afterEach(async () => {
   jest.restoreAllMocks()
+  if (GETUID) Object.defineProperty(process, 'getuid', GETUID)
   await rm(root, { recursive: true, force: true })
 })
 

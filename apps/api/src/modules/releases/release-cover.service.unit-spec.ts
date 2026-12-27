@@ -88,6 +88,7 @@ describe('ReleaseCoverService.uploadCover', () => {
       new ConflictException(RELEASE_ERRORS.CHANGED_OR_NOT_DRAFT),
     )
     const [key] = harness.storage.upload.mock.calls[0] ?? []
+    if (!key) throw new Error('No image was uploaded')
     expect(harness.storage.deleteObject).toHaveBeenCalledTimes(1)
     expect(harness.storage.deleteObject).toHaveBeenCalledWith(key)
   })

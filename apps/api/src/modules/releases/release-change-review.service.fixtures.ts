@@ -8,12 +8,12 @@ import { type DeepMockProxy, mockDeep } from 'jest-mock-extended'
 import { ReleaseChangeReviewService } from './release-change-review.service'
 
 export const REQUEST_ID = 'request-1'
-export const RELEASE_ID = 'release-1'
-export const ALBUM_ID = 'album-1'
-export const STAFF_ID = 'staff-1'
-export const OLD_COVER = '/static/releases/covers/old-cover.jpg'
+const RELEASE_ID = 'release-1'
+const ALBUM_ID = 'album-1'
+const STAFF_ID = 'staff-1'
+const OLD_COVER = '/static/releases/covers/old-cover.jpg'
 export const PENDING_COVER = 'releases/pending-covers/new-cover.png'
-export const RELEASED_AT = new Date('2026-11-01T10:00:00Z')
+const RELEASED_AT = new Date('2026-11-01T10:00:00Z')
 
 /** The live release as `lockReleaseForChanges` reads it. */
 export const live = {

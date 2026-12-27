@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ConflictException } from '@nestjs/common'
 import { ReleaseStatus } from '@prisma/client'
+import { untypedSpy } from '@test/mocks'
 import { RELEASE_SUMMARY_SELECT } from './orm'
 import { lockOwnedDraft } from './release-draft-lock'
 import { refreshReleaseType } from './release-type'
@@ -52,7 +53,7 @@ describe('ReleasesService.updateDraft', () => {
   it('lets a timing-only change through a draft or a ready release', async () => {
     await update({ scheduledAt: '2027-01-01T00:00:00.000Z' })
 
-    expect(lockOwnedDraft).toHaveBeenCalledWith(h.tx, OWNER, ID, VERSION, {}, [
+    expect(untypedSpy(lockOwnedDraft)).toHaveBeenCalledWith(h.tx, OWNER, ID, VERSION, {}, [
       ReleaseStatus.DRAFT,
       ReleaseStatus.READY,
     ])
@@ -103,7 +104,7 @@ describe('ReleasesService.updateDraft', () => {
 
   it('re-derives the format of a draft from its recordings', async () => {
     await expect(update({ title: 'New' })).resolves.toBe(REFRESHED)
-    expect(refreshReleaseType).toHaveBeenCalledWith(h.tx, UPDATED)
+    expect(untypedSpy(refreshReleaseType)).toHaveBeenCalledWith(h.tx, UPDATED)
   })
 
   it('keeps the format of a ready release whose timing changed', async () => {

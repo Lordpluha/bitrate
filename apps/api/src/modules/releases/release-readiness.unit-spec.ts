@@ -154,8 +154,8 @@ describe('readiness from a stored release', () => {
     const [uploaded, missing] = ['masters/draft-1.wav', null].map(
       (audioKey) => readinessFromRecord(record([{ ...draftRecording, audioKey }])).tracks[0],
     )
-    expect(uploaded.hasAudio).toBe(true)
-    expect(missing.hasAudio).toBe(false)
+    expect(uploaded?.hasAudio).toBe(true)
+    expect(missing?.hasAudio).toBe(false)
   })
 
   it('prefers the catalogue ISRC and falls back to the draft ISRC', () => {

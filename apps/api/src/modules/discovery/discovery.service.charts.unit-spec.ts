@@ -1,6 +1,7 @@
 import { NS, TTL } from '@infra/cache/cache.constants'
 import type { CacheService } from '@infra/cache/cache.service'
 import { beforeEach, describe, expect, it } from '@jest/globals'
+import type { CoListeningEngine } from '@modules/recommendations/serving/co-listening-engine.service'
 import type { NotInterestedService } from '@modules/recommendations/taste/not-interested.service'
 import { PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import type { Prisma } from '@prisma/client'
@@ -26,6 +27,7 @@ describe('DiscoveryService charts', () => {
       cache,
       mockDeep<PersonalTopService>(),
       mockDeep<NotInterestedService>(),
+      mockDeep<CoListeningEngine>(),
     )
     prisma.track.findMany.mockResolvedValue([])
     prisma.artist.findMany.mockResolvedValue([])
