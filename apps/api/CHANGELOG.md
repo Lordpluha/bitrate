@@ -1,5 +1,19 @@
 # @bitrate/api
 
+## 4.4.0
+
+### Minor Changes
+
+- fef2242: Notifications now come only from the notifications service. The API no longer answers `/v1/me/notifications*` and no longer stores notifications itself: clients reach the service at the same address through the edge. The contracts include the service's routes, so client types stay the same.
+
+### Patch Changes
+
+- 8ea2443: The admin seed guard recognised a local IPv6 database (`[::1]`) again. The release audio upload rejected MIME types named after object properties such as `constructor`. A slowed-down track stream stopped waiting as soon as the listener disconnected.
+- 9f6138e: The support assistant now uses Anthropic prompt caching. The system prompt with the tools, and the conversation up to the latest user message, are cached for five minutes. The answer step of a turn and the next message of the chat read them back at a tenth of the input price. Token usage reports cache reads and writes, and the API's monthly budget prices them at their own rates.
+- Updated dependencies [00a7fbf]
+- Updated dependencies [9f6138e]
+  - @bitrate/support-core@0.4.0
+
 ## 4.3.0
 
 ### Minor Changes

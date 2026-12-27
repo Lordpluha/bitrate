@@ -1,5 +1,12 @@
 # @bitrate/vite-svgr
 
+## 2.0.2
+
+### Patch Changes
+
+- Updated dependencies [215d4c0]
+  - @bitrate/svgr@2.0.2
+
 ## 2.0.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @bitrate/support-core
 
+## 0.4.0
+
+### Minor Changes
+
+- 00a7fbf: The support chat became its own app that the web player and the artists portal load at runtime, so a chat change no longer needs both apps released. The Support button in the artist dashboard opened the chat when it was available. The `SupportChat` component accepted a controlled `open` state, and its button and panel stayed above headers, the player, navigation and menus, and `PopoverClose` joined the popover parts.
+- 9f6138e: The support assistant now uses Anthropic prompt caching. The system prompt with the tools, and the conversation up to the latest user message, are cached for five minutes. The answer step of a turn and the next message of the chat read them back at a tenth of the input price. Token usage reports cache reads and writes, and the API's monthly budget prices them at their own rates.
+
 ## 0.3.0
 
 ### Minor Changes

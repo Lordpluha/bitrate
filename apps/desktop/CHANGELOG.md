@@ -1,5 +1,15 @@
 # @bitrate/desktop
 
+## 1.3.1
+
+### Patch Changes
+
+- 6a65106: On Linux the tray menu could open with blank items for as long as the app ran. The app now announces the menu labels again shortly after launch, so a blank menu recovers the next time it is opened.
+- Updated dependencies [fef2242]
+- Updated dependencies [00a7fbf]
+  - @bitrate/contracts@4.3.0
+  - @bitrate/ui-react@1.6.0
+
 ## 1.3.0
 
 ### Minor Changes
