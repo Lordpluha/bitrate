@@ -367,7 +367,9 @@ describe('ReleasePublishingService', () => {
         data: { albumId: 'album-1' },
       })
       expect(notifications.releasePublished).toHaveBeenCalledTimes(1)
-      expect(notifications.releasePublished).toHaveBeenCalledWith({ albumId: 'album-1' })
+      expect(untypedSpy(notifications.releasePublished)).toHaveBeenCalledWith(tx, {
+        albumId: 'album-1',
+      })
     })
 
     it('publishes at most once when another event already completed the release', async () => {

@@ -1,0 +1,12 @@
+# notifications-service with its own Postgres and RabbitMQ (ADR-0085, ADR-0086). A component, not
+# part of base: overlays/local always has it, production only once infra/k8s/deploy.sh is told to
+# (NOTIFICATIONS_SERVICE, see "Notifications service" in infra/k8s/README.md).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - rabbitmq.yaml
+  - postgres.yaml
+  - service.yaml
+  - backup.yaml
+  - network-policies.yaml
