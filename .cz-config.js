@@ -15,6 +15,7 @@ module.exports = {
   scopes: [
     { name: 'web-player' },
     { name: 'web-artists' },
+    { name: 'support-chat' },
     { name: 'mobile' },
     { name: 'api' },
     { name: 'admin' },

@@ -91,6 +91,8 @@ env:
   # so turning it on needs a new image: set the repository variable SUPPORT_CHAT_ENABLED to `true`
   # and rebuild. Off by default; the API also needs ANTHROPIC_API_KEY for the chat to answer.
   BUILD_SUPPORT_CHAT_ENABLED: ${{ vars.SUPPORT_CHAT_ENABLED || 'false' }}
+  # Where the browser loads that chat from (apps/support-chat, ADR-0091).
+  BUILD_SUPPORT_CHAT_URL: ${{ vars.SUPPORT_CHAT_URL || 'https://support.bitrate.me' }}
 
 jobs:
   web-player-checks:
@@ -198,6 +200,7 @@ jobs:
           cache-to: ${{ inputs.cache-to-registry && format('type=registry,ref={0}/{1}/cache/web-player:buildcache,mode=max,compression=zstd,ignore-error=true', env.REGISTRY, env.IMAGE_PREFIX) || '' }}
           secrets: |
             turbo_token=${{ secrets.turbo-token }}
+            npm_token=${{ github.token }}
             sentry_auth_token=${{ secrets.sentry-auth-token }}
           build-args: |
             API_URL=${{ env.BUILD_API_URL }}
@@ -206,6 +209,7 @@ jobs:
             NEXT_PUBLIC_SENTRY_DSN=${{ env.BUILD_NEXT_PUBLIC_SENTRY_DSN }}
             NEXT_PUBLIC_SENTRY_ENVIRONMENT=${{ env.BUILD_NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
             NEXT_PUBLIC_SUPPORT_CHAT_ENABLED=${{ env.BUILD_SUPPORT_CHAT_ENABLED }}
+            NEXT_PUBLIC_SUPPORT_CHAT_URL=${{ env.BUILD_SUPPORT_CHAT_URL }}
             SENTRY_RELEASE=${{ github.sha }}
           target: production
 

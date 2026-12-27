@@ -58,7 +58,7 @@ fi
 
 echo "== Render at $IMAGE_TAG"
 kubectl kustomize infra/k8s/overlays/prod \
-  | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook|notifications-service)):[^[:space:]\"']+#\1:${IMAGE_TAG}#g" \
+  | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook|support-chat|notifications-service)):[^[:space:]\"']+#\1:${IMAGE_TAG}#g" \
   > "$WORK/all.yaml"
 # Split by kind: Deployments are the apps, the Job is the migration, the rest is the data layer.
 awk -v data="$WORK/data.yaml" -v migrate="$WORK/migrate.yaml" -v apps="$WORK/apps.yaml" '

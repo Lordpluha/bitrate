@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_API_URL?: string
   /** `true` shows the support chat (#572); off until the Privacy Policy names its providers. */
   readonly VITE_SUPPORT_CHAT_ENABLED?: string
+  /** Origin of `apps/support-chat`, the chat this app loads at runtime (ADR-0091). */
+  readonly VITE_SUPPORT_CHAT_URL?: string
   /**
    * Public address of the Bitrate player, used for links to a released album. Deployments map
    * the player's `NEXT_PUBLIC_SITE_URL` to it, like `VITE_API_URL` above.
