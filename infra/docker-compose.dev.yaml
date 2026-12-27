@@ -802,7 +802,7 @@ services:
     profiles:
       - notifications
 
-# Only for building images on this machine: a GitHub token with read:packages for the private
+# Only for building images on this machine: a GitHub token with read:packages for the
 # @lordpluha packages.
 secrets:
   npm_token:

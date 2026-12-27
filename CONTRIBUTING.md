@@ -32,8 +32,8 @@ or open an issue before starting anything substantial.
    git clone https://github.com/YOUR_USERNAME/bitrate.git
    cd bitrate
    ```
-3. **Sign in to GitHub Packages** (once per machine). Two dependencies, `@lordpluha/mfecp-*`, are
-   private: ask the maintainer for access, create a
+3. **Sign in to GitHub Packages** (once per machine). The `@lordpluha/mfecp-*`
+   packages are there, and GitHub asks for a token even to read public ones. Create a
    [classic token](https://github.com/settings/tokens) with only `read:packages`, then:
    ```bash
    npm login --registry=https://npm.pkg.github.com --scope=@lordpluha

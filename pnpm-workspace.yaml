@@ -3,7 +3,7 @@ packages:
   - packages/*
 
 nodeLinker: hoisted
-# MFECP is private in GitHub Packages; reading it needs a token with read:packages (CONTRIBUTING.md).
+# MFECP is in GitHub Packages; reading it needs a token with read:packages (CONTRIBUTING.md).
 registries:
   "@lordpluha": https://npm.pkg.github.com
 # Our own releases are used right away, not after pnpm's waiting period for new versions.

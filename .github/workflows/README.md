@@ -464,7 +464,7 @@ answer instead of handing every conversation to an operator. The chat itself is 
 support-chat (ADR-0091); `vars.SUPPORT_CHAT_URL` (default `https://support.bitrate.me`) is where
 both apps load it from.
 
-Installing dependencies needs the private `@lordpluha/mfecp-*` packages: `setup-node-pnpm` signs in
+`@lordpluha/mfecp-*` comes from GitHub Packages, which wants a token even for public packages: `setup-node-pnpm` signs in
 with the job's own token, so the job needs `packages: read`, and the Docker builds that install them
 receive the same token as the `npm_token` build secret.
 

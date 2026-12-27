@@ -34,7 +34,8 @@ users only after both apps were built and released.
 - A change to the chat ships once, without rebuilding the hosts. A contract change must stay
   compatible with hosts already deployed.
 - The chat downloads its own React on pages that show it.
-- The MFECP packages are private in GitHub Packages. Every full install needs a token with
+- MFECP is published in GitHub Packages, which wants a token even for public packages: every full
+  install needs one with
   `read:packages`: contributors set one up once, CI uses the job token, image builds take a secret.
 - The product gains an image, a DNS name and a certificate name to run.
 
