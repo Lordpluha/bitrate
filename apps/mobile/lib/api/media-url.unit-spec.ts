@@ -26,4 +26,14 @@ describe('resolveMediaUrl', () => {
   it('drops a web-only local path the app cannot load', () => {
     expect(resolveMediaUrl('/images/fallback.png', 'tracks/covers')).toBeNull()
   })
+
+  it('keeps a plain http URL', () => {
+    expect(resolveMediaUrl('http://cdn.test/a.jpg', 'tracks/covers')).toBe('http://cdn.test/a.jpg')
+  })
+
+  it('treats a name that only contains a URL as a file name', () => {
+    expect(resolveMediaUrl('x-https://a', 'tracks/covers')).toBe(
+      `${API_BASE_URL}/static/tracks/covers/${encodeURIComponent('x-https://a')}`,
+    )
+  })
 })

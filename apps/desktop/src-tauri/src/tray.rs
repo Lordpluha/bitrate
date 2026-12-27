@@ -1,5 +1,8 @@
 //! The tray icon: the way back to a hidden window, quick playback controls, and Quit.
 
+#[cfg(target_os = "linux")]
+mod label_refresh;
+
 use tauri::{
     menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem},
     tray::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent},
@@ -19,16 +22,21 @@ const QUIT: &str = "quit";
 
 /// Builds the tray icon and its menu.
 pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
+    let show = MenuItem::with_id(app, SHOW, "Show Bitrate", true, None::<&str>)?;
+    let toggle = MenuItem::with_id(app, TOGGLE, "Play / Pause", true, None::<&str>)?;
+    let next = MenuItem::with_id(app, NEXT, "Next track", true, None::<&str>)?;
+    let previous = MenuItem::with_id(app, PREVIOUS, "Previous track", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, QUIT, "Quit Bitrate", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
-            &MenuItem::with_id(app, SHOW, "Show Bitrate", true, None::<&str>)?,
+            &show,
             &PredefinedMenuItem::separator(app)?,
-            &MenuItem::with_id(app, TOGGLE, "Play / Pause", true, None::<&str>)?,
-            &MenuItem::with_id(app, NEXT, "Next track", true, None::<&str>)?,
-            &MenuItem::with_id(app, PREVIOUS, "Previous track", true, None::<&str>)?,
+            &toggle,
+            &next,
+            &previous,
             &PredefinedMenuItem::separator(app)?,
-            &MenuItem::with_id(app, QUIT, "Quit Bitrate", true, None::<&str>)?,
+            &quit,
         ],
     )?;
 
@@ -50,7 +58,12 @@ pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
     if let Some(icon) = app.default_window_icon() {
         tray = tray.icon(icon.clone());
     }
-    tray.build(app)
+    let tray = tray.build(app)?;
+
+    #[cfg(target_os = "linux")]
+    label_refresh::schedule_label_refresh(app, vec![show, toggle, next, previous, quit]);
+
+    Ok(tray)
 }
 
 fn handle_menu_event(app: &AppHandle, event: MenuEvent) {

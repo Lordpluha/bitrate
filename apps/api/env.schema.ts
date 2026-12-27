@@ -84,6 +84,15 @@ export const envSchema = z
     /** Optional: local development runs Redis without auth, production sets requirepass. */
     REDIS_PASSWORD: z.string().optional(),
 
+    /**
+     * Broker of notifications-service (ADR-0086). Only the public API process connects to it: it
+     * relays the outbox for the others. While the broker is unreachable, events wait there.
+     * Defaults to the development broker of `infra/docker-compose.dev.yaml`.
+     */
+    RABBITMQ_URL: z
+      .url({ protocol: /^amqps?$/ })
+      .default('amqp://admin:admin@localhost:5672/bitrate'),
+
     // Sentry
     SENTRY_DSN: z.string().url().optional(),
 

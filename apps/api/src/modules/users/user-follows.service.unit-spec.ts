@@ -2,7 +2,13 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import type { NotificationsProducer } from '@modules/notifications'
 import { ForbiddenException, NotFoundException } from '@nestjs/common'
 import type { Prisma } from '@prisma/client'
-import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
+import {
+  mockTransaction,
+  type PrismaMock,
+  prismaMock,
+  resetPrismaMock,
+  untypedSpy,
+} from '@test/mocks'
 import { buildUser } from './__tests__/fixtures/users.fixtures'
 import { PUBLIC_USER_SELECT } from './orm'
 import { UserFollowsService } from './user-follows.service'
@@ -15,6 +21,7 @@ describe('UserFollowsService', () => {
   beforeEach(() => {
     resetPrismaMock()
     prisma = prismaMock
+    mockTransaction(prisma)
     producer = {
       followed: jest.fn(async () => undefined),
     } as unknown as jest.Mocked<NotificationsProducer>
@@ -155,7 +162,10 @@ describe('UserFollowsService', () => {
         data: [{ followerId: 'a', followingId: 'b' }],
         skipDuplicates: true,
       })
-      expect(producer.followed).toHaveBeenCalledWith({ followerId: 'a', followingId: 'b' })
+      expect(untypedSpy(producer.followed)).toHaveBeenCalledWith(prisma, {
+        followerId: 'a',
+        followingId: 'b',
+      })
     })
 
     it('does not notify again for a follow that already existed', async () => {
@@ -172,15 +182,6 @@ describe('UserFollowsService', () => {
 
       await expect(service.followUser('a', 'b')).rejects.toBeInstanceOf(NotFoundException)
       expect(prisma.userFollow.createMany).not.toHaveBeenCalled()
-    })
-
-    it('still follows when the notification cannot be queued', async () => {
-      prisma.user.findFirst.mockResolvedValue({ id: 'b' } as never)
-      prisma.userFollow.createMany.mockResolvedValue({ count: 1 })
-      producer.followed.mockRejectedValue(new Error('redis down'))
-
-      await expect(service.followUser('a', 'b')).resolves.toBeUndefined()
-      expect(prisma.userFollow.createMany).toHaveBeenCalled()
     })
   })
 })

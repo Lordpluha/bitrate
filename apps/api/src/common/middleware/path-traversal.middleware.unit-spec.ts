@@ -58,4 +58,11 @@ describe('PathTraversalMiddleware', () => {
 
     expect(() => middleware.use(req, res, next)).toThrow(ForbiddenException)
   })
+
+  it('only inspects static paths, so non-static paths with suspicious segments pass', () => {
+    const { req, res, next } = makeReqRes('/api//tracks/../x')
+
+    expect(() => middleware.use(req, res, next)).not.toThrow()
+    expect(next).toHaveBeenCalledTimes(1)
+  })
 })

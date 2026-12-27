@@ -32,7 +32,7 @@ type FakeRequest = {
   ip: string
   ips: string[]
   headers: Record<string, string>
-  user?: { id: string }
+  user?: unknown
 }
 
 function contextFor(request: FakeRequest): ExecutionContext {
@@ -85,5 +85,21 @@ describe('UserThrottlerGuard', () => {
       ThrottlerException,
     )
     await expect(guard.canActivate(contextFor(request('10.0.0.2')))).resolves.toBe(true)
+  })
+
+  /** A `user` that is not an object with a string id must not crash the guard or merge counts. */
+  it.each([
+    ['null', null],
+    ['an object with a numeric id', { id: 42 }],
+  ])('counts by address when the attached user is %s', async (_label, user) => {
+    await expect(guard.canActivate(contextFor({ ...request('10.0.0.1'), user }))).resolves.toBe(
+      true,
+    )
+    await expect(guard.canActivate(contextFor({ ...request('10.0.0.2'), user }))).resolves.toBe(
+      true,
+    )
+    await expect(guard.canActivate(contextFor({ ...request('10.0.0.1'), user }))).rejects.toThrow(
+      ThrottlerException,
+    )
   })
 })
