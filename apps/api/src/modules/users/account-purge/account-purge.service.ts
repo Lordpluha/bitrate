@@ -2,6 +2,7 @@ import { PrismaService } from '@infra/prisma/prisma.service'
 import { removePublicImage } from '@infra/storage/public-images'
 import { STORAGE_SERVICE } from '@infra/storage/storage.constants'
 import type { StorageService } from '@infra/storage/storage.types'
+import { NotificationsProducer } from '@modules/notifications'
 import { PlaybackSessionService } from '@modules/tracks/playback'
 import { Inject, Injectable } from '@nestjs/common'
 import type { Prisma } from '@prisma/client'
@@ -26,6 +27,7 @@ export class AccountPurgeService {
     private readonly prisma: PrismaService,
     @Inject(STORAGE_SERVICE) private readonly storage: StorageService,
     private readonly playbackSessions: PlaybackSessionService,
+    private readonly notifications: NotificationsProducer,
   ) {}
 
   /** @returns false when the account is gone or no longer matches `where`. */
@@ -50,6 +52,7 @@ export class AccountPurgeService {
       })
       await within?.(tx)
       await tx.user.delete({ where: { id: userId } })
+      await this.notifications.userPurged(tx, { userId })
       return true
     })
     if (!purged) return false

@@ -7,7 +7,6 @@ import {
   BadRequestException,
   ForbiddenException,
   Injectable,
-  Logger,
   NotFoundException,
 } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
@@ -35,8 +34,6 @@ export class UserFollowsService {
     private readonly notifications: NotificationsProducer,
   ) {}
 
-  private readonly logger = new Logger(UserFollowsService.name)
-
   async followUser(followerId: string, followingId: string) {
     if (followerId === followingId) throw new BadRequestException('You cannot follow yourself')
     const user = await this.prisma.user.findFirst({
@@ -44,20 +41,14 @@ export class UserFollowsService {
       select: { id: true },
     })
     if (!user) throw new NotFoundException('User not found')
-    // An existing follow is skipped, so only a follow this call created is notified.
-    const { count } = await this.prisma.userFollow.createMany({
-      data: [{ followerId, followingId }],
-      skipDuplicates: true,
+    await this.prisma.$transaction(async (tx) => {
+      // An existing follow is skipped, so only a follow this call created is notified.
+      const { count } = await tx.userFollow.createMany({
+        data: [{ followerId, followingId }],
+        skipDuplicates: true,
+      })
+      if (count > 0) await this.notifications.followed(tx, { followerId, followingId })
     })
-    if (count === 0) return
-    /* best effort: a queue outage must not fail the follow itself */
-    try {
-      await this.notifications.followed({ followerId, followingId })
-    } catch (error) {
-      this.logger.warn(
-        `Could not queue the follow notification: ${error instanceof Error ? error.message : String(error)}`,
-      )
-    }
   }
 
   async unfollowUser(followerId: string, followingId: string) {

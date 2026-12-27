@@ -1,0 +1,93 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: bitrate
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+    - port: 5672
+---
+# The image's two plugins and the shovel, which moves messages out of the DLQ (runbook).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rabbitmq-plugins
+  namespace: bitrate
+data:
+  enabled_plugins: |
+    [rabbitmq_management,rabbitmq_prometheus,rabbitmq_shovel,rabbitmq_shovel_management].
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rabbitmq
+  namespace: bitrate
+spec:
+  serviceName: rabbitmq
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      # Without this Kubernetes sets RABBITMQ_PORT and the like, which the broker reads as settings.
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 100
+        runAsGroup: 101
+        fsGroup: 101
+        # The Erlang cookie must stay readable by its owner only.
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:4.4.2-management-alpine
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          ports:
+            - containerPort: 5672
+            # Prometheus
+            - containerPort: 15692
+          # Read on the first start only; later the user lives in the data directory.
+          env:
+            - { name: RABBITMQ_DEFAULT_USER, value: bitrate }
+            - name: RABBITMQ_DEFAULT_PASS
+              valueFrom:
+                secretKeyRef: { name: bitrate-env, key: RABBITMQ_PASSWORD }
+            - { name: RABBITMQ_DEFAULT_VHOST, value: bitrate }
+          readinessProbe:
+            tcpSocket: { port: 5672 }
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: 5672 }
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 50m, memory: 192Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/rabbitmq }
+            - { name: logs, mountPath: /var/log/rabbitmq }
+            - { name: tmp, mountPath: /tmp }
+            - { name: plugins, mountPath: /etc/rabbitmq/enabled_plugins, subPath: enabled_plugins }
+      volumes:
+        - { name: logs, emptyDir: {} }
+        - { name: plugins, configMap: { name: rabbitmq-plugins } }
+        - { name: tmp, emptyDir: {} }
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi

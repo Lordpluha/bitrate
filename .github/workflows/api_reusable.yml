@@ -232,6 +232,9 @@ jobs:
       - name: Build support-core
         run: pnpm --filter @bitrate/support-core run build
 
+      - name: Build notification-contracts and notification-client
+        run: pnpm --filter '@bitrate/notification-*' run build
+
       - name: Run converter tests
         run: pnpm --filter @bitrate/converter run test
 

@@ -11,6 +11,9 @@ resources:
   - mailpit.yaml
   - ingress.yaml
 
+components:
+  - ../../components/notifications
+
 secretGenerator:
   - name: bitrate-env
     envs:

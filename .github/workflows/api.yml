@@ -16,6 +16,8 @@ on:
       - 'packages/contracts/**'
       - 'packages/converter/**'
       - 'packages/ncs-parser/**'
+      - 'packages/notification-client/**'
+      - 'packages/notification-contracts/**'
       - 'turbo.json'
       # The database image the API tests and migrations run on.
       - 'infra/postgres/**'
@@ -29,6 +31,8 @@ on:
       - 'packages/contracts/**'
       - 'packages/converter/**'
       - 'packages/ncs-parser/**'
+      - 'packages/notification-client/**'
+      - 'packages/notification-contracts/**'
       - 'turbo.json'
       # The database image the API tests and migrations run on.
       - 'infra/postgres/**'
