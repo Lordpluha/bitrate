@@ -4,9 +4,9 @@ import { mountTeam } from './team'
 import { resetTeamGsap, teamGsap } from './team.gsap.fixture'
 
 /** A pit at half the board size: the jar scale is 0.5 (left 90, right 350, top 44, bottom 344). */
-export const HALF_PIT = { width: 440, height: 360 } as const
+const HALF_PIT = { width: 440, height: 360 } as const
 /** The pit on screen: drawn at half its layout size, so one viewport pixel is two pit pixels. */
-export const PIT_RECT = { left: 100, top: 50, k: 0.5 } as const
+const PIT_RECT = { left: 100, top: 50, k: 0.5 } as const
 /** Tall enough that top-of-pile bubbles get the card below, floor bubbles above. */
 export const CARD_HEIGHT = 200
 

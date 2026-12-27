@@ -98,11 +98,14 @@ export const recordingCanvas = ({
 }
 
 /** Palette tokens resolve to these colours, so each ink is told apart on the canvas. */
-export const INKS = {
+const INKS = {
   'magenta-500': '#ff0080',
   'blue-500': '#0040ff',
   'purple-400': '#a060ff',
 } as const
+
+/** Bound once, before any spy, so stubbing twice in one test cannot make the spy call itself. */
+const realGetComputedStyle = window.getComputedStyle.bind(window)
 
 export const stubViewport = ({
   width,
@@ -116,9 +119,8 @@ export const stubViewport = ({
   vi.stubGlobal('innerWidth', width)
   vi.stubGlobal('innerHeight', height)
   vi.stubGlobal('devicePixelRatio', dpr)
-  const real = window.getComputedStyle.bind(window)
   vi.spyOn(window, 'getComputedStyle').mockImplementation((el) => {
-    const style = real(el)
+    const style = realGetComputedStyle(el)
     vi.spyOn(style, 'getPropertyValue').mockImplementation(
       (name) =>
         Object.entries(INKS).find(([k]) => name === `--color-${k}`)?.[1] ?? '',

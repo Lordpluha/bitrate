@@ -11,6 +11,7 @@ vi.mock('@/shared/api/client/fetchClient', () => ({ clientFetchClient: api }))
 vi.mock('@bitrate/ui-react', () => ({ toast: { success } }))
 
 import { useTrackLike } from './useTrackLike'
+import { ok, page } from './useTrackQueries.fixtures'
 
 const done = { data: undefined, response: { ok: true, status: 204 } }
 
@@ -34,7 +35,8 @@ const renderLike = ({ liked, trackId }: Setup) => {
 
 describe('useTrackLike toggle', () => {
   beforeEach(() => {
-    api.GET.mockReturnValue(new Promise(() => undefined))
+    /* a toggle confirms only after the liked list it invalidates has reloaded */
+    api.GET.mockResolvedValue(ok(page([], 1, 0)))
     api.POST.mockResolvedValue(done)
     api.DELETE.mockResolvedValue(done)
   })
@@ -81,6 +83,7 @@ describe('useTrackLike toggle', () => {
   })
 
   it('treats a track as not liked while the liked list is loading', () => {
+    api.GET.mockReturnValue(new Promise(() => undefined))
     const { result } = renderLike({ trackId: 't1' })
 
     expect(result.current.isLiked).toBe(false)

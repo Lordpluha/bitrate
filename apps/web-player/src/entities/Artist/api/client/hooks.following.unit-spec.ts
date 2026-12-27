@@ -110,14 +110,18 @@ describe('useFollowedArtists', () => {
 
 const follow = { params: { path: { id: 'ar1' } } }
 
-describe.each([
-  { hook: useFollowArtist, method: 'POST' as const, name: 'useFollowArtist' },
-  {
-    hook: useUnfollowArtist,
-    method: 'DELETE' as const,
-    name: 'useUnfollowArtist',
-  },
-])('$name', ({ hook, method }) => {
+type FollowCase = {
+  hook: () => { mutateAsync: (init: FollowInit) => Promise<unknown> }
+  method: 'DELETE' | 'POST'
+  name: string
+}
+
+const followCases: FollowCase[] = [
+  { hook: useFollowArtist, method: 'POST', name: 'useFollowArtist' },
+  { hook: useUnfollowArtist, method: 'DELETE', name: 'useUnfollowArtist' },
+]
+
+describe.each(followCases)('$name', ({ hook, method }) => {
   beforeEach(() => {
     api[method].mockResolvedValue({ data: undefined, error: undefined })
   })

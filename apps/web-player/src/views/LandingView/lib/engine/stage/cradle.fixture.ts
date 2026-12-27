@@ -25,7 +25,7 @@ export const SLOT_BOX = new DOMRect(100, 50, 300, 200)
 /** Where `toWorld` puts the slot's top centre. */
 export const WORLD = { x: 0.5, y: 1 } as const
 /** World units per pixel: a fully shown desktop cradle is drawn at scale 1.5. */
-export const PX_K = (1.5 * (CRADLE.gap * 4 + 2.4)) / SLOT_BOX.width
+const PX_K = (1.5 * (CRADLE.gap * 4 + 2.4)) / SLOT_BOX.width
 
 class FakeResizeObserver {
   static last: FakeResizeObserver | undefined

@@ -11,7 +11,7 @@ export type Bar = {
 }
 
 /** Records what the spectrum code paints, in place of jsdom's missing 2D context. */
-export class RecordingContext {
+class RecordingContext {
   fillStyle = '#000'
   globalAlpha = 1
   readonly bars: Bar[] = []

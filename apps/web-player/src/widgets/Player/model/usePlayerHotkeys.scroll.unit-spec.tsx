@@ -6,6 +6,9 @@ import {
   stubScroll,
 } from './usePlayerHotkeys.fixture'
 
+/** Bound once, before any spy, so stubbing twice in one test cannot make the spy call itself. */
+const realGetComputedStyle = window.getComputedStyle.bind(window)
+
 /**
  * A focused area inside the page; the page itself cannot scroll. jsdom's CSS parser drops
  * some overflow values (such as `overlay`), so the area's computed overflow is stubbed.
@@ -13,9 +16,8 @@ import {
 const mountArea = (overflowY: string) => {
   const area = document.createElement('div')
   document.body.append(area)
-  const computeStyle = window.getComputedStyle.bind(window)
   vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
-    const style = computeStyle(element)
+    const style = realGetComputedStyle(element)
     if (element !== area) return style
     return new Proxy(style, {
       get: (target, key) =>
