@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import type { NotificationsProducer } from '@modules/notifications'
 import { BadRequestException } from '@nestjs/common'
-import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
+import { mockTransaction, type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
 import { UserFollowsService } from './user-follows.service'
 
 describe('UserFollowsService following and unfollowing', () => {
@@ -30,6 +30,7 @@ describe('UserFollowsService following and unfollowing', () => {
   it('fails the follow when its notification event cannot be stored', async () => {
     prisma.user.findFirst.mockResolvedValue({ id: 'b' } as never)
     prisma.userFollow.createMany.mockResolvedValue({ count: 1 })
+    mockTransaction(prisma)
     producer.followed.mockRejectedValue(new Error('outbox down'))
 
     await expect(service.followUser('a', 'b')).rejects.toThrow('outbox down')
