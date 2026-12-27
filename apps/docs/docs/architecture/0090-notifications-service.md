@@ -4,6 +4,12 @@ Status: Accepted
 
 Date: 2026-12-26
 
+> **2026-12-27:** the cutover is done. Production has served notifications from the service since
+> v3.4.0, and the `NOTIFICATIONS_SERVICE` switch, the BullMQ path and the API's own routes are
+> removed. The API's `Notification` table goes one release later, because pods of the previous
+> version still read it during a deploy. The service's OpenAPI document is now part of
+> `packages/contracts`.
+
 ## Context
 
 [ADR-0085](./0085-independent-services-support-first.md) put support first, because the
