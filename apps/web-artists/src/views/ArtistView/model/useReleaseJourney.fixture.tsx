@@ -2,7 +2,7 @@ import { act, render } from '@testing-library/react'
 import { vi } from 'vitest'
 import { useReleaseJourney } from './useReleaseJourney'
 
-export type JourneyState = ReturnType<typeof useReleaseJourney>
+type JourneyState = ReturnType<typeof useReleaseJourney>
 
 type Layout = {
   position: string

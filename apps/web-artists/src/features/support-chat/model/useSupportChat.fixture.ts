@@ -7,7 +7,7 @@ import type { Locale } from '@shared/i18n'
 import { vi } from 'vitest'
 
 /** Storage key of `supportSession.ts`: the specs read what the hook saved. */
-export const SESSION_KEY = 'bitrate:support:artist'
+const SESSION_KEY = 'bitrate:support:artist'
 
 /** API origin the specs give `@shared/api/fetchClient`. */
 export const API_BASE_URL = 'https://api.example.test'
