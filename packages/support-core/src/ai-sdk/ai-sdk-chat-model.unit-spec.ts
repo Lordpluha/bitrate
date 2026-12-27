@@ -118,6 +118,47 @@ describe('aiSdkChatModel', () => {
     expect(other.doStreamCalls[0]?.providerOptions?.anthropic).toBeUndefined()
   })
 
+  it('marks the system prompt and the latest user message as cache breakpoints for Anthropic', async () => {
+    const finish: LanguageModelV4StreamPart = {
+      type: 'finish',
+      usage,
+      finishReason: { unified: 'stop', raw: undefined },
+    }
+    const anthropic = mockModel([toolCall('search_knowledge', { query: 'x' }), finish])
+    const other = mockModel([toolCall('search_knowledge', { query: 'x' }), finish])
+    const ephemeral = { anthropic: { cacheControl: { type: 'ephemeral' } } }
+
+    await collect(aiSdkChatModel(anthropic, 'anthropic:claude-haiku-5-5').step(input))
+    await collect(aiSdkChatModel(other, 'openai:gpt-5.5-mini').step(input))
+
+    const prompt = anthropic.doStreamCalls[0]?.prompt ?? []
+    expect(prompt.map((message) => message.role)).toEqual(['system', 'user', 'assistant', 'tool'])
+    expect(prompt[0]?.providerOptions).toEqual(ephemeral)
+    const user = prompt[1]
+    const lastUserPart = user?.role === 'user' ? user.content.at(-1) : undefined
+    expect(lastUserPart?.providerOptions ?? user?.providerOptions).toEqual(ephemeral)
+    expect(prompt[2]?.providerOptions).toBeUndefined()
+    expect(JSON.stringify(other.doStreamCalls[0]?.prompt)).not.toContain('cacheControl')
+  })
+
+  it('reports cache reads and writes, which are part of the input tokens', async () => {
+    const cached = {
+      inputTokens: { total: 900, noCache: 100, cacheRead: 600, cacheWrite: 200 },
+      outputTokens: { total: 7, text: 7, reasoning: 0 },
+    }
+    const model = mockModel([
+      toolCall('search_knowledge', { query: 'x' }),
+      { type: 'finish', usage: cached, finishReason: { unified: 'tool-calls', raw: undefined } },
+    ])
+
+    const events = await collect(aiSdkChatModel(model, 'anthropic:claude-haiku-5-5').step(input))
+
+    expect(events.at(-1)).toEqual({
+      type: 'finish',
+      usage: { inputTokens: 900, outputTokens: 7, cacheReadTokens: 600, cacheWriteTokens: 200 },
+    })
+  })
+
   it('throws a SupportModelError when the provider stream fails', async () => {
     const model = mockModel([
       { type: 'error', error: new Error('overloaded') },
