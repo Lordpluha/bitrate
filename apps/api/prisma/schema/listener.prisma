@@ -28,6 +28,8 @@ enum NotificationType {
   FRIEND_ACCEPTED
 }
 
+/// Unused since notifications-service stores notifications (ADR-0090). Kept one release longer: the
+/// previous API version still reads it while a deploy replaces the pods.
 model Notification {
   id        String           @id @default(uuid(7)) @db.Uuid
   userId    String           @db.Uuid

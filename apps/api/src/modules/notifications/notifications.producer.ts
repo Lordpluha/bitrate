@@ -9,7 +9,7 @@ import {
   type NotificationJobName,
   type ReleasePublishedNotificationJob,
   type UserPurgedNotificationJob,
-} from './notifications.queue'
+} from './notification-outbox.events'
 
 /**
  * Records notification events in the outbox (ADR-0086). Pass the transaction that makes the change:
