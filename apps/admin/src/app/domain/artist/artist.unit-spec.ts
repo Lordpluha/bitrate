@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type Artist, isArtistActive, nextVerification } from './artist'
+import { type Artist, isArtistActive, nextPromotion, nextVerification } from './artist'
 
 function artist(overrides: Partial<Artist> = {}): Artist {
   return {
@@ -7,6 +7,7 @@ function artist(overrides: Partial<Artist> = {}): Artist {
     username: 'dj-test',
     email: 'dj@example.com',
     verified: false,
+    promotionEnabled: false,
     monthlyListeners: 0,
     country: null,
     createdAt: new Date('2026-09-01T09:59:00.000Z'),
@@ -31,5 +32,15 @@ describe('nextVerification', () => {
 
   it('unverifies a verified artist', () => {
     expect(nextVerification(artist({ verified: true }))).toBe(false)
+  })
+})
+
+describe('nextPromotion', () => {
+  it('switches promotion on for an artist without it', () => {
+    expect(nextPromotion(artist({ promotionEnabled: false }))).toBe(true)
+  })
+
+  it('switches promotion off for an artist with it', () => {
+    expect(nextPromotion(artist({ promotionEnabled: true }))).toBe(false)
   })
 })
