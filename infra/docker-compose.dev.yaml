@@ -40,8 +40,8 @@ x-api-env: &api-env
   S3_ACCESS_KEY: ${S3_ACCESS_KEY:-bitrateDevAccessKey}
   S3_SECRET_KEY: ${S3_SECRET_KEY:-bitrateDevSecretKeyChangeMe0001}
   S3_FORCE_PATH_STYLE: "true"
-  # Set to amqp://admin:admin@rabbitmq:5672/bitrate to send notifications to notifications-service.
-  RABBITMQ_URL:
+  # Broker of notifications-service, which stores and serves notifications (ADR-0090).
+  RABBITMQ_URL: amqp://admin:admin@rabbitmq:5672/bitrate
   # Support knowledge index (ADR-0075). The ingest runs only when OPENAI_API_KEY is set in the
   # shell or .env; without it the API logs that it skipped and moves on.
   QDRANT_URL: http://qdrant:6333
@@ -383,6 +383,7 @@ services:
       context: ..
       dockerfile: ./apps/web-player/Dockerfile
       target: development
+      secrets: [npm_token]
     container_name: bitrate-web-player
     restart: unless-stopped
     environment:
@@ -417,6 +418,7 @@ services:
       context: ..
       dockerfile: ./apps/web-artists/Dockerfile
       target: development
+      secrets: [npm_token]
     container_name: bitrate-web-artists
     restart: unless-stopped
     environment:
@@ -480,6 +482,7 @@ services:
       context: ..
       dockerfile: ./apps/mobile/Dockerfile
       target: development
+      secrets: [npm_token]
     container_name: bitrate-mobile
     restart: unless-stopped
     environment:
@@ -509,6 +512,7 @@ services:
       context: ..
       dockerfile: ./apps/desktop/Dockerfile
       target: development
+      secrets: [npm_token]
     container_name: bitrate-desktop
     restart: unless-stopped
     environment:
@@ -783,7 +787,7 @@ services:
       - production
 
   # One address for the API and notifications-service, both run natively, the way the production
-  # edge combines them. Needed only with RABBITMQ_URL set; not started by default:
+  # edge combines them. Clients need it to read notifications; not started by default:
   #   docker compose -f infra/docker-compose.dev.yaml up -d api-edge
   api-edge:
     image: nginx:alpine
@@ -797,6 +801,12 @@ services:
       - "host.docker.internal:host-gateway"
     profiles:
       - notifications
+
+# Only for building images on this machine: a GitHub token with read:packages for the
+# @lordpluha packages.
+secrets:
+  npm_token:
+    environment: GITHUB_PACKAGES_TOKEN
 
 volumes:
   postgres_data:

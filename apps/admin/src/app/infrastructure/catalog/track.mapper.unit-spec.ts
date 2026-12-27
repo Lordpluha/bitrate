@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { API_BASE_URL } from '../http/api.config'
 import type { TrackDetailDto, TrackDto } from './track.dto'
-import { toTrack, toTrackDetail, toWireTrackStatus } from './track.mapper'
+import { toTrack, toTrackDetail, toTrackListFilters, toWireTrackStatus } from './track.mapper'
 
 const dto: TrackDto = {
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
@@ -92,6 +92,45 @@ describe('toTrackDetail', () => {
       title: 'Night Drive',
       artistId: '3f2504e0-4f89-41d3-9a0c-0305e82c3305',
       openReportCount: 2,
+    })
+  })
+})
+
+describe('toTrack processing timestamps', () => {
+  it('keeps an unset processing window as null', () => {
+    const track = toTrack({ ...dto, processingStartedAt: null, processingFinishedAt: null })
+
+    expect(track.processingStartedAt).toBeNull()
+    expect(track.processingFinishedAt).toBeNull()
+  })
+
+  it('turns a set processing window into Dates', () => {
+    const track = toTrack({
+      ...dto,
+      processingStartedAt: '2026-09-01T10:00:00.000Z',
+      processingFinishedAt: '2026-09-01T10:02:00.000Z',
+    })
+
+    expect(track.processingStartedAt?.toISOString()).toBe('2026-09-01T10:00:00.000Z')
+    expect(track.processingFinishedAt?.toISOString()).toBe('2026-09-01T10:02:00.000Z')
+  })
+})
+
+describe('toTrackListFilters', () => {
+  it('maps every set filter to its query parameter', () => {
+    expect(
+      toTrackListFilters({
+        query: 'night',
+        processingStatus: 'FAILED',
+        status: 'deactivated',
+        sort: { field: 'title', direction: 'asc' },
+      }),
+    ).toEqual({
+      q: 'night',
+      processingStatus: 'FAILED',
+      status: 'deactivated',
+      sort: 'title',
+      order: 'asc',
     })
   })
 })

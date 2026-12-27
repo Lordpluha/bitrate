@@ -15,6 +15,10 @@ describe('getTargetBitrates', () => {
     expect(getTargetBitrates(64)).toEqual(['64k'])
   })
 
+  it('accepts a source exactly at the converter minimum', () => {
+    expect(getTargetBitrates(32)).toEqual(['32k'])
+  })
+
   it('rejects a source below the converter minimum', () => {
     expect(() => getTargetBitrates(31)).toThrow(BadRequestException)
   })

@@ -41,4 +41,10 @@ describe('hasPermission', () => {
 
     expect(hasPermission({ staff, permission: 'artists:read' })).toBe(false)
   })
+
+  it('does not let another built-in role bypass by being built in', () => {
+    const staff = { permissions: [], role: { name: 'MODERATOR', builtIn: true } }
+
+    expect(hasPermission({ staff, permission: 'artists:read' })).toBe(false)
+  })
 })

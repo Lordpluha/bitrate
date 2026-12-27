@@ -40,6 +40,8 @@ jobs:
             url: https://docs.bitrate.me
           - name: Component workshop
             url: https://ui.bitrate.me
+          - name: Support chat
+            url: https://support.bitrate.me/mfecp/manifest.json
 
     steps:
       - name: Check ${{ matrix.name }}

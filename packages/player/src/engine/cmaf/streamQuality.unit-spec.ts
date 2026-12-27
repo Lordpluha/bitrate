@@ -23,6 +23,14 @@ describe('capBitrate', () => {
     expect(capBitrate({ bitrate: 192, manifest: ladder, maxBitrate: 192 })).toBe(192)
   })
 
+  it('keeps a rendition below the cap instead of raising it', () => {
+    expect(capBitrate({ bitrate: 128, manifest: ladder, maxBitrate: 192 })).toBe(128)
+  })
+
+  it('keeps a bitrate exactly at a cap that is not itself a rung', () => {
+    expect(capBitrate({ bitrate: 150, manifest: ladder, maxBitrate: 150 })).toBe(150)
+  })
+
   it('drops to the best rendition under the cap', () => {
     expect(capBitrate({ bitrate: 320, manifest: ladder, maxBitrate: 192 })).toBe(192)
     expect(capBitrate({ bitrate: 320, manifest: ladder, maxBitrate: 150 })).toBe(128)

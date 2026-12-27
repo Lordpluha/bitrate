@@ -41,6 +41,23 @@ describe('web-player production environment', () => {
   })
 })
 
+describe('web-player support chat address', () => {
+  const chat = (url?: string) =>
+    envSchema.safeParse({
+      ...deployableEnvironment,
+      NEXT_PUBLIC_SUPPORT_CHAT_ENABLED: 'true',
+      NEXT_PUBLIC_SUPPORT_CHAT_URL: url,
+    }).success
+
+  it('is demanded only when the chat is on', () => {
+    expect(envSchema.safeParse(deployableEnvironment).success).toBe(true)
+    expect(chat()).toBe(false)
+    expect(chat('')).toBe(false)
+    expect(chat('http://localhost:3011')).toBe(false)
+    expect(chat('https://support.example.com')).toBe(true)
+  })
+})
+
 describe('web-player environment URL parsing', () => {
   it('treats an empty URL variable exactly like an unset one', () => {
     const fromEmpty = parseWebEnv({ environment: emptyUrlEnvironment })

@@ -68,3 +68,10 @@ export function scriptedResponder(events: SupportEvent[]): SupportResponder {
     },
   }
 }
+
+/** Drains a turn into an array of its events. */
+export async function collect(events: AsyncIterable<SupportEvent>): Promise<SupportEvent[]> {
+  const out: SupportEvent[] = []
+  for await (const event of events) out.push(event)
+  return out
+}

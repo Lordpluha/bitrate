@@ -21,12 +21,19 @@ describe('playbackOriginOf', () => {
     })
   })
 
-  it.each(['album:not-a-uuid', 'something-else', 'artist:'])(
-    'never sends a malformed id (%s)',
-    (currentPlaylistId) => {
-      expect(playbackOriginOf({ currentPlaylistId })).toEqual({
-        source: 'OTHER',
-      })
-    },
-  )
+  it.each([
+    'album:not-a-uuid',
+    'artist:not-a-uuid',
+    'something-else',
+    'artist:',
+    `genre:${ID}`,
+    `x${ID}`,
+    `${ID}x`,
+    `album:x${ID}`,
+    `artist:${ID}x`,
+  ])('never sends a malformed id (%s)', (currentPlaylistId) => {
+    expect(playbackOriginOf({ currentPlaylistId })).toEqual({
+      source: 'OTHER',
+    })
+  })
 })

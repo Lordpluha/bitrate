@@ -3,6 +3,12 @@ packages:
   - packages/*
 
 nodeLinker: hoisted
+# MFECP is in GitHub Packages; reading it needs a token with read:packages (CONTRIBUTING.md).
+registries:
+  "@lordpluha": https://npm.pkg.github.com
+# Our own releases are used right away, not after pnpm's waiting period for new versions.
+minimumReleaseAgeExclude:
+  - "@lordpluha/*"
 autoInstallPeers: true
 # pnpm 11+ defaults to "install": pnpm exec/run re-installs when node_modules looks stale. The
 # Docker stages copy only part of the workspace on purpose, so that would prune their node_modules.

@@ -67,6 +67,28 @@ describe('master transfer', () => {
     expect(await exists(file)).toBe(false)
   })
 
+  it('succeeds when the temporary file is already gone once storage holds it', async () => {
+    const { storage } = memoryStorage()
+    const file = join(dir, 'upload.mp3')
+    await writeFile(file, 'x')
+    storage.upload.mockImplementationOnce(async (key: string, body: Buffer | Readable) => {
+      for await (const _chunk of body as AsyncIterable<Buffer>) {
+        // Drain the stream so its file descriptor is closed before the file disappears.
+      }
+      await rm(file)
+      return key
+    })
+
+    await expect(
+      storeMaster({
+        storage,
+        key: 'masters/upload.mp3',
+        filePath: file,
+        contentType: 'audio/mpeg',
+      }),
+    ).resolves.toBeUndefined()
+  })
+
   it('keeps the temporary file when the upload fails', async () => {
     const { storage } = memoryStorage()
     storage.upload.mockRejectedValueOnce(new Error('store down') as never)
