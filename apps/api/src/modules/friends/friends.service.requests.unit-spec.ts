@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import type { NotificationsProducer } from '@modules/notifications'
 import { PUBLIC_USER_SELECT } from '@modules/users/orm'
-import { Logger, NotFoundException } from '@nestjs/common'
+import { NotFoundException } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
 import { mockTransaction, type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
 import { FRIEND_ERRORS } from './errors/friend.errors'
@@ -138,14 +138,11 @@ describe('FriendsService requests', () => {
       expect(prisma.friendRequest.findUnique).toHaveBeenCalledTimes(3)
     })
 
-    it('logs a warning when the notification cannot be queued', async () => {
-      const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined)
+    it('fails the request when its notification event cannot be stored', async () => {
       prisma.friendRequest.create.mockResolvedValue({ createdAt: NOW, id: 'r-new' } as never)
-      producer.friendRequested.mockRejectedValue(new Error('redis down'))
+      producer.friendRequested.mockRejectedValue(new Error('outbox down'))
 
-      await expect(service.sendRequest(ME, ANA)).resolves.toMatchObject({ status: 'pending' })
-      expect(warn).toHaveBeenCalledTimes(1)
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining('redis down'))
+      await expect(service.sendRequest(ME, ANA)).rejects.toThrow('outbox down')
     })
   })
 })

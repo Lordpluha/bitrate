@@ -1,6 +1,7 @@
 import { readdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { untypedSpy } from '@test/mocks'
 import { getJobScratchBase, removeStaleScratchDirs } from '../shared/audio-scratch'
 import {
   buildConsumerHarness,
@@ -115,7 +116,9 @@ describe('AudioProcessingConsumer.process', () => {
     await h.consumer.process(buildJob('convert-audio', jobData))
 
     expect(h.releasePublishing.add).not.toHaveBeenCalled()
-    expect(h.notifications.trackPublished).toHaveBeenCalledWith({ trackId: 'track-1' })
+    expect(untypedSpy(h.notifications.trackPublished)).toHaveBeenCalledWith(h.prisma, {
+      trackId: 'track-1',
+    })
   })
 })
 
