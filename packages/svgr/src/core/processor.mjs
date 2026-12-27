@@ -21,7 +21,7 @@ async function cleanOutputDir(outputDir) {
 /**
  * Хеш источника: содержимое каждого SVG плюс имена цветовых переменных, которые тоже
  * влияют на сгенерированный код. Пути сортируются, чтобы хеш не зависел от порядка,
- * в котором glob обошёл файловую систему.
+ * в котором glob обошёл файловую систему; имена переменных — нет, их порядок значим.
  */
 async function hashSource(svgFiles, colorVarNames) {
   const hash = createHash('sha256')
@@ -29,7 +29,8 @@ async function hashSource(svgFiles, colorVarNames) {
     hash.update(filePath)
     hash.update(await fs.promises.readFile(filePath))
   }
-  hash.update(JSON.stringify([...colorVarNames].sort()))
+  // Not sorted: the order of the names decides which colour each one is bound to.
+  hash.update(JSON.stringify(colorVarNames))
   return hash.digest('hex')
 }
 

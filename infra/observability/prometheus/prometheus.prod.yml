@@ -39,6 +39,28 @@ scrape_configs:
       - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:9101" }
       - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
 
+  # Both have no pods, and so no targets, until notifications-service is switched on.
+  - job_name: bitrate-notifications
+    metrics_path: /metrics
+    authorization: { credentials_file: /etc/prometheus/secrets/METRICS_TOKEN }
+    kubernetes_sd_configs: *app-pods
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: notifications-service, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:3010" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
+  # Messages per queue; the default /metrics only has totals.
+  - job_name: rabbitmq
+    metrics_path: /metrics/detailed
+    params: { family: [queue_coarse_metrics] }
+    kubernetes_sd_configs: *app-pods
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: rabbitmq, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:15692" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
   # The extra labels are what the vendored Postgres and Redis dashboards filter by.
   - job_name: postgres
     static_configs:

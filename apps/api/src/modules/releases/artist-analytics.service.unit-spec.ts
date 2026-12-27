@@ -1,5 +1,5 @@
 import type { PrismaService } from '@infra/prisma/prisma.service'
-import { describe, expect, it } from '@jest/globals'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
 import { mockDeep } from 'jest-mock-extended'
 import { ArtistAnalyticsService } from './artist-analytics.service'
 
@@ -59,5 +59,29 @@ describe('Artist top tracks pagination', () => {
       new ArtistAnalyticsService(prisma).topTracks('artist-1', { days: 7, page: 1 }),
     ).resolves.toEqual({ data: [], total: 0, page: 1, limit: 5, days: 7, maxPlays: 0 })
     expect(prisma.queryRaw).toHaveBeenCalledTimes(1)
+  })
+
+  it('tolerates a count query that returns no row', async () => {
+    const prisma = mockDeep<PrismaService>()
+    prisma.queryRaw.mockResolvedValueOnce([]).mockResolvedValueOnce([])
+    await expect(
+      new ArtistAnalyticsService(prisma).topTracks('artist-1', { days: 7, page: 4 }),
+    ).resolves.toMatchObject({ data: [], total: 0, page: 1 })
+  })
+
+  describe('period window', () => {
+    afterEach(() => {
+      jest.useRealTimers()
+    })
+
+    it('scopes the ranking to the artist and whole UTC days ending today', async () => {
+      jest.useFakeTimers({ now: new Date('2026-03-10T15:30:00Z') })
+      const prisma = mockDeep<PrismaService>()
+      prisma.queryRaw.mockResolvedValueOnce([row('track-6', 5n)])
+      await new ArtistAnalyticsService(prisma).topTracks('artist-1', { days: 7, page: 2 })
+      const query = prisma.queryRaw.mock.calls[0]?.[0]
+      if (!(query && 'sql' in query)) throw new Error('Expected a parameterized SQL query')
+      expect(query.values).toEqual(['artist-1', new Date('2026-03-04T00:00:00Z'), 5, 5])
+    })
   })
 })

@@ -58,7 +58,7 @@ describe('toTopResultCard', () => {
     })
   })
 
-  it('links albums and playlists to their pages and lets them play', () => {
+  it('links albums and playlists to their pages, lets them play and keeps square covers', () => {
     expect(
       toTopResultCard({
         ...base,
@@ -70,6 +70,7 @@ describe('toTopResultCard', () => {
       href: '/main/album/al1',
       kind: 'Album',
       playKind: 'album',
+      round: false,
     })
     expect(
       toTopResultCard({
@@ -82,6 +83,7 @@ describe('toTopResultCard', () => {
       href: '/main/playlist/p1',
       kind: 'Playlist',
       playKind: 'playlist',
+      round: false,
     })
   })
 })

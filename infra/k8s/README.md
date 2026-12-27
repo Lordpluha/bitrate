@@ -11,6 +11,7 @@ infra/k8s/
   backup/           backup CronJobs (runbook: backup/README.md); scripts in infra/backup
   overlays/local/   k3d: Traefik on *.bitrate.localhost, SeaweedFS, Mailpit, Secret from .env
   overlays/prod/    k3s: GHCR images, nginx edge (infra/nginx), Cloudflare tunnel, docs, storybook
+  components/notifications/     notifications-service, RabbitMQ and their PostgreSQL (ADR-0090)
   k3d.yaml          the local cluster's definition
 ```
 
@@ -40,7 +41,7 @@ and the web-player and web-artists builds refuse plain-HTTP origins in a deploya
 
 After a rebuild: `task k8s:build && task k8s:restart`. Remove everything: `task k8s:down`.
 Images vanished after the cluster sat stopped (kubelet's image GC on a nearly full disk):
-`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev -c bitrate`.
+`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev bitrate/notifications-service:dev -c bitrate`.
 
 ## Production overlay
 
@@ -65,6 +66,34 @@ Images vanished after the cluster sat stopped (kubelet's image GC on a nearly fu
 The overlay was rehearsed on a throwaway k3d cluster with the published v3.0.0 images: every
 public host over HTTPS, the HTTP redirect, the ACME path, the operator panel through
 `nginx:8081`, the NetworkPolicies, and the backup, restore check and audio backup CronJobs.
+
+## Notifications service
+
+`apps/notifications-service` with RabbitMQ and its own PostgreSQL (ADR-0090). It needs the secrets
+`RABBITMQ_PASSWORD` and `NOTIFICATIONS_POSTGRES_PASSWORD` (`openssl rand -hex 24` each; both are
+fixed at the first start) and takes an optional `NOTIFICATIONS_SENTRY_DSN`. Check it with:
+
+```sh
+kubectl -n bitrate rollout status deployment/notifications-service
+kubectl -n bitrate exec rabbitmq-0 -- rabbitmqctl -q -p bitrate list_queues name messages consumers
+```
+
+The compose stack (the rollback path) does not run the service: there clients get 404 for
+notifications, and new events wait in the API's `NotificationOutbox` table.
+
+**Alert "Notifications in the DLQ".** An event failed 10 times or did not match its schema. The
+service's logs name the reason (`moved to the DLQ`, `will be retried`), and so does Sentry. Look at
+the messages without removing them, fix the cause, deploy, then move them back:
+
+```sh
+kubectl -n bitrate port-forward rabbitmq-0 15672    # user bitrate; Queues -> notifications_queue.dlq
+```
+
+There, *Get messages* with *Nack message requeue true* shows them, and *Move messages* to
+`notifications_queue` handles them again; repeats are harmless. Purge the DLQ only if the events may
+be lost.
+
+**Alert "Notification events not sent".** The API cannot reach the broker. Events wait in the API's `NotificationOutbox` table and go out by themselves.
 
 ## Conventions
 
