@@ -1,8 +1,7 @@
 # @bitrate/notifications-service
 
 Consumes events from RabbitMQ, stores notifications in its own PostgreSQL and serves them to their
-owner over HTTP. The API hands notifications over once its `RABBITMQ_URL` is set; until then it
-handles them itself, through BullMQ and its own table.
+owner over HTTP. The API only sends the events.
 
 The events come from `@bitrate/notification-contracts`; the API sends them with
 `@bitrate/notification-client`.
@@ -33,33 +32,17 @@ compose and change the matching URL in `.env`.
 
 ## Connect the API
 
-1. Start this service. Its first start creates the queue; events sent before that are lost.
-2. Set `RABBITMQ_URL` of the public API to the same broker and restart it. From then on new
-   notifications are stored here. The worker and the operator API do not need it.
-3. Send the clients to one address that combines both. In development it is `api-edge`:
+1. Start this service first. Its first start creates the queue; events sent before that are lost.
+2. The public API sends to the development broker by default; `RABBITMQ_URL` changes the address.
+   Without a broker the API works and the events wait in its `NotificationOutbox` table.
+3. Send the clients to one address that combines both, or they get 404 for notifications:
 
    ```bash
    docker compose -f infra/docker-compose.dev.yaml up -d api-edge
    ```
 
    Then use http://localhost:3080 instead of http://localhost:3000 as `NEXT_PUBLIC_API_URL`
-   (web player) and `VITE_API_URL` (desktop). Production does it through
-   `NOTIFICATIONS_SERVICE`: see the [runbook](../../infra/k8s/README.md#notifications-service).
-
-## Move the old notifications
-
-`prisma/import-from-api.sql` copies the API's `Notification` table with the same ids. It needs
-`psql` and the URLs of both databases:
-
-```bash
-psql "$API_DATABASE_URL" -c 'COPY (SELECT "id", "userId", "type", "title", "body", "payload",
-  "readAt", "createdAt" FROM "Notification") TO STDOUT' |
-  psql "$SERVICE_DATABASE_URL" -f apps/notifications-service/prisma/import-from-api.sql
-```
-
-Order: set `RABBITMQ_URL` on the API, run the import, switch the nginx route, run the import once
-more. The second run picks up what was read or written in between; rows are never doubled. Compare
-`received` and `present` in the output. Drop the API's table in a later release.
+   (web player) and `VITE_API_URL` (desktop). In production the nginx edge does it.
 
 ## How it behaves
 
@@ -84,7 +67,7 @@ pnpm --filter @bitrate/notifications-service check-types
 pnpm --filter @bitrate/notifications-service lint
 ```
 
-The e2e tests run the whole service against a real broker and a migrated database. They need `psql`,
+The e2e tests run the whole service against a real broker and a migrated database. They
 use their own exchange, queue and users, and can share the development containers:
 
 ```bash

@@ -4,7 +4,6 @@ import { PUBLIC_ALBUM_WHERE } from '@modules/albums/orm'
 import { findApprovedFollowerMessage } from '@modules/promotion/follower-message'
 import { PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import type { z } from 'zod'
-import type { NotificationSender } from './notification-outbox-relay.service'
 import {
   type FollowNotificationJob,
   type FriendAcceptedNotificationJob,
@@ -18,7 +17,7 @@ import {
   parseReleasePublishedJob,
   parseUserPurgedJob,
   type ReleasePublishedNotificationJob,
-} from './notifications.queue'
+} from './notification-outbox.events'
 
 const ACCOUNT_SELECT = { id: true, username: true } as const
 const ACTIVE = { deletedAt: null } as const
@@ -34,7 +33,7 @@ function valid<T>(parsed: z.ZodSafeParseResult<T>): T {
  * each event is completed here with the names and followers it needs. Nothing is sent once the
  * subject is gone or no longer public.
  */
-export class NotificationEventsSender implements NotificationSender {
+export class NotificationEventsSender {
   constructor(
     private readonly prisma: PrismaService,
     private readonly client: NotificationClient,
