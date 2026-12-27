@@ -1,14 +1,14 @@
 name: "[release] Release Images Reusable"
 
-# The six service images of one release, built from whatever ref the caller is
+# The seven service images of one release, built from whatever ref the caller is
 # running at.
 #
-# All six are always built, path filters and all. That is required rather than
+# All seven are always built, path filters and all. That is required rather than
 # wasteful: infra/docker-compose.prod.yaml pulls every service at one shared
-# ${IMAGE_TAG}, so a service that skipped its build would have no image under the
+# ${IMAGE_TAG}, and infra/k8s/deploy.sh does the same, so a service that skipped its build would have no image under the
 # version tag and the deploy's `compose pull` would fail on it.
 #
-# This exists as a separate file, rather than as a tag trigger added to the six
+# This exists as a separate file, rather than as a tag trigger added to the
 # per-app workflows, because GitHub ANDs `on: push: paths:` with `on: push:
 # tags:` inside a single `push` block -- so a tag trigger over there would be
 # path-filtered, which is meaningless. See ADR-0029.
@@ -176,5 +176,22 @@ jobs:
         ghcr.io/lordpluha/${{ github.event.repository.name }}/storybook:${{ github.sha }}
         ${{ inputs.moving-tag != '' && format('ghcr.io/lordpluha/{0}/storybook:{1}', github.event.repository.name, inputs.moving-tag) || '' }}
       timeout-minutes: 60
+    secrets:
+      turbo-token: ${{ secrets.turbo-token }}
+
+  notifications-service:
+    name: notifications-service
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    uses: $/.github/workflows/notifications_service_reusable.yml
+    with:
+      push-image: ${{ inputs.push-image }}
+      tags: |
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/notifications-service:${{ inputs.image-tag }}
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/notifications-service:${{ github.sha }}
+        ${{ inputs.moving-tag != '' && format('ghcr.io/lordpluha/{0}/notifications-service:{1}', github.event.repository.name, inputs.moving-tag) || '' }}
+      run-checks: false
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
