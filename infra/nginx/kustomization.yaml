@@ -21,3 +21,6 @@ configMapGenerator:
       - snippets/admin-routes.conf
       - snippets/static-site-routes.conf
       - resolver.conf=k8s/resolver.conf
+  - name: nginx-services
+    files:
+      - services/notifications.conf
