@@ -1,21 +1,12 @@
 import { MetricsService } from '@infra/observability/metrics.service'
 import { PrismaService } from '@infra/prisma/prisma.service'
 import {
-  Inject,
   Injectable,
   Logger,
   type OnApplicationBootstrap,
   type OnModuleDestroy,
 } from '@nestjs/common'
-
-/** Where the relay sends events: BullMQ, or RabbitMQ once `RABBITMQ_URL` is set. */
-export type NotificationSender = {
-  /** Rejects when the event was not taken. The same `id` may come twice. */
-  send(name: string, payload: unknown, id: string): Promise<void>
-}
-
-/** Injection token of the {@link NotificationSender} in use. */
-export const NOTIFICATION_SENDER = Symbol('NOTIFICATION_SENDER')
+import { NotificationEventsSender } from './notification-events.sender'
 
 const POLL_MS = 1_000
 const RETRY_BASE_MS = 30_000
@@ -34,7 +25,7 @@ export class NotificationOutboxRelay implements OnApplicationBootstrap, OnModule
 
   constructor(
     private readonly prisma: PrismaService,
-    @Inject(NOTIFICATION_SENDER) private readonly sender: NotificationSender,
+    private readonly sender: NotificationEventsSender,
     private readonly metrics: MetricsService,
   ) {}
 
@@ -78,7 +69,7 @@ export class NotificationOutboxRelay implements OnApplicationBootstrap, OnModule
     })
     // another replica took it
     if (count === 0) return true
-    await this.sender.send(event.name, event.payload, event.id)
+    await this.sender.send(event.name, event.payload)
     await this.prisma.notificationOutbox.deleteMany({ where: { id: event.id } })
     return true
   }

@@ -15,6 +15,9 @@ resources:
   - static-sites.yaml
   - redis-volume.yaml
 
+components:
+  - ../../components/notifications
+
 patches:
   # The production environment the compose stack set inline (infra/docker-compose.prod.yaml,
   # x-api-env); everything else comes from the `bitrate-env` Secret the deploy renders.
@@ -168,6 +171,7 @@ images:
   - { name: bitrate/admin, newName: ghcr.io/lordpluha/bitrate/admin, newTag: v3.0.0 }
   - { name: bitrate/docs, newName: ghcr.io/lordpluha/bitrate/docs, newTag: v3.0.0 }
   - { name: bitrate/storybook, newName: ghcr.io/lordpluha/bitrate/storybook, newTag: v3.0.0 }
+  - { name: bitrate/notifications-service, newName: ghcr.io/lordpluha/bitrate/notifications-service, newTag: v3.4.0 }
   # Built by postgres_image.yml and pinned on purpose: an alpine (musl) image, so the existing
   # data keeps its text collation (ADR-0080). Never swap in a Debian pgvector image.
   - { name: bitrate/postgres, newName: ghcr.io/lordpluha/bitrate/postgres, newTag: 16-pgvector0.8.7 }
