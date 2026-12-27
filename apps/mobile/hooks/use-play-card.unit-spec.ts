@@ -18,7 +18,7 @@ jest.mock('@/lib/player/player-store', () => ({
   usePlayerStore: (select: (state: { playQueue: jest.Mock }) => unknown) => select({ playQueue: mockPlayQueue }),
 }))
 jest.mock('@/lib/catalog/collection-tracks-query', () => ({
-  collectionTracksQuery: (ref: { kind: string; id: string }) => ({
+  collectionTracksQuery: (ref: { kind: 'album' | 'playlist'; id: string }) => ({
     queryKey: ['collection', ref.kind, ref.id],
     queryFn: () => mockFetchTracks(ref),
   }),

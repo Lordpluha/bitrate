@@ -12,7 +12,7 @@ import { SlotPlayer } from '../slotPlayer'
  * audio, so the test drives each element's clock, buffer, readiness and play/pause), manifests,
  * an in-memory position store and a `setup` that wires them into a player.
  */
-export type MediaTiming = {
+type MediaTiming = {
   currentTime?: number
   duration?: number
   buffered?: [number, number][]
@@ -24,7 +24,7 @@ export type ScriptedMedia = HTMLAudioElement & {
   setEnded: (ended: boolean) => void
 }
 
-export const scriptedMedia = (owner: Document = document): ScriptedMedia => {
+const scriptedMedia = (owner: Document = document): ScriptedMedia => {
   const media = owner.createElement('audio') as ScriptedMedia
   let paused = true
   let ended = false
@@ -115,7 +115,7 @@ export const renditionUrl = ({ trackId, bitrate }: { trackId: string; bitrate: n
   `https://api.test/tracks/${trackId}/cmaf/${bitrate}`
 
 /** A position store that remembers what it was given, as `sessionStorage` would. */
-export const memoryPositions = () => {
+const memoryPositions = () => {
   const saved = new Map<string, number>()
   return {
     remove: vi.fn((key: string) => {

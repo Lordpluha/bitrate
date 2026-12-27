@@ -35,7 +35,7 @@ import { HttpUserRepository } from './users'
 type AbstractType = abstract new (...args: never[]) => object
 type ConcreteType = new (...args: never[]) => object
 
-const BINDINGS: ReadonlyArray<readonly [string, AbstractType, ConcreteType]> = [
+const BINDINGS: readonly (readonly [string, AbstractType, ConcreteType])[] = [
   ['AlbumRepository', AlbumRepository, HttpAlbumRepository],
   ['ArtistRepository', ArtistRepository, HttpArtistRepository],
   ['AuditRepository', AuditRepository, HttpAuditRepository],

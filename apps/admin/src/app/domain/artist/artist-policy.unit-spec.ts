@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Artist } from './artist'
 import {
+  canChangePromotion,
   canChangeVerification,
   canDeactivateArtist,
   canRestoreArtist,
@@ -13,6 +14,7 @@ function artist(deactivatedAt: Date | null): Artist {
     username: 'dj-test',
     email: 'dj@example.com',
     verified: false,
+    promotionEnabled: false,
     monthlyListeners: 0,
     country: null,
     createdAt: new Date('2026-09-01T09:59:00.000Z'),
@@ -70,6 +72,19 @@ describe('artist policy', () => {
 
     it('refuses a deactivated artist, saying why', () => {
       expect(canChangeVerification(DEACTIVATED)).toEqual({
+        allowed: false,
+        reason: 'dj-test is deactivated.',
+      })
+    })
+  })
+
+  describe('canChangePromotion', () => {
+    it('allows an active artist', () => {
+      expect(canChangePromotion(ACTIVE)).toEqual({ allowed: true })
+    })
+
+    it('refuses a deactivated artist, saying why', () => {
+      expect(canChangePromotion(DEACTIVATED)).toEqual({
         allowed: false,
         reason: 'dj-test is deactivated.',
       })

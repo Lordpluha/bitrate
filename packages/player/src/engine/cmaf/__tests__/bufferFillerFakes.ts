@@ -10,7 +10,7 @@ import type { SourceBufferQueue } from '../sourceBufferQueue'
 export const MEDIA_BYTES = 50
 
 /** Two rungs of three 10-second fragments; init at 0–99, media at 100–249. */
-export const fillerManifest: TrackManifest = {
+const fillerManifest: TrackManifest = {
   durationMs: 30_000,
   durationTicks: 30,
   renditions: [64, 128].map((bitrate) => ({
@@ -33,7 +33,7 @@ export const emptyManifest: TrackManifest = { ...fillerManifest, renditions: [] 
 type Window = [number, number]
 
 /** The slice of `HTMLAudioElement` the filler reads, with editable buffered windows. */
-export type FakeAudio = {
+type FakeAudio = {
   currentTime: number
   windows: Window[]
   readonly buffered: TimeRanges
@@ -47,7 +47,7 @@ const toRanges = (windows: Window[]): TimeRanges =>
   }) as TimeRanges
 
 /** Records what the filler appends; one-shot hooks let a test act mid-operation. */
-export class FakeQueue {
+class FakeQueue {
   readonly appended: number[] = []
   trims = 0
   /** Runs inside the next media append; a rejection fails that append. */
