@@ -1,4 +1,3 @@
-import { normalizePagination } from '@common/pagination'
 import { USER_SETTINGS_DEFAULTS } from '@common/user-settings'
 import { isPrismaP2002, isPrismaP2034 } from '@common/utils/prisma'
 import { PrismaService } from '@infra/prisma/prisma.service'
@@ -150,37 +149,6 @@ export class MeService {
   async removeDevice(userId: string, deviceId: string) {
     const result = await this.prisma.playerDevice.deleteMany({ where: { id: deviceId, userId } })
     if (!result.count) throw new NotFoundException('Player device not found')
-  }
-
-  async getNotifications(userId: string, page = 1, limit = 20) {
-    const pagination = normalizePagination(page, limit)
-    const where = { userId }
-    const [data, total, unread] = await this.prisma.$transaction([
-      this.prisma.notification.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        skip: pagination.skip,
-        take: pagination.limit,
-      }),
-      this.prisma.notification.count({ where }),
-      this.prisma.notification.count({ where: { userId, readAt: null } }),
-    ])
-    return { data, total, unread, page: pagination.page, limit: pagination.limit }
-  }
-
-  async readNotification(userId: string, notificationId: string) {
-    const result = await this.prisma.notification.updateMany({
-      where: { id: notificationId, userId },
-      data: { readAt: new Date() },
-    })
-    if (!result.count) throw new NotFoundException('Notification not found')
-  }
-
-  async readAllNotifications(userId: string) {
-    await this.prisma.notification.updateMany({
-      where: { userId, readAt: null },
-      data: { readAt: new Date() },
-    })
   }
 
   async getSubscription(userId: string) {
