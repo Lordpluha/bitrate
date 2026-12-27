@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import { parseConvertAudioJob } from './audio-processing.queue'
+import { AUDIO_PROCESSING_JOB_OPTIONS, parseConvertAudioJob } from './audio-processing.queue'
 
 const valid = {
   trackId: 'track-1',
@@ -38,6 +38,9 @@ describe('parseConvertAudioJob', () => {
     ['a traversing key', { masterKey: 'masters/../../x' }],
     ['an empty bitrate list', { bitrates: [] }],
     ['a malformed bitrate', { bitrates: ['fast'] }],
+    ['a bitrate with a prefix', { bitrates: ['x128k'] }],
+    ['a bitrate with a suffix', { bitrates: ['128kbps'] }],
+    ['an input probe of the wrong shape', { input: { bytes: 'many' } }],
     ['a missing track id', { trackId: '' }],
   ])('rejects %s', (_name, override) => {
     expect(parseConvertAudioJob({ ...valid, ...override }).success).toBe(false)
@@ -46,5 +49,33 @@ describe('parseConvertAudioJob', () => {
   it('rejects non-object data', () => {
     expect(parseConvertAudioJob(null).success).toBe(false)
     expect(parseConvertAudioJob('x').success).toBe(false)
+  })
+})
+
+describe('parseConvertAudioJob details', () => {
+  it('keeps every field of the input probe', () => {
+    const input = { bytes: 10, codec: 'mp3', container: null, bitrateKbps: 320, durationSec: null }
+    const result = parseConvertAudioJob({ ...valid, input })
+
+    expect(result.success).toBe(true)
+    if (result.success) expect(result.data.input).toEqual(input)
+  })
+
+  it('explains why a key is not a relative object key', () => {
+    const result = parseConvertAudioJob({ ...valid, masterKey: 'masters\\source.mp3' })
+
+    expect(result.success).toBe(false)
+    if (!result.success) expect(result.reason).toBe('masterKey: must be a relative object key')
+  })
+})
+
+describe('AUDIO_PROCESSING_JOB_OPTIONS', () => {
+  it('retries with exponential backoff and bounds retained jobs', () => {
+    expect(AUDIO_PROCESSING_JOB_OPTIONS).toEqual({
+      attempts: 5,
+      backoff: { type: 'exponential', delay: 5_000 },
+      removeOnComplete: { age: 3_600, count: 1_000 },
+      removeOnFail: { age: 604_800, count: 5_000 },
+    })
   })
 })

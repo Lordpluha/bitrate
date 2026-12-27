@@ -53,7 +53,17 @@ describe('canDeleteRole', () => {
   it('refuses a custom role still in use, naming the holder count', () => {
     const decision = canDeleteRole(role({ holders: 3 }))
 
-    expect(decision).toMatchObject({ allowed: false, reason: expect.stringContaining('3 active') })
+    expect(decision).toEqual({
+      allowed: false,
+      reason: expect.stringMatching(/^3 active operators /),
+    })
+  })
+
+  it('uses the singular noun when exactly one operator holds the role', () => {
+    expect(canDeleteRole(role({ holders: 1 }))).toEqual({
+      allowed: false,
+      reason: expect.stringMatching(/^1 active operator /),
+    })
   })
 
   it('allows a custom role with no holders', () => {
