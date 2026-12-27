@@ -40,6 +40,14 @@
       ],
       "ignore": ["env.schema.ts", "src/routeTree.gen.ts"]
     },
+    "apps/support-chat": {
+      "entry": [
+        "src/mfecp/*.expose.ts",
+        "src/styles.css",
+        "src/**/*.unit-spec.{ts,tsx}",
+        "tests/**/*.ts"
+      ]
+    },
     "apps/web-player": {
       "entry": [
         "src/app/**/*.tsx",
