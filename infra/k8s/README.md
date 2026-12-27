@@ -11,6 +11,8 @@ infra/k8s/
   backup/           backup CronJobs (runbook: backup/README.md); scripts in infra/backup
   overlays/local/   k3d: Traefik on *.bitrate.localhost, SeaweedFS, Mailpit, Secret from .env
   overlays/prod/    k3s: GHCR images, nginx edge (infra/nginx), Cloudflare tunnel, docs, storybook
+  overlays/prod-notifications/  the same plus components/notifications
+  components/notifications/     notifications-service, RabbitMQ and their PostgreSQL (ADR-0090)
   k3d.yaml          the local cluster's definition
 ```
 
@@ -40,7 +42,7 @@ and the web-player and web-artists builds refuse plain-HTTP origins in a deploya
 
 After a rebuild: `task k8s:build && task k8s:restart`. Remove everything: `task k8s:down`.
 Images vanished after the cluster sat stopped (kubelet's image GC on a nearly full disk):
-`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev -c bitrate`.
+`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev bitrate/notifications-service:dev -c bitrate`.
 
 ## Production overlay
 
@@ -65,6 +67,66 @@ Images vanished after the cluster sat stopped (kubelet's image GC on a nearly fu
 The overlay was rehearsed on a throwaway k3d cluster with the published v3.0.0 images: every
 public host over HTTPS, the HTTP redirect, the ACME path, the operator panel through
 `nginx:8081`, the NetworkPolicies, and the backup, restore check and audio backup CronJobs.
+
+## Notifications service
+
+`apps/notifications-service` with RabbitMQ and its own PostgreSQL. The local overlay always runs it.
+In production the variable `NOTIFICATIONS_SERVICE` of the GitHub `production` environment decides;
+every change of it takes a deploy.
+
+| Value | Service and broker run | New notifications go to | Clients read from |
+|---|---|---|---|
+| `off` (default) | no | the API | the API |
+| `idle` | yes | the API | the API |
+| `write` | yes | the service | the API |
+| `live` | yes | the service | the service |
+
+**Switch on.**
+
+1. Set the secrets `RABBITMQ_PASSWORD` and `NOTIFICATIONS_POSTGRES_PASSWORD` (`openssl rand -hex 24`
+   each; both are fixed at the first start) and optionally `NOTIFICATIONS_SENTRY_DSN`.
+2. Set `idle` and deploy. Continue only when the service is ready and its queue has a consumer:
+
+   ```sh
+   kubectl -n bitrate rollout status deployment/notifications-service
+   kubectl -n bitrate exec rabbitmq-0 -- rabbitmqctl -q -p bitrate list_queues name messages consumers
+   ```
+
+3. Set `write` and deploy, then copy the old notifications (the command below).
+4. Set `live` and deploy right after it: in between, clients do not see new notifications.
+5. Run the copy once more. It never doubles rows, and picks up what was read in between.
+
+```sh
+kubectl -n bitrate exec postgres-0 -- sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "COPY (
+  SELECT \"id\", \"userId\", \"type\", \"title\", \"body\", \"payload\", \"readAt\", \"createdAt\"
+  FROM \"Notification\") TO STDOUT"' > notifications.tsv
+kubectl -n bitrate cp apps/notifications-service/prisma/import-from-api.sql postgres-notifications-0:/tmp/import.sql
+kubectl -n bitrate exec -i postgres-notifications-0 -- \
+  psql -U notifications -d notifications -f /tmp/import.sql < notifications.tsv
+rm notifications.tsv
+```
+
+`import-from-api.sql` is not among the files a deploy copies to the server: run this from a checkout
+whose `kubectl` reaches the cluster.
+
+**Switch back.** Set `idle` and deploy: the API handles and serves notifications again, and events
+still in the outbox go through BullMQ. What the service stored meanwhile stays in its database and is
+not shown. Going to `off` stops nothing by itself; delete the workloads by hand if they must go.
+
+**Alert "Notifications in the DLQ".** An event failed 10 times or did not match its schema. The
+service's logs name the reason (`moved to the DLQ`, `will be retried`), and so does Sentry. Look at
+the messages without removing them, fix the cause, deploy, then move them back:
+
+```sh
+kubectl -n bitrate port-forward rabbitmq-0 15672    # user bitrate; Queues -> notifications_queue.dlq
+```
+
+There, *Get messages* with *Nack message requeue true* shows them, and *Move messages* to
+`notifications_queue` handles them again; repeats are harmless. Purge the DLQ only if the events may
+be lost.
+
+**Alert "Notification events not sent".** The API cannot reach the broker or, without
+`RABBITMQ_URL`, Redis. Events wait in the API's `NotificationOutbox` table and go out by themselves.
 
 ## Conventions
 
