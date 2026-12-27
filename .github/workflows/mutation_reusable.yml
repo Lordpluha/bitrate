@@ -16,6 +16,11 @@ on:
         description: Timeout of one mutation job
         required: true
         type: number
+      workspace:
+        description: Limit the run to this workspace; empty means every workspace
+        required: false
+        default: ''
+        type: string
       max-parallel:
         description: Mutation jobs running at once
         required: true
@@ -51,8 +56,9 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           BASE_REF: ${{ inputs.base-ref }}
+          WORKSPACE: ${{ inputs.workspace }}
         run: |
-          jobs="$(node scripts/mutation/plan.mjs "$MODE" "$BASE_REF")"
+          jobs="$(node scripts/mutation/plan.mjs "$MODE" "$BASE_REF" "$WORKSPACE")"
           echo "$jobs"
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
 

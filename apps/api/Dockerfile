@@ -14,7 +14,7 @@ FROM node:26-alpine AS base
 # write. TURBO_TOKEN is the credential and arrives per RUN via --mount=type=secret, so it
 # never lands in an image layer.
 ENV TURBO_TEAM=team_Ao32Preb1GI1Ohd56uSdfxEZ
-RUN npm install -g pnpm@12.7.0
+RUN npm install -g pnpm@12.26.0
 WORKDIR /app
 
 # Stage 2: Prune
@@ -122,10 +122,17 @@ COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/packages/converter 
 # Its package.json resolves the `exports`; the build stage compiled its dist.
 COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/packages/support-core/package.json ./packages/support-core/package.json
 COPY --from=build --chown=bitrateapi:nodejs /app/packages/support-core/dist ./packages/support-core/dist
-# Knowledge sources the API indexes into Qdrant on start (ADR-0075): every help article and the
-# published legal texts allowlisted in legal-knowledge-sources.ts, never the legal drafts.
-COPY --chown=bitrateapi:nodejs apps/docs/docs/help ./apps/api/knowledge/help
-COPY --chown=bitrateapi:nodejs apps/docs/docs/legal/privacy-policy.md apps/docs/docs/legal/terms-of-use.md ./apps/api/knowledge/legal/
+# The client of notifications-service, ESM as well. Copied whole for the node_modules that links it
+# to notification-contracts; the dist comes from the build stage.
+COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/packages/notification-contracts ./packages/notification-contracts
+COPY --from=build --chown=bitrateapi:nodejs /app/packages/notification-contracts/dist ./packages/notification-contracts/dist
+COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/packages/notification-client ./packages/notification-client
+COPY --from=build --chown=bitrateapi:nodejs /app/packages/notification-client/dist ./packages/notification-client/dist
+# Knowledge sources the API indexes into Qdrant on start (ADR-0075): the docs site as in
+# development. read-knowledge-files.ts reads every help article, only the published legal
+# texts allowlisted in legal-knowledge-sources.ts (never the legal drafts copied along), and
+# every other public page; to-docs-page.ts skips drafts.
+COPY --chown=bitrateapi:nodejs apps/docs/docs ./apps/api/knowledge
 ENV SUPPORT_KNOWLEDGE_DIR=/app/apps/api/knowledge
 # `task prod:migrate` runs `prisma migrate deploy` in a throwaway container from this image, so
 # the migrations have to be here even though generation happened upstream.

@@ -18,6 +18,7 @@ const TO_DOMAIN_PERMISSION = {
   'artists:restore': 'artists:restore',
   'artists:revoke-sessions': 'artists:revoke-sessions',
   'artists:export': 'artists:export',
+  'artists:promotion': 'artists:promotion',
   'tracks:read': 'tracks:read',
   'tracks:reprocess': 'tracks:reprocess',
   'tracks:delete': 'tracks:delete',

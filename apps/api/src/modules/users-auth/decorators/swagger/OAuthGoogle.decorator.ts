@@ -16,6 +16,20 @@ export function OAuthGoogleSwagger() {
       description:
         'Pass true when the user accepted the Terms of Use and Community Guidelines and read the Privacy Policy. Required to create a new account; ignored for existing accounts.',
     }),
+    ApiQuery({
+      name: 'client',
+      required: false,
+      enum: ['native'],
+      description:
+        'Pass `native` from the desktop or mobile app. The callback then returns to `bitrate://auth/callback?code=…` (or `?error=…`) instead of the web app; redeem the code at POST /api/v1/auth/oauth/exchange.',
+    }),
+    ApiQuery({
+      name: 'codeChallenge',
+      required: false,
+      type: String,
+      description:
+        'Required with `client=native`: the S256 PKCE challenge, base64url SHA-256 of the code verifier (RFC 7636).',
+    }),
     ApiResponse({
       status: HttpStatus.FOUND,
       description: 'Redirect to Google OAuth consent screen',

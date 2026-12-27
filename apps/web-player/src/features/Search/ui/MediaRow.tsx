@@ -9,6 +9,7 @@ import {
   CustomPrevIcon,
 } from '@bitrate/ui-react'
 import { useCallback, useEffect, useState } from 'react'
+import { RecommendationReasonLine } from '@/entities/Recommendation'
 import type { MediaCardItem } from '@/features/Search/model/types'
 import { MusicCardLg, SectionHeader } from '@/shared/ui'
 
@@ -95,6 +96,12 @@ export const MediaRow = ({ items, onPlayItem, title }: MediaRowProps) => {
                       : undefined
                   }
                 />
+                {item.reason ? (
+                  <RecommendationReasonLine
+                    exploration={item.exploration}
+                    reason={item.reason}
+                  />
+                ) : null}
               </CarouselItem>
             ))}
           </CarouselContent>

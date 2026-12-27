@@ -8,6 +8,12 @@ Tracked in [#567](https://github.com/Lordpluha/bitrate/issues/567). Partly an ex
 [ADR-0080](./0080-pgvector-in-postgres.md), which puts recommendation vectors
 in PostgreSQL through pgvector and states that there is no separate vector store.
 
+Note (2026-12-06): the sources grew beyond help articles and legal texts. The API image now
+bakes in the whole public docs site (`apps/docs/docs`, served at docs.bitrate.me), and every
+published page outside `help/` and `legal/` is indexed in English for all audiences, cited
+with its docs.bitrate.me link. Drafts and the legal drafts stay out. The storage decision
+below is unaffected.
+
 ## Context
 
 The support assistant ([ADR-0074](./0074-support-assistant-core-and-channels.md)) answers

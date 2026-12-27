@@ -1,16 +1,12 @@
-import type { LoginResult } from '@common/auth.types'
 import {
   clearOAuthAcceptCookie,
   clearOAuthStateCookie,
   OAUTH_STATE_COOKIE,
-  type OAuthAcceptance,
   readOAuthAcceptance,
-  setOAuthAcceptCookie,
-  setOAuthStateCookie,
-  setPendingTwoFactorCookie,
 } from '@common/auth-cookies'
 import { type AppConfig, AUTH_ROUTE_THROTTLE } from '@common/config'
-import { oauthErrorCode } from '@modules/auth-core'
+import { clearOAuthNativeCookie, readOAuthNativeChallenge } from '@common/oauth-native-cookie'
+import { type OAuthProvider, oauthErrorCode } from '@modules/auth-core'
 import { Controller, Get, Logger, Query, Req, Res } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { ApiTags } from '@nestjs/swagger'
@@ -23,12 +19,22 @@ import {
   OAuthGoogleCallbackSwagger,
   OAuthGoogleSwagger,
 } from './decorators'
+import { finishWebSignIn } from './finish-web-sign-in'
+import { NativeOAuthCodeService } from './native-oauth/native-oauth-code.service'
+import { nativeOAuthRedirect } from './native-oauth/native-oauth-redirect'
+import { oauthFailureRedirect } from './native-oauth/oauth-failure-redirect'
+import { type ListenerAcceptance, type OAuthStartQuery } from './native-oauth/oauth-start-query'
+import { startListenerOAuth } from './native-oauth/start-listener-oauth'
 import { OAuthService } from './oauth.service'
 
 /** What the provider sent back besides the state: a code, or an error when the user backed out. */
 type OAuthCallback = { code?: string; providerError?: string }
 
-/** Handles the listener-facing social sign-in round trips. */
+/**
+ * Handles the listener-facing social sign-in round trips. The web ends with session cookies in the
+ * browser; a native app ends with a one-time code on `bitrate://auth/callback`, which it redeems at
+ * `POST auth/oauth/exchange` with its PKCE verifier (see `NativeOAuthController`).
+ */
 @ApiTags('Users Auth')
 @Throttle(AUTH_ROUTE_THROTTLE)
 @Controller({ path: 'auth/oauth', version: '1' })
@@ -39,27 +45,25 @@ export class UsersOAuthController {
     private oauthService: OAuthService,
     private tokenService: TokenService,
     private config: ConfigService<AppConfig>,
+    private nativeCodes: NativeOAuthCodeService,
   ) {}
 
-  /** Runs the google auth operation. */
+  /** Starts a Google sign-in. */
   @OAuthGoogleSwagger()
   @Get('google')
   googleAuth(
     @Res() res: Response,
     @Query('acceptLegal') acceptLegal?: string,
     @Query('restoreAccount') restoreAccount?: string,
+    @Query('client') client?: string,
+    @Query('codeChallenge') codeChallenge?: string,
   ) {
-    return this.startOAuth(
-      res,
-      {
-        acceptLegal: acceptLegal === 'true',
-        ...(restoreAccount === 'true' ? { restoreAccount: true } : {}),
-      },
-      (state) => this.oauthService.getGoogleAuthUrl(state),
+    return this.startOAuth(res, { acceptLegal, restoreAccount, client, codeChallenge }, (state) =>
+      this.oauthService.getGoogleAuthUrl(state),
     )
   }
 
-  /** Runs the google callback operation. */
+  /** Finishes a Google sign-in. */
   @OAuthGoogleCallbackSwagger()
   @Get('google/callback')
   async googleCallback(
@@ -69,34 +73,25 @@ export class UsersOAuthController {
     @Res() res: Response,
     @Query('error') providerError?: string,
   ) {
-    return await this.completeOAuth(
-      req,
-      res,
-      state,
-      { code, providerError },
-      (authCode, acceptance) => this.oauthService.handleGoogleCallback(authCode, acceptance),
-    )
+    return await this.completeOAuth(req, res, state, { code, providerError }, 'google')
   }
 
-  /** Runs the facebook auth operation. */
+  /** Starts a Facebook sign-in. */
   @OAuthFacebookSwagger()
   @Get('facebook')
   facebookAuth(
     @Res() res: Response,
     @Query('acceptLegal') acceptLegal?: string,
     @Query('restoreAccount') restoreAccount?: string,
+    @Query('client') client?: string,
+    @Query('codeChallenge') codeChallenge?: string,
   ) {
-    return this.startOAuth(
-      res,
-      {
-        acceptLegal: acceptLegal === 'true',
-        ...(restoreAccount === 'true' ? { restoreAccount: true } : {}),
-      },
-      (state) => this.oauthService.getFacebookAuthUrl(state),
+    return this.startOAuth(res, { acceptLegal, restoreAccount, client, codeChallenge }, (state) =>
+      this.oauthService.getFacebookAuthUrl(state),
     )
   }
 
-  /** Runs the facebook callback operation. */
+  /** Finishes a Facebook sign-in. */
   @OAuthFacebookCallbackSwagger()
   @Get('facebook/callback')
   async facebookCallback(
@@ -106,91 +101,82 @@ export class UsersOAuthController {
     @Res() res: Response,
     @Query('error') providerError?: string,
   ) {
-    return await this.completeOAuth(
-      req,
-      res,
-      state,
-      { code, providerError },
-      (authCode, acceptance) => this.oauthService.handleFacebookCallback(authCode, acceptance),
-    )
+    return await this.completeOAuth(req, res, state, { code, providerError }, 'facebook')
   }
 
-  /**
-   * Issues a fresh CSRF state and sends the browser to the provider. What the user accepted
-   * is carried in a cookie because the provider round trip drops every query parameter.
-   */
+  /** Issues a fresh CSRF state and sends the browser to the provider. */
   private startOAuth(
     res: Response,
-    accepted: Pick<OAuthAcceptance, 'acceptLegal' | 'restoreAccount'>,
+    start: OAuthStartQuery,
     buildAuthUrl: (state: string) => string,
   ) {
     const state = this.oauthService.generateState()
-    let authUrl: string
-    try {
-      authUrl = buildAuthUrl(state)
-    } catch (err) {
-      return this.failOAuth(res, err)
-    }
-    setOAuthStateCookie(res, state)
-    setOAuthAcceptCookie(res, accepted)
-    return res.redirect(authUrl)
+    const fail = (err: unknown, isNative: boolean) => this.fail(res, err, isNative)
+    return startListenerOAuth({ res, start, state, buildAuthUrl, fail })
   }
 
   /**
    * Verifies the echoed OAuth state before exchanging the authorization code.
    *
-   * A mismatch means the callback did not come from the browser that started
-   * the flow, so it is bounced back to login rather than exchanged. A callback
-   * without a code means the user backed out at the provider. Every failure
-   * ends on the login page with an `?error=` code, never as an error body.
+   * A mismatch means the callback did not come from the browser that started the flow, so it is
+   * refused rather than exchanged. A callback without a code means the user backed out at the
+   * provider. Every failure ends on the login page, or in the app, with an `?error=` code, never
+   * as an error body.
    */
   private async completeOAuth(
     req: Request,
     res: Response,
     state: string,
     callback: OAuthCallback,
-    exchange: (
-      code: string,
-      acceptance: Pick<OAuthAcceptance, 'acceptLegal' | 'restoreAccount'>,
-    ) => Promise<LoginResult>,
+    provider: OAuthProvider,
   ) {
-    const host = this.config.getOrThrow('web').userHost
+    const challenge = readOAuthNativeChallenge(req.cookies)
+    clearOAuthNativeCookie(res)
 
     if (!state || state !== req.cookies?.[OAUTH_STATE_COOKIE]) {
-      return res.redirect(`${host}/login?error=oauth_state_mismatch`)
+      return this.redirectFailure(res, 'oauth_state_mismatch', Boolean(challenge))
     }
-
     clearOAuthStateCookie(res)
     const { acceptLegal, restoreAccount } = readOAuthAcceptance(req.cookies)
+    const acceptance: ListenerAcceptance = {
+      acceptLegal,
+      ...(restoreAccount ? { restoreAccount } : {}),
+    }
     clearOAuthAcceptCookie(res)
 
     if (callback.providerError || !callback.code) {
-      return res.redirect(`${host}/login?error=oauth_cancelled`)
+      return this.redirectFailure(res, 'oauth_cancelled', Boolean(challenge))
     }
 
-    let result: LoginResult
     try {
-      result = await exchange(callback.code, {
-        acceptLegal,
-        ...(restoreAccount ? { restoreAccount } : {}),
-      })
+      if (challenge) {
+        const user = await this.oauthService.resolveUser(provider, callback.code, acceptance)
+        const code = await this.nativeCodes.issue({ userId: user.id, challenge })
+        return res.redirect(nativeOAuthRedirect({ code }))
+      }
+      const result = await this.webSignIn(provider, callback.code, acceptance)
+      const userHost = this.config.getOrThrow('web').userHost
+      return finishWebSignIn({ res, result, tokenService: this.tokenService, userHost })
     } catch (err) {
-      return this.failOAuth(res, err)
+      return this.fail(res, err, Boolean(challenge))
     }
-
-    if ('requires2fa' in result) {
-      setPendingTwoFactorCookie(res, result.pendingToken)
-      return res.redirect(`${host}/login/2fa`)
-    }
-
-    this.tokenService.setAuthCookies(res, 'user', result.access_token, result.refresh_token)
-    return res.redirect(host)
   }
 
-  /** Sends the browser back to login with the failure's code; unexpected failures are logged. */
-  private failOAuth(res: Response, err: unknown) {
+  private webSignIn(provider: OAuthProvider, code: string, acceptance: ListenerAcceptance) {
+    return provider === 'google'
+      ? this.oauthService.handleGoogleCallback(code, acceptance)
+      : this.oauthService.handleFacebookCallback(code, acceptance)
+  }
+
+  /** Sends the browser to the failure's code; unexpected failures are logged. */
+  private fail(res: Response, err: unknown, isNative: boolean) {
     const code = oauthErrorCode(err)
     if (code === 'oauth_failed') this.logger.error('Social sign-in failed', err)
-    return res.redirect(`${this.config.getOrThrow('web').userHost}/login?error=${code}`)
+    return this.redirectFailure(res, code, isNative)
+  }
+
+  private redirectFailure(res: Response, code: string, isNative: boolean) {
+    const userHost = this.config.getOrThrow('web').userHost
+    return res.redirect(oauthFailureRedirect({ code, isNative, userHost }))
   }
 }

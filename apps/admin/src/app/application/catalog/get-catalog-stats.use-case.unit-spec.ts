@@ -1,89 +1,42 @@
 import { TestBed } from '@angular/core/testing'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  type ListTracksQuery,
-  type ProcessingAttempt,
-  type Track,
-  type TrackAudioSource,
-  type TrackDetail,
-  TrackRepository,
-} from '@domain/track'
-import type { BatchResult, Page } from '@domain/shared'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { type Track, TrackRepository } from '@domain/track'
+import { StubTrackRepository, track } from '@testing/track'
 import { GetCatalogStatsUseCase } from './get-catalog-stats.use-case'
 
-const list = vi.fn<(query: ListTracksQuery) => Promise<Page<Track>>>()
-
-class StubTrackRepository extends TrackRepository {
-  override list(query: ListTracksQuery): Promise<Page<Track>> {
-    return list(query)
-  }
-
-  override getById(): Promise<TrackDetail> {
-    throw new Error('not used')
-  }
-
-  override reprocess(): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override takeDown(): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override takeDownMany(): Promise<BatchResult> {
-    throw new Error('not used')
-  }
-
-  override restore(): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override listProcessingAttempts(): Promise<Page<ProcessingAttempt>> {
-    throw new Error('not used')
-  }
-
-  override probeAudio(): Promise<TrackAudioSource> {
-    throw new Error('not used')
-  }
-}
-
-function track(overrides: Partial<Track> = {}): Track {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+/** A fresh upload still in the transcoder — the oldest one dates the processing backlog. */
+const processingTrack = (overrides: Partial<Track> = {}) =>
+  track({
     title: 'Late Signal',
     artistUsername: 'outer.loop',
-    coverUrl: null,
     processingStatus: 'PROCESSING',
-    processingError: null,
-    processingAttempts: 1,
     processingStartedAt: new Date('2026-10-22T11:18:00.000Z'),
-    processingFinishedAt: null,
     updatedAt: new Date('2026-10-22T11:18:00.000Z'),
-    takenDownAt: null,
     createdAt: new Date('2026-10-22T11:17:00.000Z'),
     ...overrides,
-  }
-}
+  })
 
 const TOTALS = { READY: 1284, PROCESSING: 47, FAILED: 3 }
+
+let tracks: StubTrackRepository
 
 function create(): GetCatalogStatsUseCase {
   TestBed.resetTestingModule()
   TestBed.configureTestingModule({
-    providers: [{ provide: TrackRepository, useClass: StubTrackRepository }],
+    providers: [{ provide: TrackRepository, useValue: tracks }],
   })
   return TestBed.inject(GetCatalogStatsUseCase)
 }
 
 describe('GetCatalogStatsUseCase', () => {
   beforeEach(() => {
-    list.mockReset()
+    tracks = new StubTrackRepository()
   })
 
   it('counts live tracks by where they are in the pipeline', async () => {
-    list.mockImplementation(({ filter }) =>
+    tracks.listMock.mockImplementation(({ filter }) =>
       Promise.resolve({
-        items: filter.processingStatus === 'PROCESSING' ? [track()] : [],
+        items: filter.processingStatus === 'PROCESSING' ? [processingTrack()] : [],
         total: filter.processingStatus ? TOTALS[filter.processingStatus] : 0,
         page: 1,
         limit: 1,
@@ -99,11 +52,11 @@ describe('GetCatalogStatsUseCase', () => {
   })
 
   it('counts only live tracks, and dates the oldest one still processing', async () => {
-    list.mockResolvedValue({ items: [], total: 0, page: 1, limit: 1 })
+    tracks.listMock.mockResolvedValue({ items: [], total: 0, page: 1, limit: 1 })
 
     await create().execute()
 
-    expect(list).toHaveBeenCalledWith({
+    expect(tracks.listMock).toHaveBeenCalledWith({
       page: 1,
       limit: 1,
       filter: {
@@ -112,7 +65,7 @@ describe('GetCatalogStatsUseCase', () => {
         sort: { field: 'createdAt', direction: 'asc' },
       },
     })
-    expect(list).toHaveBeenCalledWith({
+    expect(tracks.listMock).toHaveBeenCalledWith({
       page: 1,
       limit: 1,
       filter: { processingStatus: 'FAILED', status: 'active' },
@@ -120,8 +73,8 @@ describe('GetCatalogStatsUseCase', () => {
   })
 
   it('falls back to the upload time when processing never started', async () => {
-    list.mockResolvedValue({
-      items: [track({ processingStartedAt: null })],
+    tracks.listMock.mockResolvedValue({
+      items: [processingTrack({ processingStartedAt: null })],
       total: 1,
       page: 1,
       limit: 1,
@@ -133,7 +86,7 @@ describe('GetCatalogStatsUseCase', () => {
   })
 
   it('fails when any count fails', async () => {
-    list.mockImplementation(({ filter }) =>
+    tracks.listMock.mockImplementation(({ filter }) =>
       filter.processingStatus === 'FAILED'
         ? Promise.reject(new Error('down'))
         : Promise.resolve({ items: [], total: 1, page: 1, limit: 1 }),

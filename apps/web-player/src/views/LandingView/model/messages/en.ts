@@ -107,28 +107,6 @@ export const en = {
   'status.checked': 'Checked {time}',
   'status.never': 'Not checked yet',
   'status.toggle': 'Show system status',
-  'assistant.open': 'Open the Bitrate assistant',
-  'assistant.close': 'Close the assistant',
-  'assistant.title': 'Bitrate assistant',
-  'assistant.status': 'Demo · canned answers',
-  'assistant.welcome': 'Hi, I am the Bitrate assistant',
-  'assistant.welcome_hint':
-    'Ask about the player, the artist portal or how Bitrate works.',
-  'assistant.placeholder': 'Ask about Bitrate…',
-  'assistant.message': 'Message',
-  'assistant.send': 'Send',
-  'assistant.thinking': 'Thinking…',
-  'assistant.q1': 'What is Bitrate?',
-  'assistant.q2': 'How do Jams work?',
-  'assistant.q3': 'Is it free?',
-  'assistant.a_what':
-    'Bitrate is a music player in your browser, with a portal for artists to release and grow their music.',
-  'assistant.a_jam':
-    'Start a Jam from what you are playing: friends join and everyone hears the same second of one shared queue.',
-  'assistant.a_free':
-    'Listening in the browser is free. Plans with extras come later.',
-  'assistant.a_default':
-    'This is a demo assistant with a few prepared answers. Try asking what Bitrate is, how Jams work or whether it is free.',
   'team.role_author': 'Author',
   'team.role_contributor': 'Contributor',
   'team.bio_author': 'Author and maintainer of Bitrate.',
@@ -160,8 +138,6 @@ export const en = {
   'scene.partners': 'Partners',
   'scene.team': 'Team',
   'scene.cta': 'Start',
-  'assistant.disclaimer':
-    'Demo answers. Do not share passwords or payment details.',
   'chrome.github_aria': 'Bitrate on GitHub (opens in a new tab)',
   'chrome.language': 'Language',
   'chrome.open_player': 'Open player',

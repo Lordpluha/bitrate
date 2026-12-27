@@ -4,67 +4,34 @@ import { TestBed } from '@angular/core/testing'
 import { provideRouter, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
 import { SessionStore } from '@application/session'
-import {
-  type CreateGenreInput,
-  type Genre,
-  GenreRepository,
-  type ListGenresQuery,
-  type UpdateGenreInput,
-} from '@domain/genre'
-import type { Page } from '@domain/shared'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { type Genre, GenreRepository } from '@domain/genre'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { GenresPage } from './genres'
 import { provideTestTransloco } from '@testing/transloco'
+import { genre as sharedGenre, StubGenreRepository } from '@testing/genre'
 
 function genre(overrides: Partial<Genre> = {}): Genre {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+  return sharedGenre({
     slug: 'synthwave',
     name: 'Synthwave',
     description: null,
     color: '#ff00aa',
-    counts: { tracks: 0, albums: 0, artists: 0 },
     createdAt: new Date('2026-09-01T00:00:00.000Z'),
     updatedAt: new Date('2026-09-01T00:00:00.000Z'),
     ...overrides,
-  }
-}
-
-const list = vi.fn<(query: ListGenresQuery) => Promise<Page<Genre>>>()
-const remove = vi.fn<(id: string) => Promise<void>>()
-
-class StubGenreRepository extends GenreRepository {
-  override list(query: ListGenresQuery): Promise<Page<Genre>> {
-    return list(query)
-  }
-
-  override get(_id: string): Promise<Genre> {
-    throw new Error('not used')
-  }
-
-  override create(_input: CreateGenreInput): Promise<Genre> {
-    throw new Error('not used')
-  }
-
-  override update(_input: UpdateGenreInput): Promise<Genre> {
-    throw new Error('not used')
-  }
-
-  override delete(id: string): Promise<void> {
-    return remove(id)
-  }
+  })
 }
 
 const routes: Routes = [{ path: 'genres', component: GenresPage }]
 
 describe('GenresPage', () => {
   let harness: RouterTestingHarness
+  let genres: StubGenreRepository
 
   beforeEach(async () => {
-    list.mockReset()
-    remove.mockReset()
-    remove.mockResolvedValue(undefined)
-    list.mockResolvedValue({
+    genres = new StubGenreRepository()
+    genres.deleteMock.mockResolvedValue(undefined)
+    genres.listMock.mockResolvedValue({
       items: [
         genre(),
         genre({
@@ -86,7 +53,7 @@ describe('GenresPage', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: GenreRepository, useClass: StubGenreRepository },
+        { provide: GenreRepository, useValue: genres },
       ],
     })
     TestBed.inject(SessionStore).set({
@@ -124,7 +91,7 @@ describe('GenresPage', () => {
     button?.click()
     await harness.fixture.whenStable()
 
-    expect(remove).not.toHaveBeenCalled()
+    expect(genres.deleteMock).not.toHaveBeenCalled()
     expect(document.body.textContent).toContain('Permanently delete “Synthwave”')
 
     const confirm = [...document.body.querySelectorAll<HTMLButtonElement>('button')].find(
@@ -133,6 +100,6 @@ describe('GenresPage', () => {
     confirm?.click()
     await harness.fixture.whenStable()
 
-    expect(remove).toHaveBeenCalledWith('3f2504e0-4f89-41d3-9a0c-0305e82c3301')
+    expect(genres.deleteMock).toHaveBeenCalledWith('3f2504e0-4f89-41d3-9a0c-0305e82c3301')
   })
 })

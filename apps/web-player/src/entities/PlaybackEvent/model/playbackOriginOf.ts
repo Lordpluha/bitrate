@@ -12,7 +12,8 @@ type PlaybackOriginInput = {
 
 /**
  * Reads where a play came from out of the player store's `currentPlaylistId`, whose values the
- * views set: `album:<id>`, `artist:<id>`, `liked-songs`, or a bare playlist id. A single track
+ * views set: `album:<id>`, `artist:<id>`, `radio:<seed track id>`, `autoplay:<seed track id>`,
+ * `liked-songs`, or a bare playlist id. A single track
  * started from search, home or charts carries no context yet and reports `OTHER`.
  */
 export const playbackOriginOf = ({
@@ -26,6 +27,11 @@ export const playbackOriginOf = ({
     return { source: 'ALBUM', sourceId: id }
   if (prefix === 'artist' && id && UUID.test(id))
     return { source: 'ARTIST', sourceId: id }
+  /* a station or autoplay continuation; the id is the seed track */
+  if (prefix === 'radio' && id && UUID.test(id))
+    return { source: 'RADIO', sourceId: id }
+  if (prefix === 'autoplay' && id && UUID.test(id))
+    return { source: 'AUTOPLAY', sourceId: id }
   if (UUID.test(currentPlaylistId))
     return { source: 'PLAYLIST', sourceId: currentPlaylistId }
   return { source: 'OTHER' }

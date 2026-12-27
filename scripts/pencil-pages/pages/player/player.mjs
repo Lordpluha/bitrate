@@ -30,6 +30,9 @@ import {
 import { APP_STATES } from '../../pages-app.mjs'
 import { COMMENT_STATES } from '../../pages-comments.mjs'
 import { homeContent as islandHome } from '../../pages-island.mjs'
+import { REASON_STATES } from './recs-reasons.mjs'
+import { RADIO_STATES } from './radio.mjs'
+import { SIMILAR_STATES } from './similar-tracks.mjs'
 import {
   mrows,
   pageTitle,
@@ -125,7 +128,12 @@ function nowPlayingMobile() {
 export const playerPages = {
   /* ---------- main app ---------- */
   player: {
-    extraStates: [...COMMENT_STATES, ...APP_STATES.player],
+    extraStates: [
+      ...COMMENT_STATES,
+      ...APP_STATES.player,
+      ...REASON_STATES.player,
+      ...SIMILAR_STATES,
+    ],
     file: 'web-player-main.pen',
     title: 'Home',
     route: '/main',
@@ -273,9 +281,10 @@ export const playerPages = {
   },
 
   queue: {
+    extraStates: RADIO_STATES,
     title: 'Queue',
     route: '/main/queue',
-    context: 'Now playing, next in queue, next from the context.',
+    context: 'Now playing, next in queue, next from the context (a playlist, radio or autoplay).',
     desktop: () =>
       Desktop(
         'Queue',

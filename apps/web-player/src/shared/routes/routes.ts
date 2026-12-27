@@ -30,6 +30,8 @@ export const ROUTES = {
   profile: '/main/profile',
   recents: '/main/recents',
   settings: '/main/preferences',
+  /** The taste picker: after sign-up, and from settings. */
+  tastePicker: '/main/taste',
   queue: '/main/queue',
   lyrics: '/main/lyrics',
   playlist: (id: string) => `/main/playlist/${id}`,

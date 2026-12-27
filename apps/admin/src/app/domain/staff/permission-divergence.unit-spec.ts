@@ -1,19 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { staffMember as member } from '@testing/staff'
 import { permissionDivergence } from './permission-divergence'
-import type { StaffMember } from './staff-member'
-
-function member(overrides: Partial<StaffMember> = {}): StaffMember {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    email: 'ops@bitrate.me',
-    username: 'ops',
-    role: { id: 'role-id', name: 'MODERATOR', permissions: ['reports:read'] },
-    permissions: ['reports:read'],
-    deactivatedAt: null,
-    createdAt: new Date('2026-09-01T00:00:00.000Z'),
-    ...overrides,
-  }
-}
 
 describe('permissionDivergence', () => {
   it('finds no diff when the operator matches the template', () => {

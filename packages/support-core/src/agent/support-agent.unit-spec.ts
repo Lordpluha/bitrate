@@ -37,6 +37,21 @@ describe('SupportAgent turn', () => {
     })
   })
 
+  it('cites each document once, however many of its chunks were found', async () => {
+    const secondChunk = { ...deleteAccountHit, chunkId: 'listener/en/delete-account#1' }
+    const { agent } = setupAgent(
+      [searchStep('delete account'), { text: 'Email us.' }],
+      [deleteAccountHit, secondChunk],
+    )
+
+    const events = await collect(
+      agent.respond({ conversation: conversation(), message: 'How do I delete my account?' }),
+    )
+
+    const cited = events.filter((event) => event.type === 'citation')
+    expect(cited).toHaveLength(1)
+  })
+
   it('hands off to an operator with a fixed message in the user’s language (AC-3)', async () => {
     const { agent, model } = setupAgent([
       {

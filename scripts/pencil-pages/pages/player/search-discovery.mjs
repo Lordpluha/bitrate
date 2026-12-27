@@ -32,6 +32,7 @@ import {
   state,
 } from '../../ui.mjs'
 import { T5, mrows, pageTitle, std, LIB_ITEMS, songs } from './shared.mjs'
+import { REASON_STATES } from './recs-reasons.mjs'
 
 /* ---------------- music pages ---------------- */
 const GENRES = [
@@ -292,6 +293,7 @@ export const searchDiscoveryPages = {
     }),
   },
   discovery: {
+    extraStates: REASON_STATES.discovery,
     title: 'Discovery',
     route: 'concept — backlog "Smart Recommendations", "Music Discovery Graph"',
     context: 'Listener-controlled recommendation filters and the influence graph. Concept.',

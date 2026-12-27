@@ -120,7 +120,7 @@
         "jest.mutation-setup.ts"
       ],
       "ignoreBinaries": ["eas"],
-      "ignoreDependencies": ["expo-updates"]
+      "ignoreDependencies": ["babel-jest", "expo-updates"]
     },
     "packages/converter": {
       "entry": ["src/ffmpeg-process.d.ts"],
@@ -128,6 +128,16 @@
     },
     "packages/support-core": {
       "entry": ["src/index.ts", "src/ai-sdk/index.ts", "src/client/index.ts"]
+    },
+    "apps/notifications-service": {
+      "entry": ["src/main.ts", "src/instrument.ts", "test/**/*.e2e-spec.ts"],
+      "ignoreBinaries": ["psql"]
+    },
+    "packages/notification-contracts": {
+      "entry": ["src/index.ts"]
+    },
+    "packages/notification-client": {
+      "entry": ["src/index.ts"]
     },
     "packages/ncs-parser": {
       "entry": ["src/main.ts", "tests/*.test.ts"]

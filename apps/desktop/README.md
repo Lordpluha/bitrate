@@ -121,14 +121,30 @@ A newer version is offered in a card; it downloads only after **Update** and ins
 | `bitrate://artist/<username>`, `user/<username>` | artist page, listener profile |
 | `bitrate://search?q=<query>` | search |
 | `bitrate://library`, `liked-songs`, `queue`, `charts`, `recents`, `notifications`, `friends`, `stats` | that screen |
+| `bitrate://auth/callback?code=<code>` or `?error=<oauth_*>` | the end of a Google/Facebook sign-in |
 
 Anything else is ignored.
 
+## Google and Facebook sign-in
+
+The provider's page runs in the system browser, whose cookies the app cannot see, so the API
+hands the sign-in back with a one-time code:
+
+1. The login or registration screen makes a PKCE pair (`entities/session/lib/createPkce.ts`),
+   keeps the verifier in session storage and calls the `start_social_sign_in` command with the
+   provider and the S256 challenge. Rust (`src-tauri/src/social_sign_in`) checks both and opens
+   `<BITRATE_API_URL>/api/v1/auth/oauth/<provider>?client=native&codeChallenge=…` in the browser;
+   the renderer never learns the API address.
+2. The API returns to `bitrate://auth/callback?code=…` (valid 60 s, once, bound to the
+   challenge). `deep_link` passes only a well-formed `code` or `error` on to
+   `/auth/oauth-callback`.
+3. `OAuthCallbackScreen` posts the code and the verifier to `POST /api/v1/auth/oauth/exchange`
+   through the loopback origin, so the session cookies land in the app — or the 2FA step opens.
+
+The command is the only native permission this adds (`allow-start-social-sign-in`).
+
 ## Known limits
 
-- **Google/Facebook sign-in** does not complete inside the app yet: the provider's page opens
-  in the system browser, whose cookies the app cannot see. Email + password and 2FA work.
-  Finishing OAuth needs an API hand-off (a one-time code returned to `bitrate://auth/...`).
 - Versions released before in-app updates cannot update themselves: install a newer one once by
   hand.
 - No offline mode or downloads yet (not started on any surface).

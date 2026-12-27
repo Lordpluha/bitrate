@@ -6,6 +6,8 @@ export const ROUTES = {
   forgotPassword: '/auth/forgot-password',
   resetPassword: '/auth/reset-password',
   verifyEmail: '/auth/verify-email',
+  /** Where `bitrate://auth/callback` lands after a Google or Facebook sign-in. */
+  oauthCallback: '/auth/oauth-callback',
 
   home: '/main',
   search: '/main/search',

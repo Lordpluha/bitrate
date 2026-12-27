@@ -44,7 +44,10 @@ describe('UsersOAuthController legal acceptance', () => {
 
   beforeEach(() => {
     oauthService = makeOAuthServiceMock()
-    controller = new UsersOAuthController(oauthService, makeTokenServiceMock(), makeConfigMock())
+    controller = new UsersOAuthController(oauthService, makeTokenServiceMock(), makeConfigMock(), {
+      issue: jest.fn(),
+      redeem: jest.fn(),
+    } as never)
   })
 
   it('remembers acceptance from the start request for the callback', () => {
@@ -128,7 +131,10 @@ describe('UsersOAuthController failures', () => {
 
   beforeEach(() => {
     oauthService = makeOAuthServiceMock()
-    controller = new UsersOAuthController(oauthService, makeTokenServiceMock(), makeConfigMock())
+    controller = new UsersOAuthController(oauthService, makeTokenServiceMock(), makeConfigMock(), {
+      issue: jest.fn(),
+      redeem: jest.fn(),
+    } as never)
   })
 
   const callback = (res: Response, code?: string, providerError?: string) =>

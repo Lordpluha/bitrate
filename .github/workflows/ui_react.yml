@@ -69,6 +69,8 @@ jobs:
       run-biome: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-biome'] == 'true' || true }}
       run-tests: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-tests'] == 'true' || true }}
       run-screenshot: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs['run-screenshot'] == 'true' || false }}
+    secrets:
+      gist-token: ${{ github.ref == 'refs/heads/develop' && secrets.COVERAGE_GIST_TOKEN || '' }}
 
   ui-react-master:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'master') }}

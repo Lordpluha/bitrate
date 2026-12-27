@@ -6,46 +6,10 @@ import type { ProcessingAttempt } from '@domain/track'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProcessingHistory } from './processing-history'
 import { provideTestTransloco } from '@testing/transloco'
+import { processingAttempt } from '@testing/track'
 
-function attempt(overrides: Partial<ProcessingAttempt> = {}): ProcessingAttempt {
-  return {
-    id: '9f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    trackId: '9f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    sourceFileName: 'source.wav',
-    jobId: 'job-1',
-    attempt: 1,
-    maxAttempts: 5,
-    trigger: 'UPLOAD',
-    status: 'SUCCEEDED',
-    willRetry: false,
-    deadLetterJobId: null,
-    startedAt: new Date('2026-09-01T10:00:00.000Z'),
-    finishedAt: new Date('2026-09-01T10:02:00.000Z'),
-    durationMs: 120_000,
-    lastProgress: 100,
-    failedStep: null,
-    stepDetail: null,
-    errorCode: null,
-    errorName: null,
-    errorMessage: null,
-    errorStack: null,
-    retryable: null,
-    commandSummary: null,
-    stderrTail: null,
-    exitCode: null,
-    signal: null,
-    inputBytes: null,
-    inputCodec: null,
-    inputContainer: null,
-    inputBitrateKbps: null,
-    inputDurationSec: null,
-    workerHost: 'api-1',
-    workerPid: 42,
-    workerRelease: null,
-    createdAt: new Date('2026-09-01T10:00:00.000Z'),
-    ...overrides,
-  }
-}
+const attempt = (overrides: Partial<ProcessingAttempt> = {}): ProcessingAttempt =>
+  processingAttempt({ workerHost: 'api-1', ...overrides })
 
 const execute = vi.fn<() => Promise<Page<ProcessingAttempt>>>()
 

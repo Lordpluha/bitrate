@@ -6,6 +6,7 @@ import type { TrackAudioFile, TrackAudioSource, TrackDetail } from '@domain/trac
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest'
 import { TrackAudioPlayer } from './track-audio-player'
 import { provideTestTransloco } from '@testing/transloco'
+import { trackAudioFile, trackDetail } from '@testing/track'
 
 const TRACK_ID = '9f2504e0-4f89-41d3-9a0c-0305e82c3301'
 
@@ -41,36 +42,24 @@ type BitratePlayerStub = HTMLElement & {
 }
 
 function cmaf(bitrate: number): TrackAudioFile {
-  return { id: `cmaf-${bitrate}`, format: 'cmaf', bitrate, codec: 'mp4a.40.2', size: 2048 }
+  return trackAudioFile({ id: `cmaf-${bitrate}`, bitrate, size: 2048 })
 }
 
+/** A finished track with three CMAF renditions and an Opus one the player must skip. */
 function detail(overrides: Partial<TrackDetail> = {}): TrackDetail {
-  return {
+  return trackDetail({
     id: TRACK_ID,
-    title: 'Night Drive',
     artistId: '9f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    artistUsername: 'dj-test',
-    coverUrl: null,
-    processingStatus: 'READY',
-    processingError: null,
-    processingAttempts: 1,
-    processingStartedAt: null,
     processingFinishedAt: new Date('2026-09-01T10:02:00.000Z'),
     updatedAt: new Date('2026-09-01T10:02:00.000Z'),
-    takenDownAt: null,
-    createdAt: new Date('2026-09-01T09:59:00.000Z'),
     audioFiles: [
       cmaf(128),
       cmaf(320),
       cmaf(192),
-      { id: 'opus-320', format: 'opus', bitrate: 320, codec: 'opus', size: 2048 },
+      trackAudioFile({ id: 'opus-320', format: 'opus', bitrate: 320, codec: 'opus', size: 2048 }),
     ],
-    artists: [],
-    genres: [],
-    albums: [],
-    openReportCount: 0,
     ...overrides,
-  }
+  })
 }
 
 function source(bitrate: number): TrackAudioSource {

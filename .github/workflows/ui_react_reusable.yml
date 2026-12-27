@@ -18,6 +18,10 @@ on:
         required: false
         default: false
         type: boolean
+    secrets:
+      gist-token:
+        description: Token with the gist scope for the README coverage badge. Without it the badge is not updated.
+        required: false
 
 permissions:
   contents: read
@@ -75,7 +79,16 @@ jobs:
         uses: $/.github/actions/setup-node-pnpm
 
       - name: Run unit tests
-        run: pnpm --filter @bitrate/ui-react run test:unit
+        run: pnpm --filter @bitrate/ui-react run test:unit --coverage --coverage.reporter=lcov
+
+      - name: Update coverage badge
+        uses: ./.github/actions/coverage-badge
+        with:
+          lcov: packages/ui-react/coverage/lcov.info
+          label: ui-react coverage
+          gist-id: 08d9c879321c25344327d2e31acab37d
+          file: coverage-ui-react.json
+          token: ${{ secrets.gist-token }}
 
   integration:
     if: ${{ always() && inputs.run-tests && (!inputs.run-biome || needs.biome.result == 'success') }}

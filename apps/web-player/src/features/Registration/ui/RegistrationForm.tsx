@@ -142,7 +142,12 @@ export const RegistrationForm = () => {
       </Form>
 
       <AuthOrDivider />
-      <OAuthButtons accepted={form.watch('acceptLegal')} />
+      <OAuthButtons
+        accepted={form.watch('acceptLegal')}
+        onConsentMissing={() =>
+          void form.trigger('acceptLegal', { shouldFocus: true })
+        }
+      />
       <AuthFooterLink
         href={ROUTES.auth.login}
         lead={t('auth.registration.hasAccount')}

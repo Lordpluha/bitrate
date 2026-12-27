@@ -14,6 +14,7 @@ import type { ProcessingAttempt, TrackDetail } from '@domain/track'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { TrackDetailPage } from './track-detail'
 import { provideTestTransloco } from '@testing/transloco'
+import { trackDetail } from '@testing/track'
 
 const ADMIN_STAFF = {
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
@@ -24,29 +25,16 @@ const ADMIN_STAFF = {
   permissions: [],
 }
 
-function detail(overrides: Partial<TrackDetail> = {}): TrackDetail {
-  return {
+/** A finished track with no renditions listed. */
+const detail = (overrides: Partial<TrackDetail> = {}): TrackDetail =>
+  trackDetail({
     id: '9f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Night Drive',
     artistId: '9f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    artistUsername: 'dj-test',
-    coverUrl: null,
-    processingStatus: 'READY',
-    processingError: null,
-    processingAttempts: 1,
-    processingStartedAt: null,
     processingFinishedAt: new Date('2026-09-01T10:02:00.000Z'),
     updatedAt: new Date('2026-09-01T10:02:00.000Z'),
-    takenDownAt: null,
-    createdAt: new Date('2026-09-01T09:59:00.000Z'),
     audioFiles: [],
-    artists: [],
-    genres: [],
-    albums: [],
-    openReportCount: 0,
     ...overrides,
-  }
-}
+  })
 
 const getTrack = vi.fn<() => Promise<TrackDetail>>()
 const reprocessTrack = vi.fn<() => Promise<void>>()

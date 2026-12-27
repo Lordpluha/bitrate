@@ -66,8 +66,8 @@ overrides:
   "ws@7": "^7.5.14"
   "ws@8": "^8.23.0"
   # Security floors for transitive deps (Dependabot alerts, Nov 2026).
-  # Angular 22.2.3 pins vite 8.3.0; 8.3.5 (>=8.3.3) fixes the dev-server and launch-editor advisories.
-  "vite@8": "8.3.5"
+  # Angular 22.2.3 pins vite 8.3.0; 8.3.7 fixes the dev-server advisories, including the RCE in GHSA-p4f5-76q4-ffq7.
+  "vite@8": "8.3.7"
   "launch-editor": "^2.14.2"
   # sockjs (Docusaurus dev server) asks for 0.7; the fixes exist only in 0.8.
   "websocket-driver": "^0.8.2"
@@ -85,6 +85,8 @@ overrides:
   "zod": "4.6.7"
   "@tanstack/react-query": "5.108.4"
   "@tanstack/react-query-devtools": "5.108.4"
+  # mermaid (docs) asks for ~1.52; the template injection fix (GHSA-mc5p-3gj7-h877) is in 1.53.1.
+  "es-toolkit": "^1.53.1"
 
 # Advisories with no patched release anywhere. Both packages run only inside Expo's build
 # tooling (@expo/cli code signing, Metro's file map) for apps/mobile, never in a served runtime.

@@ -3,23 +3,23 @@ import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 import { RoleRepository, type Role } from '@domain/role'
 import { type CreateStaffInput, StaffRepository, type StaffMember } from '@domain/staff'
+import { role as sharedRole } from '@testing/role'
+import { staffMember } from '@testing/staff'
 import { provideTestTransloco } from '@testing/transloco'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { StaffCreatePage } from './staff-create'
 
 function role(overrides: Partial<Role> = {}): Role {
-  return {
+  return sharedRole({
     id: 'role-moderator',
     name: 'MODERATOR',
-    description: null,
     builtIn: true,
     permissions: ['reports:read', 'artists:read'],
     holders: 3,
-    divergentHolders: 0,
     createdAt: new Date('2026-01-01T00:00:00.000Z'),
     updatedAt: new Date('2026-01-01T00:00:00.000Z'),
     ...overrides,
-  }
+  })
 }
 
 const MODERATOR_ROLE = role()
@@ -31,7 +31,7 @@ const CUSTOM_ROLE = role({
 })
 
 function createdMember(): StaffMember {
-  return {
+  return staffMember({
     id: 'new-id',
     email: 'new@bitrate.me',
     username: 'newops',
@@ -41,9 +41,7 @@ function createdMember(): StaffMember {
       permissions: MODERATOR_ROLE.permissions,
     },
     permissions: MODERATOR_ROLE.permissions,
-    deactivatedAt: null,
-    createdAt: new Date('2026-09-01T00:00:00.000Z'),
-  }
+  })
 }
 
 function setInputValue(el: HTMLInputElement, value: string): void {

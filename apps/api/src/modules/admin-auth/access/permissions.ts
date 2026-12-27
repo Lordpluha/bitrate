@@ -12,6 +12,8 @@ export const PERMISSIONS = [
   'artists:restore',
   'artists:revoke-sessions',
   'artists:export',
+  /** Turn AI promotion (a paid model) on or off per artist; administrators only by default. */
+  'artists:promotion',
   'tracks:read',
   'tracks:reprocess',
   'tracks:delete',

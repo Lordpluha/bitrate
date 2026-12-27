@@ -5,83 +5,29 @@ import { provideRouter, Router, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
 import { SessionStore } from '@application/session'
 import type { Permission } from '@domain/access'
-import {
-  type ListReportsQuery,
-  type ModerationReport,
-  ModerationReportRepository,
-  type ReportDetail,
-} from '@domain/moderation'
-import type { BatchResult, Page } from '@domain/shared'
+import { type ModerationReport, ModerationReportRepository } from '@domain/moderation'
 import { ExportRepository } from '@domain/export'
 import { FileSaver } from '@presentation/components'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ModerationQueue } from './moderation'
 import { provideTestTransloco } from '@testing/transloco'
+import { StubExportRepository } from '@testing/export'
+import { moderationReport, StubReportRepository } from '@testing/moderation'
 
 const FIRST = '3f2504e0-4f89-41d3-9a0c-0305e82c3301'
 const SECOND = '3f2504e0-4f89-41d3-9a0c-0305e82c3302'
 
 function report(overrides: Partial<ModerationReport> = {}): ModerationReport {
-  return {
-    id: FIRST,
+  return moderationReport({
     reporterId: '3f2504e0-4f89-41d3-9a0c-0305e82c3310',
     entityType: 'track',
     entityId: '3f2504e0-4f89-41d3-9a0c-0305e82c3320',
-    reason: 'Copyright',
-    details: null,
-    status: 'OPEN',
-    resolvedAt: null,
-    createdAt: new Date('2026-09-14T12:00:00.000Z'),
     ...overrides,
-  }
+  })
 }
 
-const list = vi.fn<(query: ListReportsQuery) => Promise<Page<ModerationReport>>>()
-const resolveMany = vi.fn<(ids: readonly string[]) => Promise<BatchResult>>()
-const dismissMany = vi.fn<(ids: readonly string[]) => Promise<BatchResult>>()
-
-class StubReportRepository extends ModerationReportRepository {
-  override list(query: ListReportsQuery): Promise<Page<ModerationReport>> {
-    return list(query)
-  }
-
-  override getById(_id: string): Promise<ReportDetail> {
-    throw new Error('not used')
-  }
-
-  override setStatus(): Promise<ModerationReport> {
-    throw new Error('not used')
-  }
-
-  override resolveMany(ids: readonly string[]): Promise<BatchResult> {
-    return resolveMany(ids)
-  }
-
-  override dismissMany(ids: readonly string[]): Promise<BatchResult> {
-    return dismissMany(ids)
-  }
-}
-
-const exportReports = vi.fn<ExportRepository['exportReports']>()
-
-/** Only the export this page uses is exercised; the others fail loudly if reached. */
-class StubExportRepository extends ExportRepository {
-  override exportUsers(): ReturnType<ExportRepository['exportUsers']> {
-    throw new Error('not used')
-  }
-
-  override exportArtists(): ReturnType<ExportRepository['exportArtists']> {
-    throw new Error('not used')
-  }
-
-  override exportTracks(): ReturnType<ExportRepository['exportTracks']> {
-    throw new Error('not used')
-  }
-
-  override exportReports(...args: Parameters<ExportRepository['exportReports']>) {
-    return exportReports(...args)
-  }
-}
+let reports: StubReportRepository
+let exporter: StubExportRepository
 
 const routes: Routes = [{ path: 'moderation', component: ModerationQueue }]
 
@@ -106,10 +52,9 @@ describe('ModerationQueue — batch actions', () => {
     )
 
   beforeEach(async () => {
-    list.mockReset()
-    resolveMany.mockReset()
-    dismissMany.mockReset()
-    list.mockResolvedValue({
+    reports = new StubReportRepository()
+    exporter = new StubExportRepository()
+    reports.listMock.mockResolvedValue({
       items: [report({ id: FIRST }), report({ id: SECOND, reason: 'Spam' })],
       total: 2,
       page: 1,
@@ -123,8 +68,8 @@ describe('ModerationQueue — batch actions', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: ModerationReportRepository, useClass: StubReportRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: ModerationReportRepository, useValue: reports },
+        { provide: ExportRepository, useValue: exporter },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -156,7 +101,7 @@ describe('ModerationQueue — batch actions', () => {
 
   it('dismisses the selected reports after one confirm and summarises each row', async () => {
     operator(['reports:read', 'reports:advance'])
-    dismissMany.mockResolvedValue({
+    reports.dismissManyMock.mockResolvedValue({
       items: [
         { id: FIRST, outcome: 'succeeded' },
         { id: SECOND, outcome: 'failed', failure: { code: 'NOT_FOUND', message: 'Report gone' } },
@@ -175,13 +120,13 @@ describe('ModerationQueue — batch actions', () => {
     await harness.fixture.whenStable()
     const confirm = dialog()
     expect(confirm?.querySelectorAll('li')).toHaveLength(2)
-    expect(dismissMany).not.toHaveBeenCalled()
+    expect(reports.dismissManyMock).not.toHaveBeenCalled()
 
     button(confirm, 'Dismiss reports')?.click()
     await harness.fixture.whenStable()
 
-    expect(dismissMany).toHaveBeenCalledWith([FIRST, SECOND])
-    expect(resolveMany).not.toHaveBeenCalled()
+    expect(reports.dismissManyMock).toHaveBeenCalledWith([FIRST, SECOND])
+    expect(reports.resolveManyMock).not.toHaveBeenCalled()
     expect(dialog()?.textContent).toContain('1 succeeded, 1 failed')
     expect(dialog()?.textContent).toContain('Report gone')
   })
@@ -205,10 +150,10 @@ describe('ModerationQueue — CSV export', () => {
     ).find((candidate) => candidate.textContent?.trim().startsWith('Export CSV'))
 
   beforeEach(async () => {
-    list.mockReset()
-    exportReports.mockReset()
-    list.mockResolvedValue({ items: [report()], total: 1, page: 1, limit: 20 })
-    exportReports.mockResolvedValue({
+    reports = new StubReportRepository()
+    exporter = new StubExportRepository()
+    reports.listMock.mockResolvedValue({ items: [report()], total: 1, page: 1, limit: 20 })
+    exporter.exportReportsMock.mockResolvedValue({
       blob: new Blob(['id\r\n']),
       filename: 'export.csv',
       truncated: false,
@@ -221,8 +166,8 @@ describe('ModerationQueue — CSV export', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: ModerationReportRepository, useClass: StubReportRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: ModerationReportRepository, useValue: reports },
+        { provide: ExportRepository, useValue: exporter },
         { provide: FileSaver, useValue: { save: vi.fn() } },
       ],
     })
@@ -253,8 +198,8 @@ describe('ModerationQueue — CSV export', () => {
     exportButton()?.click()
     await harness.fixture.whenStable()
 
-    expect(exportReports).toHaveBeenCalledTimes(1)
-    expect(exportReports).toHaveBeenCalledWith(
+    expect(exporter.exportReportsMock).toHaveBeenCalledTimes(1)
+    expect(exporter.exportReportsMock).toHaveBeenCalledWith(
       expect.objectContaining({ sort: { field: 'status', direction: 'asc' } }),
     )
   })
@@ -278,7 +223,8 @@ describe('ModerationQueue — figures and states', () => {
   }
 
   beforeEach(async () => {
-    list.mockReset()
+    reports = new StubReportRepository()
+    exporter = new StubExportRepository()
     TestBed.resetTestingModule()
     TestBed.configureTestingModule({
       providers: [
@@ -286,8 +232,8 @@ describe('ModerationQueue — figures and states', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: ModerationReportRepository, useClass: StubReportRepository },
-        { provide: ExportRepository, useClass: StubExportRepository },
+        { provide: ModerationReportRepository, useValue: reports },
+        { provide: ExportRepository, useValue: exporter },
       ],
     })
     TestBed.inject(SessionStore).set({
@@ -302,7 +248,7 @@ describe('ModerationQueue — figures and states', () => {
   })
 
   it('counts the open and in-review reports above the queue', async () => {
-    list.mockImplementation(({ limit, filter }) =>
+    reports.listMock.mockImplementation(({ limit, filter }) =>
       Promise.resolve({
         items: [report()],
         total: limit === 1 ? (filter.status === 'OPEN' ? 12 : 4) : 1,
@@ -318,7 +264,7 @@ describe('ModerationQueue — figures and states', () => {
   })
 
   it('shows a dash, not a zero, when the figures cannot be read', async () => {
-    list.mockImplementation(({ limit }) =>
+    reports.listMock.mockImplementation(({ limit }) =>
       limit === 1
         ? Promise.reject(new Error('down'))
         : Promise.resolve({ items: [report()], total: 1, page: 1, limit: limit ?? 20 }),
@@ -329,7 +275,7 @@ describe('ModerationQueue — figures and states', () => {
   })
 
   it('offers Clear filters when a narrowed view is empty, and returns to the open queue', async () => {
-    list.mockImplementation(({ limit }) =>
+    reports.listMock.mockImplementation(({ limit }) =>
       Promise.resolve({ items: [], total: 0, page: 1, limit: limit ?? 20 }),
     )
     await open('/moderation?status=RESOLVED')
@@ -342,7 +288,7 @@ describe('ModerationQueue — figures and states', () => {
   })
 
   it('says the queue is clear when the default view is empty', async () => {
-    list.mockImplementation(({ limit }) =>
+    reports.listMock.mockImplementation(({ limit }) =>
       Promise.resolve({ items: [], total: 0, page: 1, limit: limit ?? 20 }),
     )
     await open()
@@ -352,12 +298,12 @@ describe('ModerationQueue — figures and states', () => {
   })
 
   it('reports a failed load as an alert whose Try again loads the queue again', async () => {
-    list.mockRejectedValue(new Error('down'))
+    reports.listMock.mockRejectedValue(new Error('down'))
     await open()
 
     expect(host().querySelector('[role="alert"]')?.textContent).toContain('Couldn’t load the queue')
-    list.mockReset()
-    list.mockImplementation(({ limit }) =>
+    reports.listMock.mockReset()
+    reports.listMock.mockImplementation(({ limit }) =>
       Promise.resolve({ items: [report()], total: 1, page: 1, limit: limit ?? 20 }),
     )
     buttonWith('Try again')?.click()

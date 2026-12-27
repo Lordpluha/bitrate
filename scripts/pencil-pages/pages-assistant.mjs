@@ -98,7 +98,7 @@ export const assistant = {
   title: 'AI assistant',
   route: 'system — floating assistant on every page outside /main',
   context:
-    'Bottom-right button on the landing, auth, legal, verify, 404, error and offline pages of web-player (not inside the player, where it would cover the player bar) and on every page of the artist portal. It expands into a 380×540 chat on desktop and a full-screen sheet on phones. While a request runs a thinking orb shows the phase: searching the docs, then composing. Answers cite the help centre under the reply. When the assistant cannot help it hands the chat to the Bitrate team: the status line says an operator will reply, and their replies arrive in the same chat. Never ask for passwords or payment data. Behind NEXT_PUBLIC_SUPPORT_CHAT_ENABLED / VITE_SUPPORT_CHAT_ENABLED until launch (#572).',
+    'Bottom-right button on the landing, auth, legal, verify, 404, error and offline pages of web-player (not inside the player, where it would cover the player bar) and on every page of the artist portal. It expands into a 380×540 chat on desktop and a full-screen sheet on phones. While a request runs a thinking orb shows the phase: searching the docs, then composing. Answers cite the help centre under the reply. When the assistant cannot help it hands the chat to the Bitrate team: the status line says an operator will reply, and their replies arrive in the same chat. Never ask for passwords or payment data. When the support service does not answer (a 5xx, or no response while the browser is online) the status line says the chat is temporarily unavailable and sending stays on, so the user can try again; offline the composer waits for the connection. On the landing the button sits above the phone scene bar and hides on scenes where it would cover a block; the landing has no demo assistant. Built in when the repository variable SUPPORT_CHAT_ENABLED is true (#701).',
   desktop: () => dock('Assistant', panel(WELCOME(), 380, 540), true),
   mobile: () => sheet('Assistant', WELCOME()),
   states: [
@@ -139,11 +139,16 @@ export const assistant = {
       () => [msg('How do I release a single?', true)],
       'Too many messages. Wait a moment and try again.',
     ),
-    S('Error', ERR, 'Unavailable right now'),
+    S('Error', ERR, 'Something went wrong. Try again.'),
+    S(
+      'Temporarily unavailable',
+      () => [msg('How do I release a single?', true)],
+      'The chat is temporarily unavailable. Try again later.',
+    ),
     S(
       'Offline',
-      () => [msg('You are offline. I will answer when the connection is back.', false)],
-      'Offline',
+      () => [msg('How do I release a single?', true)],
+      'You are offline. Check your connection.',
     ),
   ],
 }

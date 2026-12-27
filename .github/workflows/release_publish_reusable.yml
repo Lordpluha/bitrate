@@ -262,6 +262,11 @@ jobs:
       android-key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
       android-key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
       tauri-signing-private-key: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      apple-certificate: ${{ secrets.APPLE_CERTIFICATE }}
+      apple-certificate-password: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      apple-id: ${{ secrets.APPLE_ID }}
+      apple-password: ${{ secrets.APPLE_PASSWORD }}
+      apple-team-id: ${{ secrets.APPLE_TEAM_ID }}
 
   # ---------------------------------------------------------------------------
   # The six images, at the merged tree.

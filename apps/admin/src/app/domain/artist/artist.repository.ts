@@ -11,6 +11,11 @@ export type SetArtistVerificationInput = {
   verified: boolean
 }
 
+export type SetArtistPromotionInput = {
+  id: string
+  enabled: boolean
+}
+
 /**
  * The port the artist screens talk to.
  *
@@ -22,6 +27,7 @@ export abstract class ArtistRepository {
   abstract list(query: ListArtistsQuery): Promise<Page<Artist>>
   abstract getById(id: string): Promise<ArtistDetail>
   abstract setVerification(input: SetArtistVerificationInput): Promise<Artist>
+  abstract setPromotion(input: SetArtistPromotionInput): Promise<Artist>
   /** Soft-deletes the account — the API also revokes its sessions. */
   abstract deactivate(input: TakeDownInput): Promise<void>
   abstract restore(input: TakeDownInput): Promise<void>

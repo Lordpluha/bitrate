@@ -1,0 +1,5 @@
+export { getRecommendedTracks } from '@/entities/Recommendation/api/client/getRecommendedTracks'
+export { useSimilarTracks } from '@/entities/Recommendation/api/client/useSimilarTracks'
+export type { RecommendationSurface } from '@/entities/Recommendation/model/recommendationEvent'
+export { reportRecommendationEvent } from '@/entities/Recommendation/model/recommendationReporter'
+export { RecommendationReasonLine } from '@/entities/Recommendation/ui/RecommendationReasonLine'

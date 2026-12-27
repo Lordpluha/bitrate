@@ -4,66 +4,29 @@ import { provideZonelessChangeDetection } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
-import {
-  type ListPlaylistsQuery,
-  type Playlist,
-  type PlaylistDetail,
-  PlaylistRepository,
-  type SetPlaylistVisibilityInput,
-} from '@domain/playlist'
-import type { Page, TakeDownInput } from '@domain/shared'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { type Playlist, PlaylistRepository } from '@domain/playlist'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { PlaylistsPage } from './playlists'
 import { provideTestTransloco } from '@testing/transloco'
+import { playlist as sharedPlaylist, StubPlaylistRepository } from '@testing/playlist'
 
 function playlist(overrides: Partial<Playlist> = {}): Playlist {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Night Drive',
-    ownerId: '9f2504e0-4f89-41d3-9a0c-0305e82c3302',
-    ownerUsername: 'listener',
-    isPublic: true,
-    followersCount: 3,
-    trackCount: 2,
-    takenDownAt: null,
+  return sharedPlaylist({
     createdAt: new Date('2026-09-01T00:00:00.000Z'),
     updatedAt: new Date('2026-09-01T00:00:00.000Z'),
     ...overrides,
-  }
-}
-
-const list = vi.fn<(query: ListPlaylistsQuery) => Promise<Page<Playlist>>>()
-
-class StubPlaylistRepository extends PlaylistRepository {
-  override list(query: ListPlaylistsQuery): Promise<Page<Playlist>> {
-    return list(query)
-  }
-
-  override getById(_id: string): Promise<PlaylistDetail> {
-    throw new Error('not used')
-  }
-
-  override setVisibility(_input: SetPlaylistVisibilityInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override takeDown(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
-
-  override restore(_input: TakeDownInput): Promise<void> {
-    throw new Error('not used')
-  }
+  })
 }
 
 const routes: Routes = [{ path: 'playlists', component: PlaylistsPage }]
 
 describe('PlaylistsPage', () => {
   let harness: RouterTestingHarness
+  let playlists: StubPlaylistRepository
 
   beforeEach(async () => {
-    list.mockReset()
-    list.mockResolvedValue({
+    playlists = new StubPlaylistRepository()
+    playlists.listMock.mockResolvedValue({
       items: [
         playlist(),
         playlist({
@@ -85,7 +48,7 @@ describe('PlaylistsPage', () => {
         provideZonelessChangeDetection(),
         provideRouter(routes),
         provideLocationMocks(),
-        { provide: PlaylistRepository, useClass: StubPlaylistRepository },
+        { provide: PlaylistRepository, useValue: playlists },
       ],
     })
     harness = await RouterTestingHarness.create()
@@ -95,7 +58,7 @@ describe('PlaylistsPage', () => {
     await harness.navigateByUrl('/playlists', PlaylistsPage)
     await harness.fixture.whenStable()
 
-    expect(list).toHaveBeenCalledWith(
+    expect(playlists.listMock).toHaveBeenCalledWith(
       expect.objectContaining({ page: 1, filter: expect.objectContaining({ status: 'active' }) }),
     )
     const rows = harness.routeNativeElement?.querySelectorAll('tbody tr') ?? []
@@ -128,7 +91,7 @@ describe('PlaylistsPage', () => {
     )
     await harness.fixture.whenStable()
 
-    expect(list).toHaveBeenCalledWith({
+    expect(playlists.listMock).toHaveBeenCalledWith({
       page: 2,
       limit: 20,
       filter: {
@@ -148,7 +111,7 @@ describe('PlaylistsPage', () => {
     )
     await harness.fixture.whenStable()
 
-    expect(list).toHaveBeenCalledWith(
+    expect(playlists.listMock).toHaveBeenCalledWith(
       expect.objectContaining({
         filter: expect.objectContaining({ status: 'active', sort: undefined }),
       }),
@@ -156,7 +119,7 @@ describe('PlaylistsPage', () => {
   })
 
   it('shows the empty message when nothing matches', async () => {
-    list.mockResolvedValue({ items: [], total: 0, page: 1, limit: 20 })
+    playlists.listMock.mockResolvedValue({ items: [], total: 0, page: 1, limit: 20 })
 
     await harness.navigateByUrl('/playlists', PlaylistsPage)
     await harness.fixture.whenStable()
@@ -165,7 +128,7 @@ describe('PlaylistsPage', () => {
   })
 
   it('reports a failed load instead of an empty list', async () => {
-    list.mockRejectedValue(new Error('boom'))
+    playlists.listMock.mockRejectedValue(new Error('boom'))
 
     await harness.navigateByUrl('/playlists', PlaylistsPage)
     await harness.fixture.whenStable()

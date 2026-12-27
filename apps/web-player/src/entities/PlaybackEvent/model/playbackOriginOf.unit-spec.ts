@@ -7,6 +7,8 @@ describe('playbackOriginOf', () => {
   it.each([
     [`album:${ID}`, { source: 'ALBUM', sourceId: ID }],
     [`artist:${ID}`, { source: 'ARTIST', sourceId: ID }],
+    [`radio:${ID}`, { source: 'RADIO', sourceId: ID }],
+    [`autoplay:${ID}`, { source: 'AUTOPLAY', sourceId: ID }],
     [ID, { source: 'PLAYLIST', sourceId: ID }],
     ['liked-songs', { source: 'LIBRARY' }],
   ] as const)('reads %s', (currentPlaylistId, origin) => {

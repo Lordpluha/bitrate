@@ -26,7 +26,7 @@ can be built next.
 | **Search** | Postgres **`pg_trgm` trigram similarity** — not full-text search |
 | **Recommendations** | None. What exists is heuristic SQL over listening history |
 | **Analytics** | No event taxonomy, no product analytics, no warehouse. `PostHog` is commented out |
-| **Metrics** | Two counters in an in-process `Map`, exposed behind a token. **No Prometheus server and no Grafana exist in any compose file**, so nothing scrapes them |
+| **Metrics** | `@prometheus-io/client` in the API, operator API and transcode worker: process metrics, per-route HTTP counts and latency, playback degradation and abuse counters, worker jobs and queue depth — behind a bearer token. Production Prometheus scrapes them for Grafana at `metrics.bitrate.me`, with Loki logs and six alert rules to staff Telegram ([ADR-0082](../architecture/0082-production-monitoring.md)). Metrics live 30 days on the server's disk and are lost with it |
 | **Payments** | None. `Subscription` is a schema stub whose `provider` fields are never written |
 | **AI in the product** | None. The `.claude/` tooling is a development workflow and ships in no image |
 | **Environments** | Exactly one: `production`. There is deliberately no staging |
@@ -234,7 +234,9 @@ Stated explicitly, because each of these is attractive and each would be a mista
 - **Kubernetes.** One VPS with Compose is the correct architecture for the current load. The
   delivery roadmap lists microservices and auto-scaling under "Future"; that is the right place.
 - **Microservices.** The modular monolith is not the constraint. Extracting the transcode
-  worker is the one split with an actual reason.
+  worker is the one split with an actual reason. **Update (2026-12-21):** superseded by
+  [ADR-0085](../architecture/0085-independent-services-support-first.md). Services are now
+  extracted one at a time, support first, each with its own ADR.
 - **A data warehouse.** Postgres will answer these questions for a long time.
 - **A custom recommender.** Fix the columns that feed the existing heuristics first.
 - **DRM.** Signed, expiring URLs are proportionate to the catalogue and the threat today.

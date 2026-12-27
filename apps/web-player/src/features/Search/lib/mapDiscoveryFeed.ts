@@ -45,9 +45,11 @@ export const mapDiscoveryFeedItem = (
       : item.artistId
         ? ROUTES.artistById(item.artistId)
         : undefined,
+    exploration: item.exploration,
     id: item.id,
     image: getTrackCoverUrl(item.cover),
     playKind: 'track',
+    reason: item.reason,
     title: item.title,
   }
 }

@@ -30,6 +30,8 @@ import * as island from './lib/blocks/island.mjs'
 import * as notifications from './lib/blocks/notifications.mjs'
 import * as contextMenu from './lib/blocks/context-menu.mjs'
 import * as comments from './lib/blocks/comments.mjs'
+import * as taste from './lib/blocks/taste.mjs'
+import * as recommendations from './lib/blocks/recommendations.mjs'
 
 /* registration order decides stable ids and the page layout: append new sections, never reorder */
 const SECTIONS = [
@@ -56,6 +58,8 @@ const SECTIONS = [
   notifications,
   contextMenu,
   comments,
+  taste,
+  recommendations,
 ]
 
 const [libF, regF] = process.argv.slice(2)

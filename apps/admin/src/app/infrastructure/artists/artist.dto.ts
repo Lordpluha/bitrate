@@ -26,6 +26,7 @@ type ContractArtist = Pick<
   | 'username'
   | 'email'
   | 'verified'
+  | 'promotionEnabled'
   | 'monthlyListeners'
   | 'country'
   | 'createdAt'
@@ -37,6 +38,7 @@ export const artistDto = z.object({
   username: z.string(),
   email: z.email(),
   verified: z.boolean(),
+  promotionEnabled: z.boolean(),
   monthlyListeners: z.number().int(),
   country: z.string().nullable(),
   createdAt: z.iso.datetime(),
@@ -71,6 +73,7 @@ type ContractArtistDetail = Pick<
   | 'username'
   | 'email'
   | 'verified'
+  | 'promotionEnabled'
   | 'monthlyListeners'
   | 'country'
   | 'createdAt'
@@ -83,6 +86,7 @@ export const artistDetailDto = z.object({
   username: z.string(),
   email: z.email(),
   verified: z.boolean(),
+  promotionEnabled: z.boolean(),
   monthlyListeners: z.number().int(),
   country: z.string().nullable(),
   createdAt: z.iso.datetime(),

@@ -74,3 +74,42 @@ fn keeps_an_encoded_slash_inside_its_segment() {
         Some("/main/user/a%2Fb")
     );
 }
+
+#[test]
+fn hands_a_social_sign_in_code_to_the_callback_screen() {
+    assert_eq!(
+        path_for("bitrate://auth/callback?code=Zm9v_YmFy-123").as_deref(),
+        Some("/auth/oauth-callback?code=Zm9v_YmFy-123"),
+    );
+}
+
+#[test]
+fn hands_a_social_sign_in_error_to_the_callback_screen() {
+    assert_eq!(
+        path_for("bitrate://auth/callback?error=oauth_account_exists").as_deref(),
+        Some("/auth/oauth-callback?error=oauth_account_exists"),
+    );
+}
+
+#[test]
+fn drops_a_sign_in_callback_that_carries_anything_else() {
+    assert_eq!(path_for("bitrate://auth/callback"), None);
+    assert_eq!(path_for("bitrate://auth/callback?code=a%2Fb"), None);
+    assert_eq!(path_for("bitrate://auth/callback?code=../main"), None);
+    assert_eq!(
+        path_for(&format!("bitrate://auth/callback?code={}", "a".repeat(129))),
+        None
+    );
+    assert_eq!(path_for("bitrate://auth/callback?error=%3Cscript%3E"), None);
+    assert_eq!(path_for("bitrate://auth/login"), None);
+    assert_eq!(path_for("bitrate://auth"), None);
+}
+
+#[test]
+fn passes_only_the_code_when_both_are_present() {
+    assert_eq!(
+        path_for("bitrate://auth/callback?error=oauth_failed&code=abc&next=https://evil")
+            .as_deref(),
+        Some("/auth/oauth-callback?code=abc"),
+    );
+}

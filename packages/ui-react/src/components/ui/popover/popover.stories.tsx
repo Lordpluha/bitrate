@@ -49,7 +49,7 @@ export const ShouldOpenClose: Story = {
       await userEvent.click(trigger)
       const dialogs = canvasBody.queryAllByRole('dialog')
       const closedDialog = dialogs.find((dialog) => dialog.getAttribute('data-state') === 'closed')
-      expect(closedDialog).toBeInTheDocument()
+      await expect(closedDialog).toBeInTheDocument()
     })
   },
 }

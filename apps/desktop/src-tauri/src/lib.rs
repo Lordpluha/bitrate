@@ -5,6 +5,7 @@ mod config;
 mod deep_link;
 mod events;
 mod server;
+mod social_sign_in;
 mod tray;
 mod updates;
 mod window;
@@ -31,6 +32,7 @@ pub fn run() {
             updates::check_for_update,
             updates::download_update,
             updates::install_update,
+            social_sign_in::start_social_sign_in,
         ])
         .setup(setup)
         .build(tauri::generate_context!())

@@ -14,7 +14,7 @@ import { writeSceneHash } from './writeSceneHash'
 
 /** Panels that scroll on their own and the physics fields keep their native gestures. */
 const OWN_GESTURES =
-  '.ai-panel, .hpanel, .drag-zone, .loose-ball, .custom-scrollbar, input, textarea'
+  '[data-support-chat], .hpanel, .drag-zone, .loose-ball, .custom-scrollbar, input, textarea'
 const GLITCH_EVERY_MS = 3200
 /** On a phone, each scene's main block scrolls natively; a swipe past its edge changes the scene. */
 const PHONE_SCROLLERS = '.scene-block'
@@ -303,7 +303,7 @@ export const mountScenes = (ctx: EngineContext, deps: SceneDeps) => {
         if (
           e.target instanceof Element &&
           e.target.closest(
-            'input, textarea, .ai-panel, [role="dialog"], [role="menu"]',
+            'input, textarea, [data-support-chat], [role="dialog"], [role="menu"]',
           )
         )
           return
@@ -427,7 +427,7 @@ export const mountScenes = (ctx: EngineContext, deps: SceneDeps) => {
         if (
           e.target instanceof Element &&
           e.target.closest(
-            'input, textarea, .ai-panel, [role="dialog"], [role="menu"]',
+            'input, textarea, [data-support-chat], [role="dialog"], [role="menu"]',
           )
         )
           return

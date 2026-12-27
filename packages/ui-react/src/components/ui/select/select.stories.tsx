@@ -83,12 +83,12 @@ export const ShouldSelectOption: Story = {
     await step('open and select item', async () => {
       await userEvent.click(select)
       await userEvent.click(await canvasBody.findByRole('option', { name: /banana/i }))
-      expect(select).toHaveTextContent('Banana')
+      await expect(select).toHaveTextContent('Banana')
     })
 
     await step('verify the selected option', async () => {
       await userEvent.click(select)
-      expect(await canvasBody.findByRole('option', { name: /banana/i })).toHaveAttribute(
+      await expect(await canvasBody.findByRole('option', { name: /banana/i })).toHaveAttribute(
         'data-state',
         'checked',
       )

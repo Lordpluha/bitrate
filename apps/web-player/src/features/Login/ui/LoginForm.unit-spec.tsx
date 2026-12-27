@@ -53,6 +53,26 @@ describe('LoginForm consent', () => {
     expect(consentBox()).toHaveFocus()
   })
 
+  it('says consent is required when Google is used before the box is ticked', async () => {
+    const user = userEvent.setup()
+    render(<LoginForm />)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Continue with Google' }),
+    )
+
+    await waitFor(() =>
+      expect(consentBox()).toHaveAttribute('aria-invalid', 'true'),
+    )
+    expect(
+      screen.getByText(
+        'You must accept the Terms of Use and Community Guidelines',
+      ),
+    ).toBeInTheDocument()
+    expect(consentBox()).toHaveFocus()
+    expect(mutateAsync).not.toHaveBeenCalled()
+  })
+
   it('explains the missing consent in the interface language', async () => {
     const user = userEvent.setup()
     render(
@@ -92,8 +112,8 @@ describe('LoginForm consent', () => {
 
     expect(screen.getAllByRole('checkbox')).toHaveLength(1)
     expect(
-      screen.getByRole('button', { name: 'Continue with Google' }),
-    ).toBeDisabled()
+      screen.queryByRole('link', { name: 'Continue with Google' }),
+    ).not.toBeInTheDocument()
 
     await user.click(consentBox())
 

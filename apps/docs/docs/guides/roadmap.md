@@ -112,10 +112,10 @@ Screens must be confirmed against the received designs before each item starts.
 ---
 
 ## v0.7.0-monitoring-admin-panel-diagrams
-- [x] Prometheus, Grafana and Loki in the dev stack ([ADR-0044](../architecture/0044-observability-stack-prometheus-grafana.md), [ADR-0046](../architecture/0046-loki-log-aggregation.md)); production has its own deployment ([ADR-0082](../architecture/0082-production-monitoring.md))
+- [x] Prometheus, Grafana and Loki in the dev stack ([ADR-0044](../architecture/0044-observability-stack-prometheus-grafana.md), [ADR-0046](../architecture/0046-loki-log-aggregation.md)); production has its own deployment at `metrics.bitrate.me` ([ADR-0082](../architecture/0082-production-monitoring.md), #175)
 - [ ] Metrics and logging gaps: `status_class` labels, `bitrate_api_` prefix, body redaction, request-id correlation (#172, #173)
 - [ ] Instrument Prisma, Redis, BullMQ and the audio pipeline (#174)
-- [ ] Grafana alert rules and purpose-built dashboards (#177); observability stack in prod (#175)
+- [ ] Grafana alert rules and purpose-built dashboards (#177)
 - [ ] Sentry in `web-artists` (#130) and browser telemetry (#178)
 - [ ] CI/CD improvements (deployment automation, security scanning)
 - [x] Admin analytics overview (KPI tiles and time series)
@@ -267,7 +267,7 @@ Podcasts and audiobooks are out of scope for Bitrate — see
 - [ ] Smart speakers (Alexa, Google Assistant)
 
 ### Scale
-- [ ] Microservices migration — deliberately not planned; only the transcode worker is split out (`v0.7.4`), see [Tech roadmap](../strategy/tech-roadmap.md)
+- [ ] Independent services, one at a time: support first ([ADR-0085](../architecture/0085-independent-services-support-first.md)), then notifications; RabbitMQ replaces BullMQ ([ADR-0086](../architecture/0086-rabbitmq-replaces-bullmq.md))
 - [ ] CDN for audio & static assets
 - [ ] Database sharding & read replicas
 - [ ] Auto-scaling (the availability target is 99.5%, [ADR-0081](../architecture/0081-single-node-k3s-production.md))

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  trackAudioFile as audioFile,
+  track as sharedTrack,
+  trackDetail as sharedTrackDetail,
+} from '@testing/track'
+import {
   canListen,
   canReprocess,
   canRestoreTrack,
@@ -8,54 +13,26 @@ import {
   listenableRenditions,
   STUCK_AFTER_MS,
   type Track,
-  type TrackAudioFile,
   type TrackDetail,
   trackNeedsAttention,
 } from './track'
 
 const NOW = new Date('2026-09-14T12:00:00.000Z')
 
-function track(overrides: Partial<Track> = {}): Track {
-  return {
-    id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-    title: 'Night Drive',
-    artistUsername: 'dj-test',
-    coverUrl: null,
+/** A track mid-transcode, started at NOW, that has not finished an attempt yet. */
+const track = (overrides: Partial<Track> = {}): Track =>
+  sharedTrack({
     processingStatus: 'PROCESSING',
-    processingError: null,
     processingAttempts: 0,
     processingStartedAt: NOW,
-    processingFinishedAt: null,
     updatedAt: NOW,
-    takenDownAt: null,
     createdAt: NOW,
     ...overrides,
-  }
-}
+  })
 
-function audioFile(overrides: Partial<TrackAudioFile> = {}): TrackAudioFile {
-  return {
-    id: `file-${overrides.format ?? 'cmaf'}-${overrides.bitrate ?? 128}`,
-    format: 'cmaf',
-    bitrate: 128,
-    codec: 'mp4a.40.2',
-    size: 1024,
-    ...overrides,
-  }
-}
-
-function trackDetail(overrides: Partial<TrackDetail> = {}): TrackDetail {
-  return {
-    ...track({ processingStatus: 'READY' }),
-    artistId: '9b2e1c4a-7d6f-4e3a-8c21-5f0a1b2c3d4e',
-    audioFiles: [audioFile()],
-    artists: [],
-    genres: [],
-    albums: [],
-    openReportCount: 0,
-    ...overrides,
-  }
-}
+/** The shared detail, but over this spec's NOW-dated track. */
+const trackDetail = (overrides: Partial<TrackDetail> = {}): TrackDetail =>
+  sharedTrackDetail({ ...track({ processingStatus: 'READY' }), ...overrides })
 
 describe('isTrackStuck', () => {
   it('is false while the track is inside the window', () => {

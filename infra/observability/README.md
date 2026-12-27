@@ -5,7 +5,11 @@ See [ADR-0044](../../apps/docs/docs/architecture/0044-observability-stack-promet
 for the decisions behind the dev stack described here: local-machine-only and entirely optional.
 Production has its own deployment of the same tools, with the `*.prod.*` files of this directory:
 [infra/k8s/monitoring](../k8s/monitoring/) and
-[ADR-0082](../../apps/docs/docs/architecture/0082-production-monitoring.md). Nothing in this directory starts with
+[ADR-0082](../../apps/docs/docs/architecture/0082-production-monitoring.md). Its Grafana is
+`https://metrics.bitrate.me`, behind its own Cloudflare tunnel, Cloudflare Access and Grafana's
+login; setup and secrets are in
+[Deployment → Grafana, metrics and logs](../../apps/docs/docs/infrastructure/deployment.md#grafana-metrics-and-logs).
+Nothing in this directory starts with
 a plain `task dev:up` — it needs `task observability:up`, gated behind a Compose `profiles:`
 entry the same way `mobile`/`desktop` already are.
 
@@ -22,10 +26,14 @@ entry the same way `mobile`/`desktop` already are.
 | `loki` | Log storage. `127.0.0.1`-bound, filesystem-backed, 7-day retention — see ADR-0046. |
 | `alloy` | Ships `api` + `nginx`'s Docker container logs to `loki`. Grafana's current agent for this — not Promtail, which is deprecated/removed upstream; see `alloy/config.alloy`'s own header comment. |
 
-`apps/api/src/infra/observability/metrics.service.ts` is what `prometheus`'s `bitrate-api`
-scrape target reads from — it's `prom-client`-backed (process CPU/memory/event-loop-lag/GC,
-plus the existing per-route HTTP request counter and duration histogram), not a separate
-piece of infrastructure.
+`apps/api/src/infra/observability/metrics.service.ts` is what the `bitrate-api` and
+`bitrate-admin-api` scrape targets read from `GET /api/v1/metrics` — it's
+`@prometheus-io/client`-backed (process CPU/memory/event-loop-lag/GC, the per-route
+`bitrate_api_http_requests_total` counter and `bitrate_api_http_request_duration_seconds`
+histogram, and the playback counters `bitrate_api_playback_session_degraded_total` and
+`bitrate_api_playback_abuse_total`), not a separate piece of infrastructure. The transcode
+worker serves its own `bitrate_worker_*` job and queue metrics on `:9101/metrics`
+(`apps/api/src/infra/worker/worker-metrics.ts`), scraped as `bitrate-worker`.
 
 **Network load** — read it from `cadvisor`'s per-container panels, not `node-exporter`'s.
 `node-exporter` stays on the regular `bitrate-network` bridge rather than host networking, so
@@ -66,13 +74,14 @@ Grafana provisioning, not built by hand):
 
 | File | Source | Covers |
 |---|---|---|
-| `nodejs-application.json` | [grafana.com/dashboards/11159](https://grafana.com/grafana/dashboards/11159/) | The API process — `prom-client`'s default metrics |
+| `nodejs-application.json` | [grafana.com/dashboards/11159](https://grafana.com/grafana/dashboards/11159/) | The API process — the client's default metrics |
 | `postgresql-database.json` | [grafana.com/dashboards/9628](https://grafana.com/grafana/dashboards/9628/) | `postgres-exporter` |
 | `redis-exporter.json` | [grafana.com/dashboards/763](https://grafana.com/grafana/dashboards/763/) | `redis-exporter` |
 | `node-exporter-full.json` | [grafana.com/dashboards/1860](https://grafana.com/grafana/dashboards/1860/) | `node-exporter` (host-level) |
 | `cadvisor.json` | [grafana.com/dashboards/14282](https://grafana.com/grafana/dashboards/14282/) | `cadvisor` (per-container) |
+| `transcode-pipeline.json` | Written for Bitrate, not vendored | The transcode worker — `bitrate_worker_*` jobs, durations and queue depth |
 
-Every file has its original `${DS_PROMETHEUS}`-style datasource placeholder rewritten to the
+Every vendored file has its original `${DS_PROMETHEUS}`-style datasource placeholder rewritten to the
 literal string `prometheus` at vendoring time (three different spellings across the five
 files — Grafana's file provisioning does not resolve dashboard-exchange `__inputs` template
 variables the way the manual "import" UI flow does). That string must keep matching the `uid:`
@@ -80,6 +89,17 @@ in `grafana/provisioning/datasources/prometheus.yml`, or every dashboard's panel
 
 They're a starting point, not fixed — `editable: true` in the dashboard provider config means
 changes made in the Grafana UI persist to Grafana's own SQLite store, not back to these files.
+
+## Alerts
+
+Production only: `grafana/alerting/` is mounted into the cluster's Grafana, not the dev one.
+`rules.yml` holds six rules on the `prometheus` datasource — **Service down**, **API errors**
+(over 2% of requests 5xx in 10 minutes), **API slow** (5% of requests over 2 seconds),
+**Audio queue stuck** (tracks waiting, none finished in 30 minutes), **Disk almost full**
+(under 15% free) and **Memory low** (under 10% available). `contact-points.yml` sends them, and
+Grafana's own "cannot read the metrics" error, to the staff Telegram group only (ADR-0082),
+with the bot token and chat id from the `TELEGRAM_STAFF_BOT_TOKEN` / `TELEGRAM_STAFF_CHAT_ID`
+secrets.
 
 ## Logs
 

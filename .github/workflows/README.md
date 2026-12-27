@@ -55,8 +55,9 @@ Expo app installs `expo-updates`. Playwright comes from the test workspaces; EAS
 by the Expo workflow action.
 
 - mutation.yml — mutation tests (ADR-0083): changed lines on a `pull_request` into develop, every
-  touched workspace on a push to develop, everything on `workflow_dispatch`. No path filter on pull
-  requests, so `Mutation Score` always reports and can be a required check.
+  touched workspace on a push to develop, everything on `workflow_dispatch`. Its `workspace` input
+  measures one workspace on any branch. No path filter on pull requests, so `Mutation Score` always
+  reports and can be a required check.
 - mutation_reusable.yml — plans one job per workspace or shard (`scripts/mutation/plan.mjs`), runs
   Stryker, then `Mutation Score` merges the reports and enforces the 80% minimum.
 
@@ -68,6 +69,12 @@ by the Expo workflow action.
 ### API
 - api.yml — API pipeline entry workflow.
 - api_reusable.yml — reusable implementation for API jobs.
+
+### Notifications service
+- notifications_service.yml — entry workflow for apps/notifications-service and the two
+  notification packages.
+- notifications_service_reusable.yml — Docker build, and beside it lint, types and e2e tests on
+  a real RabbitMQ and PostgreSQL.
 
 ### Web Player
 - web_player.yml — Web Player pipeline entry workflow.
@@ -349,7 +356,8 @@ coupling this chain removed.
 ### Installable apps on the Release page
 
 - release_apps_reusable.yml — builds at the release tag and attaches to its GitHub Release:
-  Tauri installers (AppImage/.deb/.rpm, .msi/.exe, aarch64 .dmg) and an Android APK built with
+  Tauri installers (x64 AppImage/.deb/.rpm, x64 .msi/.exe, ARM64 .exe, universal .dmg for
+  Apple silicon and Intel) and an Android APK built with
   Gradle on the runner. Versions are pinned to the tag (Android `versionCode` = `MMmmpp`).
   Called by release_publish_reusable.yml (`apps` job, parallel to the images, not gating the
   deploy).
@@ -361,9 +369,12 @@ iOS is not attached: an .ipa cannot be installed from a download.
 |---|---|
 | `ANDROID_KEYSTORE_BASE64` | `base64 -w0 upload.jks`. Without it the APK keeps the debug signature (`…-android-debug-signed.apk`) and every release needs an uninstall first. |
 | `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD` | For the keystore above. Never rotate the key: Android refuses updates signed by a different one. |
+| `APPLE_CERTIFICATE` | `base64 -i DeveloperID.p12` of a **Developer ID Application** certificate. Signs the macOS app. Without it the .dmg is only ad-hoc signed and Gatekeeper blocks its first launch. |
+| `APPLE_CERTIFICATE_PASSWORD` | The password the .p12 was exported with. |
+| `APPLE_ID` / `APPLE_PASSWORD` / `APPLE_TEAM_ID` | Notarize the signed app. `APPLE_PASSWORD` is an app-specific password. Without them the app is signed but not notarized, and macOS still warns. |
 
-Desktop installers are unsigned (no Apple/Windows certificates), so macOS Gatekeeper and Windows
-SmartScreen warn on first launch.
+Windows installers are unsigned (no Authenticode certificate), so SmartScreen warns on first
+launch.
 
 ### Security
 - security.yml — security checks on PRs, develop/master pushes and a weekly schedule.
@@ -382,18 +393,19 @@ SmartScreen warn on first launch.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 
 ## Published images
 
-The six app services in infra/docker-compose.prod.yaml pull from GHCR rather than building
+The app services pull from GHCR rather than building
 on the VPS. The develop-branch reference for each:
 
 | Service | Image | Built by |
 |---|---|---|
 | api | `ghcr.io/lordpluha/bitrate/api:develop` | api.yml |
+| notifications-service (k8s only) | `ghcr.io/lordpluha/bitrate/notifications-service:develop` | notifications_service.yml |
 | web-player | `ghcr.io/lordpluha/bitrate/web-player:develop` | web_player.yml |
 | web-artists | `ghcr.io/lordpluha/bitrate/web-artists:develop` | web_artists.yml |
 | admin | `ghcr.io/lordpluha/bitrate/admin:develop` | admin.yml |

@@ -14,4 +14,5 @@ export const support = {
   'support.status.limited':
     'Забагато повідомлень. Зачекайте трохи й спробуйте знову.',
   'support.status.offline': 'Немає з’єднання. Перевірте інтернет.',
+  'support.status.unavailable': 'Чат тимчасово недоступний. Спробуйте пізніше.',
 }

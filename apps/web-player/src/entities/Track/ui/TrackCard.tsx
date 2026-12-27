@@ -30,6 +30,8 @@ interface TrackCardProps {
   index: number
   onPlayTrack?: (track: TrackEntity, index: number) => void
   onRemoveTrack?: (trackId: string) => void
+  /** Starts a station seeded by the track; the menu offers it only when set. */
+  onStartRadio?: (track: TrackEntity) => void
   isPlaybackContextActive?: boolean
   isPlaybackTrackActive?: boolean
   removable?: boolean
@@ -44,6 +46,7 @@ export const TrackCard = ({
   isPlaybackTrackActive = true,
   onPlayTrack,
   onRemoveTrack,
+  onStartRadio,
   removable = false,
   showDateAdded = true,
   track,
@@ -141,6 +144,7 @@ export const TrackCard = ({
             onClose={contextMenu.close}
             onPlay={() => handlePlayTrack(track)}
             onRemove={removable ? () => onRemoveTrack?.(track.id) : undefined}
+            onStartRadio={onStartRadio ? () => onStartRadio(track) : undefined}
             position={contextMenu.position}
             trackId={track.id}
           />

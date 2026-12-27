@@ -2636,6 +2636,9 @@ for (const theme of ['dark', 'light', 'dim'] as const) {
     context,
     isMobile,
   }) => {
+    // One journey through every route, search, notifications, theme and sign-out: on a slow
+    // runner it outgrows the default 30 seconds without any step being stuck.
+    test.slow()
     await page.addInitScript(
       (value) => localStorage.setItem('bitrate.artist-theme.v1', value),
       theme,

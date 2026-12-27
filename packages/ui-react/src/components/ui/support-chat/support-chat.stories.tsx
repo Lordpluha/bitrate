@@ -16,6 +16,7 @@ const labels: SupportChatLabels = {
     error: 'Something went wrong. Try again.',
     limited: 'Too many messages. Wait a moment.',
     offline: 'You are offline.',
+    unavailable: 'The chat is temporarily unavailable. Try again later.',
   },
 }
 
@@ -74,3 +75,6 @@ export const Limited: Story = { args: { status: 'limited', messages: conversatio
 export const Failed: Story = { args: { status: 'error', messages: conversation } }
 
 export const Offline: Story = { args: { status: 'offline', messages: conversation } }
+
+/** The support service did not answer (5xx or no response while online). */
+export const Unavailable: Story = { args: { status: 'unavailable', messages: conversation } }

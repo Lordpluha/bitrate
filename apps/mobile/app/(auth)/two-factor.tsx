@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useLocalSearchParams, useRouter } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { useState } from 'react'
 
 import { AuthLayout } from '@/components/auth/auth-layout'
@@ -18,7 +18,6 @@ export default function TwoFactorScreen() {
   const { t } = useI18n()
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { pendingToken } = useLocalSearchParams<{ pendingToken?: string }>()
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState<TranslationKey | null>(null)
 
@@ -30,8 +29,8 @@ export default function TwoFactorScreen() {
   const submit = () => {
     const error = validateCode(code)
     setCodeError(error)
-    if (error || !pendingToken) return
-    verify.mutate({ pendingToken, code: code.trim() })
+    if (error) return
+    verify.mutate({ code: code.trim() })
   }
 
   return (
@@ -52,21 +51,18 @@ export default function TwoFactorScreen() {
         textContentType="oneTimeCode"
         value={code}
       />
-      {verify.isError || !pendingToken ? (
+      {verify.isError ? (
         <FormAlert
           message={t(
-            verify.isError
-              ? errorMessageKey({
-                  error: verify.error,
-                  fallback: 'auth.twoFactor.invalid',
-                  byStatus: { 400: 'auth.twoFactor.invalid', 401: 'auth.twoFactor.invalid' },
-                })
-              : 'auth.twoFactor.invalid',
+            errorMessageKey({
+              error: verify.error,
+              fallback: 'auth.twoFactor.invalid',
+              byStatus: { 400: 'auth.twoFactor.invalid', 401: 'auth.twoFactor.invalid' },
+            }),
           )}
         />
       ) : null}
       <Button
-        disabled={!pendingToken}
         label={t('auth.twoFactor.submit')}
         loading={verify.isPending}
         onPress={submit}

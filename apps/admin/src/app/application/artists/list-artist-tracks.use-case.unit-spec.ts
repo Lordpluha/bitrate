@@ -1,44 +1,11 @@
 import { TestBed } from '@angular/core/testing'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import type { Page } from '@domain/shared'
 import { type ArtistTrack, ArtistRepository } from '@domain/artist'
+import { StubArtistRepository } from '@testing/artist'
 import { ListArtistTracksUseCase } from './list-artist-tracks.use-case'
 
-const listTracks = vi.fn<(artistId: string, page: number) => Promise<Page<ArtistTrack>>>()
-
-class StubArtistRepository extends ArtistRepository {
-  override list(): Promise<never> {
-    throw new Error('not used by this use case')
-  }
-
-  override getById(): Promise<never> {
-    throw new Error('not used by this use case')
-  }
-
-  override setVerification(): Promise<never> {
-    throw new Error('not used by this use case')
-  }
-
-  override deactivate(): Promise<void> {
-    throw new Error('not used by this use case')
-  }
-
-  override restore(): Promise<void> {
-    throw new Error('not used by this use case')
-  }
-
-  override revokeSessions(): Promise<number> {
-    throw new Error('not used by this use case')
-  }
-
-  override listTracks(artistId: string, page: number): Promise<Page<ArtistTrack>> {
-    return listTracks(artistId, page)
-  }
-
-  override listAlbums(): Promise<never> {
-    throw new Error('not used by this use case')
-  }
-}
+let artists: StubArtistRepository
 
 function page(): Page<ArtistTrack> {
   return {
@@ -62,7 +29,7 @@ function page(): Page<ArtistTrack> {
 function create(): ListArtistTracksUseCase {
   TestBed.resetTestingModule()
   TestBed.configureTestingModule({
-    providers: [{ provide: ArtistRepository, useClass: StubArtistRepository }],
+    providers: [{ provide: ArtistRepository, useValue: artists }],
   })
 
   return TestBed.inject(ListArtistTracksUseCase)
@@ -70,24 +37,24 @@ function create(): ListArtistTracksUseCase {
 
 describe('ListArtistTracksUseCase', () => {
   beforeEach(() => {
-    listTracks.mockReset()
+    artists = new StubArtistRepository()
   })
 
   it('passes the artist id and page through to the repository', async () => {
     const result = page()
-    listTracks.mockResolvedValue(result)
+    artists.listTracksMock.mockResolvedValue(result)
 
     const response = await create().execute({
       artistId: 'a1b2c3d4-4f89-41d3-9a0c-0305e82c3301',
       page: 2,
     })
 
-    expect(listTracks).toHaveBeenCalledWith('a1b2c3d4-4f89-41d3-9a0c-0305e82c3301', 2)
+    expect(artists.listTracksMock).toHaveBeenCalledWith('a1b2c3d4-4f89-41d3-9a0c-0305e82c3301', 2)
     expect(response).toBe(result)
   })
 
   it('propagates a repository rejection instead of swallowing it', async () => {
-    listTracks.mockRejectedValue(new Error('network down'))
+    artists.listTracksMock.mockRejectedValue(new Error('network down'))
 
     await expect(create().execute({ artistId: 'id', page: 1 })).rejects.toThrow('network down')
   })

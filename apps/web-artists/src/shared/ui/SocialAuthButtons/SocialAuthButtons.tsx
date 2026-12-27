@@ -11,7 +11,7 @@ import {
 import { apiBaseUrl } from '@shared/api'
 import { Interpolate, type TranslationKey, useI18n } from '@shared/i18n'
 import { ROUTES } from '@shared/routes/routes'
-import { useState } from 'react'
+import { type ComponentRef, useRef, useState } from 'react'
 
 const buttonStyles =
   'border bg-black-800 text-white border-neutral-600 relative w-full inline-flex items-center justify-center'
@@ -21,6 +21,7 @@ const iconStyles = 'absolute left-4 top-1/2 -translate-y-1/2'
 const ICON_SIZE = 24
 
 const CONSENT_ID = 'social-accept-legal'
+const CONSENT_ERROR_ID = `${CONSENT_ID}-error`
 
 /** Tells the API the artist accepted the documents; it refuses to create an account otherwise. */
 const ACCEPTANCE_QUERY = '?acceptLegal=true&acceptArtistAgreement=true'
@@ -47,11 +48,22 @@ const PROVIDERS: SocialProvider[] = [
 
 /**
  * The social sign-up alternatives. A provider can create an account for a new artist, so the
- * buttons stay locked until the Terms of Use, Privacy Policy and Artist Agreement are accepted.
+ * buttons only lead on once the Terms of Use, Privacy Policy and Artist Agreement are accepted.
+ * Before that they stay clickable and say that acceptance is required, instead of looking broken.
  */
 export const SocialAuthButtons = () => {
   const [accepted, setAccepted] = useState(false)
+  const [isConsentErrorShown, setIsConsentErrorShown] = useState(false)
+  const consentRef = useRef<ComponentRef<typeof Checkbox>>(null)
   const { t } = useI18n()
+  const explainConsentRequired = () => {
+    setIsConsentErrorShown(true)
+    consentRef.current?.focus()
+  }
+  const changeAccepted = (checked: boolean) => {
+    setAccepted(checked)
+    if (checked) setIsConsentErrorShown(false)
+  }
   const legalLink = (href: string, label: string) => (
     <a
       className="text-text-brand underline underline-offset-2 hover:opacity-70"
@@ -67,9 +79,12 @@ export const SocialAuthButtons = () => {
     <>
       <div className="flex items-start gap-3 text-sm">
         <Checkbox
+          aria-describedby={isConsentErrorShown ? CONSENT_ERROR_ID : undefined}
+          aria-invalid={isConsentErrorShown}
           checked={accepted}
           id={CONSENT_ID}
-          onCheckedChange={setAccepted}
+          onCheckedChange={changeAccepted}
+          ref={consentRef}
         />
         <Label className="font-normal leading-snug" htmlFor={CONSENT_ID}>
           <Interpolate
@@ -86,6 +101,11 @@ export const SocialAuthButtons = () => {
           />
         </Label>
       </div>
+      {isConsentErrorShown ? (
+        <p className="text-red-500 text-sm" id={CONSENT_ERROR_ID} role="alert">
+          {t('auth.social.consentRequired')}
+        </p>
+      ) : null}
       {PROVIDERS.map(({ label, Icon, href }) => {
         const content = (
           <>
@@ -114,8 +134,8 @@ export const SocialAuthButtons = () => {
           <Button
             aria-label={t(label)}
             className={buttonStyles}
-            disabled
             key={label}
+            onClick={explainConsentRequired}
             size="xl"
             type="button"
             variant="artistCard"

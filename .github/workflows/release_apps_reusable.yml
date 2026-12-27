@@ -3,7 +3,9 @@ name: "[release] Installable Apps Reusable"
 # Builds the user-installable apps at a release tag and attaches them to that tag's GitHub
 # Release, so a user can download the new version straight from the Releases page:
 #
-#   desktop  -- Tauri bundles: AppImage/.deb/.rpm (Linux), .msi/.exe (Windows), .dmg (macOS)
+#   desktop  -- Tauri bundles: x64 AppImage/.deb/.rpm (Linux), x64 .msi/.exe and ARM64 .exe
+#               (Windows), a universal .dmg for Apple silicon and Intel (macOS, signed and
+#               notarized when the Apple secrets are set)
 #   android  -- a release APK, built on the runner with Gradle (no EAS account needed)
 #
 # iOS is not attached: an .ipa installs only through the App Store, TestFlight or an
@@ -37,6 +39,22 @@ on:
           Signs the desktop update packages. Without it the installers are still built, but
           installed apps are not offered this release.
         required: false
+      apple-certificate:
+        description: >-
+          Base64 of the Developer ID Application certificate (.p12). Without it the .dmg is only
+          ad-hoc signed and macOS blocks its first launch.
+        required: false
+      apple-certificate-password:
+        required: false
+      apple-id:
+        description: >-
+          Apple ID that notarizes the .dmg, with apple-password (app-specific) and apple-team-id.
+          Without them the .dmg is signed but not notarized.
+        required: false
+      apple-password:
+        required: false
+      apple-team-id:
+        required: false
 
 permissions: {}
 
@@ -55,14 +73,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # `target` empty = the runner's own architecture. `bundles` empty = every installer.
         include:
           - os: ubuntu-latest
             platform: linux
+            target: ''
+            rust-targets: ''
+            bundles: ''
           - os: windows-latest
             platform: windows
-          # Apple silicon runner: the .dmg is aarch64.
+            target: ''
+            rust-targets: ''
+            bundles: ''
+          # Cross-compiled on the x64 runner. NSIS only: Tauri's WiX MSI cannot target ARM64.
+          # The installer itself stays x86 (emulated); the app it installs is native ARM64.
+          - os: windows-latest
+            platform: windows-arm64
+            target: aarch64-pc-windows-msvc
+            rust-targets: aarch64-pc-windows-msvc
+            bundles: nsis
+          # One universal .dmg and update package for Apple silicon and Intel Macs.
           - os: macos-latest
             platform: macos
+            target: universal-apple-darwin
+            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
+            bundles: ''
 
     steps:
       - name: Checkout the release tag
@@ -80,6 +115,7 @@ jobs:
         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
         with:
           toolchain: stable
+          targets: ${{ matrix.rust-targets }}
 
       # Every run used to compile Tauri's whole Rust dependency tree from scratch, which is most
       # of `tauri build` on all three OSes. Keyed per OS by the host triple; only develop saves,
@@ -116,8 +152,30 @@ jobs:
           TAG: ${{ inputs.tag }}
           BITRATE_API_URL: ${{ vars.DESKTOP_API_URL || 'https://api.bitrate.me' }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.tauri-signing-private-key }}
+          TARGET: ${{ matrix.target }}
+          BUNDLES: ${{ matrix.bundles }}
+          # macOS code signing and notarization; Tauri imports the certificate itself. Read on
+          # the macOS runner only; the other runners ignore them.
+          APPLE_CERTIFICATE: ${{ secrets.apple-certificate }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.apple-certificate-password }}
+          APPLE_ID: ${{ secrets.apple-id }}
+          APPLE_PASSWORD: ${{ secrets.apple-password }}
+          APPLE_TEAM_ID: ${{ secrets.apple-team-id }}
         run: |
           version="${TAG#v}"
+          # A secret that is not set still arrives as an empty variable, and Tauri would try to
+          # import an empty certificate. Unset ones fall back to ad-hoc signing.
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            [ -n "${!name:-}" ] || unset "${name}"
+          done
+          if [ "${RUNNER_OS}" = macOS ] && [ -z "${APPLE_CERTIFICATE:-}" ]; then
+            echo "::warning::No Apple certificate: the .dmg is not signed or notarized, and macOS blocks its first launch."
+          elif [ "${RUNNER_OS}" = macOS ] && [ -z "${APPLE_ID:-}" ]; then
+            echo "::warning::No Apple ID: the .dmg is signed but not notarized, and macOS warns at first launch."
+          fi
+          args=()
+          [ -z "${TARGET}" ] || args+=(--target "${TARGET}")
+          [ -z "${BUNDLES}" ] || args+=(--bundles "${BUNDLES}")
           # Update packages need the signing key, and a tree that knows how to update itself
           # (release_apps.yml can rebuild a tag from before in-app updates).
           updates=true
@@ -127,16 +185,17 @@ jobs:
           elif ! grep -q '"updater"' apps/desktop/src-tauri/tauri.conf.json; then
             updates=false
           fi
-          pnpm --filter @bitrate/desktop run tauri build \
+          pnpm --filter @bitrate/desktop run tauri build ${args[@]+"${args[@]}"} \
             --config "{\"version\":\"${version}\",\"bundle\":{\"createUpdaterArtifacts\":${updates}}}"
 
       - name: Attach to the Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          TARGET: ${{ matrix.target }}
         run: |
           shopt -s nullglob
-          bundle=apps/desktop/src-tauri/target/release/bundle
+          bundle="apps/desktop/src-tauri/target/${TARGET:+${TARGET}/}release/bundle"
           files=("${bundle}"/appimage/*.AppImage "${bundle}"/deb/*.deb "${bundle}"/rpm/*.rpm \
                  "${bundle}"/msi/*.msi "${bundle}"/nsis/*.exe "${bundle}"/dmg/*.dmg)
           if [ "${#files[@]}" -eq 0 ]; then

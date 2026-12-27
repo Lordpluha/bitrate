@@ -122,14 +122,14 @@ audio files and anonymous user ids.
 | AC-2 | The player reports listened ms, completion or skip, and source context for every play | Integration test on the events endpoint; player unit test | API: `playback-events.controller.int-spec.ts`, `playback-events.service.unit-spec.ts`. Web player: `useReportPlaybackEvents.unit-spec.tsx` and the `entities/PlaybackEvent` model specs. Limitation: single tracks started from search, home, charts or history report `OTHER` until those views pass their source to the player |
 | AC-3 | Private-session plays never reach the taste profile; Jam and system-chosen plays are down-weighted | Unit tests of the weighting | `taste-weight.unit-spec.ts`, `playback-events.service.unit-spec.ts` |
 | AC-4 | "Not interested" hides the item from every surface; "Don't use for my taste" removes it from the profile | API integration tests across surfaces | API and "Made For You": `taste.service.unit-spec.ts`, `discovery.service.unit-spec.ts`. Exclusions take effect when stage 2 reads signals; web-player UI pending |
-| AC-5 | "Made For You", similar tracks and artists, and radio/autoplay come from co-listening, not genre overlap, and never return filtered items | Integration tests on seeded listening data | Pending |
-| AC-6 | About 15 % of slots are exploration; no artist exceeds the cap in a list | Unit tests on the ranker | Pending |
-| AC-7 | Every recommended item has a reason the UI can show as "Why this?" | Contract check plus web-player test | Pending |
-| AC-8 | A new listener goes through the taste picker and gets non-empty recommendations immediately | e2e test | Pending |
+| AC-5 | "Made For You", similar tracks and artists, and radio/autoplay come from co-listening, not genre overlap, and never return filtered items | Integration tests on seeded listening data | Behind `RECOMMENDATIONS_ENGINE=co-listening`. API: `co-listening-similarity.unit-spec.ts`, `track-similarity.service.unit-spec.ts`, `track-recommendations.service.unit-spec.ts`, `discovery.service.unit-spec.ts`; the similarity loader and the serving filters were also run against a real pgvector database. Web player: `loadContinuationTracks.unit-spec.ts`, `continuation.unit-spec.ts`. Limitation: no checked-in integration test on seeded listening data yet; the default stays the genre feed until the flag is turned on |
+| AC-6 | About 15 % of slots are exploration; no artist exceeds the cap in a list | Unit tests on the ranker | API: `serving/ranking.unit-spec.ts` (artist cap, variety, exploration share and spacing) |
+| AC-7 | Every recommended item has a reason the UI can show as "Why this?" | Contract check plus web-player test | API: `reason-labels.unit-spec.ts` (reasons name their track, artist or genre); contract regenerated in CI. Web player: `reasonText.unit-spec.ts`, `mapDiscoveryFeed.unit-spec.ts`, `SimilarTracks.unit-spec.tsx`. Limitation: the design's "Why this?" popover is drawn but the UI shows the reason as a line under the card |
+| AC-8 | A new listener goes through the taste picker and gets non-empty recommendations immediately | e2e test | API: `taste-picker.service.unit-spec.ts`; picked genres feed the `PICKED_GENRE` source. Web player: `useTasteSelection.unit-spec.ts`, `shouldOfferTastePicker.unit-spec.ts`. Limitation: no Playwright e2e yet; listeners without a saved or skipped picker (existing accounts too) are offered it once |
 | AC-9 | A newly published track gets audio features and appears among similar tracks without plays | Worker test plus integration test | Pending |
 | AC-10 | The mood pad re-ranks its tile by (valence, energy) with all screen states | web-player tests; Pencil and prototype in sync | Pending |
 | AC-11 | Weekly and daily mixes regenerate on schedule | Job tests | Pending |
-| AC-12 | Impressions and actions are logged; admin shows CTR and save rate and can change weights | Integration plus admin tests | Pending |
+| AC-12 | Impressions and actions are logged; admin shows CTR and save rate and can change weights | Integration plus admin tests | Logging: API `recommendation-events.service.unit-spec.ts`; web player `recommendationReporter.unit-spec.ts`, `recommendationEventBuffer.unit-spec.ts`, `useReportFeedImpressions.unit-spec.ts`. Admin metrics and weight tuning are not in stage 2 |
 | AC-13 | Artists see listeners reached through recommendation sources | web-artists test | Pending |
 | AC-14 | Raw events older than 13 months are removed; aggregates stay | Retention job test | `playback-events.service.unit-spec.ts`, `playback-events-retention.consumer.unit-spec.ts` (no aggregates exist before stage 2) |
 
@@ -149,6 +149,15 @@ All decisions below were confirmed by the project owner in the planning intervie
 - Taste input: private session excluded; Jam and system-chosen plays down-weighted.
 - Operations: impression and action logging, admin tuning tile, artist source stats. A/B
   testing comes later.
+
+Stage 2 decisions, confirmed by the project owner on 2026-12-05 ("Делай" after the plan):
+
+- The taste picker is a skippable step after sign-up; it can be opened again from settings.
+  Skipped listeners get popular tracks plus friends' listening until they have history.
+- Radio and autoplay ship in stage 2.
+- The co-listening engine ships behind a server flag (`RECOMMENDATIONS_ENGINE`), off by
+  default; switching it back to the genre feed needs a configuration change, not a release.
+- Weights, the exploration share and the artist cap are code constants until stage 6.
 
 Open before the stages that need them:
 
@@ -172,6 +181,56 @@ Each stage lands as its own PR chain (one workspace per PR, producer first).
    track similarity; serving in the `recommendations` module with candidates, filters (including
    taste exclusions and early skips), ranker, diversity, exploration and reasons; impression and
    action logging; taste picker; replaces the genre-based feed and related artists.
+
+   **Similarity** ([ADR-0084](../architecture/0084-co-listening-item-similarity.md)). A play counts towards the listener's affinity for the track by its taste
+   weight once listened past 30 s or to the end; a skip before 30 s counts against it; plays
+   left out of the taste profile do not count. Repeated plays add up with diminishing returns
+   (`ln(1 + sum)`), and each listener contributes their 100 strongest tracks. Two tracks are
+   similar by the cosine of their listener affinities, multiplied by `n / (n + 5)` for `n`
+   shared listeners and kept only from 2 shared listeners on. Each track stores its 50 closest
+   neighbours in `TrackSimilarity`, rebuilt nightly at 03:00 UTC in one transaction. Similar
+   artists are derived from their tracks' neighbours when read. This item-to-item model is
+   computed in the API process and fits the current listening volume; matrix factorisation in
+   `apps/ml` (stage 5) takes over when it no longer does.
+
+   **Serving.** Candidates come from six sources: neighbours of the listener's 20 strongest
+   tracks of the last 90 days; tracks by followed artists (including those picked in the taste
+   picker), by popularity with releases of the last 30 days counted three times; popular tracks
+   in genres picked in the taste picker; tracks friends
+   played in the last 14 days (friends who hide their listening activity are left out), releases
+   of the last 14 days, and popular tracks. Each source's scores are scaled to its best score and
+   weighted (similar 1, followed artist 0.8, picked genre 0.5, friends 0.6, fresh 0.4,
+   popular 0.3); a track
+   proposed by several sources adds them up and keeps its strongest reason. Filters drop
+   unpublished or blocked tracks, "Not interested" tracks and artists, explicit tracks for a
+   listener who turned them off, the seeds and tracks played in the last 2 days. Ranking uses
+   maximal marginal relevance (variety weight 0.3) with at most 2 tracks per artist; 15% of the
+   slots are random exploration picks spread through the list. Every track carries its reason
+   (`SIMILAR_TO_TRACK`, `FOLLOWED_ARTIST`, `PICKED_GENRE`, `FRIENDS_LISTENING`, `NEW_RELEASE`,
+   `POPULAR`). The personal list is cached for 2 minutes and dropped when the taste picker is
+   saved.
+
+   **Taste picker.** `GET /v1/me/taste/picker` returns 40 genres (most tracks first), 30 artists
+   (most monthly listeners, optionally from `?genres=` slugs), what the listener already chose and
+   a status: `PENDING` until saved (`DONE`) or skipped (`SKIPPED`). `PUT` replaces the picked
+   genres (`TasteGenre`) and follows the picked artists through the artists module; unpicking
+   does not unfollow. `POST …/skip` records the skip and keeps a saved picker saved. Because the
+   popular and fresh sources always contribute, a new listener's list is never empty.
+
+   **Feedback log.** `POST /v1/me/recommendation-events` takes up to 100 impressions and actions
+   (`IMPRESSION`, `PLAY`, `SAVE`, `DISMISS`) per surface (`FEED`, `SIMILAR`, `RADIO`,
+   `AUTOPLAY`) with the position, reason kind and exploration flag. Nothing is stored during a
+   private session. The daily retention job removes `RecommendationEvent` rows after 13 months,
+   like playback events. CTR and save rate are read from it in stage 6.
+
+   With `RECOMMENDATIONS_ENGINE=co-listening` the feed's "Made For You" and related artists use
+   this engine; related artists are filled by genre while co-listening data is thin. Similar
+   tracks (`GET /v1/recommendations/tracks/:trackId/similar`) and radio
+   (`GET /v1/recommendations/tracks/:trackId/radio`) are new and do not depend on the flag.
+
+   PR chain: similarity table and job; serving (candidates, filters, ranker, reasons, cache,
+   flag); impression and action logging; taste picker API; designs; web-player surfaces, radio
+   and autoplay.
 3. **Audio analysis** (AC-9): `apps/ml` worker, `analyze-audio` after publish, backfill, audio
    similarity as a candidate source.
 4. **Mood and generated playlists** (AC-10, AC-11): mood features in ranking, the mood pad

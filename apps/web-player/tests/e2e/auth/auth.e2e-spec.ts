@@ -62,14 +62,21 @@ test.describe('authentication pages', () => {
     )
   })
 
-  test('keeps more sign-in options folded until asked, and locked until the terms are accepted', async ({
+  test('keeps more sign-in options folded until asked, and explains that the terms must be accepted first', async ({
     page,
   }) => {
     await page.goto('/auth/login')
 
+    await page.getByRole('button', { name: 'Continue with Google' }).click()
+    await expect(page).toHaveURL(/\/auth\/login$/)
     await expect(
-      page.getByRole('button', { name: 'Continue with Google' }),
-    ).toBeDisabled()
+      page.getByText(
+        'You must accept the Terms of Use and Community Guidelines',
+      ),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('checkbox', { name: /at least 16 years old/ }),
+    ).toBeFocused()
     await page.getByRole('button', { name: /More options · 10/ }).click()
     await expect(
       page.getByRole('heading', { name: 'More sign-in options' }),

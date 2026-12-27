@@ -1,6 +1,7 @@
 import { Input, PasswordInput } from '@bitrate/ui-react'
 import { useFieldError } from '@/shared/i18n/useFieldError'
 import { AuthFailure } from '@/features/auth/ui/AuthFailure'
+import { SocialSignIn } from '@/features/auth/ui/SocialSignIn'
 import { useLoginForm } from '@/features/auth/model/useLoginForm'
 import { ROUTES } from '@/shared/config/routes'
 import { useT } from '@/shared/i18n/useT'
@@ -58,6 +59,7 @@ export const LoginScreen = () => {
         </div>
         <SubmitButton pending={submit.isPending}>{t('auth.login.submit')}</SubmitButton>
       </form>
+      <SocialSignIn />
       <p className="flex gap-1.5 text-[13px] text-muted-foreground">
         {t('auth.login.noAccount')}
         <AppLink className={linkClass} href={ROUTES.registration}>

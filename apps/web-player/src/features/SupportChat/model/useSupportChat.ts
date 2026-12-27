@@ -110,7 +110,9 @@ export function useSupportChat({ locale, owner }: UseSupportChatInput) {
         const status =
           error instanceof SupportClientError ? error.status : undefined
         if (status === 404) forget()
-        setState((current) => failSupportTurn(current, status))
+        setState((current) =>
+          failSupportTurn(current, status, navigator.onLine),
+        )
       }
     },
     [client, locale, forget, owner],

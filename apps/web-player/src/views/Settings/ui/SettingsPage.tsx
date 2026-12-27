@@ -9,6 +9,7 @@ import { ActiveSessionsSection } from '@/views/Settings/ui/ActiveSessionsSection
 import { AudioSettingsSection } from '@/views/Settings/ui/AudioSettingsSection'
 import { KeyboardSettingsSection } from '@/views/Settings/ui/KeyboardSettingsSection'
 import { LibraryDisplaySettings } from '@/views/Settings/ui/LibraryDisplaySettings'
+import { PlaybackSettingsSection } from '@/views/Settings/ui/PlaybackSettingsSection'
 import { ProfileDetailsSection } from '@/views/Settings/ui/ProfileDetailsSection'
 import { ServerPrivacySettingsSection } from '@/views/Settings/ui/ServerPrivacySettingsSection'
 import { SubscriptionSettingsSection } from '@/views/Settings/ui/SubscriptionSettingsSection'
@@ -72,6 +73,7 @@ export const SettingsPage = () => {
             <SubscriptionSettingsSection />
             <AudioSettingsSection />
             <LibraryDisplaySettings />
+            <PlaybackSettingsSection />
             <KeyboardSettingsSection />
             <ServerPrivacySettingsSection />
             <ProfileDetailsSection />

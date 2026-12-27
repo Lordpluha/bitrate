@@ -1,5 +1,6 @@
 'use client'
 
+import { SupportChatWidget } from '@features/SupportChat'
 import { useI18n } from '@shared/i18n'
 import { ROUTES } from '@shared/routes'
 import Link from 'next/link'
@@ -8,7 +9,6 @@ import { formatSceneNumber } from '../lib/engine/navigation'
 import type { PlatformStats } from '../model/platformStats'
 import { LANDING_SCENES } from '../model/scenes'
 import { useLandingCopy } from '../model/useLandingCopy'
-import { AssistantPanel } from './AssistantPanel'
 import { LandingDemoProvider } from './demo/LandingDemoProvider'
 import { LandingHeader } from './LandingHeader'
 import { LandingIcons } from './LandingIcons'
@@ -146,7 +146,7 @@ const LandingContent = ({
           </svg>
         </button>
       </div>
-      <AssistantPanel />
+      <SupportChatWidget onLanding triggerClassName={lc('support-fab')} />
       <main>
         <VisitorContext value={{ signedIn }}>
           <SceneSignal signedIn={signedIn} stats={stats} />

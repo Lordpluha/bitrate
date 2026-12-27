@@ -7,6 +7,8 @@ export type Artist = {
   username: string
   email: string
   verified: boolean
+  /** The artist may use AI promotion (the per-artist rollout switch). */
+  promotionEnabled: boolean
   monthlyListeners: number
   country: string | null
   createdAt: Date
@@ -52,4 +54,9 @@ export function isArtistActive(artist: Artist): boolean {
  */
 export function nextVerification(artist: Artist): boolean {
   return !artist.verified
+}
+
+/** AI promotion is a switch too; the next state is decided here, not at the button. */
+export function nextPromotion(artist: Artist): boolean {
+  return !artist.promotionEnabled
 }

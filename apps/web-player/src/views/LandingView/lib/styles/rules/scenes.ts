@@ -36,10 +36,6 @@ export const SCENES: readonly LandingRule[] = [
     '[&_b]:block [&_b]:font-[700] [&_b]:[font-size:34px] [&_b]:leading-[1] [&_b]:font-[family-name:var(--font-display)] [&_b]:text-foreground',
   ],
   [
-    'ai-welcome',
-    '[&_b]:font-[600] [&_b]:[font-size:15px] [&_b]:leading-[1.2] [&_b]:font-[family-name:var(--font-display)]',
-  ],
-  [
     'intro',
     '[&_b]:absolute [&_b]:left-1/2 [&_b]:whitespace-nowrap [&_b]:[transform:translateX(-50%)]',
   ],

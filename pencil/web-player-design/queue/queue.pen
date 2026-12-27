@@ -6,7 +6,7 @@
   "children": [
     {
       "type": "frame",
-      "id": "P5ojiG",
+      "id": "nanjEh",
       "name": "Queue / Desktop / Dark",
       "width": 1440,
       "height": 900,
@@ -16,7 +16,7 @@
       "children": [
         {
           "type": "ref",
-          "id": "mQW3ck",
+          "id": "30GPD1",
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
@@ -24,7 +24,7 @@
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
-              "id": "oPyShA",
+              "id": "DD9YBi",
               "name": "Main Panel",
               "clip": true,
               "width": "fill_container",
@@ -38,7 +38,7 @@
               "children": [
                 {
                   "type": "frame",
-                  "id": "7YNAB7",
+                  "id": "3r04ps",
                   "name": "Page Title",
                   "gap": 12,
                   "alignItems": "center",
@@ -47,14 +47,14 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "KPA4pB",
+                      "id": "XOlxgp",
                       "name": "Row",
                       "gap": 10,
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "ref",
-                          "id": "62twby",
+                          "id": "3fhKW9",
                           "ref": "ds:MgMQ2L",
                           "name": "Text/H1",
                           "content": "Queue"
@@ -63,7 +63,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "wsdyxG",
+                      "id": "SsWik3",
                       "ref": "ds:DTwJb",
                       "name": "Button / Clear queue",
                       "descendants": {
@@ -79,14 +79,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "kKFQtu",
+                  "id": "g7TSUN",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Now playing"
                 },
                 {
                   "type": "frame",
-                  "id": "oWpo5g",
+                  "id": "jOCAom",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -94,13 +94,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "dvk5aW",
+                      "id": "x6mrys",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "RekRcQ",
+                      "id": "Ed2Lcf",
                       "ref": "ds:XzmRy1",
                       "name": "Track Row/Playing",
                       "descendants": {
@@ -132,14 +132,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "BConWJ",
+                  "id": "meDbZQ",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Next in queue"
                 },
                 {
                   "type": "frame",
-                  "id": "okf4TE",
+                  "id": "pBQk3q",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -147,13 +147,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "PbX6Bj",
+                      "id": "9WHLF7",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "tUYh9a",
+                      "id": "6Q6lgk",
                       "ref": "ds:WQxBT",
                       "name": "Track / Night Signal",
                       "descendants": {
@@ -183,7 +183,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "8K6Hyq",
+                      "id": "pXWmAG",
                       "ref": "ds:WQxBT",
                       "name": "Track / Static Lines",
                       "descendants": {
@@ -215,14 +215,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "7xqs65",
+                  "id": "CW2ppb",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Next from: Night Drive"
                 },
                 {
                   "type": "frame",
-                  "id": "LYXZtv",
+                  "id": "Fqccma",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -230,13 +230,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "tXkMjQ",
+                      "id": "xt4ZjB",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "WJmJQD",
+                      "id": "ASVe1k",
                       "ref": "ds:WQxBT",
                       "name": "Track / Echoes in Motion",
                       "descendants": {
@@ -266,7 +266,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "Lzpmce",
+                      "id": "h834oL",
                       "ref": "ds:WQxBT",
                       "name": "Track / Drift Control",
                       "descendants": {
@@ -296,7 +296,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "8is2U2",
+                      "id": "c4aTyL",
                       "ref": "ds:WQxBT",
                       "name": "Track / Glass Horizon",
                       "descendants": {
@@ -345,11 +345,11 @@
       "theme": {
         "ds:Mode": "Dark"
       },
-      "context": "/main/queue — Now playing, next in queue, next from the context."
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
     },
     {
       "type": "frame",
-      "id": "jBkX6d",
+      "id": "J527g3",
       "name": "Queue / Desktop / Light",
       "width": 1440,
       "height": 900,
@@ -359,7 +359,7 @@
       "children": [
         {
           "type": "ref",
-          "id": "RS7tdd",
+          "id": "h7b0yV",
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
@@ -367,7 +367,7 @@
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
-              "id": "wmvvDF",
+              "id": "fok66T",
               "name": "Main Panel",
               "clip": true,
               "width": "fill_container",
@@ -381,7 +381,7 @@
               "children": [
                 {
                   "type": "frame",
-                  "id": "aqt48D",
+                  "id": "d0VnF8",
                   "name": "Page Title",
                   "gap": 12,
                   "alignItems": "center",
@@ -390,14 +390,14 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "N3vJF7",
+                      "id": "ffALXF",
                       "name": "Row",
                       "gap": 10,
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "ref",
-                          "id": "urkN76",
+                          "id": "JfyTjk",
                           "ref": "ds:MgMQ2L",
                           "name": "Text/H1",
                           "content": "Queue"
@@ -406,7 +406,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "nuMbz7",
+                      "id": "8hyslw",
                       "ref": "ds:DTwJb",
                       "name": "Button / Clear queue",
                       "descendants": {
@@ -422,14 +422,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "DSnJKo",
+                  "id": "qj2JOb",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Now playing"
                 },
                 {
                   "type": "frame",
-                  "id": "5RKHKD",
+                  "id": "tlvq9c",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -437,13 +437,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "bprRSn",
+                      "id": "fpLT0X",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "XbB5ta",
+                      "id": "irctuS",
                       "ref": "ds:XzmRy1",
                       "name": "Track Row/Playing",
                       "descendants": {
@@ -475,14 +475,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "CMkvpY",
+                  "id": "u9s72b",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Next in queue"
                 },
                 {
                   "type": "frame",
-                  "id": "KDCTzh",
+                  "id": "zm5zgN",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -490,13 +490,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "AvuCnL",
+                      "id": "NtLqDC",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "kjQosX",
+                      "id": "MUwGJf",
                       "ref": "ds:WQxBT",
                       "name": "Track / Night Signal",
                       "descendants": {
@@ -526,7 +526,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "n45m3L",
+                      "id": "3s0DHV",
                       "ref": "ds:WQxBT",
                       "name": "Track / Static Lines",
                       "descendants": {
@@ -558,14 +558,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "8vySZp",
+                  "id": "K476PE",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Next from: Night Drive"
                 },
                 {
                   "type": "frame",
-                  "id": "kgqv3C",
+                  "id": "P1wOnp",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -573,13 +573,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "rdKHYU",
+                      "id": "JCzqt9",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "MBYT2E",
+                      "id": "MpA2NC",
                       "ref": "ds:WQxBT",
                       "name": "Track / Echoes in Motion",
                       "descendants": {
@@ -609,7 +609,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "oCuAMf",
+                      "id": "tt5Zkh",
                       "ref": "ds:WQxBT",
                       "name": "Track / Drift Control",
                       "descendants": {
@@ -639,7 +639,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "55T4GU",
+                      "id": "qTR3Ch",
                       "ref": "ds:WQxBT",
                       "name": "Track / Glass Horizon",
                       "descendants": {
@@ -688,11 +688,11 @@
       "theme": {
         "ds:Mode": "Light"
       },
-      "context": "/main/queue — Now playing, next in queue, next from the context."
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
     },
     {
       "type": "frame",
-      "id": "onaMUE",
+      "id": "ba7mes",
       "name": "Queue / Desktop / Dim",
       "width": 1440,
       "height": 900,
@@ -702,7 +702,7 @@
       "children": [
         {
           "type": "ref",
-          "id": "7CSBxc",
+          "id": "bbi3Lv",
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
@@ -710,7 +710,7 @@
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
-              "id": "tLC56Z",
+              "id": "R5Xqym",
               "name": "Main Panel",
               "clip": true,
               "width": "fill_container",
@@ -724,7 +724,7 @@
               "children": [
                 {
                   "type": "frame",
-                  "id": "6ym43V",
+                  "id": "NynaC3",
                   "name": "Page Title",
                   "gap": 12,
                   "alignItems": "center",
@@ -733,14 +733,14 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "zEkTgs",
+                      "id": "xoNldb",
                       "name": "Row",
                       "gap": 10,
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "ref",
-                          "id": "4Bf7X4",
+                          "id": "nN6eQr",
                           "ref": "ds:MgMQ2L",
                           "name": "Text/H1",
                           "content": "Queue"
@@ -749,7 +749,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "QoXFXp",
+                      "id": "yNWThr",
                       "ref": "ds:DTwJb",
                       "name": "Button / Clear queue",
                       "descendants": {
@@ -765,14 +765,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "fQbfYX",
+                  "id": "Q8utR8",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Now playing"
                 },
                 {
                   "type": "frame",
-                  "id": "Yk25Yj",
+                  "id": "x3ZuG9",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -780,13 +780,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "QxNcjC",
+                      "id": "Ji1lr3",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "3BdgKz",
+                      "id": "ExDsJ5",
                       "ref": "ds:XzmRy1",
                       "name": "Track Row/Playing",
                       "descendants": {
@@ -818,14 +818,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "Q3JiHY",
+                  "id": "IfKH6E",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Next in queue"
                 },
                 {
                   "type": "frame",
-                  "id": "Fv5cQe",
+                  "id": "7Nymmh",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -833,13 +833,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "fn7Hvs",
+                      "id": "dgtxps",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "nhg4gm",
+                      "id": "gPc2sH",
                       "ref": "ds:WQxBT",
                       "name": "Track / Night Signal",
                       "descendants": {
@@ -869,7 +869,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "83vDxA",
+                      "id": "XF7LhS",
                       "ref": "ds:WQxBT",
                       "name": "Track / Static Lines",
                       "descendants": {
@@ -901,14 +901,14 @@
                 },
                 {
                   "type": "ref",
-                  "id": "MmBDuK",
+                  "id": "cFUmLG",
                   "ref": "ds:fLuqjC",
                   "name": "Text/H4",
                   "content": "Next from: Night Drive"
                 },
                 {
                   "type": "frame",
-                  "id": "FX8zjj",
+                  "id": "VMeVcP",
                   "name": "Track Table",
                   "layout": "vertical",
                   "gap": 0,
@@ -916,13 +916,13 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "hgwLqu",
+                      "id": "BKFqkE",
                       "ref": "ds:gwXgvi",
                       "name": "Track Table/Header"
                     },
                     {
                       "type": "ref",
-                      "id": "tCy6tM",
+                      "id": "ucG2KC",
                       "ref": "ds:WQxBT",
                       "name": "Track / Echoes in Motion",
                       "descendants": {
@@ -952,7 +952,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "Ah8uKh",
+                      "id": "Np6xm2",
                       "ref": "ds:WQxBT",
                       "name": "Track / Drift Control",
                       "descendants": {
@@ -982,7 +982,7 @@
                     },
                     {
                       "type": "ref",
-                      "id": "D2BVfr",
+                      "id": "SwWnsG",
                       "ref": "ds:WQxBT",
                       "name": "Track / Glass Horizon",
                       "descendants": {
@@ -1031,11 +1031,11 @@
       "theme": {
         "ds:Mode": "Dim"
       },
-      "context": "/main/queue — Now playing, next in queue, next from the context."
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
     },
     {
       "type": "frame",
-      "id": "V9GGzH",
+      "id": "P8jKJz",
       "name": "Queue / Mobile / Dark",
       "width": 390,
       "height": 844,
@@ -1045,14 +1045,14 @@
       "children": [
         {
           "type": "ref",
-          "id": "cLLdHy",
+          "id": "RKPTNd",
           "ref": "ds:xBZUrc",
           "name": "Mobile/Status Bar",
           "width": "fill_container"
         },
         {
           "type": "ref",
-          "id": "y24a4t",
+          "id": "WgohbJ",
           "ref": "ds:pmBZPg",
           "name": "Mobile/Header",
           "width": "fill_container",
@@ -1070,7 +1070,7 @@
         },
         {
           "type": "frame",
-          "id": "NUjgAK",
+          "id": "FdUz3r",
           "name": "Content",
           "width": "fill_container",
           "height": "fill_container",
@@ -1086,14 +1086,14 @@
           "children": [
             {
               "type": "ref",
-              "id": "yfQFjG",
+              "id": "5ut79v",
               "ref": "ds:SOt7Oe",
               "name": "Text/Body Strong",
               "content": "Now playing"
             },
             {
               "type": "ref",
-              "id": "dix4Dc",
+              "id": "0cwoDT",
               "ref": "ds:Y2h8VV",
               "name": "Track / Afterglow",
               "width": "fill_container",
@@ -1115,14 +1115,14 @@
             },
             {
               "type": "ref",
-              "id": "iGUUmc",
+              "id": "hyHueJ",
               "ref": "ds:SOt7Oe",
               "name": "Text/Body Strong",
               "content": "Next in queue"
             },
             {
               "type": "ref",
-              "id": "VjFA6D",
+              "id": "kYkAf0",
               "ref": "ds:Y2h8VV",
               "name": "Track / Night Signal",
               "width": "fill_container",
@@ -1144,7 +1144,7 @@
             },
             {
               "type": "ref",
-              "id": "XyGMhW",
+              "id": "nTRBJ9",
               "ref": "ds:Y2h8VV",
               "name": "Track / Static Lines",
               "width": "fill_container",
@@ -1166,14 +1166,14 @@
             },
             {
               "type": "ref",
-              "id": "YQ6NYD",
+              "id": "matJTq",
               "ref": "ds:SOt7Oe",
               "name": "Text/Body Strong",
               "content": "Next from: Night Drive"
             },
             {
               "type": "ref",
-              "id": "4Kd4Kg",
+              "id": "pP8TSC",
               "ref": "ds:Y2h8VV",
               "name": "Track / Echoes in Motion",
               "width": "fill_container",
@@ -1195,7 +1195,7 @@
             },
             {
               "type": "ref",
-              "id": "GAxAgF",
+              "id": "qEi8Br",
               "ref": "ds:Y2h8VV",
               "name": "Track / Drift Control",
               "width": "fill_container",
@@ -1217,7 +1217,7 @@
             },
             {
               "type": "ref",
-              "id": "6bjDX6",
+              "id": "t0kad1",
               "ref": "ds:Y2h8VV",
               "name": "Track / Glass Horizon",
               "width": "fill_container",
@@ -1241,7 +1241,7 @@
         },
         {
           "type": "frame",
-          "id": "3L7Jcd",
+          "id": "Qlz2QD",
           "name": "Island Slot",
           "width": "fill_container",
           "padding": [
@@ -1254,7 +1254,7 @@
           "children": [
             {
               "type": "ref",
-              "id": "2ChpLg",
+              "id": "Wnyu5A",
               "ref": "ds:DrlRuW",
               "name": "Mobile/Island",
               "width": "fill_container",
@@ -1275,11 +1275,11 @@
       "theme": {
         "ds:Mode": "Dark"
       },
-      "context": "/main/queue — Now playing, next in queue, next from the context."
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
     },
     {
       "type": "frame",
-      "id": "7K6upV",
+      "id": "8WYYQ5",
       "name": "Queue / Empty / Desktop",
       "width": 1440,
       "height": 900,
@@ -1289,7 +1289,7 @@
       "children": [
         {
           "type": "ref",
-          "id": "WC9Ag7",
+          "id": "iPBYwp",
           "ref": "ds:OPciE",
           "name": "App Layout",
           "width": 1440,
@@ -1297,7 +1297,7 @@
           "descendants": {
             "ds:xvsK3": {
               "type": "frame",
-              "id": "8dJUd8",
+              "id": "2Q1vqM",
               "name": "Main Panel",
               "clip": true,
               "width": "fill_container",
@@ -1311,14 +1311,14 @@
               "children": [
                 {
                   "type": "ref",
-                  "id": "YnTndH",
+                  "id": "kKt1gm",
                   "ref": "ds:MgMQ2L",
                   "name": "Text/H1",
                   "content": "Queue"
                 },
                 {
                   "type": "frame",
-                  "id": "AeJVi4",
+                  "id": "n5y2Fm",
                   "name": "State Area",
                   "width": "fill_container",
                   "height": "fill_container",
@@ -1328,7 +1328,7 @@
                   "children": [
                     {
                       "type": "ref",
-                      "id": "7gveCS",
+                      "id": "v8h0Ea",
                       "ref": "ds:UacIqy",
                       "name": "State / Your queue is empty",
                       "descendants": {
@@ -1370,11 +1370,11 @@
       "theme": {
         "ds:Mode": "Dark"
       },
-      "context": "/main/queue — Now playing, next in queue, next from the context."
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
     },
     {
       "type": "frame",
-      "id": "AkTvtg",
+      "id": "ae47HS",
       "name": "Queue / Empty / Mobile",
       "width": 390,
       "height": 844,
@@ -1384,14 +1384,14 @@
       "children": [
         {
           "type": "ref",
-          "id": "E4naEd",
+          "id": "KYGCSP",
           "ref": "ds:xBZUrc",
           "name": "Mobile/Status Bar",
           "width": "fill_container"
         },
         {
           "type": "ref",
-          "id": "QbzRpm",
+          "id": "Hi8e8y",
           "ref": "ds:pmBZPg",
           "name": "Mobile/Header",
           "width": "fill_container",
@@ -1409,7 +1409,7 @@
         },
         {
           "type": "frame",
-          "id": "QauJun",
+          "id": "qOv4jm",
           "name": "Content",
           "width": "fill_container",
           "height": "fill_container",
@@ -1425,7 +1425,7 @@
           "children": [
             {
               "type": "frame",
-              "id": "Rggszj",
+              "id": "8b6TUy",
               "name": "State Area",
               "width": "fill_container",
               "height": "fill_container",
@@ -1435,7 +1435,7 @@
               "children": [
                 {
                   "type": "ref",
-                  "id": "nxQ9mg",
+                  "id": "whG5br",
                   "ref": "ds:UacIqy",
                   "name": "State / Your queue is empty",
                   "descendants": {
@@ -1463,7 +1463,7 @@
         },
         {
           "type": "frame",
-          "id": "aDpUch",
+          "id": "rBEXj2",
           "name": "Island Slot",
           "width": "fill_container",
           "padding": [
@@ -1476,7 +1476,7 @@
           "children": [
             {
               "type": "ref",
-              "id": "crRciz",
+              "id": "n8RKy4",
               "ref": "ds:DrlRuW",
               "name": "Mobile/Island",
               "width": "fill_container",
@@ -1497,7 +1497,2585 @@
       "theme": {
         "ds:Mode": "Dark"
       },
-      "context": "/main/queue — Now playing, next in queue, next from the context."
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "cr66h7",
+      "name": "Queue / Radio / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "OaAlgQ",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "i0HckC",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YMHaaz",
+                  "name": "Page Title",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Wd3UVR",
+                      "name": "Row",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "22SNSL",
+                          "ref": "ds:MgMQ2L",
+                          "name": "Text/H1",
+                          "content": "Queue"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "ref",
+                      "id": "LTRapw",
+                      "ref": "ds:DTwJb",
+                      "name": "Button / Clear queue",
+                      "descendants": {
+                        "ds:GyGLK": {
+                          "content": "Clear queue"
+                        },
+                        "ds:uRXDu": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "VVExHe",
+                  "ref": "ds:fLuqjC",
+                  "name": "Text/H4",
+                  "content": "Now playing"
+                },
+                {
+                  "type": "frame",
+                  "id": "UEeZvM",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "qEeVIt",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "nizmoZ",
+                      "ref": "ds:XzmRy1",
+                      "name": "Track Row/Playing",
+                      "descendants": {
+                        "ds:c4PJ5R": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:RKnhla": {
+                          "content": "Afterglow"
+                        },
+                        "ds:07Q8NN": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:VxmOIl": {
+                          "content": "Afterglow"
+                        },
+                        "ds:0Dde7d": {
+                          "content": "Today"
+                        },
+                        "ds:QnYex1": {
+                          "content": "3:42"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "JJWKLc",
+                  "ref": "ds:KR1aTh",
+                  "name": "Queue/Source",
+                  "descendants": {
+                    "ds:0xzNr8": {
+                      "icon": "radio"
+                    },
+                    "ds:7niVVR": {
+                      "content": "Radio · based on Afterglow"
+                    },
+                    "ds:ibauLZ": {
+                      "content": "Similar tracks keep coming as you listen"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "EP9job",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "sCzpEd",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "xQT49q",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Night Signal",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "1"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-night-signal.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Night Signal"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:REBNx": {
+                          "content": "Night Signal"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Qlky3x",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Static Lines",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "2"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-static-lines.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Static Lines"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Kite Harbor"
+                        },
+                        "ds:REBNx": {
+                          "content": "Static Lines"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "NDYYfp",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Echoes in Motion",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "3"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:REBNx": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "O6Rf55",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Drift Control",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "4"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-drift-control.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Drift Control"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:REBNx": {
+                          "content": "Drift Control"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "TMeaBy",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Glass Horizon",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "5"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Glass Horizon"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:REBNx": {
+                          "content": "Afterglow"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "D5yXjO",
+                  "ref": "ds:Ltfcwo",
+                  "name": "Status/Syncing",
+                  "descendants": {
+                    "ds:IyJdUz": {
+                      "content": "Adding more tracks"
+                    }
+                  }
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 7140,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "i1dFzf",
+      "name": "Queue / Radio / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "U5NToV",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "J1Q6cn",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Queue"
+            },
+            "ds:zbRXzZ": {
+              "icon": "trash-2"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "YteXqx",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "YXenXC",
+              "ref": "ds:SOt7Oe",
+              "name": "Text/Body Strong",
+              "content": "Now playing"
+            },
+            {
+              "type": "ref",
+              "id": "NtzmJ7",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Afterglow",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Afterglow"
+                },
+                "ds:rFh9q": {
+                  "content": "Nova & the Static"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "8sn8WK",
+              "ref": "ds:KR1aTh",
+              "name": "Queue/Source",
+              "descendants": {
+                "ds:0xzNr8": {
+                  "icon": "radio"
+                },
+                "ds:7niVVR": {
+                  "content": "Radio · based on Afterglow"
+                },
+                "ds:ibauLZ": {
+                  "content": "Similar tracks keep coming as you listen"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "3o8sQy",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Night Signal",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Night Signal"
+                },
+                "ds:rFh9q": {
+                  "content": "Mira Sol"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "GlY0Mj",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Static Lines",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Static Lines"
+                },
+                "ds:rFh9q": {
+                  "content": "Kite Harbor"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "tyrxRe",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Echoes in Motion",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Echoes in Motion"
+                },
+                "ds:rFh9q": {
+                  "content": "Lumen Choir"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "Miv8s0",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Drift Control",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-drift-control.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Drift Control"
+                },
+                "ds:rFh9q": {
+                  "content": "Mira Sol"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "JBBvxN",
+              "ref": "ds:Ltfcwo",
+              "name": "Status/Syncing",
+              "descendants": {
+                "ds:IyJdUz": {
+                  "content": "Adding more tracks"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "VOJfpP",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "xSjIQf",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 8680,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "IoAZg7",
+      "name": "Queue / Radio loading / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "Syyhwq",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "uUBIrd",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Uq5gwz",
+                  "name": "Page Title",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "25qpNf",
+                      "name": "Row",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "YIocpU",
+                          "ref": "ds:MgMQ2L",
+                          "name": "Text/H1",
+                          "content": "Queue"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "ref",
+                      "id": "PkcZH0",
+                      "ref": "ds:DTwJb",
+                      "name": "Button / Clear queue",
+                      "descendants": {
+                        "ds:GyGLK": {
+                          "content": "Clear queue"
+                        },
+                        "ds:uRXDu": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "RU1yge",
+                  "ref": "ds:fLuqjC",
+                  "name": "Text/H4",
+                  "content": "Now playing"
+                },
+                {
+                  "type": "frame",
+                  "id": "AKsJEa",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "MDqBYT",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "JMtpOR",
+                      "ref": "ds:XzmRy1",
+                      "name": "Track Row/Playing",
+                      "descendants": {
+                        "ds:c4PJ5R": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:RKnhla": {
+                          "content": "Afterglow"
+                        },
+                        "ds:07Q8NN": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:VxmOIl": {
+                          "content": "Afterglow"
+                        },
+                        "ds:0Dde7d": {
+                          "content": "Today"
+                        },
+                        "ds:QnYex1": {
+                          "content": "3:42"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "BfoSEe",
+                  "ref": "ds:KR1aTh",
+                  "name": "Queue/Source",
+                  "descendants": {
+                    "ds:0xzNr8": {
+                      "icon": "radio"
+                    },
+                    "ds:7niVVR": {
+                      "content": "Radio · based on Afterglow"
+                    },
+                    "ds:ibauLZ": {
+                      "content": "Similar tracks keep coming as you listen"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "0gTRXF",
+                  "ref": "ds:SCXKCc",
+                  "name": "Status/Loading",
+                  "descendants": {
+                    "ds:RtIlHB": {
+                      "content": "Finding tracks like Afterglow"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "Xxk0X5",
+                  "name": "Skeleton Rows",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "BXExDY",
+                      "ref": "ds:UQLq9V",
+                      "name": "Skeleton/Track Row",
+                      "width": "fill_container"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Ep09gq",
+                      "ref": "ds:UQLq9V",
+                      "name": "Skeleton/Track Row",
+                      "width": "fill_container"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "l1WNI4",
+                      "ref": "ds:UQLq9V",
+                      "name": "Skeleton/Track Row",
+                      "width": "fill_container"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "yQbSnL",
+                      "ref": "ds:UQLq9V",
+                      "name": "Skeleton/Track Row",
+                      "width": "fill_container"
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 9170,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "4ZpkqG",
+      "name": "Queue / Radio loading / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "EnNqRK",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "HjCnOs",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Queue"
+            },
+            "ds:zbRXzZ": {
+              "icon": "trash-2"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "0fmHOv",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "u0nMIF",
+              "ref": "ds:SOt7Oe",
+              "name": "Text/Body Strong",
+              "content": "Now playing"
+            },
+            {
+              "type": "ref",
+              "id": "h94w5z",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Afterglow",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Afterglow"
+                },
+                "ds:rFh9q": {
+                  "content": "Nova & the Static"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "AdVyUF",
+              "ref": "ds:KR1aTh",
+              "name": "Queue/Source",
+              "descendants": {
+                "ds:0xzNr8": {
+                  "icon": "radio"
+                },
+                "ds:7niVVR": {
+                  "content": "Radio · based on Afterglow"
+                },
+                "ds:ibauLZ": {
+                  "content": "Similar tracks keep coming as you listen"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "xJE2Dj",
+              "ref": "ds:SCXKCc",
+              "name": "Status/Loading",
+              "descendants": {
+                "ds:RtIlHB": {
+                  "content": "Finding tracks like Afterglow"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "MylYja",
+              "name": "Skeleton Rows",
+              "layout": "vertical",
+              "gap": 16,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "C2GDU0",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "ref",
+                  "id": "xRnu1c",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "ref",
+                  "id": "uxllW0",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "ref",
+                  "id": "l0GRrJ",
+                  "ref": "ds:Gq2CrB",
+                  "name": "Skeleton/Track Row Mobile",
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XWfrsc",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "vnu23f",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 10710,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "eulxDT",
+      "name": "Queue / Radio unavailable / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "CQUbEw",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "QLylbg",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MrZWHo",
+                  "name": "Page Title",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AyhG2Z",
+                      "name": "Row",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "q3kawA",
+                          "ref": "ds:MgMQ2L",
+                          "name": "Text/H1",
+                          "content": "Queue"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "ref",
+                      "id": "zG0tMF",
+                      "ref": "ds:DTwJb",
+                      "name": "Button / Clear queue",
+                      "descendants": {
+                        "ds:GyGLK": {
+                          "content": "Clear queue"
+                        },
+                        "ds:uRXDu": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "PjK1s2",
+                  "ref": "ds:fLuqjC",
+                  "name": "Text/H4",
+                  "content": "Now playing"
+                },
+                {
+                  "type": "frame",
+                  "id": "SC1d4H",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "2HTvzM",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "7whZFu",
+                      "ref": "ds:XzmRy1",
+                      "name": "Track Row/Playing",
+                      "descendants": {
+                        "ds:c4PJ5R": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:RKnhla": {
+                          "content": "Afterglow"
+                        },
+                        "ds:07Q8NN": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:VxmOIl": {
+                          "content": "Afterglow"
+                        },
+                        "ds:0Dde7d": {
+                          "content": "Today"
+                        },
+                        "ds:QnYex1": {
+                          "content": "3:42"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "P2Wa9E",
+                  "ref": "ds:KR1aTh",
+                  "name": "Queue/Source",
+                  "descendants": {
+                    "ds:0xzNr8": {
+                      "icon": "radio"
+                    },
+                    "ds:7niVVR": {
+                      "content": "Radio · based on Afterglow"
+                    },
+                    "ds:ibauLZ": {
+                      "content": "Similar tracks keep coming as you listen"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "qFNEKB",
+                  "name": "State Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "Oc4B48",
+                      "ref": "ds:LQ8GwL",
+                      "name": "State / Radio isn't available for this track",
+                      "descendants": {
+                        "ds:zG3uZd": {
+                          "icon": "radio"
+                        },
+                        "ds:ATKZVK": {
+                          "content": "Radio isn't available for this track"
+                        },
+                        "ds:h7OAoY": {
+                          "content": "We can't find enough similar music for Afterglow yet. Try radio from another track."
+                        },
+                        "ds:ydkfG5/ds:NVe7y": {
+                          "content": "Try again"
+                        },
+                        "ds:voqjVU": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 11200,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "EWpDiL",
+      "name": "Queue / Radio unavailable / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "c6FMoP",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "9Hx8AN",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Queue"
+            },
+            "ds:zbRXzZ": {
+              "icon": "trash-2"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "OKcfk1",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "w8RfL0",
+              "ref": "ds:SOt7Oe",
+              "name": "Text/Body Strong",
+              "content": "Now playing"
+            },
+            {
+              "type": "ref",
+              "id": "tKQKbe",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Afterglow",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Afterglow"
+                },
+                "ds:rFh9q": {
+                  "content": "Nova & the Static"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "q3LSHS",
+              "ref": "ds:KR1aTh",
+              "name": "Queue/Source",
+              "descendants": {
+                "ds:0xzNr8": {
+                  "icon": "radio"
+                },
+                "ds:7niVVR": {
+                  "content": "Radio · based on Afterglow"
+                },
+                "ds:ibauLZ": {
+                  "content": "Similar tracks keep coming as you listen"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "thTc3N",
+              "name": "State Area",
+              "width": "fill_container",
+              "height": "fill_container",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "hObdW8",
+                  "ref": "ds:LQ8GwL",
+                  "name": "State / Radio isn't available for this track",
+                  "descendants": {
+                    "ds:zG3uZd": {
+                      "icon": "radio"
+                    },
+                    "ds:ATKZVK": {
+                      "content": "Radio isn't available for this track"
+                    },
+                    "ds:h7OAoY": {
+                      "content": "We can't find enough similar music for Afterglow yet. Try radio from another track."
+                    },
+                    "ds:ydkfG5/ds:NVe7y": {
+                      "content": "Try again"
+                    },
+                    "ds:voqjVU": {
+                      "enabled": false
+                    }
+                  },
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "TIpc2x",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "TM3DqK",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 12740,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "T9SV51",
+      "name": "Queue / Radio started / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "XkJEPP",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "j6weET",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "3Sm6eQ",
+                  "name": "Page Title",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "l5LZlY",
+                      "name": "Row",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "x2zoCT",
+                          "ref": "ds:MgMQ2L",
+                          "name": "Text/H1",
+                          "content": "Queue"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "ref",
+                      "id": "olnki1",
+                      "ref": "ds:DTwJb",
+                      "name": "Button / Clear queue",
+                      "descendants": {
+                        "ds:GyGLK": {
+                          "content": "Clear queue"
+                        },
+                        "ds:uRXDu": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "830UvR",
+                  "ref": "ds:fLuqjC",
+                  "name": "Text/H4",
+                  "content": "Now playing"
+                },
+                {
+                  "type": "frame",
+                  "id": "RlMho7",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "lrhdff",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "iLsK84",
+                      "ref": "ds:XzmRy1",
+                      "name": "Track Row/Playing",
+                      "descendants": {
+                        "ds:c4PJ5R": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:RKnhla": {
+                          "content": "Afterglow"
+                        },
+                        "ds:07Q8NN": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:VxmOIl": {
+                          "content": "Afterglow"
+                        },
+                        "ds:0Dde7d": {
+                          "content": "Today"
+                        },
+                        "ds:QnYex1": {
+                          "content": "3:42"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "2KgIGx",
+                  "ref": "ds:KR1aTh",
+                  "name": "Queue/Source",
+                  "descendants": {
+                    "ds:0xzNr8": {
+                      "icon": "radio"
+                    },
+                    "ds:7niVVR": {
+                      "content": "Radio · based on Afterglow"
+                    },
+                    "ds:ibauLZ": {
+                      "content": "Similar tracks keep coming as you listen"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "JMYnuf",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "nGcP7y",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "sdPMex",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Night Signal",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "1"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-night-signal.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Night Signal"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:REBNx": {
+                          "content": "Night Signal"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "p6S8uT",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Static Lines",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "2"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-static-lines.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Static Lines"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Kite Harbor"
+                        },
+                        "ds:REBNx": {
+                          "content": "Static Lines"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "kEn3NN",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Echoes in Motion",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "3"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:REBNx": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MpZE67",
+                  "name": "Fill",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "layout": "vertical",
+                  "children": []
+                },
+                {
+                  "type": "frame",
+                  "id": "txrQjm",
+                  "name": "Row",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "width": "fill_container",
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "naWV23",
+                      "ref": "ds:yyvxpi",
+                      "name": "Toast/Success",
+                      "descendants": {
+                        "ds:nCbvdX": {
+                          "content": "Radio started"
+                        },
+                        "ds:A0t4Yo": {
+                          "content": "Based on Afterglow · Nova & the Static"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 13230,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "td8Pmr",
+      "name": "Queue / Radio started / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "lHRhXt",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "mfqdqh",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Queue"
+            },
+            "ds:zbRXzZ": {
+              "icon": "trash-2"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "5S5F6g",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "nzbd18",
+              "ref": "ds:SOt7Oe",
+              "name": "Text/Body Strong",
+              "content": "Now playing"
+            },
+            {
+              "type": "ref",
+              "id": "kPk7GA",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Afterglow",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Afterglow"
+                },
+                "ds:rFh9q": {
+                  "content": "Nova & the Static"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "DeW4Yu",
+              "ref": "ds:KR1aTh",
+              "name": "Queue/Source",
+              "descendants": {
+                "ds:0xzNr8": {
+                  "icon": "radio"
+                },
+                "ds:7niVVR": {
+                  "content": "Radio · based on Afterglow"
+                },
+                "ds:ibauLZ": {
+                  "content": "Similar tracks keep coming as you listen"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "E5y8T9",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Night Signal",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-night-signal.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Night Signal"
+                },
+                "ds:rFh9q": {
+                  "content": "Mira Sol"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "HRcK2x",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Static Lines",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Static Lines"
+                },
+                "ds:rFh9q": {
+                  "content": "Kite Harbor"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "EoocTO",
+              "name": "Fill",
+              "width": "fill_container",
+              "height": "fill_container",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "layout": "vertical",
+              "children": []
+            },
+            {
+              "type": "ref",
+              "id": "JeSw5Q",
+              "ref": "ds:yyvxpi",
+              "name": "Toast/Success",
+              "width": "fill_container",
+              "descendants": {
+                "ds:nCbvdX": {
+                  "content": "Radio started"
+                },
+                "ds:A0t4Yo": {
+                  "content": "Based on Afterglow · Nova & the Static"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gfqngf",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "6FnR0n",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 14770,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "K52QwU",
+      "name": "Queue / Autoplay / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "AlV42a",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "AU9fmX",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "81LolS",
+                  "name": "Page Title",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "4rBq2x",
+                      "name": "Row",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "UJl6c2",
+                          "ref": "ds:MgMQ2L",
+                          "name": "Text/H1",
+                          "content": "Queue"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Von02F",
+                      "ref": "ds:DTwJb",
+                      "name": "Button / Clear queue",
+                      "descendants": {
+                        "ds:GyGLK": {
+                          "content": "Clear queue"
+                        },
+                        "ds:uRXDu": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "5FOPPj",
+                  "ref": "ds:fLuqjC",
+                  "name": "Text/H4",
+                  "content": "Now playing"
+                },
+                {
+                  "type": "frame",
+                  "id": "KnVAJZ",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "gXb2PB",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "9SENDO",
+                      "ref": "ds:XzmRy1",
+                      "name": "Track Row/Playing",
+                      "descendants": {
+                        "ds:c4PJ5R": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-drift-control.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:RKnhla": {
+                          "content": "Drift Control"
+                        },
+                        "ds:07Q8NN": {
+                          "content": "Mira Sol"
+                        },
+                        "ds:VxmOIl": {
+                          "content": "Drift Control"
+                        },
+                        "ds:0Dde7d": {
+                          "content": "Today"
+                        },
+                        "ds:QnYex1": {
+                          "content": "3:19"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "PyT1ti",
+                  "ref": "ds:KR1aTh",
+                  "name": "Queue/Source",
+                  "descendants": {
+                    "ds:0xzNr8": {
+                      "icon": "infinity"
+                    },
+                    "ds:7niVVR": {
+                      "content": "Autoplay · similar to what you played"
+                    },
+                    "ds:ibauLZ": {
+                      "content": "Turn it off in Settings → Playback"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "erteS2",
+                  "name": "Track Table",
+                  "layout": "vertical",
+                  "gap": 0,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "OreDMF",
+                      "ref": "ds:gwXgvi",
+                      "name": "Track Table/Header"
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Vv5I37",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Glass Horizon",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "1"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-afterglow.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Glass Horizon"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Nova & the Static"
+                        },
+                        "ds:REBNx": {
+                          "content": "Afterglow"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "Ua6vC9",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Low Orbit",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "2"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-static-lines.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Low Orbit"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Kite Harbor"
+                        },
+                        "ds:REBNx": {
+                          "content": "Static Lines"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    },
+                    {
+                      "type": "ref",
+                      "id": "RAvBvZ",
+                      "ref": "ds:WQxBT",
+                      "name": "Track / Late Signal",
+                      "descendants": {
+                        "ds:YSAj4": {
+                          "content": "3"
+                        },
+                        "ds:PptA9": {
+                          "fill": {
+                            "type": "image",
+                            "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                            "mode": "cover"
+                          }
+                        },
+                        "ds:eGEfP": {
+                          "content": "Late Signal"
+                        },
+                        "ds:cNYVw": {
+                          "content": "Lumen Choir"
+                        },
+                        "ds:REBNx": {
+                          "content": "Echoes in Motion"
+                        },
+                        "ds:QCCe4": {
+                          "content": "2 days ago"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ref",
+                  "id": "9yCldp",
+                  "ref": "ds:Ltfcwo",
+                  "name": "Status/Syncing",
+                  "descendants": {
+                    "ds:IyJdUz": {
+                      "content": "Adding more tracks"
+                    }
+                  }
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 15260,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "eKK7Vt",
+      "name": "Queue / Autoplay / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "SQDxaZ",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "VxNAig",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Queue"
+            },
+            "ds:zbRXzZ": {
+              "icon": "trash-2"
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "g3mGed",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "ref",
+              "id": "YeI61Y",
+              "ref": "ds:SOt7Oe",
+              "name": "Text/Body Strong",
+              "content": "Now playing"
+            },
+            {
+              "type": "ref",
+              "id": "N1g2gu",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Drift Control",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-drift-control.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Drift Control"
+                },
+                "ds:rFh9q": {
+                  "content": "Mira Sol"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "6iqz4A",
+              "ref": "ds:KR1aTh",
+              "name": "Queue/Source",
+              "descendants": {
+                "ds:0xzNr8": {
+                  "icon": "infinity"
+                },
+                "ds:7niVVR": {
+                  "content": "Autoplay · similar to what you played"
+                },
+                "ds:ibauLZ": {
+                  "content": "Turn it off in Settings → Playback"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "3UMGBN",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Glass Horizon",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-afterglow.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Glass Horizon"
+                },
+                "ds:rFh9q": {
+                  "content": "Nova & the Static"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "mdNpYO",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Low Orbit",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-static-lines.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Low Orbit"
+                },
+                "ds:rFh9q": {
+                  "content": "Kite Harbor"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "boVrjC",
+              "ref": "ds:Y2h8VV",
+              "name": "Track / Late Signal",
+              "width": "fill_container",
+              "descendants": {
+                "ds:fjPYf": {
+                  "fill": {
+                    "type": "image",
+                    "url": "../design-system/assets/albums/album-echoes-in-motion.webp",
+                    "mode": "cover"
+                  }
+                },
+                "ds:RJ2go": {
+                  "content": "Late Signal"
+                },
+                "ds:rFh9q": {
+                  "content": "Lumen Choir"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "s1vdUl",
+              "ref": "ds:Ltfcwo",
+              "name": "Status/Syncing",
+              "descendants": {
+                "ds:IyJdUz": {
+                  "content": "Adding more tracks"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bU2d2M",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "FBmMiq",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 16800,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "L3g488",
+      "name": "Queue / Queue ended · autoplay off / Desktop",
+      "width": 1440,
+      "height": 900,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "7tnYaL",
+          "ref": "ds:OPciE",
+          "name": "App Layout",
+          "width": 1440,
+          "height": 900,
+          "descendants": {
+            "ds:xvsK3": {
+              "type": "frame",
+              "id": "Dk9ME5",
+              "name": "Main Panel",
+              "clip": true,
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                24,
+                32
+              ],
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "Vu4Wfh",
+                  "ref": "ds:MgMQ2L",
+                  "name": "Text/H1",
+                  "content": "Queue"
+                },
+                {
+                  "type": "frame",
+                  "id": "6DxWDe",
+                  "name": "State Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "id": "E0CYSv",
+                      "ref": "ds:UacIqy",
+                      "name": "State / Your queue has ended",
+                      "descendants": {
+                        "ds:QTS6fY": {
+                          "icon": "infinity"
+                        },
+                        "ds:LaYbWr": {
+                          "content": "Your queue has ended"
+                        },
+                        "ds:IowS15": {
+                          "content": "Turn on Autoplay to keep listening to tracks like the ones you played."
+                        },
+                        "ds:PKR600/ds:NVe7y": {
+                          "content": "Turn on autoplay"
+                        },
+                        "ds:Sk1EVh/ds:i6a4e": {
+                          "content": "Find something to play"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "ds:Nn2KW": {
+              "enabled": true
+            },
+            "ds:VZD6U": {
+              "enabled": true
+            },
+            "ds:z5MVM": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "x": 17290,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
+    },
+    {
+      "type": "frame",
+      "id": "h9EdTj",
+      "name": "Queue / Queue ended · autoplay off / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "h4GJ34",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "ref",
+          "id": "snQBLz",
+          "ref": "ds:pmBZPg",
+          "name": "Mobile/Header",
+          "width": "fill_container",
+          "descendants": {
+            "ds:AfZgNi": {
+              "content": "Queue"
+            },
+            "ds:Du8iEf": {
+              "enabled": false
+            },
+            "ds:GvquLa": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "xXK3pN",
+          "name": "Content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            8,
+            16,
+            12,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Z07pbi",
+              "name": "State Area",
+              "width": "fill_container",
+              "height": "fill_container",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "HHrl1w",
+                  "ref": "ds:UacIqy",
+                  "name": "State / Your queue has ended",
+                  "descendants": {
+                    "ds:QTS6fY": {
+                      "icon": "infinity"
+                    },
+                    "ds:LaYbWr": {
+                      "content": "Your queue has ended"
+                    },
+                    "ds:IowS15": {
+                      "content": "Turn on Autoplay to keep listening to tracks like the ones you played."
+                    },
+                    "ds:PKR600/ds:NVe7y": {
+                      "content": "Turn on autoplay"
+                    },
+                    "ds:Sk1EVh/ds:i6a4e": {
+                      "content": "Find something to play"
+                    }
+                  },
+                  "width": "fill_container"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Cx90W0",
+          "name": "Island Slot",
+          "width": "fill_container",
+          "padding": [
+            8,
+            16,
+            18,
+            16
+          ],
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "ref",
+              "id": "C0toal",
+              "ref": "ds:DrlRuW",
+              "name": "Mobile/Island",
+              "width": "fill_container",
+              "descendants": {
+                "ds:67K2eN": {
+                  "fill": "$ds:--secondary"
+                },
+                "ds:ApEsiS": {
+                  "fill": "$ds:--foreground"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "x": 18830,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "/main/queue — Now playing, next in queue, next from the context (a playlist, radio or autoplay)."
     }
   ]
 }

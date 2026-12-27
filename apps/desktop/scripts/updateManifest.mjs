@@ -1,14 +1,33 @@
 /**
- * Each installer's file ending and the updater targets it serves. `{os}-{arch}-{installer}` is
+ * Each installer's file name and the updater targets it serves. `{os}-{arch}-{installer}` is
  * looked up first; the bare `{os}-{arch}` covers a build that does not know how it was installed.
+ * The names carry the architecture, so the x64 and ARM64 Windows installers never stand in for
+ * each other. The macOS package is universal: Apple silicon and Intel Macs update from it.
  */
 const INSTALLERS = [
-  { ending: '.AppImage', targets: ['linux-x86_64-appimage', 'linux-x86_64'] },
-  { ending: '.deb', targets: ['linux-x86_64-deb'] },
-  { ending: '.rpm', targets: ['linux-x86_64-rpm'] },
-  { ending: '-setup.exe', targets: ['windows-x86_64-nsis', 'windows-x86_64'] },
-  { ending: '.msi', targets: ['windows-x86_64-msi'] },
-  { ending: '.app.tar.gz', targets: ['darwin-aarch64-app', 'darwin-aarch64'] },
+  {
+    label: 'x64 .AppImage',
+    pattern: /_amd64\.AppImage$/,
+    targets: ['linux-x86_64-appimage', 'linux-x86_64'],
+  },
+  { label: 'x64 .deb', pattern: /_amd64\.deb$/, targets: ['linux-x86_64-deb'] },
+  { label: 'x64 .rpm', pattern: /\.x86_64\.rpm$/, targets: ['linux-x86_64-rpm'] },
+  {
+    label: 'x64 -setup.exe',
+    pattern: /_x64-setup\.exe$/,
+    targets: ['windows-x86_64-nsis', 'windows-x86_64'],
+  },
+  { label: 'x64 .msi', pattern: /_x64_[^_]+\.msi$/, targets: ['windows-x86_64-msi'] },
+  {
+    label: 'arm64 -setup.exe',
+    pattern: /_arm64-setup\.exe$/,
+    targets: ['windows-aarch64-nsis', 'windows-aarch64'],
+  },
+  {
+    label: 'universal .app.tar.gz',
+    pattern: /\.app\.tar\.gz$/,
+    targets: ['darwin-aarch64-app', 'darwin-aarch64', 'darwin-x86_64-app', 'darwin-x86_64'],
+  },
 ]
 
 /** Whether the signature covers `version`; the app rejects one that does not. */
@@ -29,9 +48,11 @@ export const buildUpdateManifest = ({ tag, repository, signatures }) => {
   const version = tag.replace(/^v/, '')
   const platforms = {}
 
-  for (const { ending, targets } of INSTALLERS) {
-    const name = Object.keys(signatures).find((file) => file.endsWith(`${ending}.sig`))
-    if (!name) throw new Error(`${tag} has no signed *${ending}`)
+  for (const { label, pattern, targets } of INSTALLERS) {
+    const name = Object.keys(signatures).find(
+      (file) => file.endsWith('.sig') && pattern.test(file.slice(0, -'.sig'.length)),
+    )
+    if (!name) throw new Error(`${tag} has no signed ${label}`)
     const signature = signatures[name].trim()
     if (!isSignedFor(signature, version)) {
       throw new Error(`${name} is not signed for version ${version}`)

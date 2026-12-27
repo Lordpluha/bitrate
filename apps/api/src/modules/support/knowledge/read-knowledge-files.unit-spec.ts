@@ -38,6 +38,19 @@ describe('readKnowledgeFiles', () => {
     ])
   })
 
+  it('reads every other page of the docs root after them as a docs page', async () => {
+    await put(root, 'architecture/0013-docs-sync.md', 'adr')
+    await put(root, 'intro.md', 'intro')
+
+    const files = await readKnowledgeFiles(root)
+
+    expect(files.filter((file) => file.kind === 'docs')).toEqual([
+      { kind: 'docs', path: 'architecture/0013-docs-sync.md', raw: 'adr' },
+      { kind: 'docs', path: 'intro.md', raw: 'intro' },
+    ])
+    expect(files.at(-1)?.kind).toBe('docs')
+  })
+
   it('returns nothing for a directory without knowledge sources', async () => {
     const empty = await mkdtemp(join(tmpdir(), 'support-knowledge-empty-'))
     try {
