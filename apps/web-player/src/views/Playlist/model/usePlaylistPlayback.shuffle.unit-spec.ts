@@ -24,16 +24,16 @@ import { createPlayerMock, createTrack } from './usePlaylistPlayback.fixture'
 const [a, b, c] = ['a', 'b', 'c'].map(createTrack)
 const tracks = [a, b, c].filter((track): track is TrackEntity => !!track)
 
-const shuffle = (playlistTracks = tracks) =>
-  act(() =>
-    renderHook(() =>
-      usePlaylistPlayback({
-        playlistId: 'p1',
-        playlistTitle: 'Night Drive',
-        tracks: playlistTracks,
-      }),
-    ).result.current.handleShufflePlaylist(),
+const shuffle = (playlistTracks = tracks) => {
+  const { result } = renderHook(() =>
+    usePlaylistPlayback({
+      playlistId: 'p1',
+      playlistTitle: 'Night Drive',
+      tracks: playlistTracks,
+    }),
   )
+  act(() => result.current.handleShufflePlaylist())
+}
 
 describe('usePlaylistPlayback shuffle', () => {
   beforeEach(() => {

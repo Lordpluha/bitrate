@@ -75,7 +75,8 @@ describe('usePlaylistPlayback playback', () => {
   })
 
   it('starts the playlist from its first track when it is not active', () => {
-    act(() => render().handlePlayPlaylist())
+    const playback = render()
+    act(() => playback.handlePlayPlaylist())
 
     expect(store.player.togglePlay).not.toHaveBeenCalled()
     expect(store.player.playPlaylist).toHaveBeenCalledWith({
@@ -90,7 +91,8 @@ describe('usePlaylistPlayback playback', () => {
   it('toggles playback instead of restarting an active playlist', () => {
     store.player.currentPlaylistId = 'p1'
 
-    act(() => render().handlePlayPlaylist())
+    const playback = render()
+    act(() => playback.handlePlayPlaylist())
 
     expect(store.player.togglePlay).toHaveBeenCalledTimes(1)
     expect(store.player.playPlaylist).not.toHaveBeenCalled()
@@ -99,7 +101,8 @@ describe('usePlaylistPlayback playback', () => {
   it('does nothing on play for an empty playlist', () => {
     store.player.currentPlaylistId = 'p1'
 
-    act(() => render([]).handlePlayPlaylist())
+    const playback = render([])
+    act(() => playback.handlePlayPlaylist())
 
     expect(store.player.togglePlay).not.toHaveBeenCalled()
     expect(store.player.playPlaylist).not.toHaveBeenCalled()
@@ -109,7 +112,8 @@ describe('usePlaylistPlayback playback', () => {
     const chosen = tracks[2]
     if (!chosen) throw new Error('missing fixture track')
 
-    act(() => render().playTrack(chosen, 2))
+    const playback = render()
+    act(() => playback.playTrack(chosen, 2))
 
     expect(store.player.playPlaylist).toHaveBeenCalledWith({
       currentPlaylistId: 'p1',
@@ -121,7 +125,8 @@ describe('usePlaylistPlayback playback', () => {
   })
 
   it('queues every track and announces how many were added', () => {
-    act(() => render().handleAddToQueue())
+    const playback = render()
+    act(() => playback.handleAddToQueue())
 
     expect(store.player.addToQueue.mock.calls).toEqual([
       [tracks[0]],
@@ -132,7 +137,8 @@ describe('usePlaylistPlayback playback', () => {
   })
 
   it('neither queues nor announces anything for an empty playlist', () => {
-    act(() => render([]).handleAddToQueue())
+    const playback = render([])
+    act(() => playback.handleAddToQueue())
 
     expect(store.player.addToQueue).not.toHaveBeenCalled()
     expect(toast).not.toHaveBeenCalled()
