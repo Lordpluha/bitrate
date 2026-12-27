@@ -1,5 +1,30 @@
 # @bitrate/api
 
+## 4.3.0
+
+### Minor Changes
+
+- 3c60cc4: Operators can now turn AI promotion on or off for an artist from the admin panel: the artist page
+  shows an "AI promotion" tile with its status and, for operators with the new `artists:promotion`
+  permission (administrators by default), a "Turn on / Turn off AI promotion" button. The API adds
+  `PATCH /admin/artists/:id/promotion` and `promotionEnabled` on admin artist responses; the change is
+  audited and takes effect on the artist's next request.
+- 819662c: Recommendations were served from co-listening: new similar-tracks and radio endpoints, and with `RECOMMENDATIONS_ENGINE=co-listening` the feed's "Made For You" and related artists. Every recommended track carried the reason it was picked.
+- fa5f6f4: Added Google and Facebook sign-in to the desktop app and the Android app. The sign-in runs in the system browser and comes back on `bitrate://auth/callback` with a one-time code: the API ends a start made with `client=native` and an S256 PKCE challenge there, keeps the code for a minute as a hash bound to that challenge, and opens the session only when the app posts the code with its verifier to the new `POST /auth/oauth/exchange` — so the cookies land in the app, with 2FA still asked for. Both apps ask for the documents first and say so when a button is used without them. The iOS build does not offer it yet, because App Store rules require Sign in with Apple next to it.
+- e5993ab: Notifications are never lost any more: the API stores each one together with the follow, friend request or release that caused it and delivers it even after a restart. They can also be handed over to the new notifications service, which keeps them in its own database; the hand-over is off until an operator switches it on.
+- bd4e1c3: The support assistant now also answers from the public documentation at docs.bitrate.me: applications, architecture, guides, infrastructure, packages, specs, strategy, brand and the rest. Each published page is indexed in English for listeners and artists alike and cited with its docs.bitrate.me link. Drafts and the legal drafts stay out.
+- de8843c: Listeners could pick genres and artists they like after sign-up, or skip it, and recommendations used the picks at once. Impressions of and actions on recommended tracks were logged for click-through and save rates, and removed after 13 months.
+- 4772958: Tracks that the same listeners play were found every night, as the base for personal recommendations.
+
+### Patch Changes
+
+- 91f3505: API and worker log lines now carry `trace_id` and `span_id` of the Sentry trace they were written in, so a line found in Loki can be opened as its trace in Sentry, and all lines of one request or queue job can be found by one id.
+- Updated dependencies [d03f3ed]
+- Updated dependencies [e5993ab]
+- Updated dependencies [817e4fb]
+  - @bitrate/support-core@0.3.0
+  - @bitrate/notification-client@0.1.0
+
 ## 4.2.0
 
 ### Minor Changes
