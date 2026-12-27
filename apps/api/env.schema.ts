@@ -85,11 +85,13 @@ export const envSchema = z
     REDIS_PASSWORD: z.string().optional(),
 
     /**
-     * Broker of notifications-service (ADR-0086). Set: notifications are published there and its
-     * routes serve them. Unset: BullMQ and this API's own table, as before the service. Only the
-     * public API process reads it: it relays the outbox for the others.
+     * Broker of notifications-service (ADR-0086). Only the public API process connects to it: it
+     * relays the outbox for the others. While the broker is unreachable, events wait there.
+     * Defaults to the development broker of `infra/docker-compose.dev.yaml`.
      */
-    RABBITMQ_URL: z.url({ protocol: /^amqps?$/ }).optional(),
+    RABBITMQ_URL: z
+      .url({ protocol: /^amqps?$/ })
+      .default('amqp://admin:admin@localhost:5672/bitrate'),
 
     // Sentry
     SENTRY_DSN: z.string().url().optional(),
