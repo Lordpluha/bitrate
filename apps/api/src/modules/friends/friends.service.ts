@@ -6,7 +6,6 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
-  Logger,
   NotFoundException,
 } from '@nestjs/common'
 import type { Prisma } from '@prisma/client'
@@ -30,8 +29,6 @@ const orderedPair = (a: string, b: string) =>
  */
 @Injectable()
 export class FriendsService {
-  private readonly logger = new Logger(FriendsService.name)
-
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsProducer,
@@ -144,12 +141,14 @@ export class FriendsService {
   /** Creates the pending request and notifies the receiver; a concurrent duplicate is reused. */
   private async createRequest(senderId: string, receiverId: string) {
     try {
-      const request = await this.prisma.friendRequest.create({
-        data: { receiverId, senderId },
-        select: { createdAt: true, id: true },
+      return await this.prisma.$transaction(async (tx) => {
+        const request = await tx.friendRequest.create({
+          data: { receiverId, senderId },
+          select: { createdAt: true, id: true },
+        })
+        await this.notifications.friendRequested(tx, { requestId: request.id })
+        return request
       })
-      await this.queue(() => this.notifications.friendRequested({ requestId: request.id }))
-      return request
     } catch (error) {
       if (!isPrismaP2002(error)) throw error
       /* a concurrent call created it first */
@@ -202,19 +201,8 @@ export class FriendsService {
           ],
         },
       })
+      await this.notifications.friendAccepted(tx, { accepterId, requesterId })
     })
-    await this.queue(() => this.notifications.friendAccepted({ accepterId, requesterId }))
-  }
-
-  /** Best effort: a queue outage must not undo the friendship change itself. */
-  private async queue(enqueue: () => Promise<void>) {
-    try {
-      await enqueue()
-    } catch (error) {
-      this.logger.warn(
-        `Could not queue a friend notification: ${error instanceof Error ? error.message : String(error)}`,
-      )
-    }
   }
 }
 
