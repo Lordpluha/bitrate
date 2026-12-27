@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
 import { type BudgetRedis, RedisSupportBudget } from './redis-support-budget'
 
 class MemoryRedis implements BudgetRedis {
@@ -60,5 +60,39 @@ describe('RedisSupportBudget', () => {
     await budget.record({ inputTokens: 1_000, outputTokens: 1_000 })
 
     expect(redis.values.get('bitrate:support:budget:2026-11')).toBe(12_000)
+  })
+
+  it('still allows spending while the month is under budget', async () => {
+    const redis = new MemoryRedis()
+    redis.values.set('bitrate:support:budget:2026-11', 5_000_000) // $5 of $10
+    const budget = new RedisSupportBudget(redis, 'anthropic:claude-haiku-5-5', 10, november)
+
+    expect(await budget.canSpend()).toBe(true)
+  })
+
+  it('records nothing for a turn that used no tokens', async () => {
+    const redis = new MemoryRedis()
+    const budget = new RedisSupportBudget(redis, 'anthropic:claude-haiku-5-5', 10, november)
+
+    await budget.record({ inputTokens: 0, outputTokens: 0 })
+
+    expect(redis.values.size).toBe(0)
+    expect(redis.ttls.size).toBe(0)
+  })
+
+  describe('without an injected clock', () => {
+    afterEach(() => {
+      jest.useRealTimers()
+    })
+
+    it('books spend under the current UTC month', async () => {
+      jest.useFakeTimers({ now: new Date('2027-02-14T12:00:00Z') })
+      const redis = new MemoryRedis()
+      const budget = new RedisSupportBudget(redis, 'anthropic:claude-haiku-5-5', 10)
+
+      await budget.record({ inputTokens: 5_000, outputTokens: 600 })
+
+      expect(redis.values.get('bitrate:support:budget:2027-02')).toBe(800)
+    })
   })
 })

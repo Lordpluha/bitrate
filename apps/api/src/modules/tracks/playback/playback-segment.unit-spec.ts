@@ -85,3 +85,37 @@ describe('planRenditionResponse', () => {
     )
   })
 })
+
+describe('playback segments at the edges', () => {
+  /** A rendition whose last fragment ends at its last byte, after a 2100-byte gap. */
+  const flush: ManifestRendition = {
+    ...rendition,
+    size: 5100,
+    fragments: [
+      [0, 480_000, 800, 1100],
+      [480_000, 480_000, 4000, 1100],
+    ],
+  }
+  const flushSegments = renditionSegments(flush, 48_000)
+
+  it('adds no trailing gap when the last fragment ends at the last byte', () => {
+    expect(flushSegments.at(-1)).toEqual({ start: 4000, end: 5099, audioMs: 10_000 })
+    expect(flushSegments).toHaveLength(5)
+  })
+
+  it('counts the audio of a single byte inside a fragment', () => {
+    expect(audioMsBetween(segments, 800, 800)).toBe(9)
+  })
+
+  it('sizes the exact window by fragments only, not by a larger gap', () => {
+    expect(planRenditionResponse(range(1900, 3399), flushSegments)).toMatchObject({
+      kind: 'paced',
+      start: 1900,
+      end: 5099,
+    })
+  })
+
+  it('refuses any range of a rendition without segments', () => {
+    expect(() => planRenditionResponse(range(0, 0), [])).toThrow(UnsatisfiableRangeError)
+  })
+})

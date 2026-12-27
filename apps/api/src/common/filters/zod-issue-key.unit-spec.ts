@@ -32,6 +32,7 @@ describe('zodIssueKey', () => {
     ['string too long', z.string().max(1), 'abc', 'validation.too_big.string'],
     ['number too big', z.number().max(1), 3, 'validation.too_big.number'],
     ['number not below', z.number().lt(1), 1, 'validation.too_big.number_exclusive'],
+    ['date too early', z.date().min(new Date(1000)), new Date(0), 'validation.too_small.other'],
     ['array too long', z.array(z.string()).max(1), ['a', 'b'], 'validation.too_big.array'],
     ['email', z.email(), 'x', 'validation.invalid_format.email'],
     ['url', z.url(), 'x', 'validation.invalid_format.url'],
@@ -66,5 +67,11 @@ describe('zodIssueKey', () => {
     expect(
       zodIssueKey(issuesOf(z.email({ error: 'Invalid email format' }), 'a')[0] as ZodIssueLike),
     ).toBeUndefined()
+  })
+
+  it('lists the unrecognized keys in its args', () => {
+    const issue = issuesOf(z.strictObject({}), { first: 1, second: 2 })[0] as ZodIssueLike
+
+    expect(zodIssueKey(issue)?.args).toEqual({ keys: 'first, second' })
   })
 })
