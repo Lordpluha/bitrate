@@ -1,9 +1,9 @@
 name: "[release] Release Images Reusable"
 
-# The seven service images of one release, built from whatever ref the caller is
+# The eight service images of one release, built from whatever ref the caller is
 # running at.
 #
-# All seven are always built, path filters and all. That is required rather than
+# All eight are always built, path filters and all. That is required rather than
 # wasteful: infra/docker-compose.prod.yaml pulls every service at one shared
 # ${IMAGE_TAG}, and infra/k8s/deploy.sh does the same, so a service that skipped its build would have no image under the
 # version tag and the deploy's `compose pull` would fail on it.
@@ -161,6 +161,24 @@ jobs:
         ${{ inputs.moving-tag != '' && format('ghcr.io/lordpluha/{0}/docs:{1}', github.event.repository.name, inputs.moving-tag) || '' }}
       timeout-minutes: 30
       run-typecheck: false
+
+  support-chat:
+    name: support-chat
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    uses: $/.github/workflows/support_chat_reusable.yml
+    secrets:
+      turbo-token: ${{ secrets.turbo-token }}
+    with:
+      push-image: ${{ inputs.push-image }}
+      tags: |
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/support-chat:${{ inputs.image-tag }}
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/support-chat:${{ github.sha }}
+        ${{ inputs.moving-tag != '' && format('ghcr.io/lordpluha/{0}/support-chat:{1}', github.event.repository.name, inputs.moving-tag) || '' }}
+      timeout-minutes: 30
+      run-checks: false
 
   storybook:
     name: storybook

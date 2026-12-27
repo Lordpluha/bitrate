@@ -31,6 +31,13 @@ spec:
             pathType: Prefix
             backend:
               service: { name: web-artists, port: { number: 3002 } }
+    - host: support.bitrate.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: support-chat, port: { number: 8080 } }
     - host: admin.bitrate.localhost
       http:
         paths:

@@ -393,7 +393,7 @@ launch.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 
@@ -410,6 +410,7 @@ on the VPS. The develop-branch reference for each:
 | web-artists | `ghcr.io/lordpluha/bitrate/web-artists:develop` | web_artists.yml |
 | admin | `ghcr.io/lordpluha/bitrate/admin:develop` | admin.yml |
 | docs | `ghcr.io/lordpluha/bitrate/docs:develop` | docs.yml |
+| support-chat | `ghcr.io/lordpluha/bitrate/support-chat:develop` | support_chat.yml |
 | storybook | `ghcr.io/lordpluha/bitrate/storybook:develop` | storybook.yml |
 
 The database is the one infrastructure image of our own: `ghcr.io/lordpluha/bitrate/postgres`
@@ -459,10 +460,16 @@ The support assistant chat is a build-time switch too. **One** repository variab
 `vars.SUPPORT_CHAT_ENABLED` (default `false`), becomes `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED` in
 web-player and `VITE_SUPPORT_CHAT_ENABLED` in web-artists. To turn the chat on or off, set it and
 rebuild both images through a release; the API also needs `ANTHROPIC_API_KEY` for the chat to
-answer instead of handing every conversation to an operator.
+answer instead of handing every conversation to an operator. The chat itself is a separate image,
+support-chat (ADR-0091); `vars.SUPPORT_CHAT_URL` (default `https://support.bitrate.me`) is where
+both apps load it from.
+
+Installing dependencies needs the private `@lordpluha/mfecp-*` packages: `setup-node-pnpm` signs in
+with the job's own token, so the job needs `packages: read`, and the Docker builds that install them
+receive the same token as the `npm_token` build secret.
 
 The image scan runs on exactly the image these build args produced, in the same job, so there is
 no second mapping to keep in sync.
 
-api, docs, and storybook take no environment-specific build args and are the same image in
+api, docs, support-chat, and storybook take no environment-specific build args and are the same image in
 every environment.

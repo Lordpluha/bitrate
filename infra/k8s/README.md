@@ -32,6 +32,7 @@ An `.env` from before the move to overlays still sits at `infra/k8s/.env`: move 
 | https://bitrate.localhost | web-player |
 | https://api.bitrate.localhost | api |
 | https://artists.bitrate.localhost | web-artists |
+| https://support.bitrate.localhost | support-chat |
 | https://admin.bitrate.localhost | admin + admin-api |
 | https://mail.bitrate.localhost | Mailpit — every email the stack sends |
 
@@ -41,7 +42,7 @@ and the web-player and web-artists builds refuse plain-HTTP origins in a deploya
 
 After a rebuild: `task k8s:build && task k8s:restart`. Remove everything: `task k8s:down`.
 Images vanished after the cluster sat stopped (kubelet's image GC on a nearly full disk):
-`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/admin:dev bitrate/notifications-service:dev -c bitrate`.
+`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/support-chat:dev bitrate/admin:dev bitrate/notifications-service:dev -c bitrate`.
 
 ## Production overlay
 

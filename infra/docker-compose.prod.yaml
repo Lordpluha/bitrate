@@ -486,6 +486,7 @@ services:
       context: ..
       dockerfile: ./apps/web-player/Dockerfile
       target: production
+      secrets: [npm_token]
       args:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
         - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
@@ -524,6 +525,7 @@ services:
       context: ..
       dockerfile: ./apps/web-artists/Dockerfile
       target: production
+      secrets: [npm_token]
       args:
         - VITE_API_URL=${NEXT_PUBLIC_API_URL}
         - VITE_PLAYER_URL=${NEXT_PUBLIC_SITE_URL}
@@ -602,7 +604,7 @@ services:
         reservations:
           memory: 32M
 
-  # Static sites. Both serve a prebuilt bundle from nginx inside the container on 8080 and hold no
+  # Static sites. All serve a prebuilt bundle from nginx inside the container on 8080 and hold no
   # runtime state, so they need neither environment nor a dependency on the API.
   docs:
     logging: *default-logging
@@ -612,6 +614,26 @@ services:
       dockerfile: ./apps/docs/Dockerfile
       target: production
     container_name: bitrate-docs-prod
+    restart: always
+    networks:
+      - bitrate-network
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 32M
+
+  # The support chat microfrontend the web apps load at runtime (ADR-0091).
+  support-chat:
+    logging: *default-logging
+    image: ghcr.io/lordpluha/bitrate/support-chat:${IMAGE_TAG:?IMAGE_TAG must name the release to deploy}
+    build:
+      context: ..
+      dockerfile: ./apps/support-chat/Dockerfile
+      target: production
+      secrets: [npm_token]
+    container_name: bitrate-support-chat-prod
     restart: always
     networks:
       - bitrate-network
@@ -675,6 +697,12 @@ services:
       - storybook
     networks:
       - bitrate-network
+
+# Only for building images on this machine: a GitHub token with read:packages for the private
+# @lordpluha packages.
+secrets:
+  npm_token:
+    environment: GITHUB_PACKAGES_TOKEN
 
 volumes:
   postgres_data:

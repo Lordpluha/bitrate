@@ -40,6 +40,14 @@ runs:
         cache: ${{ inputs.cache }}
         registry-url: ${{ inputs.registry-url }}
 
+    # MFECP (@lordpluha/mfecp-*) is private in GitHub Packages. Also for jobs that install on their
+    # own later; the calling job needs `packages: read`. The token expires with the job.
+    - name: Allow reading private packages
+      shell: bash
+      env:
+        PACKAGES_TOKEN: ${{ github.token }}
+      run: npm config set //npm.pkg.github.com/:_authToken "$PACKAGES_TOKEN" --location=user
+
     - name: Install dependencies
       if: ${{ inputs.install == 'true' }}
       shell: bash
