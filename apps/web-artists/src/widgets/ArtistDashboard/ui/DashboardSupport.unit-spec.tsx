@@ -6,7 +6,8 @@ const openAction = vi.fn()
 vi.mock('@features/workspace-actions', () => ({
   useWorkspaceActions: () => ({ openAction }),
 }))
-vi.mock('@shared/i18n', () => ({
+vi.mock('@shared/i18n', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@shared/i18n')>()),
   useI18n: () => ({ t: (key: string) => key }),
 }))
 
