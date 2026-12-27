@@ -25,4 +25,12 @@ describe('fitLabel', () => {
   it('never goes below a readable minimum', () => {
     expect(fitLabel({ label: 'Supercalifragilistic', r: 10, base: 12 })).toBe(7)
   })
+
+  it('shrinks a label of many short words until its lines fit top to bottom', () => {
+    /* six one-letter lines in a 40 px bubble: 6 × 1.1 lines must fit 0.7 of the diameter */
+    expect(fitLabel({ label: 'a b c d e f', r: 40, base: 100 })).toBeCloseTo(
+      8.485,
+      3,
+    )
+  })
 })
