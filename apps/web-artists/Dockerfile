@@ -30,7 +30,12 @@ COPY --from=pruner /app/out/full/packages/svgr/bin ./packages/svgr/bin
 # The root postinstall runs these two; they return early under the SKIP_* flags below, but node
 # still has to find the files. turbo prune does not carry root-level scripts/.
 COPY scripts/setup-graphify.mjs scripts/setup-rtk.mjs ./scripts/
-RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
+# npm_token reads the private @lordpluha packages. The file goes away in the same step, so the token
+# never lands in an image layer.
+RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
+    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
+    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
+    && rm -f ~/.npmrc
 
 # Stage 4: Development
 FROM base AS development
@@ -77,7 +82,10 @@ ARG SENTRY_RELEASE
 ENV SENTRY_RELEASE=${SENTRY_RELEASE}
 # Support assistant chat: inlined at build time, off unless the build passes `true`.
 ARG VITE_SUPPORT_CHAT_ENABLED=false
+# Origin the browser loads the chat from; required once the chat is on.
+ARG VITE_SUPPORT_CHAT_URL
 ENV VITE_SUPPORT_CHAT_ENABLED=${VITE_SUPPORT_CHAT_ENABLED}
+ENV VITE_SUPPORT_CHAT_URL=${VITE_SUPPORT_CHAT_URL}
 ENV NODE_ENV=production
 # This stage produces the deployable artifact, so vite.config.ts refuses to build unless
 # VITE_API_URL and VITE_PLAYER_URL are real public HTTPS origins. Without it a missing build arg

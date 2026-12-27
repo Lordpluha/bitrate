@@ -30,7 +30,12 @@ COPY --from=pruner /app/out/full/packages/svgr/bin ./packages/svgr/bin
 # The root postinstall runs these two; they return early under the SKIP_* flags below, but node
 # still has to find the files. turbo prune does not carry root-level scripts/.
 COPY scripts/setup-graphify.mjs scripts/setup-rtk.mjs ./scripts/
-RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
+# npm_token reads the private @lordpluha packages. The file goes away in the same step, so the token
+# never lands in an image layer.
+RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
+    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
+    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
+    && rm -f ~/.npmrc
 
 # Stage 4: Development
 FROM base AS development
@@ -70,12 +75,15 @@ ARG NEXT_PUBLIC_SENTRY_ENVIRONMENT
 ARG SENTRY_RELEASE
 # Support assistant chat: inlined at build time, off unless the build passes `true`.
 ARG NEXT_PUBLIC_SUPPORT_CHAT_ENABLED=false
+# Origin the browser loads the chat from; required once the chat is on.
+ARG NEXT_PUBLIC_SUPPORT_CHAT_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 ENV API_URL=${API_URL}
 ENV NEXT_PUBLIC_SENTRY_DSN=${NEXT_PUBLIC_SENTRY_DSN}
 ENV NEXT_PUBLIC_SENTRY_ENVIRONMENT=${NEXT_PUBLIC_SENTRY_ENVIRONMENT}
 ENV NEXT_PUBLIC_SUPPORT_CHAT_ENABLED=${NEXT_PUBLIC_SUPPORT_CHAT_ENABLED}
+ENV NEXT_PUBLIC_SUPPORT_CHAT_URL=${NEXT_PUBLIC_SUPPORT_CHAT_URL}
 ENV SENTRY_RELEASE=${SENTRY_RELEASE}
 ENV NODE_ENV=production
 # This image is the deployable artifact, so the deployment URLs above are
