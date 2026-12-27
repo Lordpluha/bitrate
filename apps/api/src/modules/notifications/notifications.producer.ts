@@ -1,53 +1,57 @@
-import { InjectQueue } from '@nestjs/bullmq'
 import { Injectable } from '@nestjs/common'
-import type { Queue } from 'bullmq'
+import type { Prisma } from '@prisma/client'
 import {
   type FollowNotificationJob,
   type FriendAcceptedNotificationJob,
   type FriendRequestNotificationJob,
   type NewReleaseNotificationJob,
-  NOTIFICATION_JOB_OPTIONS,
   NOTIFICATION_JOBS,
-  NOTIFICATIONS_QUEUE,
+  type NotificationJobName,
   type ReleasePublishedNotificationJob,
+  type UserPurgedNotificationJob,
 } from './notifications.queue'
 
-/** Enqueues notification work; used by the API (follows) and the transcode worker (releases). */
+/**
+ * Records notification events in the outbox (ADR-0086). Pass the transaction that makes the change:
+ * the event is then stored exactly when the change is, and `NotificationOutboxRelay` sends it on.
+ */
 @Injectable()
 export class NotificationsProducer {
-  constructor(@InjectQueue(NOTIFICATIONS_QUEUE) private readonly queue: Queue) {}
-
   /** A user started following another user. */
-  async followed(job: FollowNotificationJob) {
-    await this.queue.add(NOTIFICATION_JOBS.FOLLOW, job, NOTIFICATION_JOB_OPTIONS)
+  async followed(tx: Prisma.TransactionClient, job: FollowNotificationJob) {
+    await this.record(tx, NOTIFICATION_JOBS.FOLLOW, job)
   }
 
-  /** A friend request was sent; one job per request however often this is called. */
-  async friendRequested(job: FriendRequestNotificationJob) {
-    await this.queue.add(NOTIFICATION_JOBS.FRIEND_REQUEST, job, {
-      ...NOTIFICATION_JOB_OPTIONS,
-      jobId: `friend-request-${job.requestId}`,
-    })
+  /** A friend request was sent. */
+  async friendRequested(tx: Prisma.TransactionClient, job: FriendRequestNotificationJob) {
+    await this.record(tx, NOTIFICATION_JOBS.FRIEND_REQUEST, job)
   }
 
   /** A friend request was accepted. */
-  async friendAccepted(job: FriendAcceptedNotificationJob) {
-    await this.queue.add(NOTIFICATION_JOBS.FRIEND_ACCEPTED, job, NOTIFICATION_JOB_OPTIONS)
+  async friendAccepted(tx: Prisma.TransactionClient, job: FriendAcceptedNotificationJob) {
+    await this.record(tx, NOTIFICATION_JOBS.FRIEND_ACCEPTED, job)
   }
 
-  /** A track was published for the first time; one job per track however often this is called. */
-  async trackPublished(job: NewReleaseNotificationJob) {
-    await this.queue.add(NOTIFICATION_JOBS.NEW_RELEASE, job, {
-      ...NOTIFICATION_JOB_OPTIONS,
-      jobId: `new-release-${job.trackId}`,
-    })
+  /** A track was published for the first time. */
+  async trackPublished(tx: Prisma.TransactionClient, job: NewReleaseNotificationJob) {
+    await this.record(tx, NOTIFICATION_JOBS.NEW_RELEASE, job)
   }
 
-  /** A release went live; one job per album however often this is called. */
-  async releasePublished(job: ReleasePublishedNotificationJob) {
-    await this.queue.add(NOTIFICATION_JOBS.RELEASE_PUBLISHED, job, {
-      ...NOTIFICATION_JOB_OPTIONS,
-      jobId: `release-published-${job.albumId}`,
-    })
+  /** A release went live. */
+  async releasePublished(tx: Prisma.TransactionClient, job: ReleasePublishedNotificationJob) {
+    await this.record(tx, NOTIFICATION_JOBS.RELEASE_PUBLISHED, job)
+  }
+
+  /** An account was deleted for good. */
+  async userPurged(tx: Prisma.TransactionClient, job: UserPurgedNotificationJob) {
+    await this.record(tx, NOTIFICATION_JOBS.USER_PURGED, job)
+  }
+
+  private async record(
+    tx: Prisma.TransactionClient,
+    name: NotificationJobName,
+    payload: Prisma.InputJsonObject,
+  ) {
+    await tx.notificationOutbox.create({ data: { name, payload } })
   }
 }

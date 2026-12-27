@@ -1,0 +1,13 @@
+# The production overlay plus notifications-service. infra/k8s/deploy.sh applies this one instead
+# of overlays/prod while NOTIFICATIONS_SERVICE is set. Merge the two once the service is live.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../prod
+
+components:
+  - ../../components/notifications
+
+images:
+  - { name: bitrate/notifications-service, newName: ghcr.io/lordpluha/bitrate/notifications-service, newTag: v3.0.0 }

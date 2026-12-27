@@ -12,6 +12,7 @@ import {
   type PrismaMock,
   prismaMock,
   resetPrismaMock,
+  untypedSpy,
 } from '@test/mocks'
 import { unwrapContentKey } from '../encryption/unwrap-content-key'
 import { downloadObjectToFile } from '../shared/audio-master'
@@ -211,7 +212,9 @@ describe('AudioProcessingConsumer', () => {
   it('announces a first upload to the artist followers once it is ready', async () => {
     await consumer.process(buildJob('convert-audio', jobData))
 
-    expect(notifications.trackPublished).toHaveBeenCalledWith({ trackId: 'track-1' })
+    expect(untypedSpy(notifications.trackPublished)).toHaveBeenCalledWith(prisma, {
+      trackId: 'track-1',
+    })
   })
 
   it('does not announce a reprocessed or replaced track again', async () => {
@@ -221,8 +224,8 @@ describe('AudioProcessingConsumer', () => {
     expect(notifications.trackPublished).not.toHaveBeenCalled()
   })
 
-  it('keeps a finished conversion when the release notification cannot be queued', async () => {
-    notifications.trackPublished.mockRejectedValueOnce(new Error('redis down') as never)
+  it('keeps a finished conversion when the release notification cannot be recorded', async () => {
+    notifications.trackPublished.mockRejectedValueOnce(new Error('db down') as never)
 
     await expect(consumer.process(buildJob('convert-audio', jobData))).resolves.toBeUndefined()
     expect(recorder.succeed).toHaveBeenCalled()

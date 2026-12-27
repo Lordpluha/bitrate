@@ -44,6 +44,19 @@ model Notification {
   @@index([userId, readAt])
 }
 
+/// Notification events waiting to be sent, each written in the transaction that caused it (ADR-0086).
+model NotificationOutbox {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  name        String
+  payload     Json
+  /// When to try next: at once for a new event, later after each attempt.
+  availableAt DateTime @default(now())
+  attempts    Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([availableAt])
+}
+
 model PlayerDevice {
   id         String   @id @default(uuid(7)) @db.Uuid
   userId     String   @db.Uuid
