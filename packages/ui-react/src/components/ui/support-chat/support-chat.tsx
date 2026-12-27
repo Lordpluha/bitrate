@@ -1,9 +1,9 @@
 import { MessageCircle, Send, X } from 'lucide-react'
-import { type FormEvent, type KeyboardEvent, useState } from 'react'
+import { type FormEvent, type KeyboardEvent, useId, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '../button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '../empty'
-import { Popover, PopoverContent, PopoverTrigger } from '../popover'
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '../popover'
 import { Spinner } from '../spinner'
 import { Textarea } from '../textarea'
 import { SupportChatMessage, type SupportChatMessageData } from './support-chat-message'
@@ -39,6 +39,8 @@ export interface SupportChatProps {
   labels: SupportChatLabels
   onSend: (text: string) => void
   defaultOpen?: boolean
+  /** Controls the panel from outside; pair it with `onOpenChange`. */
+  open?: boolean
   onOpenChange?: (open: boolean) => void
   /** Extra classes for the round button, merged over its default bottom-right placement. */
   triggerClassName?: string
@@ -56,10 +58,12 @@ export function SupportChat({
   labels,
   onSend,
   defaultOpen,
+  open,
   onOpenChange,
   triggerClassName,
 }: SupportChatProps) {
   const [draft, setDraft] = useState('')
+  const triggerId = useId()
   const busy = BUSY.includes(status)
   const notice =
     status in labels.status ? labels.status[status as keyof typeof labels.status] : null
@@ -76,8 +80,14 @@ export function SupportChat({
   }
 
   return (
-    <Popover defaultOpen={defaultOpen} onOpenChange={(open) => onOpenChange?.(open)}>
-      <PopoverTrigger asChild>
+    <Popover
+      defaultOpen={defaultOpen}
+      onOpenChange={(next) => onOpenChange?.(next)}
+      open={open}
+      // Opened by the app, the panel has no trigger of its own to be placed next to.
+      triggerId={triggerId}
+    >
+      <PopoverTrigger asChild id={triggerId}>
         <Button
           aria-label={labels.open}
           className={cn(
@@ -98,11 +108,11 @@ export function SupportChat({
       >
         <header className="flex items-center justify-between">
           <h2 className="font-semibold text-sm">{labels.title}</h2>
-          <PopoverTrigger asChild>
+          <PopoverClose asChild>
             <Button aria-label={labels.close} size="icon" variant="ghost">
               <X />
             </Button>
-          </PopoverTrigger>
+          </PopoverClose>
         </header>
         {messages.length === 0 ? (
           <Empty className="flex-1">

@@ -107,4 +107,27 @@ describe('SupportChat', () => {
 
     expect(screen.getByText('How can we help?').closest('[data-support-chat]')).not.toBeNull()
   })
+
+  it('lets the app open the panel and reports a request to close it', async () => {
+    const onOpenChange = vi.fn()
+    const chat = (open: boolean) => (
+      <SupportChat
+        labels={labels}
+        messages={[]}
+        onOpenChange={onOpenChange}
+        onSend={() => {}}
+        open={open}
+        status="idle"
+      />
+    )
+    const { rerender } = render(chat(false))
+    expect(screen.queryByText('How can we help?')).not.toBeInTheDocument()
+
+    rerender(chat(true))
+    expect(await screen.findByText('How can we help?')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close support chat' }))
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(screen.getByText('How can we help?')).toBeInTheDocument()
+  })
 })
