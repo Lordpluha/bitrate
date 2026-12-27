@@ -158,7 +158,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `S3_PUBLIC_URL` | файлы | Публичный origin раздачи файлов |
 | `SMTP_HOST` | почта | SMTP-сервер. Без него письма сброса пароля пишутся в лог |
 | `METRICS_TOKEN` | наблюдаемость | Токен доступа к метрикам, минимум 32 символа |
-| `RABBITMQ_URL` | уведомления | Брокер notifications-service (ADR-0090). Нужен только публичному процессу API. С ним уведомления уходят в сервис, без него API хранит их сам |
+| `RABBITMQ_URL` | уведомления | Брокер notifications-service (ADR-0090). Нужен только публичному процессу API. По умолчанию локальный брокер из `infra/docker-compose.dev.yaml`. Пока брокер недоступен, события ждут в базе API |
 | `SENTRY_DSN` | наблюдаемость | DSN проекта API в Sentry. Без него SDK стартует отключённым |
 | `QDRANT_URL` | ассистент поддержки | Qdrant с индексом базы знаний (ADR-0075). Локально `http://localhost:6333` (`task infra:up`), в проде `http://qdrant:6333`. Без него индексация пропускается |
 | `QDRANT_API_KEY` | ассистент поддержки | Ключ Qdrant. Локально не нужен; в prod-compose обязателен, без него стек не поднимется |
@@ -305,8 +305,7 @@ Metro, а не конфигурация приложения.
 | `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | dev (Docker) | Сервисы Expo за профилем |
 | `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | dev (Docker) | Порты reverse-proxy |
 | `RABBITMQ_PORT` · `RABBITMQ_UI_PORT` · `NOTIFICATIONS_POSTGRES_PORT` | dev (Docker) | Порты брокера и базы notifications-service |
-| `NOTIFICATIONS_SERVICE` | prod (k8s) | `off`, `idle`, `write` или `live`: насколько включён notifications-service, см. `infra/k8s/README.md` |
-| `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` | prod (k8s) | Нужны, когда сервис не `off`. Буквы и цифры, от 16 символов |
+| `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` | prod (k8s) | Обязательны. Буквы и цифры, от 16 символов |
 | `NOTIFICATIONS_SENTRY_DSN` | prod (k8s) | `SENTRY_DSN` для notifications-service |
 
 ## Пустое значение — не то же самое, что отсутствие
