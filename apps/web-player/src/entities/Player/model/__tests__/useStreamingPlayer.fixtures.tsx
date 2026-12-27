@@ -53,7 +53,7 @@ export type FakeElement = EventTarget & {
   seek: ReturnType<typeof vi.fn>
 }
 
-export const fakeElement = (): FakeElement =>
+const fakeElement = (): FakeElement =>
   Object.assign(new EventTarget(), {
     next: null,
     pause: vi.fn(),

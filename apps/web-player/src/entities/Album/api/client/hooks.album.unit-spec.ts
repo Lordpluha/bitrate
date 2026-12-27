@@ -79,10 +79,18 @@ describe('useAlbum', () => {
   })
 })
 
-describe.each([
-  { hook: useLikeAlbum, method: 'POST' as const, name: 'useLikeAlbum' },
-  { hook: useUnlikeAlbum, method: 'DELETE' as const, name: 'useUnlikeAlbum' },
-])('$name', ({ hook, method }) => {
+type LikeCase = {
+  hook: () => { mutateAsync: (init: LikeInit) => Promise<unknown> }
+  method: 'DELETE' | 'POST'
+  name: string
+}
+
+const likeCases: LikeCase[] = [
+  { hook: useLikeAlbum, method: 'POST', name: 'useLikeAlbum' },
+  { hook: useUnlikeAlbum, method: 'DELETE', name: 'useUnlikeAlbum' },
+]
+
+describe.each(likeCases)('$name', ({ hook, method }) => {
   beforeEach(() => {
     vi.clearAllMocks()
     api[method].mockResolvedValue(ok)

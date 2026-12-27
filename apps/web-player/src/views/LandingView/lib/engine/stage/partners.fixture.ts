@@ -21,10 +21,10 @@ export const HEX: Partial<Record<PaletteToken, string>> = {
 }
 
 /** The zone box that makes the group's transform the identity once fully shown (unit 1 at k 1). */
-export const UNIT_BOX = { left: -4.8, top: -4.8, width: 9.6, height: 9.6 }
+const UNIT_BOX = { left: -4.8, top: -4.8, width: 9.6, height: 9.6 }
 
 /** The ortho camera spans -10…10 on both axes of a 1000x1000 viewport. */
-export const clientOf = ({ x, y }: { x: number; y: number }) => ({
+const clientOf = ({ x, y }: { x: number; y: number }) => ({
   clientX: (x + 10) * 50,
   clientY: (10 - y) * 50,
 })
@@ -33,6 +33,9 @@ const realGetContext = Object.getOwnPropertyDescriptor(
   HTMLCanvasElement.prototype,
   'getContext',
 )
+
+/** Bound once, before any spy, so building twice in one test cannot make the spy call itself. */
+const realGetComputedStyle = window.getComputedStyle.bind(window)
 
 /** Builds the partner spheres on a real Three.js scene with a recording 2D canvas. */
 export const buildPartners = ({
@@ -63,9 +66,8 @@ export const buildPartners = ({
       return r
     },
   })
-  const real = window.getComputedStyle.bind(window)
   vi.spyOn(window, 'getComputedStyle').mockImplementation((el) => {
-    const style = real(el)
+    const style = realGetComputedStyle(el)
     vi.spyOn(style, 'getPropertyValue').mockImplementation((name) => {
       if (name === '--font-display') return font
       const hit = Object.entries(HEX).find(([k]) => name === `--color-${k}`)

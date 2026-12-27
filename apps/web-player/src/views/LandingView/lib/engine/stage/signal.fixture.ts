@@ -5,7 +5,7 @@ import { createSignal } from './signal'
 import type { BoardFit, StageKit } from './types'
 
 /** Distinct colours per palette token, so a test can tell which one a uniform got. */
-export const SIGNAL_COLORS: Partial<Record<PaletteToken, string>> = {
+const SIGNAL_COLORS: Partial<Record<PaletteToken, string>> = {
   'purple-500': '#102030',
   'magenta-500': '#405060',
   'blue-500': '#708090',

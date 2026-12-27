@@ -1,7 +1,7 @@
 import { expect, vi } from 'vitest'
 
 /** The zone's layout size; its on-screen box is half as large (the board is scaled by 0.5). */
-export const ZONE = { width: 1000, height: 800 } as const
+const ZONE = { width: 1000, height: 800 } as const
 const BOX = { left: 10, top: 20, width: 500, height: 400 } as const
 
 /** The `#partnerZone` inside the landing root, with a fixed layout and pointer capture. */

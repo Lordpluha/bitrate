@@ -7,7 +7,7 @@ import { vi } from 'vitest'
 import type { UseSupportChatInput } from './useSupportChat'
 
 /** Storage key of `supportSession.ts`: the specs read what the hook saved. */
-export const SESSION_KEY = 'bitrate:support:listener'
+const SESSION_KEY = 'bitrate:support:listener'
 
 export const GUEST: UseSupportChatInput = { locale: 'en', owner: 'guest' }
 

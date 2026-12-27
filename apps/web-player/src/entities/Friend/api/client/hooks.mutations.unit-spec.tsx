@@ -19,12 +19,21 @@ beforeEach(() => {
   vi.clearAllMocks()
 })
 
-describe.each([
+type FriendMutationCase = {
+  errorMessage: string
+  hook: () => { mutateAsync: (id: string) => Promise<unknown> }
+  init: { params: { path: Record<string, string> } }
+  method: 'DELETE' | 'POST'
+  name: string
+  path: string
+}
+
+const friendMutations: FriendMutationCase[] = [
   {
     errorMessage: 'Unable to send the friend request.',
     hook: useSendFriendRequest,
     init: { params: { path: { id: 'u1' } } },
-    method: 'POST' as const,
+    method: 'POST',
     name: 'useSendFriendRequest',
     path: '/api/v1/users/{id}/friend-request',
   },
@@ -32,7 +41,7 @@ describe.each([
     errorMessage: 'Unable to accept the request.',
     hook: useAcceptFriendRequest,
     init: { params: { path: { id: 'u1' } } },
-    method: 'POST' as const,
+    method: 'POST',
     name: 'useAcceptFriendRequest',
     path: '/api/v1/friend-requests/{id}/accept',
   },
@@ -40,7 +49,7 @@ describe.each([
     errorMessage: 'Unable to decline the request.',
     hook: useDeclineFriendRequest,
     init: { params: { path: { id: 'u1' } } },
-    method: 'POST' as const,
+    method: 'POST',
     name: 'useDeclineFriendRequest',
     path: '/api/v1/friend-requests/{id}/decline',
   },
@@ -48,7 +57,7 @@ describe.each([
     errorMessage: 'Unable to cancel the request.',
     hook: useCancelFriendRequest,
     init: { params: { path: { id: 'u1' } } },
-    method: 'DELETE' as const,
+    method: 'DELETE',
     name: 'useCancelFriendRequest',
     path: '/api/v1/friend-requests/{id}',
   },
@@ -56,49 +65,54 @@ describe.each([
     errorMessage: 'Unable to remove the friend.',
     hook: useRemoveFriend,
     init: { params: { path: { userId: 'u1' } } },
-    method: 'DELETE' as const,
+    method: 'DELETE',
     name: 'useRemoveFriend',
     path: '/api/v1/me/friends/{userId}',
   },
-])('$name', ({ errorMessage, hook, init, method, path }) => {
-  beforeEach(() => {
-    api[method].mockResolvedValue(answer(200, { status: 'pending' }))
-  })
+]
 
-  it('calls its endpoint with the given id', async () => {
-    const { result } = renderWithClient(hook)
+describe.each(friendMutations)(
+  '$name',
+  ({ errorMessage, hook, init, method, path }) => {
+    beforeEach(() => {
+      api[method].mockResolvedValue(answer(200, { status: 'pending' }))
+    })
 
-    await act(() => result.current.mutateAsync('u1'))
+    it('calls its endpoint with the given id', async () => {
+      const { result } = renderWithClient(hook)
 
-    expect(api[method]).toHaveBeenCalledWith(path, init)
-  })
+      await act(() => result.current.mutateAsync('u1'))
 
-  it('refreshes the friends lists and the notifications', async () => {
-    const { client, result } = renderWithClient(hook)
-    const invalidate = vi.spyOn(client, 'invalidateQueries')
+      expect(api[method]).toHaveBeenCalledWith(path, init)
+    })
 
-    await act(() => result.current.mutateAsync('u1'))
+    it('refreshes the friends lists and the notifications', async () => {
+      const { client, result } = renderWithClient(hook)
+      const invalidate = vi.spyOn(client, 'invalidateQueries')
 
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['friends'] })
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['me'] })
-  })
+      await act(() => result.current.mutateAsync('u1'))
 
-  it('fails with the API status and gives the toast its message', async () => {
-    api[method].mockResolvedValue(answer(409))
-    const { client, result } = renderWithClient(hook)
-    const invalidate = vi.spyOn(client, 'invalidateQueries')
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: ['friends'] })
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: ['me'] })
+    })
 
-    const error = await act(() =>
-      result.current.mutateAsync('u1').catch((reason: unknown) => reason),
-    )
+    it('fails with the API status and gives the toast its message', async () => {
+      api[method].mockResolvedValue(answer(409))
+      const { client, result } = renderWithClient(hook)
+      const invalidate = vi.spyOn(client, 'invalidateQueries')
 
-    expect(error).toBeInstanceOf(ApiRequestError)
-    expect(error).toMatchObject({ status: 409 })
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['friends'] })
-    const [mutation] = client.getMutationCache().getAll()
-    expect(mutation?.options.meta).toEqual({ errorMessage })
-  })
-})
+      const error = await act(() =>
+        result.current.mutateAsync('u1').catch((reason: unknown) => reason),
+      )
+
+      expect(error).toBeInstanceOf(ApiRequestError)
+      expect(error).toMatchObject({ status: 409 })
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: ['friends'] })
+      const [mutation] = client.getMutationCache().getAll()
+      expect(mutation?.options.meta).toEqual({ errorMessage })
+    })
+  },
+)
 
 describe('useSendFriendRequest', () => {
   it('reports when the request made you friends at once', async () => {

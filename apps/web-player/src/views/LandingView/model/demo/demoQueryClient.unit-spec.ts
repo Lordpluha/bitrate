@@ -1,4 +1,8 @@
-import { MutationObserver, type QueryClient } from '@tanstack/react-query'
+import {
+  MutationObserver,
+  type MutationOptions,
+  type QueryClient,
+} from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createDemoQueryClient,
@@ -158,6 +162,7 @@ describe('demo mutations', () => {
   })
 
   it('never retries a demo mutation', () => {
-    expect(makeClient().defaultMutationOptions({}).retry).toBe(false)
+    const options: MutationOptions<unknown, Error, unknown> = {}
+    expect(makeClient().defaultMutationOptions(options).retry).toBe(false)
   })
 })

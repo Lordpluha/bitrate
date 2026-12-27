@@ -20,7 +20,7 @@ export const answer = (status: number, data?: unknown) => ({
 })
 
 /** A query client that does not retry. */
-export const createTestClient = () =>
+const createTestClient = () =>
   new QueryClient({
     defaultOptions: { mutations: { retry: false }, queries: { retry: false } },
   })
