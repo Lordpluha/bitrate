@@ -51,16 +51,23 @@ const makeContext = (
   return { context, setHeaders, response }
 }
 
-const run = (
+/** Runs the interceptor over exactly `body`, `undefined` included. */
+const runWithBody = (
   interceptor: HttpCacheInterceptor,
   context: ExecutionContext,
-  body: unknown = { data: [] },
+  body: unknown,
 ) => {
   const next = { handle: () => of(body) } as CallHandler
   return new Promise((resolve) => {
     interceptor.intercept(context, next).subscribe(resolve)
   })
 }
+
+const run = (
+  interceptor: HttpCacheInterceptor,
+  context: ExecutionContext,
+  body: unknown = { data: [] },
+) => runWithBody(interceptor, context, body)
 
 describe('HttpCacheInterceptor', () => {
   let interceptor: HttpCacheInterceptor
@@ -166,7 +173,7 @@ describe('HttpCacheInterceptor', () => {
   it('does not cache an empty body', async () => {
     const { context, setHeaders } = makeContext('/api/v1/artists')
 
-    const body = await run(interceptor, context, undefined)
+    const body = await runWithBody(interceptor, context, undefined)
 
     expect(body).toBeUndefined()
     expect(setHeaders.ETag).toBeUndefined()

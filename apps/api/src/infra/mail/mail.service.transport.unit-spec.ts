@@ -9,7 +9,7 @@ jest.mock('nodemailer', () => ({ createTransport: jest.fn() }))
 type SmtpSettings = { host?: string; port?: number; user?: string; pass?: string }
 
 const createTransport = jest.mocked(nodemailer.createTransport)
-const sendMail = jest.fn(async () => undefined)
+const sendMail = jest.fn<(message: Record<string, unknown>) => Promise<void>>(async () => undefined)
 
 const makeConfig = (mail: SmtpSettings) =>
   ({

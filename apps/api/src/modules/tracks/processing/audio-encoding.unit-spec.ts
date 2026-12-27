@@ -1,5 +1,8 @@
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { convertAudioToCmaf } from '@bitrate/converter'
-import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { cmafResult } from './__tests__/fixtures/audio-processing.fixtures'
 import { generateCmaf } from './audio-encoding'
 
@@ -7,18 +10,25 @@ jest.mock('@bitrate/converter', () => ({ convertAudioToCmaf: jest.fn() }))
 
 const convertMock = convertAudioToCmaf as jest.MockedFunction<typeof convertAudioToCmaf>
 
+let scratch: string
+
 const encode = (bitrates: string[]) =>
   generateCmaf({
     generationRoot: 'tracks/track-1/generations/abc',
-    inputPath: '/tmp/source.mp3',
-    temporaryRoot: '/tmp/scratch',
+    inputPath: join(scratch, 'source.mp3'),
+    temporaryRoot: scratch,
     bitrates,
   })
 
 describe('generateCmaf bitrate labels', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks()
     convertMock.mockResolvedValue(cmafResult as never)
+    scratch = await mkdtemp(join(tmpdir(), 'audio-encoding-spec-'))
+  })
+
+  afterEach(async () => {
+    await rm(scratch, { recursive: true, force: true })
   })
 
   it('passes `k`-suffixed labels to the converter as kbps', async () => {

@@ -23,6 +23,13 @@ describe('OAuthProviderClient requests', () => {
   let client: OAuthProviderClient
   let fetchMock: jest.Mock<typeof fetch>
 
+  /** The arguments of the client's nth request. */
+  const requestAt = (index: number) => {
+    const call = fetchMock.mock.calls[index]
+    if (!call) throw new Error(`The client sent no request #${index}`)
+    return call
+  }
+
   beforeEach(() => {
     client = new OAuthProviderClient(config)
     fetchMock = jest.fn<typeof fetch>()
@@ -49,7 +56,7 @@ describe('OAuthProviderClient requests', () => {
 
     await client.exchange('google', 'the-code', 'auth/oauth')
 
-    const [url, init] = fetchMock.mock.calls[0]
+    const [url, init] = requestAt(0)
     expect(url).toBe('https://oauth2.googleapis.com/token')
     expect(init?.method).toBe('POST')
     expect(init?.headers).toEqual({ 'Content-Type': 'application/x-www-form-urlencoded' })
@@ -72,7 +79,7 @@ describe('OAuthProviderClient requests', () => {
 
     await client.exchange('google', 'the-code', 'auth/oauth')
 
-    const [url, init] = fetchMock.mock.calls[1]
+    const [url, init] = requestAt(1)
     expect(url).toBe('https://www.googleapis.com/oauth2/v2/userinfo')
     expect(init?.headers).toEqual({ Authorization: 'Bearer g-token' })
   })
@@ -88,7 +95,7 @@ describe('OAuthProviderClient requests', () => {
       name: 'F',
     })
 
-    const tokenUrl = new URL(String(fetchMock.mock.calls[0][0]))
+    const tokenUrl = new URL(String(requestAt(0)[0]))
     expect(`${tokenUrl.origin}${tokenUrl.pathname}`).toBe(
       'https://graph.facebook.com/v19.0/oauth/access_token',
     )
@@ -98,8 +105,6 @@ describe('OAuthProviderClient requests', () => {
       redirect_uri: 'https://api.example.com/api/v1/artists/auth/oauth/facebook/callback',
       code: 'the-code',
     })
-    expect(new URL(String(fetchMock.mock.calls[1][0])).searchParams.get('access_token')).toBe(
-      'fb-token',
-    )
+    expect(new URL(String(requestAt(1)[0])).searchParams.get('access_token')).toBe('fb-token')
   })
 })

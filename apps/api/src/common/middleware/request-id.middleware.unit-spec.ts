@@ -50,8 +50,10 @@ describe('RequestIdMiddleware', () => {
 
     middleware.use(request, response, next)
 
-    expect(request.requestId).not.toBe(suppliedId)
-    expect(request.requestId).not.toContain('018f47a2')
-    expect(response.setHeader).toHaveBeenCalledWith(REQUEST_ID_HEADER, request.requestId)
+    const { requestId } = request
+    if (!requestId) throw new Error('The middleware set no request ID')
+    expect(requestId).not.toBe(suppliedId)
+    expect(requestId).not.toContain('018f47a2')
+    expect(response.setHeader).toHaveBeenCalledWith(REQUEST_ID_HEADER, requestId)
   })
 })

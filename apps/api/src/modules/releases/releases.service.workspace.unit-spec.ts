@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { NotFoundException } from '@nestjs/common'
 import { ReleaseMasterOwner, ReleaseStatus } from '@prisma/client'
+import { untypedSpy } from '@test/mocks'
 import { RELEASE_ERRORS } from './errors'
 import { releaseReadinessSelect, releaseWorkspaceSelect } from './orm'
 import { readinessFromRecord, releaseReadiness } from './release-readiness'
@@ -57,7 +58,7 @@ describe('ReleasesService.workspace', () => {
       where,
       select: releaseReadinessSelect(OWNER),
     })
-    expect(readinessFromRecord).toHaveBeenCalledWith(READINESS_RECORD)
+    expect(untypedSpy(readinessFromRecord)).toHaveBeenCalledWith(READINESS_RECORD)
   })
 
   it.each([

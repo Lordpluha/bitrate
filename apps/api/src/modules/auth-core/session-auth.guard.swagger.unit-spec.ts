@@ -31,7 +31,9 @@ const documented401 = (): DocumentedResponse => {
     API_RESPONSE_METADATA_KEY,
     Routes.prototype.me,
   )
-  return responses[HttpStatus.UNAUTHORIZED]
+  const response = responses[HttpStatus.UNAUTHORIZED]
+  if (!response) throw new Error('The route documents no 401 response')
+  return response
 }
 
 describe('sessionAuth Swagger contract', () => {

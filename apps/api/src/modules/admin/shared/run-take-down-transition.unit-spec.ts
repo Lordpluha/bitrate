@@ -15,7 +15,7 @@ describe('runTakeDownTransition', () => {
   let tx: DeepMockProxy<Prisma.TransactionClient>
 
   beforeEach(() => {
-    jest.useFakeTimers({ now: NOW, toFake: ['Date'] })
+    jest.useFakeTimers({ now: NOW, doNotFake: ['nextTick', 'queueMicrotask', 'setImmediate'] })
     resetPrismaMock()
     prisma = prismaMock
     tx = mockDeep<Prisma.TransactionClient>()

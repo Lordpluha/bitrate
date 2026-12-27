@@ -15,8 +15,8 @@ describe('GeneratePostsService guards and failures', () => {
   let service: GeneratePostsService
 
   const failedWith = (failure: string) => ({
-    where: { id: GEN_STEP, postsStatus: 'GENERATING' },
-    data: { postsStatus: 'FAILED', postsFailure: failure },
+    where: { id: GEN_STEP, postsStatus: 'GENERATING' as const },
+    data: { postsStatus: 'FAILED' as const, postsFailure: failure },
   })
 
   beforeEach(() => {

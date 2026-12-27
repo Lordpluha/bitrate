@@ -12,7 +12,7 @@ import {
 } from './release-publishing.service.fixtures'
 
 const SOURCE = '0199aee0-0000-7000-8000-0000000000c1'
-const PUBLISHING_WHERE = { id: RELEASE, deletedAt: null, status: 'PUBLISHING' }
+const PUBLISHING_WHERE = { id: RELEASE, deletedAt: null, status: 'PUBLISHING' as const }
 
 type Draft = {
   id: string

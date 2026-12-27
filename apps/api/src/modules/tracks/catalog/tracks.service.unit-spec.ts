@@ -9,7 +9,11 @@ describe('TracksService', () => {
   let prisma: PrismaMock
   let cache: ReturnType<typeof makeCacheMock>
 
-  const publicTrack = { processingStatus: 'READY', deletedAt: null, publishedAt: { not: null } }
+  const publicTrack = {
+    processingStatus: 'READY' as const,
+    deletedAt: null,
+    publishedAt: { not: null },
+  }
 
   beforeEach(() => {
     jest.clearAllMocks()

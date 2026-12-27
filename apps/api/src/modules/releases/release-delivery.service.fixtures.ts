@@ -41,7 +41,7 @@ export function reportedDelivery(
 }
 
 /** A connected adapter that supports only Spotify, or the not-connected default. */
-export function adapterMock(connected: boolean): DistributionAdapter {
+function adapterMock(connected: boolean): DistributionAdapter {
   return {
     partner: connected ? 'Partner' : null,
     isConnected: () => connected,

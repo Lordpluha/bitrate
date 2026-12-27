@@ -53,7 +53,7 @@ describe('ArtistOAuthService provider round trip', () => {
     )
   })
 
-  it.each([
+  it.each<['google' | 'facebook', () => Promise<unknown>]>([
     ['google', () => service.handleGoogleCallback('code-1', accepted, { userAgent: 'Firefox' })],
     [
       'facebook',

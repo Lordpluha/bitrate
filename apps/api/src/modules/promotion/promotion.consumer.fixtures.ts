@@ -11,7 +11,7 @@ export const IDS = {
 }
 
 /** The services a promotion job can fill or settle as failed. */
-export interface PromotionConsumerDeps {
+interface PromotionConsumerDeps {
   plans: jest.Mocked<GeneratePlanService>
   posts: jest.Mocked<GeneratePostsService>
   translations: jest.Mocked<RunTranslationService>

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from '@jest/globals'
+import { untypedSpy } from '@test/mocks'
 import {
   createReviewHarness,
   pending,
@@ -103,7 +104,7 @@ describe('ReleaseChangeReviewService.decide lookups', () => {
 
     await h.decide([{ changeId: pending.cover.id, decision: 'APPROVE' }])
 
-    expect(h.storage.upload).toHaveBeenCalledWith(
+    expect(untypedSpy(h.storage.upload)).toHaveBeenCalledWith(
       expect.any(String),
       undefined,
       'application/octet-stream',

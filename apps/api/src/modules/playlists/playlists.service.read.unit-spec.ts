@@ -6,7 +6,11 @@ import { mockDeep } from 'jest-mock-extended'
 import { buildPlaylist, buildPlaylistWithTracks } from './__tests__/fixtures/playlists.fixtures'
 import { PlaylistsService } from './playlists.service'
 
-const PUBLIC_TRACK = { processingStatus: 'READY', deletedAt: null, publishedAt: { not: null } }
+const PUBLIC_TRACK = {
+  processingStatus: 'READY' as const,
+  deletedAt: null,
+  publishedAt: { not: null },
+}
 
 describe('PlaylistsService reads', () => {
   let service: PlaylistsService

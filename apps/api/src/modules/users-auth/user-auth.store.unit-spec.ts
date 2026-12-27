@@ -23,7 +23,11 @@ describe('UserAuthStore', () => {
   })
 
   it('rotates only the session of this user holding the presented refresh token', async () => {
-    const next = { access_token: 'next-access', refresh_token: 'next-refresh' }
+    const next = {
+      access_token: 'next-access',
+      refresh_token: 'next-refresh',
+      expiresAt: EXPIRES_AT,
+    }
 
     await store.rotateSession('user-1', 'refresh-hash', next)
 

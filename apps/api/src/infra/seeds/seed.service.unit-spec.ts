@@ -66,9 +66,13 @@ describe('SeedService', () => {
   it('builds each seeder with the collaborators it needs', () => {
     createService()
 
-    expect(ncsImportMock).toHaveBeenCalledWith(prisma, downloadService, trackUploadService)
-    expect(catalogMock).toHaveBeenCalledWith(prisma)
-    expect(libraryMock).toHaveBeenCalledWith(prisma, fakerService, passwordHasher)
+    expect(untypedSpy(ncsImportMock)).toHaveBeenCalledWith(
+      prisma,
+      downloadService,
+      trackUploadService,
+    )
+    expect(untypedSpy(catalogMock)).toHaveBeenCalledWith(prisma)
+    expect(untypedSpy(libraryMock)).toHaveBeenCalledWith(prisma, fakerService, passwordHasher)
   })
 
   it('imports from NCS and returns the import stats', async () => {

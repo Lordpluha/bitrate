@@ -8,7 +8,7 @@ type LockRedis = Pick<Redis, 'set' | 'eval'>
 /** An in-memory Redis that honours SET NX and the compare-and-delete release script. */
 function fakeRedis() {
   const values = new Map<string, string>()
-  const set = jest.fn((key: string, value: string) => {
+  const set = jest.fn((key: string, value: string, ..._options: Array<string | number>) => {
     if (values.has(key)) return Promise.resolve(null)
     values.set(key, value)
     return Promise.resolve('OK')

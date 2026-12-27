@@ -77,7 +77,7 @@ describe('validatePublicImage', () => {
 
 describe('removePublicImage', () => {
   const deleteMock = () => {
-    const deleteObject = jest.fn(async () => undefined)
+    const deleteObject = jest.fn<StorageService['deleteObject']>(async () => undefined)
     return { deleteObject, storage: { deleteObject } as unknown as StorageService }
   }
 

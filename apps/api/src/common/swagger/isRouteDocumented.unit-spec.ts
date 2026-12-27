@@ -9,9 +9,10 @@ import { createRouteDocumentedChecker } from './isRouteDocumented'
 /** Points alias resolution at a throwaway source tree instead of the real API. */
 jest.mock('./controller-routes', () => {
   const actual = jest.requireActual<typeof import('./controller-routes')>('./controller-routes')
+  const fs = jest.requireActual<typeof import('node:fs')>('node:fs')
   const os = jest.requireActual<typeof import('node:os')>('node:os')
   const nodePath = jest.requireActual<typeof import('node:path')>('node:path')
-  return { ...actual, SRC_DIR: nodePath.join(os.tmpdir(), `route-documented-${process.pid}`) }
+  return { ...actual, SRC_DIR: fs.mkdtempSync(nodePath.join(os.tmpdir(), 'route-documented-')) }
 })
 
 const CALLS_OPERATION = 'return ApiOperation({})'

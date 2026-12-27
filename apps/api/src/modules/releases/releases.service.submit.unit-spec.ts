@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ConflictException, NotFoundException, UnprocessableEntityException } from '@nestjs/common'
 import { AlbumType, ReleaseStatus } from '@prisma/client'
+import { untypedSpy } from '@test/mocks'
 import { lockCompilationSources } from './compilation-source'
 import { RELEASE_ERRORS } from './errors'
 import { RELEASE_SUMMARY_SELECT, releaseReadinessSelect } from './orm'
@@ -59,8 +60,8 @@ describe('ReleasesService.submit', () => {
       where: { id: ID, ownerArtistId: OWNER, deletedAt: null },
       select: releaseReadinessSelect(OWNER),
     })
-    expect(readinessFromRecord).toHaveBeenCalledWith(RECORD)
-    expect(releaseReadiness).toHaveBeenCalledWith(READINESS_INPUT)
+    expect(untypedSpy(readinessFromRecord)).toHaveBeenCalledWith(RECORD)
+    expect(untypedSpy(releaseReadiness)).toHaveBeenCalledWith(READINESS_INPUT)
     expect(h.tx.release.updateManyAndReturn).toHaveBeenCalledWith({
       where: {
         id: ID,
@@ -129,6 +130,9 @@ describe('ReleasesService.submit', () => {
       where: { releaseId: ID, deletedAt: null, sourceTrackId: { not: null } },
       select: { sourceTrackId: true },
     })
-    expect(lockCompilationSources).toHaveBeenCalledWith(h.tx, OWNER, ['catalogue-1', 'catalogue-2'])
+    expect(untypedSpy(lockCompilationSources)).toHaveBeenCalledWith(h.tx, OWNER, [
+      'catalogue-1',
+      'catalogue-2',
+    ])
   })
 })

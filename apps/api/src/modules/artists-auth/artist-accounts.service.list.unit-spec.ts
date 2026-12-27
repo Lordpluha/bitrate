@@ -14,7 +14,9 @@ import { SAVED_ACCOUNT_LIMIT } from './artist-accounts.service'
 
 const current = { id: CURRENT, username: 'current', avatar: null }
 const other = { id: TARGET, username: 'other', avatar: 'a.png' }
-const savedLink = (artist: typeof current) => ({ session: { artist } })
+const savedLink = (artist: { id: string; username: string; avatar: string | null }) => ({
+  session: { artist },
+})
 
 describe('listing saved artist accounts', () => {
   const harness = useAccountsHarness()

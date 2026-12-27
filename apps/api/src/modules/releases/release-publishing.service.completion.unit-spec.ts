@@ -10,7 +10,7 @@ import {
   sourceChecks,
 } from './release-publishing.service.fixtures'
 
-const PUBLISHING_WHERE = { id: RELEASE, deletedAt: null, status: 'PUBLISHING' }
+const PUBLISHING_WHERE = { id: RELEASE, deletedAt: null, status: 'PUBLISHING' as const }
 
 /** A release whose first recording reuses a compilation source and the second is its own. */
 const readyRelease = {
