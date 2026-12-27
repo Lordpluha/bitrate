@@ -33,6 +33,12 @@ export interface SupportChatLabels {
   status: Record<'waiting_operator' | 'error' | 'limited' | 'offline' | 'unavailable', string>
 }
 
+/**
+ * One layer for the button and the panel: above everything an app keeps on the page (headers, player,
+ * bottom navigation and menus, up to 80), below what must cover it (selects and dialogs, from 110).
+ */
+const LAYER = 'z-[85]'
+
 export interface SupportChatProps {
   messages: SupportChatMessageData[]
   status: SupportChatStatus
@@ -91,7 +97,8 @@ export function SupportChat({
         <Button
           aria-label={labels.open}
           className={cn(
-            'fixed right-4 bottom-4 z-50 size-12 rounded-full shadow-lg',
+            'fixed right-4 bottom-4 size-12 rounded-full shadow-lg',
+            LAYER,
             triggerClassName,
           )}
           size="icon"
@@ -104,6 +111,7 @@ export function SupportChat({
         align="end"
         className="flex h-[min(32rem,80vh)] w-[min(24rem,calc(100vw-2rem))] flex-col gap-3 p-3"
         data-support-chat=""
+        positionerClassName={LAYER}
         sideOffset={8}
       >
         <header className="flex items-center justify-between">

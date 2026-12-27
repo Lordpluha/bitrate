@@ -45,6 +45,15 @@ test('opens next to the round button when the page asks, and closes', async ({ p
   await expect(panel(page)).toBeHidden()
 })
 
+test('stays above the page chrome', async ({ page }) => {
+  await page.goto('/')
+  // Playwright refuses to click an element that another one covers.
+  await page.getByRole('button', { name: 'Open support chat' }).click({ timeout: 3000 })
+  await panel(page).click({ timeout: 3000 })
+  await page.getByRole('button', { name: 'Close support chat' }).click({ timeout: 3000 })
+  await expect(panel(page)).toBeHidden()
+})
+
 test('leaves the styles of the page alone and brings its own', async ({ page }) => {
   await page.goto('/')
   const chatButton = page.getByRole('button', { name: 'Open support chat' })

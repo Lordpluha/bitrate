@@ -1,7 +1,10 @@
 import type { AtRule, Container, Node, Plugin } from 'postcss'
 
-/** The element MFECP mounts the chat into, and the panel, which is portalled to `<body>`. */
-const ROOTS = "[data-mfecp='SupportChat'], [data-support-chat]"
+/**
+ * The element MFECP mounts the chat into, and the panel, which is portalled to `<body>`, with the
+ * element around it that places it on the page.
+ */
+const ROOTS = "[data-mfecp='SupportChat'], [data-support-chat], :has(> [data-support-chat])"
 /** `:where` adds no specificity, so utilities keep the order Tailwind gave them. */
 const SCOPE = `:where(${ROOTS}, :is(${ROOTS}) *)`
 

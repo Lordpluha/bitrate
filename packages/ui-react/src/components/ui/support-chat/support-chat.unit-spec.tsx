@@ -108,6 +108,17 @@ describe('SupportChat', () => {
     expect(screen.getByText('How can we help?').closest('[data-support-chat]')).not.toBeNull()
   })
 
+  it('keeps the button and the panel on one layer', () => {
+    render(
+      <SupportChat defaultOpen labels={labels} messages={[]} onSend={() => {}} status="idle" />,
+    )
+
+    const panel = screen.getByText('How can we help?').closest('[data-support-chat]')
+    expect(screen.getByRole('button', { name: 'Open support chat' })).toHaveClass('z-[85]')
+    // The positioner makes the stacking context, so a layer on the panel itself has no effect.
+    expect(panel?.parentElement).toHaveClass('z-[85]')
+  })
+
   it('lets the app open the panel and reports a request to close it', async () => {
     const onOpenChange = vi.fn()
     const chat = (open: boolean) => (

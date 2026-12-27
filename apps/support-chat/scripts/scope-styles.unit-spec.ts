@@ -5,7 +5,7 @@ import { scopeStyles } from './scope-styles'
 const run = async (css: string) =>
   (await postcss([scopeStyles()]).process(css, { from: undefined })).css
 
-const ROOTS = "[data-mfecp='SupportChat'], [data-support-chat]"
+const ROOTS = "[data-mfecp='SupportChat'], [data-support-chat], :has(> [data-support-chat])"
 const SCOPE = `:where(${ROOTS}, :is(${ROOTS}) *)`
 
 describe('scopeStyles', () => {
