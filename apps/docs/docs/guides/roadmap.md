@@ -267,7 +267,7 @@ Podcasts and audiobooks are out of scope for Bitrate — see
 - [ ] Smart speakers (Alexa, Google Assistant)
 
 ### Scale
-- [ ] Microservices migration — deliberately not planned; only the transcode worker is split out (`v0.7.4`), see [Tech roadmap](../strategy/tech-roadmap.md)
+- [ ] Independent services, one at a time: support first ([ADR-0085](../architecture/0085-independent-services-support-first.md)), then notifications; RabbitMQ replaces BullMQ ([ADR-0086](../architecture/0086-rabbitmq-replaces-bullmq.md))
 - [ ] CDN for audio & static assets
 - [ ] Database sharding & read replicas
 - [ ] Auto-scaling (the availability target is 99.5%, [ADR-0081](../architecture/0081-single-node-k3s-production.md))
