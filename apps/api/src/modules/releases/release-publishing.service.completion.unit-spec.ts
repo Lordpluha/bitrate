@@ -107,14 +107,12 @@ describe('ReleasePublishingService completion', () => {
     })
   })
 
-  it('keeps the release live when the follower notification cannot be queued', async () => {
-    h.notifications.releasePublished.mockRejectedValue(new Error('Redis unavailable'))
+  it('does not go live when the follower notification event cannot be stored', async () => {
+    h.notifications.releasePublished.mockRejectedValue(new Error('outbox down'))
 
-    await expect(h.service.trackSettled('native')).resolves.toBeUndefined()
+    await expect(h.service.trackSettled('native')).rejects.toThrow('outbox down')
 
-    expect(h.tracks.invalidateCatalogueCaches).toHaveBeenCalled()
-    expect(h.albums.invalidateCatalogueCaches).toHaveBeenCalled()
-    expect(h.warn).toHaveBeenCalledWith(expect.stringContaining(RELEASE))
-    expect(h.warn).toHaveBeenCalledWith(expect.stringContaining('Redis unavailable'))
+    expect(h.tracks.invalidateCatalogueCaches).not.toHaveBeenCalled()
+    expect(h.albums.invalidateCatalogueCaches).not.toHaveBeenCalled()
   })
 })

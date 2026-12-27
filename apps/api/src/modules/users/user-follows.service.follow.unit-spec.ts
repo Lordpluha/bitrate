@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import type { NotificationsProducer } from '@modules/notifications'
-import { BadRequestException, Logger } from '@nestjs/common'
+import { BadRequestException } from '@nestjs/common'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
 import { UserFollowsService } from './user-follows.service'
 
@@ -15,7 +15,6 @@ describe('UserFollowsService following and unfollowing', () => {
     producer = {
       followed: jest.fn(async () => undefined),
     } as unknown as jest.Mocked<NotificationsProducer>
-    jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined)
     service = new UserFollowsService(prisma, producer)
   })
   afterEach(() => {
@@ -28,16 +27,12 @@ describe('UserFollowsService following and unfollowing', () => {
     expect(prisma.userFollow.createMany).not.toHaveBeenCalled()
   })
 
-  it('warns when the follow notification cannot be queued', async () => {
+  it('fails the follow when its notification event cannot be stored', async () => {
     prisma.user.findFirst.mockResolvedValue({ id: 'b' } as never)
     prisma.userFollow.createMany.mockResolvedValue({ count: 1 })
-    producer.followed.mockRejectedValue(new Error('redis down'))
+    producer.followed.mockRejectedValue(new Error('outbox down'))
 
-    await service.followUser('a', 'b')
-
-    expect(Logger.prototype.warn).toHaveBeenCalledWith(
-      'Could not queue the follow notification: redis down',
-    )
+    await expect(service.followUser('a', 'b')).rejects.toThrow('outbox down')
   })
 
   it('removes only the follow between the two people', async () => {

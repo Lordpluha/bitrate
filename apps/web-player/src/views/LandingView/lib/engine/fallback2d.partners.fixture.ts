@@ -13,7 +13,7 @@ export const partnerZone = ({ root }: { root: HTMLElement }) => {
   vi.spyOn(zone, 'getBoundingClientRect').mockReturnValue(
     new DOMRect(BOX.left, BOX.top, BOX.width, BOX.height),
   )
-  const capture = vi.fn()
+  const capture = vi.fn<(pointerId: number) => void>()
   Object.defineProperty(zone, 'setPointerCapture', { value: capture })
   root.append(zone)
   return { zone, capture }

@@ -3,13 +3,15 @@ import {
   type QueryClientConfig,
   QueryClientProvider,
   type UseMutationOptions,
+  type UseMutationResult,
   type UseQueryOptions,
+  type UseQueryResult,
   useMutation as useTanStackMutation,
   useQuery as useTanStackQuery,
 } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
 import type { PropsWithChildren } from 'react'
-import { vi } from 'vitest'
+import { type Mock, vi } from 'vitest'
 
 type QueryOptions = Omit<UseQueryOptions, 'queryFn' | 'queryKey'>
 type MutationInit = Record<string, unknown> | undefined
@@ -19,8 +21,26 @@ type MutationOptions = Omit<
 >
 type Method = 'delete' | 'get' | 'post' | 'put'
 
+type ApiMock = Record<'DELETE' | 'GET' | 'POST' | 'PUT' | 'upload', Mock>
+
+type ApiClientMock = {
+  clientFetchClient: ApiMock
+  fetchWithAuthRefresh: Mock
+  useMutation: (
+    method: Method,
+    path: string,
+    options: MutationOptions,
+  ) => UseMutationResult<unknown, Error, MutationInit>
+  useQuery: (
+    method: Method,
+    path: string,
+    init: unknown,
+    options: QueryOptions,
+  ) => UseQueryResult
+}
+
 /** The fetch client, and `fetchWithAuthRefresh` as `upload`. */
-export const api = {
+export const api: ApiMock = {
   DELETE: vi.fn(),
   GET: vi.fn(),
   POST: vi.fn(),
@@ -41,7 +61,7 @@ const send = async (method: Method, path: string, init: unknown) => {
 }
 
 /** Stands in for `@shared/api/client`; the openapi-react-query hooks send through `api`. */
-export const apiClientMock = {
+export const apiClientMock: ApiClientMock = {
   clientFetchClient: api,
   fetchWithAuthRefresh: api.upload,
   useMutation: (method: Method, path: string, options: MutationOptions) =>

@@ -89,7 +89,7 @@ export const mountTeamHarness = ({
     rect({ left: 0, top: layout.footerTop, width: 1024, height: 100 })
   jar.setPointerCapture = vi.fn()
   lid.setPointerCapture = vi.fn()
-  const vibrate = vi.fn()
+  const vibrate = vi.fn<(pattern: VibratePattern) => boolean>()
   Object.defineProperty(navigator, 'vibrate', {
     configurable: true,
     value: vibrate,
