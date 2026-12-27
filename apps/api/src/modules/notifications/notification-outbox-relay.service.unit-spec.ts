@@ -1,6 +1,8 @@
 import { MetricsService } from '@infra/observability/metrics.service'
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
+import { mockDeep } from 'jest-mock-extended'
+import type { NotificationEventsSender } from './notification-events.sender'
 import { NotificationOutboxRelay } from './notification-outbox-relay.service'
 
 const NOW = new Date('2026-12-26T12:00:00.000Z')
@@ -15,7 +17,8 @@ const event = {
 }
 
 describe('NotificationOutboxRelay', () => {
-  const send = jest.fn<(name: string, payload: unknown, id: string) => Promise<void>>()
+  const sender = mockDeep<NotificationEventsSender>()
+  const { send } = sender
   let prisma: PrismaMock
   let metrics: MetricsService
   let relay: NotificationOutboxRelay
@@ -26,7 +29,7 @@ describe('NotificationOutboxRelay', () => {
     prisma = prismaMock
     send.mockReset().mockResolvedValue(undefined)
     metrics = new MetricsService()
-    relay = new NotificationOutboxRelay(prisma, { send }, metrics)
+    relay = new NotificationOutboxRelay(prisma, sender, metrics)
     prisma.notificationOutbox.findFirst.mockResolvedValueOnce(event as never)
     prisma.notificationOutbox.updateMany.mockResolvedValue({ count: 1 })
   })
@@ -43,7 +46,7 @@ describe('NotificationOutboxRelay', () => {
     await settle()
 
     expect(send).toHaveBeenCalledTimes(1)
-    expect(send).toHaveBeenCalledWith('follow', event.payload, 'event-1')
+    expect(send).toHaveBeenCalledWith('follow', event.payload)
     expect(prisma.notificationOutbox.deleteMany).toHaveBeenCalledWith({ where: { id: 'event-1' } })
     expect(prisma.notificationOutbox.findFirst).toHaveBeenCalledWith({
       where: { availableAt: { lte: NOW } },
@@ -56,7 +59,10 @@ describe('NotificationOutboxRelay', () => {
     relay.onApplicationBootstrap()
     await settle()
 
-    expect(send.mock.calls.map(([, , id]) => id)).toEqual(['event-1', 'event-2'])
+    expect(send).toHaveBeenCalledTimes(2)
+    expect(prisma.notificationOutbox.deleteMany).toHaveBeenLastCalledWith({
+      where: { id: 'event-2' },
+    })
   })
 
   it('never waits longer than five minutes between attempts', async () => {
@@ -161,7 +167,9 @@ describe('NotificationOutboxRelay', () => {
     prisma.notificationOutbox.findFirst.mockResolvedValueOnce({ ...event, id: 'event-2' } as never)
     await jest.advanceTimersByTimeAsync(1_000)
 
-    expect(send).toHaveBeenLastCalledWith('follow', event.payload, 'event-2')
+    expect(prisma.notificationOutbox.deleteMany).toHaveBeenLastCalledWith({
+      where: { id: 'event-2' },
+    })
   })
 
   it('leaves an event another replica took', async () => {

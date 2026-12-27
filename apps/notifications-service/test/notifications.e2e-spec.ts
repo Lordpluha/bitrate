@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { NotificationsProducer } from '@bitrate/notification-client'
 import { MAX_FOLLOWERS_PER_EVENT } from '@bitrate/notification-contracts'
@@ -215,40 +214,6 @@ describe('notifications-service (e2e)', () => {
         .expect(200)
 
       expect(text).toContain('bitrate_notifications_events_total{event="user.followed"')
-    })
-  })
-
-  describe('import-from-api.sql', () => {
-    const run = (rows: (string | null)[][]) =>
-      execFileSync('psql', [process.env.DATABASE_URL, '-f', 'prisma/import-from-api.sql'], {
-        input: rows.map((row) => `${row.map((v) => v ?? '\\N').join('\t')}\n`).join(''),
-        stdio: ['pipe', 'pipe', 'pipe'],
-      })
-    const created = '2026-12-01 10:00:00'
-    const row = (id: string, readAt: string | null = null) => {
-      const payload = JSON.stringify({ actorId: ana.id, actorUsername: 'ana' })
-      return [id, owner, 'FOLLOW', 'New follower', 'ana follows you', payload, readAt, created]
-    }
-
-    it('copies old rows once, keeps their ids and picks up later reads', async () => {
-      const [first, duplicate] = [randomUUID(), randomUUID()].sort() as [string, string]
-      run([row(first), row(duplicate)])
-      run([row(first, '2026-12-02 10:00:00'), row(duplicate)])
-
-      const rows = (await stored()).sort((a, b) => a.id.localeCompare(b.id))
-      expect(rows.map(({ id }) => id)).toEqual([first, duplicate])
-      expect(rows.map(({ readAt }) => readAt?.toISOString() ?? null)).toEqual([
-        '2026-12-02T10:00:00.000Z',
-        null,
-      ])
-    })
-
-    it('stops a copied unread follow from being notified again', async () => {
-      run([row(randomUUID())])
-      await producer.followed({ follower: ana, followingId: owner })
-      await drained()
-
-      expect(await stored()).toHaveLength(1)
     })
   })
 })

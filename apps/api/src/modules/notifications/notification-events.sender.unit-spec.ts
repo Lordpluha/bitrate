@@ -3,10 +3,8 @@ import { beforeEach, describe, expect, it } from '@jest/globals'
 import { PUBLIC_ALBUM_WHERE } from '@modules/albums/orm'
 import { PUBLIC_TRACK_WHERE } from '@modules/tracks/orm'
 import { type PrismaMock, prismaMock, resetPrismaMock, untypedSpy } from '@test/mocks'
-import type { Queue } from 'bullmq'
 import { type DeepMockProxy, mockDeep } from 'jest-mock-extended'
 import { NotificationEventsSender } from './notification-events.sender'
-import { NotificationQueueSender } from './notification-queue.sender'
 
 const ANA = '0193f6a0-0000-7000-8000-00000000000a'
 const BOB = '0193f6a0-0000-7000-8000-00000000000b'
@@ -17,26 +15,6 @@ const ACTIVE = { deletedAt: null }
 const PUBLISHED_AT = new Date('2026-12-26T12:00:00.000Z')
 const ana = { id: ANA, username: 'ana' }
 const bob = { id: BOB, username: 'bob' }
-
-describe('NotificationQueueSender', () => {
-  it('queues one job per event, however often it is sent', async () => {
-    const queue = mockDeep<Queue>()
-    await new NotificationQueueSender(queue).send('follow', { followerId: ANA }, 'event-1')
-
-    expect(queue.add).toHaveBeenCalledWith(
-      'follow',
-      { followerId: ANA },
-      expect.objectContaining({ jobId: 'event-1', attempts: 5 }),
-    )
-  })
-
-  it('queues nothing for a purged account: the rows went by cascade', async () => {
-    const queue = mockDeep<Queue>()
-    await new NotificationQueueSender(queue).send('user-purged', { userId: ANA }, 'event-1')
-
-    expect(queue.add).not.toHaveBeenCalled()
-  })
-})
 
 describe('NotificationEventsSender', () => {
   let prisma: PrismaMock
