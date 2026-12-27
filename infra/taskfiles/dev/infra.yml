@@ -4,7 +4,7 @@ version: '3'
 
 tasks:
   up:
-    desc: Start infra only — postgres, postgres_test, redis, seaweedfs object store, qdrant
+    desc: Start infra only — postgres, postgres_test, postgres_notifications, redis, rabbitmq, seaweedfs object store, qdrant
     cmds:
       - cmd: '{{.DC_INFRA}} up -d'
 

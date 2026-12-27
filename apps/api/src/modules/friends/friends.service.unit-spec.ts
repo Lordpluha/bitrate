@@ -2,7 +2,13 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import type { NotificationsProducer } from '@modules/notifications'
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
-import { mockTransaction, type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
+import {
+  mockTransaction,
+  type PrismaMock,
+  prismaMock,
+  resetPrismaMock,
+  untypedSpy,
+} from '@test/mocks'
 import { FRIEND_ERRORS } from './errors/friend.errors'
 import { FriendsService } from './friends.service'
 
@@ -84,7 +90,10 @@ describe('FriendsService', () => {
         create: { userAId: ANA, userBId: ME },
         update: {},
       })
-      expect(producer.friendAccepted).toHaveBeenCalledWith({ accepterId: ME, requesterId: ANA })
+      expect(untypedSpy(producer.friendAccepted)).toHaveBeenCalledWith(prisma, {
+        accepterId: ME,
+        requesterId: ANA,
+      })
       expect(prisma.friendRequest.create).not.toHaveBeenCalled()
     })
 
@@ -118,17 +127,9 @@ describe('FriendsService', () => {
         data: { receiverId: ANA, senderId: ME },
         select: { createdAt: true, id: true },
       })
-      expect(producer.friendRequested).toHaveBeenCalledWith({ requestId: 'r-new' })
-    })
-
-    it('keeps the request when the notification queue is down', async () => {
-      receiverExists()
-      prisma.friendship.findUnique.mockResolvedValue(null)
-      prisma.friendRequest.findUnique.mockResolvedValue(null)
-      prisma.friendRequest.create.mockResolvedValue({ createdAt: NOW, id: 'r-new' } as never)
-      producer.friendRequested.mockRejectedValue(new Error('redis down'))
-
-      await expect(service.sendRequest(ME, ANA)).resolves.toMatchObject({ status: 'pending' })
+      expect(untypedSpy(producer.friendRequested)).toHaveBeenCalledWith(prisma, {
+        requestId: 'r-new',
+      })
     })
 
     it('returns the request a concurrent call created first', async () => {
@@ -175,7 +176,10 @@ describe('FriendsService', () => {
           ],
         },
       })
-      expect(producer.friendAccepted).toHaveBeenCalledWith({ accepterId: ME, requesterId: ANA })
+      expect(untypedSpy(producer.friendAccepted)).toHaveBeenCalledWith(prisma, {
+        accepterId: ME,
+        requesterId: ANA,
+      })
     })
 
     it('does not let you accept a request that is not addressed to you', async () => {
