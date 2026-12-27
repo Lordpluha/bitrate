@@ -81,6 +81,59 @@ groups:
               expr: |
                 sum(bitrate_worker_queue_jobs{queue="audio-processing", state="waiting"}) > 0
                 unless sum(increase(bitrate_worker_jobs_total[30m])) > 0
+      - uid: notifications-down
+        title: Notifications service down
+        condition: A
+        for: 3m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "{{ $labels.service }} is down."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                # Only what ran in the last day: the service is optional until its cutover.
+                label_replace(max(max_over_time(up{job="bitrate-notifications"}[1d])) unless max(up{job="bitrate-notifications"} == 1), "service", "Notifications service", "", "")
+                or label_replace(max(max_over_time(up{job="rabbitmq"}[1d])) unless max(up{job="rabbitmq"} == 1), "service", "RabbitMQ", "", "")
+      - uid: notifications-dead-letters
+        title: Notifications in the DLQ
+        condition: A
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Notification events could not be processed and wait in the DLQ. What to do: infra/k8s/README.md, Notifications service."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                sum(rabbitmq_detailed_queue_messages_ready{queue=~".+[.]dlq"}) > 0
+      - uid: notifications-outbox-stuck
+        title: Notification events not sent
+        condition: A
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "The API has not been able to send a notification event for 10 minutes."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                max(bitrate_api_notification_outbox_oldest_seconds) > 600
       - uid: disk-low
         title: Disk almost full
         condition: A

@@ -25,6 +25,22 @@ IMAGE_TAG="$(env_value IMAGE_TAG)"
 command -v kubectl >/dev/null || { echo "kubectl not found: run infra/k8s/install-k3s.sh first" >&2; exit 1; }
 kubectl get --raw /readyz >/dev/null || { echo "the cluster API is not ready" >&2; exit 1; }
 
+# How far notifications-service is switched on (infra/k8s/README.md, "Notifications service").
+OVERLAY=prod
+NOTIFICATIONS="$(env_value NOTIFICATIONS_SERVICE)"
+case "$NOTIFICATIONS" in
+  "" | off) NOTIFICATIONS=off ;;
+  idle | write | live)
+    OVERLAY=prod-notifications
+    for name in RABBITMQ_PASSWORD NOTIFICATIONS_POSTGRES_PASSWORD; do
+      # Both end up inside connection URLs.
+      [[ "$(env_value "$name")" =~ ^[A-Za-z0-9]{16,}$ ]] \
+        || { echo "NOTIFICATIONS_SERVICE=$NOTIFICATIONS needs $name: letters and digits, at least 16" >&2; exit 1; }
+    done
+    ;;
+  *) echo "NOTIFICATIONS_SERVICE must be off, idle, write or live, not '$NOTIFICATIONS'" >&2; exit 1 ;;
+esac
+
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 chmod 700 "$WORK"
@@ -33,6 +49,10 @@ echo "== Secrets"
 kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 # Monitoring's own credentials stay out of the app pods.
 grep -vE '^(GRAFANA_|LOGS_S3_|TELEGRAM_STAFF_)' "$ENV_FILE" > "$WORK/app.env"
+# The API publishes notification events instead of handling them once it knows the broker.
+case "$NOTIFICATIONS" in
+  write | live) echo "RABBITMQ_URL=amqp://bitrate:$(env_value RABBITMQ_PASSWORD)@rabbitmq:5672/bitrate" >> "$WORK/app.env" ;;
+esac
 kubectl -n "$NS" create secret generic bitrate-env --from-env-file="$WORK/app.env" \
   --dry-run=client -o yaml | kubectl apply -f -
 # The backup CronJobs get only the backup settings, never the app's credentials.
@@ -49,8 +69,8 @@ else
 fi
 
 echo "== Render at $IMAGE_TAG"
-kubectl kustomize infra/k8s/overlays/prod \
-  | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook)):[^[:space:]\"']+#\1:${IMAGE_TAG}#g" \
+kubectl kustomize "infra/k8s/overlays/$OVERLAY" \
+  | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook|notifications-service)):[^[:space:]\"']+#\1:${IMAGE_TAG}#g" \
   > "$WORK/all.yaml"
 # Split by kind: Deployments are the apps, the Job is the migration, the rest is the data layer.
 awk -v data="$WORK/data.yaml" -v migrate="$WORK/migrate.yaml" -v apps="$WORK/apps.yaml" '
@@ -73,6 +93,17 @@ done
 echo "== Data layer"
 kubectl apply -f "$WORK/data.yaml"
 kubectl -n "$NS" rollout status statefulset/postgres --timeout=300s
+if [ "$NOTIFICATIONS" != off ]; then
+  kubectl -n "$NS" rollout status statefulset/postgres-notifications --timeout=300s
+  kubectl -n "$NS" rollout status statefulset/rabbitmq --timeout=300s
+fi
+# The edge sends /me/notifications to the service only while this ConfigMap exists.
+if [ "$NOTIFICATIONS" = live ]; then
+  kubectl -n "$NS" create configmap nginx-services --from-file=infra/nginx/services \
+    --dry-run=client -o yaml | kubectl apply -f -
+else
+  kubectl -n "$NS" delete configmap nginx-services --ignore-not-found
+fi
 
 if [ "$MODE" = "--data" ]; then
   echo "Data layer is up. Restore the database now, then run the full deploy."
@@ -81,21 +112,25 @@ fi
 
 echo "== Migrations"
 # A Job's pod template is immutable: each deploy replaces the previous run.
-kubectl -n "$NS" delete job migrate --ignore-not-found --wait=true
+jobs=(migrate)
+[ "$NOTIFICATIONS" = off ] || jobs+=(migrate-notifications)
+kubectl -n "$NS" delete job "${jobs[@]}" --ignore-not-found --wait=true
 kubectl apply -f "$WORK/migrate.yaml"
-for _ in $(seq 1 120); do
-  succeeded="$(kubectl -n "$NS" get job migrate -o jsonpath='{.status.succeeded}')"
-  failed="$(kubectl -n "$NS" get job migrate -o jsonpath='{.status.conditions[?(@.type=="Failed")].status}')"
-  [ "$succeeded" = 1 ] && break
-  if [ "$failed" = True ]; then
-    kubectl -n "$NS" logs job/migrate --all-containers --tail=50 >&2 || true
-    echo "migrations failed: the apps were not touched" >&2
-    exit 1
-  fi
-  sleep 5
+for job in "${jobs[@]}"; do
+  for _ in $(seq 1 120); do
+    succeeded="$(kubectl -n "$NS" get job "$job" -o jsonpath='{.status.succeeded}')"
+    failed="$(kubectl -n "$NS" get job "$job" -o jsonpath='{.status.conditions[?(@.type=="Failed")].status}')"
+    [ "$succeeded" = 1 ] && break
+    if [ "$failed" = True ]; then
+      kubectl -n "$NS" logs "job/$job" --all-containers --tail=50 >&2 || true
+      echo "$job failed: the apps were not touched" >&2
+      exit 1
+    fi
+    sleep 5
+  done
+  [ "$succeeded" = 1 ] || { echo "$job did not finish in 10 minutes: the apps were not touched" >&2; exit 1; }
+  kubectl -n "$NS" logs "job/$job" -c migrate --tail=3 || true
 done
-[ "$succeeded" = 1 ] || { echo "migrations did not finish in 10 minutes: the apps were not touched" >&2; exit 1; }
-kubectl -n "$NS" logs job/migrate -c migrate --tail=3 || true
 
 echo "== Apps"
 kubectl apply -f "$WORK/apps.yaml"
