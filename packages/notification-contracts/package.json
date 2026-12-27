@@ -1,0 +1,35 @@
+{
+  "name": "@bitrate/notification-contracts",
+  "version": "0.0.0",
+  "description": "Events the API sends to notifications-service: names, zod schemas and types",
+  "private": true,
+  "license": "MIT",
+  "author": "Lordpluha",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.build.json",
+    "check-types": "tsc --noEmit",
+    "generate-types": "tsc -p tsconfig.build.json",
+    "format": "biome format --write"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "@types/node": "^26.6.4",
+    "rimraf": "^6.1.3",
+    "typescript": "^6.0.3"
+  }
+}
