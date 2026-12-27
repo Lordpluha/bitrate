@@ -17,7 +17,10 @@ vi.mock('@shared/auth/artistApiUrl', () => ({
   getArtistApiUrl: () => 'https://api.bitrate.test',
 }))
 
-/** Turns the builder chain into the bare handler, keeping the options it was created with. */
+/**
+ * Turns the builder chain into the bare handler, keeping the options it was created with.
+ * `createIsomorphicFn` is only here for the `@shared/i18n` barrel, which calls it on import.
+ */
 vi.mock('@tanstack/react-start', () => ({
   createServerFn: (serverFnOptions: unknown) => {
     const builder = {
@@ -26,6 +29,9 @@ vi.mock('@tanstack/react-start', () => ({
     }
     return builder
   },
+  createIsomorphicFn: () => ({
+    server: () => ({ client: () => () => 'en' }),
+  }),
 }))
 
 const verify = verifyTwoFactorLogin as unknown as TwoFactorHandler

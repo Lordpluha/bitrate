@@ -3,7 +3,7 @@ import type { UploadResponse } from '@shared/api/uploadForm'
 import { vi } from 'vitest'
 
 export const id = '019a0000-0000-7000-8000-000000000300'
-export const otherReleaseId = '019a0000-0000-7000-8000-000000000301'
+const otherReleaseId = '019a0000-0000-7000-8000-000000000301'
 export const trackId = '10af9f3e-2c5c-486b-9374-c67f8b556683'
 export const otherTrackId = '2b4c6d8e-1f3a-4b5c-8d7e-9f0a1b2c3d4e'
 export const expectedUpdatedAt = '2026-10-05T14:50:30.438Z'

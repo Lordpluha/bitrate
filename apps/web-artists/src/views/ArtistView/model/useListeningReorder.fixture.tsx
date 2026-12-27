@@ -4,9 +4,9 @@ import type { ListeningPeriod } from '../lib/listeningPreview'
 import { useListeningReorder } from './useListeningReorder'
 
 /** Row tops keyed by `data-response-track`; tests move rows between periods. */
-export const tops: Record<string, number> = {}
+const tops: Record<string, number> = {}
 
-export type FakeAnimation = { cancel: ReturnType<typeof vi.fn> }
+type FakeAnimation = { cancel: ReturnType<typeof vi.fn> }
 
 export function setTops(next: Record<string, number>) {
   for (const key of Object.keys(tops)) delete tops[key]

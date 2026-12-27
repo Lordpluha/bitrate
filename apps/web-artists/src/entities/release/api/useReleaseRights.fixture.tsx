@@ -18,7 +18,7 @@ export const listingScopes = [
 ] as const
 
 /** A write hook seen from a caller: the request type does not matter here. */
-export interface WriteMutation {
+interface WriteMutation {
   mutateAsync: (request: never) => Promise<unknown>
 }
 export type WriteHook = (artistId: string) => WriteMutation

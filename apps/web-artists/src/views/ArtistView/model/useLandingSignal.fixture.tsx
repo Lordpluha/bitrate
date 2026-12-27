@@ -7,7 +7,7 @@ export type Layout = Signal['layout']
 type FrameCallback = (time: number) => void
 type Box = { left: number; top: number; width: number; height: number }
 
-export const SECTIONS = {
+const SECTIONS = {
   hero: '#landing-hero',
   journey: '#landing-signal-flow',
   response: '#landing-features',
@@ -148,19 +148,28 @@ function Probe({
   )
 }
 
+function createSection(section: Section): Element {
+  const element = document.createElement('section')
+  const selector = SECTIONS[section]
+  if (selector.startsWith('#')) element.id = selector.slice(1)
+  else element.className = selector.slice(1)
+  return element
+}
+
 /** Mounts the hook inside a landing page made of the four measured sections. */
 export function mountSignal(options: ProbeOptions = {}) {
   const root = document.createElement('div')
   root.className =
     options.insideLanding === false ? 'other-page' : 'artist-landing'
-  signal.elements = { root } as Record<'root' | Section, Element>
+  signal.elements = {
+    root,
+    hero: createSection('hero'),
+    journey: createSection('journey'),
+    response: createSection('response'),
+    cover: createSection('cover'),
+  }
   for (const section of Object.keys(SECTIONS) as Section[]) {
-    const element = document.createElement('section')
-    const selector = SECTIONS[section]
-    if (selector.startsWith('#')) element.id = selector.slice(1)
-    else element.className = selector.slice(1)
-    signal.elements[section] = element
-    if (section !== options.missing) root.append(element)
+    if (section !== options.missing) root.append(signal.elements[section])
   }
   const host = document.createElement('div')
   root.append(host)
