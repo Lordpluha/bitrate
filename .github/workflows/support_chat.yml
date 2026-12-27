@@ -57,15 +57,17 @@ concurrency:
   # run: its image is the one a deploy may already be waiting for.
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' && github.ref_type != 'tag' }}
 
-permissions:
-  contents: read
-  packages: write
-  # The image scan inside each build uploads SARIF.
-  security-events: write
+# Each job asks for what its reusable workflow needs.
+permissions: {}
 
 jobs:
   support-chat-pr:
     if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'pr') }}
+    permissions:
+      contents: read
+      packages: write
+      # The image scan inside each build uploads SARIF.
+      security-events: write
     uses: $/.github/workflows/support_chat_reusable.yml
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
@@ -78,6 +80,11 @@ jobs:
 
   support-chat-develop:
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'develop') }}
+    permissions:
+      contents: read
+      packages: write
+      # The image scan inside each build uploads SARIF.
+      security-events: write
     uses: $/.github/workflows/support_chat_reusable.yml
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
@@ -102,6 +109,11 @@ jobs:
     # commit's subject, which only worked when a PAT pushed it: GitHub raises no
     # push event for a GITHUB_TOKEN push. See ADR-0029.
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'master' }}
+    permissions:
+      contents: read
+      packages: write
+      # The image scan inside each build uploads SARIF.
+      security-events: write
     uses: $/.github/workflows/support_chat_reusable.yml
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
