@@ -129,11 +129,11 @@ describe('usePlayerController wiring', () => {
       volume: 0.7,
     })
 
-    hotkeys.onNext()
+    hotkeys?.onNext()
     expect(doubles.audio.changeTrack).toHaveBeenLastCalledWith('next')
-    hotkeys.onPrevious()
+    hotkeys?.onPrevious()
     expect(doubles.audio.changeTrack).toHaveBeenLastCalledWith('prev')
-    hotkeys.onOpenQueue()
+    hotkeys?.onOpenQueue()
     expect(doubles.router.push).toHaveBeenCalledWith(ROUTES.queue)
   })
 
@@ -150,9 +150,9 @@ describe('usePlayerController wiring', () => {
       repeatMode: 'all',
       title: 'Song',
     })
-    sync.onNext()
+    sync?.onNext()
     expect(doubles.audio.changeTrack).toHaveBeenLastCalledWith('next')
-    sync.onPrevious()
+    sync?.onPrevious()
     expect(doubles.audio.changeTrack).toHaveBeenLastCalledWith('prev')
   })
 

@@ -1,4 +1,5 @@
 import { vi } from 'vitest'
+import type { UsePlayerHotkeysInput } from './usePlayerHotkeys'
 
 /** Shared doubles for the usePlayerController specs; every collaborator is mocked. */
 export type FakeTrack = {
@@ -14,6 +15,13 @@ type FakeAudio = {
   changeTrack: (direction: 'next' | 'prev') => void
   onSeek: (time: number) => void
   togglePlayPause: () => void
+}
+type FakeSyncInput = {
+  artist: string
+  coverUrl: string
+  onNext: () => void
+  onPrevious: () => void
+  title: string
 }
 type FakeRouter = { push: (href: string) => void }
 
@@ -68,8 +76,8 @@ export const doubles = {
 export const mocks = {
   useArtist: vi.fn<(id?: string) => { data: FakeArtist }>(),
   useFloatingPlayerWindow: vi.fn<(title?: string) => typeof doubles.floating>(),
-  usePlayerElementSync: vi.fn<(...args: unknown[]) => void>(),
-  usePlayerHotkeys: vi.fn<(...args: unknown[]) => void>(),
+  usePlayerElementSync: vi.fn<(input: FakeSyncInput) => void>(),
+  usePlayerHotkeys: vi.fn<(input: UsePlayerHotkeysInput) => void>(),
   usePlayerSessionPersistence: vi.fn<(...args: unknown[]) => void>(),
   usePlaylistShuffle: vi.fn<(input: object) => () => void>(),
   useRecordListenedTrack: vi.fn<(...args: unknown[]) => void>(),
