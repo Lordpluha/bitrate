@@ -44,3 +44,30 @@ describe('worthShowing', () => {
     )
   })
 })
+
+describe('formatStat at the compact threshold', () => {
+  it('writes counts just below ten thousand in full and ten thousand compactly', () => {
+    expect(formatStat({ value: 9_999, locale: 'en' })).toBe('9,999')
+    expect(formatStat({ value: 10_000, locale: 'en' })).toBe('10K')
+  })
+})
+
+describe('worthShowing at the thresholds', () => {
+  const atThreshold = { artists: 100, listeners: 1000, tracks: 1000 }
+
+  it('shows totals that exactly reach every threshold', () => {
+    expect(worthShowing(atThreshold)).toBe(true)
+  })
+
+  it('hides totals when any single count is one short', () => {
+    expect(worthShowing({ ...atThreshold, tracks: 999 })).toBe(false)
+    expect(worthShowing({ ...atThreshold, artists: 99 })).toBe(false)
+    expect(worthShowing({ ...atThreshold, listeners: 999 })).toBe(false)
+  })
+
+  it('hides a small catalogue even when artists and listeners are large', () => {
+    expect(worthShowing({ artists: 320, listeners: 48_200, tracks: 960 })).toBe(
+      false,
+    )
+  })
+})

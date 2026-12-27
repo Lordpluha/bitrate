@@ -39,4 +39,22 @@ describe('release format from recording count', () => {
       expect.objectContaining({ data: expect.objectContaining({ type: AlbumType.SINGLE }) }),
     )
   })
+  it('counts only live catalogue recordings of this release and updates that release', async () => {
+    const tx = mockDeep<Prisma.TransactionClient>()
+    tx.artistTrackDraft.count.mockResolvedValue(2)
+    const updatedAt = new Date('2026-01-02T00:00:00.000Z')
+    await refreshReleaseType(tx, { id: 'release-9', updatedAt, type: AlbumType.COMPILATION })
+    expect(tx.artistTrackDraft.count).toHaveBeenNthCalledWith(1, {
+      where: { releaseId: 'release-9', deletedAt: null },
+    })
+    expect(tx.artistTrackDraft.count).toHaveBeenNthCalledWith(2, {
+      where: { releaseId: 'release-9', deletedAt: null, sourceTrackId: { not: null } },
+    })
+    expect(tx.release.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'release-9' },
+        data: { type: AlbumType.COMPILATION, updatedAt },
+      }),
+    )
+  })
 })

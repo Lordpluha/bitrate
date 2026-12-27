@@ -1,6 +1,11 @@
 import type { PrismaService } from '@infra/prisma/prisma.service'
-import { beforeEach, describe, expect, it } from '@jest/globals'
-import { ForbiddenException, NotFoundException, ServiceUnavailableException } from '@nestjs/common'
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
+import {
+  ForbiddenException,
+  Logger,
+  NotFoundException,
+  ServiceUnavailableException,
+} from '@nestjs/common'
 import { type DeepMockProxy, mockDeep } from 'jest-mock-extended'
 import { generateContentKey } from '../encryption/generate-content-key'
 import { wrapContentKey } from '../encryption/wrap-content-key'
@@ -40,6 +45,10 @@ describe('TrackLicenseService (ADR-0077)', () => {
     } as never)
   })
 
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   const license = (kids = [b64url(content.keyId)], token = 'signed') =>
     service.license({ trackId: TRACK, token, kids })
 
@@ -71,16 +80,31 @@ describe('TrackLicenseService (ADR-0077)', () => {
     expect(prisma.trackContentKey.findFirst).not.toHaveBeenCalled()
   })
 
-  it('answers 404 for a track without a key or a request for another key id', async () => {
-    await expect(license([b64url(generateContentKey().keyId)])).rejects.toThrow(NotFoundException)
+  it('selects exactly the key material it needs to unwrap the key', async () => {
+    await license()
 
+    expect(prisma.trackContentKey.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        select: { keyId: true, wrappedKey: true, iv: true, authTag: true },
+      }),
+    )
+  })
+
+  it('answers 404 when the request names another key id', async () => {
+    await expect(license([b64url(generateContentKey().keyId)])).rejects.toThrow(NotFoundException)
+  })
+
+  it('answers 404 for a track without a key', async () => {
     prisma.trackContentKey.findFirst.mockResolvedValue(null)
+
     await expect(license()).rejects.toThrow(NotFoundException)
   })
 
-  it('answers 503 when the key-encryption key is not configured', async () => {
+  it('answers 503 and alerts operators when the key-encryption key is not configured', async () => {
+    const logError = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined)
     kek = undefined
 
     await expect(license()).rejects.toThrow(ServiceUnavailableException)
+    expect(logError).toHaveBeenCalledTimes(1)
   })
 })

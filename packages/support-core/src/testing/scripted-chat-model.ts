@@ -1,10 +1,11 @@
+import type { TokenUsage } from '../domain.js'
 import type { ChatModel, ChatStepEvent, ChatStepInput } from '../ports.js'
 
 /** What the fake model does on one step. */
 export interface ScriptedStep {
   text?: string
   toolCalls?: { name: string; input: unknown }[]
-  usage?: { inputTokens: number; outputTokens: number }
+  usage?: TokenUsage
 }
 
 /** A chat model that plays back a fixed script, one entry per step, and records inputs. */

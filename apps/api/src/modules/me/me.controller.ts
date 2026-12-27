@@ -1,4 +1,3 @@
-import { normalizePagination } from '@common/pagination'
 import type { UserEntity } from '@modules/users/entities'
 import { CurrentUser } from '@modules/users-auth/decorators/current-user.decorator'
 import { UserAuth } from '@modules/users-auth/users-auth.guard'
@@ -9,22 +8,17 @@ import {
   Get,
   HttpCode,
   Param,
-  ParseIntPipe,
   ParseUUIDPipe,
   Post,
   Put,
-  Query,
 } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { ZodValidationPipe } from 'nestjs-zod'
 import {
   GetDevicesSwagger,
-  GetNotificationsSwagger,
   GetPlayerSwagger,
   GetSettingsSwagger,
   GetSubscriptionSwagger,
-  ReadAllNotificationsSwagger,
-  ReadNotificationSwagger,
   RemoveDeviceSwagger,
   UpdatePlayerSwagger,
   UpdateQueueSwagger,
@@ -108,31 +102,6 @@ export class MeController {
   @Delete('player/devices/:id')
   removeDevice(@CurrentUser() user: UserEntity, @Param('id', ParseUUIDPipe) id: string) {
     return this.me.removeDevice(user.id, id)
-  }
-
-  @GetNotificationsSwagger()
-  @Get('notifications')
-  notifications(
-    @CurrentUser() user: UserEntity,
-    @Query('page', new ParseIntPipe({ optional: true })) page?: number,
-    @Query('limit', new ParseIntPipe({ optional: true })) limit?: number,
-  ) {
-    const pagination = normalizePagination(page, limit)
-    return this.me.getNotifications(user.id, pagination.page, pagination.limit)
-  }
-
-  @ReadNotificationSwagger()
-  @HttpCode(204)
-  @Put('notifications/:id/read')
-  readNotification(@CurrentUser() user: UserEntity, @Param('id', ParseUUIDPipe) id: string) {
-    return this.me.readNotification(user.id, id)
-  }
-
-  @ReadAllNotificationsSwagger()
-  @HttpCode(204)
-  @Put('notifications/read-all')
-  readAll(@CurrentUser() user: UserEntity) {
-    return this.me.readAllNotifications(user.id)
   }
 
   @GetSubscriptionSwagger()
