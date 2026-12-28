@@ -10,8 +10,6 @@ vars:
   # Images k8s:build produces for the local cluster, as bitrate/<name>:<TAG>.
   IMAGES: postgres api web-player web-artists support-chat admin notifications-service
   TAG: dev
-  # Reads @lordpluha packages from GitHub Packages; export GITHUB_PACKAGES_TOKEN first (read:packages).
-  NPM_SECRET: --secret id=npm_token,env=GITHUB_PACKAGES_TOKEN
   # Generated into the `bitrate-env` Secret by the local overlay's secretGenerator.
   LOCAL_ENV_FILE: infra/k8s/overlays/local/.env
 
@@ -29,20 +27,20 @@ tasks:
       - docker build -f apps/api/Dockerfile --target production -t bitrate/api:{{.TAG}} .
       # The public origins match the web apps' env patches in infra/k8s/overlays/local.
       - >-
-        docker build {{.NPM_SECRET}} -f apps/web-player/Dockerfile --target production
+        docker build -f apps/web-player/Dockerfile --target production
         --build-arg NEXT_PUBLIC_SUPPORT_CHAT_URL=https://support.bitrate.localhost
         --build-arg NEXT_PUBLIC_API_URL=https://api.bitrate.localhost
         --build-arg NEXT_PUBLIC_SITE_URL=https://bitrate.localhost
         --build-arg API_URL=http://api:3000
         -t bitrate/web-player:{{.TAG}} .
       - >-
-        docker build {{.NPM_SECRET}} -f apps/web-artists/Dockerfile --target production
+        docker build -f apps/web-artists/Dockerfile --target production
         --build-arg VITE_SUPPORT_CHAT_URL=https://support.bitrate.localhost
         --build-arg VITE_API_URL=https://api.bitrate.localhost
         --build-arg VITE_PLAYER_URL=https://bitrate.localhost
         -t bitrate/web-artists:{{.TAG}} .
       - >-
-        docker build {{.NPM_SECRET}} -f apps/support-chat/Dockerfile --target production
+        docker build -f apps/support-chat/Dockerfile --target production
         -t bitrate/support-chat:{{.TAG}} .
       - >-
         docker build -f apps/admin/Dockerfile --target production

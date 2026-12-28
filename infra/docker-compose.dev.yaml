@@ -383,7 +383,6 @@ services:
       context: ..
       dockerfile: ./apps/web-player/Dockerfile
       target: development
-      secrets: [npm_token]
     container_name: bitrate-web-player
     restart: unless-stopped
     environment:
@@ -416,7 +415,6 @@ services:
       context: ..
       dockerfile: ./apps/web-artists/Dockerfile
       target: development
-      secrets: [npm_token]
     container_name: bitrate-web-artists
     restart: unless-stopped
     environment:
@@ -478,7 +476,6 @@ services:
       context: ..
       dockerfile: ./apps/mobile/Dockerfile
       target: development
-      secrets: [npm_token]
     container_name: bitrate-mobile
     restart: unless-stopped
     environment:
@@ -508,7 +505,6 @@ services:
       context: ..
       dockerfile: ./apps/desktop/Dockerfile
       target: development
-      secrets: [npm_token]
     container_name: bitrate-desktop
     restart: unless-stopped
     environment:
@@ -797,12 +793,6 @@ services:
       - "host.docker.internal:host-gateway"
     profiles:
       - notifications
-
-# Only for building images on this machine: a GitHub token with read:packages for the
-# @lordpluha packages.
-secrets:
-  npm_token:
-    environment: GITHUB_PACKAGES_TOKEN
 
 volumes:
   postgres_data:

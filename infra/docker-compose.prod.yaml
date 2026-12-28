@@ -486,7 +486,6 @@ services:
       context: ..
       dockerfile: ./apps/web-player/Dockerfile
       target: production
-      secrets: [npm_token]
       args:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
         - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
@@ -525,7 +524,6 @@ services:
       context: ..
       dockerfile: ./apps/web-artists/Dockerfile
       target: production
-      secrets: [npm_token]
       args:
         - VITE_API_URL=${NEXT_PUBLIC_API_URL}
         - VITE_PLAYER_URL=${NEXT_PUBLIC_SITE_URL}
@@ -632,7 +630,6 @@ services:
       context: ..
       dockerfile: ./apps/support-chat/Dockerfile
       target: production
-      secrets: [npm_token]
     container_name: bitrate-support-chat-prod
     restart: always
     networks:
@@ -697,12 +694,6 @@ services:
       - storybook
     networks:
       - bitrate-network
-
-# Only for building images on this machine: a GitHub token with read:packages for the
-# @lordpluha packages.
-secrets:
-  npm_token:
-    environment: GITHUB_PACKAGES_TOKEN
 
 volumes:
   postgres_data:

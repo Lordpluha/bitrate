@@ -37,6 +37,7 @@ users only after both apps were built and released.
 - MFECP is published in GitHub Packages, which wants a token even for public packages: every full
   install needs one with
   `read:packages`: contributors set one up once, CI uses the job token, image builds take a secret.
+  *Update, 2026-12-28: MFECP is installed from npmjs.com since 0.5.0, and none of this is needed.*
 - The product gains an image, a DNS name and a certificate name to run.
 
 ## Alternatives considered

@@ -459,9 +459,6 @@ answer instead of handing every conversation to an operator. The chat itself is 
 support-chat (ADR-0091); `vars.SUPPORT_CHAT_URL` (default `https://support.bitrate.me`) is where
 both apps load it from.
 
-`@lordpluha/*` (MFECP, svgr) comes from npmjs.com and needs no token. The GitHub Packages sign-in in
-`setup-node-pnpm` and the `npm_token` build secret are left from before that and are no longer needed.
-
 The image scan runs on exactly the image these build args produced, in the same job, so there is
 no second mapping to keep in sync.
 

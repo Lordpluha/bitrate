@@ -46,8 +46,6 @@ jobs:
           context: .
           file: ./apps/mobile/Dockerfile
           target: development
-          secrets: |
-            npm_token=${{ github.token }}
           load: true
           push: false
           tags: ${{ inputs.expo-image-tag }}
