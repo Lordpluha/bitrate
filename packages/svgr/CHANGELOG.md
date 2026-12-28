@@ -1,5 +1,11 @@
 # @bitrate/svgr
 
+## 2.0.2
+
+### Patch Changes
+
+- 215d4c0: Reordering the colour variable names invalidated the icon cache, so icons were regenerated with the new colour binding.
+
 ## 2.0.1
 
 ### Patch Changes

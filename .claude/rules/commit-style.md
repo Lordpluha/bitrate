@@ -40,6 +40,7 @@ The app or package name (matches `.cz-config.js`):
 | `api` | `apps/api/` |
 | `web-player` | `apps/web-player/` |
 | `web-artists` | `apps/web-artists/` |
+| `support-chat` | `apps/support-chat/` |
 | `admin` | `apps/admin/` |
 | `desktop` | `apps/desktop/` |
 | `mobile` | `apps/mobile/` |

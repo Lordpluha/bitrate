@@ -217,6 +217,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `NEXT_PUBLIC_API_URL` | при деплое | Origin API для браузера |
 | `API_URL` | при деплое | Origin API для SSR. В Docker — внутренний адрес `http://api:3000` |
 | `NEXT_PUBLIC_SITE_URL` | при деплое | Собственный origin. При деплое обязан быть HTTPS, не localhost и без пути |
+| `NEXT_PUBLIC_SUPPORT_CHAT_URL` | при деплое с включённым чатом | Origin чата поддержки `apps/support-chat` (ADR-0091), локально `http://localhost:3011`. Сам чат включает `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED=true` |
 | `NEXT_PUBLIC_SENTRY_DSN` | нет | DSN проекта `player`. Без него SDK стартует отключённым |
 | `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | нет | Окружение событий Sentry |
 
@@ -241,6 +242,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `NODE_ENV` | нет, `development` | Next выставляет сам |
 | `NEXT_PUBLIC_API_URL` | нет, `http://localhost:3000` | Origin API |
 | `VITE_PLAYER_URL` | нет, `http://localhost:3001` | Публичный адрес плеера для ссылок на вышедшие альбомы; в compose берётся из `NEXT_PUBLIC_SITE_URL` плеера |
+| `VITE_SUPPORT_CHAT_URL` | при деплое с включённым чатом | Origin чата поддержки `apps/support-chat` (ADR-0091), локально `http://localhost:3011`. Сам чат включает `VITE_SUPPORT_CHAT_ENABLED=true` |
 
 Имена кук сессии портал берёт из `@bitrate/contracts` (`SESSION_COOKIE_NAMES.artist`), а не из
 окружения.

@@ -253,6 +253,7 @@ jobs:
     if: ${{ needs.resolve.outputs.release == 'true' }}
     permissions:
       contents: write
+      packages: read
     uses: $/.github/workflows/release_apps_reusable.yml
     with:
       tag: ${{ needs.resolve.outputs.tag }}

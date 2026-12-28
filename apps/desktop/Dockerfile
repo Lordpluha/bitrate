@@ -19,6 +19,7 @@ COPY apps/admin/package.json ./apps/admin/
 COPY apps/api/package.json ./apps/api/
 COPY apps/docs/package.json ./apps/docs/
 COPY apps/mobile/package.json ./apps/mobile/
+COPY apps/support-chat/package.json ./apps/support-chat/
 COPY apps/web-artists/package.json ./apps/web-artists/
 COPY apps/web-player/package.json ./apps/web-player/
 COPY packages/contracts/package.json ./packages/contracts/
@@ -31,7 +32,12 @@ COPY packages/tailwind/package.json ./packages/tailwind/
 COPY packages/ui-react/package.json ./packages/ui-react/
 COPY packages/vite-svgr/package.json ./packages/vite-svgr/
 COPY turbo.json ./
-RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
+# npm_token reads the @lordpluha packages: GitHub Packages wants a token even for public ones. The
+# file goes away in the same step, so the token never lands in an image layer.
+RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
+    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
+    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
+    && rm -f ~/.npmrc
 
 # Stage 3: Rust Build Environment (для production сборки)
 FROM rustlang/rust:nightly-alpine AS rust-builder
@@ -101,7 +107,12 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 COPY scripts ./scripts
 COPY apps/desktop/package.json ./apps/desktop/
-RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
+# npm_token reads the @lordpluha packages: GitHub Packages wants a token even for public ones. The
+# file goes away in the same step, so the token never lands in an image layer.
+RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
+    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
+    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
+    && rm -f ~/.npmrc
 
 COPY . .
 
