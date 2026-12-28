@@ -32,29 +32,21 @@ or open an issue before starting anything substantial.
    git clone https://github.com/YOUR_USERNAME/bitrate.git
    cd bitrate
    ```
-3. **Sign in to GitHub Packages** (once per machine). The `@lordpluha/mfecp-*`
-   packages are there, and GitHub asks for a token even to read public ones. Create a
-   [classic token](https://github.com/settings/tokens) with only `read:packages`, then:
-   ```bash
-   npm login --registry=https://npm.pkg.github.com --scope=@lordpluha
-   # username: your GitHub login, password: the token
-   ```
-   Building images locally also needs the token in `GITHUB_PACKAGES_TOKEN`.
-4. **Install dependencies**:
+3. **Install dependencies**:
    ```bash
    SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install
    ```
-5. **Create a branch** for your changes:
+4. **Create a branch** for your changes:
    ```bash
    git checkout -b feat/your-feature-name
    ```
-6. **Make changes** and commit
-7. **Push** to your fork:
+5. **Make changes** and commit
+6. **Push** to your fork:
    ```bash
    git push  # runs pre-push hook (full build)
    # or WEB_ONLY=true git push  (web stack only)
    ```
-8. **Create a Pull Request** to the main repository
+7. **Create a Pull Request** to the main repository
 
 ---
 

@@ -3,9 +3,10 @@ packages:
   - packages/*
 
 nodeLinker: hoisted
-# MFECP is in GitHub Packages; reading it needs a token with read:packages (CONTRIBUTING.md).
+# npmjs.com needs no token. Set here because an older setup mapped the scope to GitHub Packages in
+# ~/.npmrc.
 registries:
-  "@lordpluha": https://npm.pkg.github.com
+  "@lordpluha": https://registry.npmjs.org
 # Our own releases are used right away, not after pnpm's waiting period for new versions.
 minimumReleaseAgeExclude:
   - "@lordpluha/*"

@@ -61,11 +61,6 @@ by the Expo workflow action.
 - mutation_reusable.yml — plans one job per workspace or shard (`scripts/mutation/plan.mjs`), runs
   Stryker, then `Mutation Score` merges the reports and enforces the 80% minimum.
 
-### SVGR tooling packages
-- tooling_packages.yml — entry workflow for packages/svgr and packages/vite-svgr, path-filtered
-  to those two. They ship no image, but packages/ui-react builds through them.
-- tooling_packages_reusable.yml — Biome on both packages, then both test suites.
-
 ### API
 - api.yml — API pipeline entry workflow.
 - api_reusable.yml — reusable implementation for API jobs.
@@ -464,9 +459,8 @@ answer instead of handing every conversation to an operator. The chat itself is 
 support-chat (ADR-0091); `vars.SUPPORT_CHAT_URL` (default `https://support.bitrate.me`) is where
 both apps load it from.
 
-`@lordpluha/mfecp-*` comes from GitHub Packages, which wants a token even for public packages: `setup-node-pnpm` signs in
-with the job's own token, so the job needs `packages: read`, and the Docker builds that install them
-receive the same token as the `npm_token` build secret.
+`@lordpluha/*` (MFECP, svgr) comes from npmjs.com and needs no token. The GitHub Packages sign-in in
+`setup-node-pnpm` and the `npm_token` build secret are left from before that and are no longer needed.
 
 The image scan runs on exactly the image these build args produced, in the same job, so there is
 no second mapping to keep in sync.

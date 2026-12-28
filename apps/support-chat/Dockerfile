@@ -25,8 +25,6 @@ RUN turbo prune @bitrate/support-chat --docker
 # Stage 3: Build
 FROM base AS build
 COPY --from=pruner /app/out/json/ ./
-# pnpm links the svgr bin while installing, so the file it points at has to exist already.
-COPY --from=pruner /app/out/full/packages/svgr/bin ./packages/svgr/bin
 # The root postinstall runs these two; they return early under the SKIP_* flags below, but node
 # still has to find the files. turbo prune does not carry root-level scripts/.
 COPY scripts/setup-graphify.mjs scripts/setup-rtk.mjs ./scripts/

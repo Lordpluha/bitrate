@@ -28,8 +28,6 @@ module.exports = {
     { name: 'converter' },
     { name: 'esbuild-bundler' },
     { name: 'ncs-parser' },
-    { name: 'svgr' },
-    { name: 'vite-svgr' },
     { name: 'design' },
     { name: 'lint' },
     { name: 'infra' },

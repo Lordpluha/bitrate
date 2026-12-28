@@ -148,7 +148,7 @@ jobs:
             if [ -z "${pending}" ]; then
               # A warning, not an error. Zero runs is legitimate for a release
               # whose only changed workspaces are ones no image workflow watches
-              # (packages/svgr, for example), and for a hand-run deploy of a
+              # (packages/ncs-parser, for example), and for a hand-run deploy of a
               # commit that was never built for master. Both deploy the images
               # published for an *earlier* commit, which is usually right and
               # occasionally a surprise -- so it is said out loud, in the run the

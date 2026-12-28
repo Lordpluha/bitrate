@@ -402,8 +402,6 @@ services:
       - /app/apps/web-player/node_modules
       - /app/apps/web-player/.next
       - /app/packages/ui-react/node_modules
-      - /app/packages/svgr/node_modules
-      - /app/packages/vite-svgr/node_modules
       - /app/packages/tokens-generator/node_modules
     depends_on:
       - api
@@ -439,8 +437,6 @@ services:
       # otherwise shadow it and the dev server would re-optimize on every container start.
       - /app/apps/web-artists/node_modules/.vite
       - /app/packages/ui-react/node_modules
-      - /app/packages/svgr/node_modules
-      - /app/packages/vite-svgr/node_modules
       - /app/packages/tokens-generator/node_modules
     depends_on:
       - api
