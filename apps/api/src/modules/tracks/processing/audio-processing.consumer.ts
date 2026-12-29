@@ -30,7 +30,7 @@ import {
   getJobScratchBase,
   removeStaleScratchDirs,
 } from '../shared/audio-scratch'
-import { getAudioGenerationRoot } from '../shared/audio-storage-keys'
+import { generationDeletePrefix, getAudioGenerationRoot } from '../shared/audio-storage-keys'
 import { StaleAudioJobError } from './audio-artifact.types'
 import { type ConversionStepContext, runConversionPhases } from './audio-processing.phases'
 import { isAudioProcessingWorkerAutorunEnabled } from './audio-processing.worker-autorun'
@@ -248,9 +248,11 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
     else if (run.trigger === 'UPLOAD') await this.notifyTrackPublished(trackId)
   }
 
-  /** The generation folder this job writes, salted for a re-encryption (#744). */
-  private generationRootOf(data: ConvertAudioJob) {
-    return getAudioGenerationRoot(data.trackId, data.sourceFileName, data.generation)
+  /** Delete prefix of the generation folder this job writes, salted for a re-encryption (#744). */
+  private generationPrefixOf(data: ConvertAudioJob) {
+    return generationDeletePrefix(
+      getAudioGenerationRoot(data.trackId, data.sourceFileName, data.generation),
+    )
   }
 
   /** A track created by publishing a release; the release announces itself once, not per track. */
@@ -288,7 +290,7 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
   /** Drops the generation a superseded job wrote and closes its attempt as superseded. */
   private async discardStaleGeneration(run: ConversionRun, ctx: ConversionStepContext) {
     const { job, data, jobId, attempt } = run
-    await this.storage.deletePrefix(this.generationRootOf(data))
+    await this.storage.deletePrefix(this.generationPrefixOf(data))
     await this.recorder.supersede({ trackId: data.trackId, jobId, attempt, step: ctx.step })
     this.logger.warn(`Discarded superseded audio generation from job ${job.id}`)
   }
@@ -411,7 +413,7 @@ export class AudioProcessingConsumer extends WorkerHost implements OnModuleInit 
   /** Deletes a permanently failed job's partial generation; a failure is only logged. */
   private async removeFailedGeneration(data: ConvertAudioJob) {
     try {
-      await this.storage.deletePrefix(this.generationRootOf(data))
+      await this.storage.deletePrefix(this.generationPrefixOf(data))
     } catch (cleanupError) {
       this.logger.error(
         `Unable to clean failed audio generation for track ${data.trackId}`,

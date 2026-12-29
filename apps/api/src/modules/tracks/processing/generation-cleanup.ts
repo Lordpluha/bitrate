@@ -1,7 +1,7 @@
 import type { PrismaService } from '@infra/prisma/prisma.service'
 import type { StorageService } from '@infra/storage/storage.types'
 import { Logger } from '@nestjs/common'
-import { generationRootOfKey } from '../shared/audio-storage-keys'
+import { generationDeletePrefix, generationRootOfKey } from '../shared/audio-storage-keys'
 
 const logger = new Logger('GenerationCleanup', { timestamp: true })
 
@@ -27,7 +27,7 @@ export async function removeReplacedGenerations(
   for (const root of previousRoots) {
     if (root === currentRoot) continue
     try {
-      await storage.deletePrefix(root)
+      await storage.deletePrefix(generationDeletePrefix(root))
     } catch (error) {
       const reason = error instanceof Error ? error.message : 'unknown error'
       logger.warn(`Unable to remove replaced generation ${root}: ${reason}`)

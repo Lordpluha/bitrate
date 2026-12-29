@@ -3,7 +3,7 @@ import type { ConvertAudioJob } from '@infra/queues/audio-processing.queue'
 import type { StorageService } from '@infra/storage/storage.types'
 import type { TrackProcessingStep } from '@prisma/client'
 import type { Job } from 'bullmq'
-import { getAudioGenerationRoot } from '../shared/audio-storage-keys'
+import { generationDeletePrefix, getAudioGenerationRoot } from '../shared/audio-storage-keys'
 import { uploadArtifacts } from './audio-artifact-storage'
 import { generateCmaf } from './audio-encoding'
 import { publishTrackFiles } from './audio-track-publication'
@@ -100,7 +100,7 @@ export async function runConversionPhases(
   await job.updateProgress(PROGRESS.uploaded)
 
   if (!(await input.isStillCurrent(job))) {
-    await storage.deletePrefix(generationRoot)
+    await storage.deletePrefix(generationDeletePrefix(generationRoot))
     await recorder.supersede({ trackId, jobId, attempt, step: ctx.step })
     return 'SUPERSEDED'
   }

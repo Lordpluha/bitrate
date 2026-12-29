@@ -355,7 +355,7 @@ describe('AudioProcessingConsumer', () => {
     await consumer.process(buildJob('convert-audio', jobData))
 
     expect(storage.deletePrefix).toHaveBeenCalledWith(
-      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}$/),
+      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}\/$/),
     )
     expect(prisma.trackFile.upsert).not.toHaveBeenCalled()
     expect(prisma.track.updateMany).not.toHaveBeenCalledWith(
@@ -374,7 +374,7 @@ describe('AudioProcessingConsumer', () => {
     await consumer.process(buildJob('convert-audio', jobData))
 
     expect(storage.deletePrefix).toHaveBeenCalledWith(
-      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}$/),
+      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}\/$/),
     )
     expect(deadLetterQueue.add).not.toHaveBeenCalled()
     expect(recorder.supersede).toHaveBeenCalledWith(
@@ -405,7 +405,7 @@ describe('AudioProcessingConsumer', () => {
       expect.objectContaining({ jobId: 'failed-job-1-5' }),
     )
     expect(storage.deletePrefix).toHaveBeenCalledWith(
-      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}$/),
+      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}\/$/),
     )
     expect(recorder.finalize).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -587,7 +587,7 @@ describe('AudioProcessingConsumer', () => {
 
       const uploaded = storage.upload.mock.calls.map(([key]) => String(key))
       expect(uploaded.every((key) => key.includes(`-${SALT}/cmaf/`))).toBe(true)
-      expect(storage.deletePrefix).toHaveBeenCalledWith(OLD_ROOT)
+      expect(storage.deletePrefix).toHaveBeenCalledWith(`${OLD_ROOT}/`)
       expect(storage.deletePrefix).not.toHaveBeenCalledWith(expect.stringContaining(SALT))
     })
 
@@ -617,9 +617,9 @@ describe('AudioProcessingConsumer', () => {
 
       expect(prisma.track.updateMany).not.toHaveBeenCalled()
       expect(storage.deletePrefix).toHaveBeenCalledWith(
-        expect.stringMatching(new RegExp(`-${SALT}$`)),
+        expect.stringMatching(new RegExp(`-${SALT}/$`)),
       )
-      expect(storage.deletePrefix).not.toHaveBeenCalledWith(OLD_ROOT)
+      expect(storage.deletePrefix).not.toHaveBeenCalledWith(`${OLD_ROOT}/`)
       expect(deadLetterQueue.add).toHaveBeenCalled()
       expect(releasePublishing.add).not.toHaveBeenCalled()
     })

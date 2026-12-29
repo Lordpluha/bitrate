@@ -26,6 +26,14 @@ export function getAudioGenerationRoot(
   return `tracks/${trackId}/generations/${generation}${suffix}`
 }
 
+/**
+ * The prefix that deletes one generation. The trailing slash matters: a salted generation's
+ * folder name starts with the plain one's, so a bare root would delete both (#744).
+ */
+export function generationDeletePrefix(generationRoot: string): string {
+  return `${generationRoot}/`
+}
+
 /** The generation root a stored rendition key belongs to, or `null` for any other key. */
 export function generationRootOfKey(key: string): string | null {
   return /^(tracks\/[^/]+\/generations\/[^/]+)\//.exec(key)?.[1] ?? null
