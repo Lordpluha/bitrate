@@ -30,4 +30,16 @@ describe('pickLandingCopy', () => {
       'Перейти до: Бібліотека',
     )
   })
+
+  it('keeps a placeholder whose value is missing and stringifies numbers', () => {
+    const copy = pickLandingCopy('en')
+    expect(copy('chrome.go_to', { other: 'x' })).toBe('Go to {scene}')
+    expect(copy('team.jar_in_footer', { count: 3 })).toBe(
+      '3 out of the jar · they land in the footer',
+    )
+  })
+
+  it('leaves placeholders as they are without values', () => {
+    expect(pickLandingCopy('en')('chrome.go_to')).toBe('Go to {scene}')
+  })
 })

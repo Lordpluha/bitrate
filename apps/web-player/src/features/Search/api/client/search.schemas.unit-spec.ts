@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { normalizeSearchResponse } from './hooks'
-import { searchResponseSchema } from './search.schemas'
+import { searchHistorySchema, searchResponseSchema } from './search.schemas'
 
 describe('search response contract', () => {
   it('keeps relationship UUIDs separate from presentation subtitles', () => {
@@ -48,5 +48,103 @@ describe('search response contract', () => {
 
     expect(normalized.tracks[0]?.artistId).toBe(artistId)
     expect(normalized.playlists[0]?.userId).toBe(ownerId)
+  })
+})
+
+const baseResponse = {
+  limit: 10,
+  limitPerType: 10,
+  page: 1,
+  topResult: null,
+  total: 0,
+}
+
+const resultOfType = (type: string) => ({
+  artistId: null,
+  id: `${type}-1`,
+  image: null,
+  ownerId: null,
+  rank: 1,
+  subtitle: null,
+  title: 'Result',
+  type,
+})
+
+describe('searchResponseSchema', () => {
+  it.each([
+    ['album', 'albums'],
+    ['albums', 'albums'],
+    ['artist', 'artists'],
+    ['playlist', 'playlists'],
+    ['tracks', 'tracks'],
+  ])('reads result type %s as %s', (sent, expected) => {
+    const parsed = searchResponseSchema.parse({
+      ...baseResponse,
+      data: {},
+      topResult: resultOfType(sent),
+      totals: {},
+    })
+
+    expect(parsed.topResult?.type).toBe(expected)
+  })
+
+  it('fills buckets and totals the API left out with empty values', () => {
+    const parsed = searchResponseSchema.parse({
+      ...baseResponse,
+      data: {},
+      totals: {},
+    })
+
+    expect(parsed.data).toEqual({
+      albums: [],
+      artists: [],
+      playlists: [],
+      tracks: [],
+    })
+    expect(parsed.totals).toEqual({
+      albums: 0,
+      artists: 0,
+      playlists: 0,
+      tracks: 0,
+    })
+  })
+
+  it('keeps the totals the API sent', () => {
+    const totals = { albums: 1, artists: 2, playlists: 3, tracks: 4 }
+    const parsed = searchResponseSchema.parse({
+      ...baseResponse,
+      data: {},
+      totals,
+    })
+
+    expect(parsed.totals).toEqual(totals)
+  })
+})
+
+describe('searchHistorySchema', () => {
+  it('keeps every field of the history page and its entries', () => {
+    const history = {
+      data: [
+        {
+          entityId: 'track-1',
+          entityType: 'track',
+          id: 'history-1',
+          query: 'house',
+          searchedAt: '2026-01-01T00:00:00.000Z',
+          userId: 'user-1',
+        },
+      ],
+      limit: 20,
+      page: 1,
+      total: 1,
+    }
+
+    expect(searchHistorySchema.parse(history)).toEqual(history)
+  })
+
+  it('rejects a page without entries', () => {
+    expect(() =>
+      searchHistorySchema.parse({ limit: 20, page: 1, total: 0 }),
+    ).toThrow()
   })
 })

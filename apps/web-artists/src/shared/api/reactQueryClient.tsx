@@ -22,7 +22,8 @@ export const QueryClientProvider = ({ children }: { children: ReactNode }) => {
   return (
     <TanstackQueryClientProvider client={queryClient}>
       {children}
-      <ReactQueryDevtools initialIsOpen={false} />
+      {/* The support chat owns the bottom-right corner. */}
+      <ReactQueryDevtools buttonPosition="bottom-left" initialIsOpen={false} />
     </TanstackQueryClientProvider>
   )
 }

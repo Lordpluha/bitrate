@@ -76,6 +76,7 @@ describe('ArtistProfileService.setLocale', () => {
     prisma.artist.updateManyAndReturn.mockResolvedValue([] as never)
 
     await expect(service.setLocale('artist-1', 'uk')).rejects.toBeInstanceOf(ConflictException)
+    expect(prisma.artist.updateManyAndReturn).toHaveBeenCalledTimes(2)
   })
 
   it('reports a deleted artist as not found', async () => {

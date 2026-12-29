@@ -57,6 +57,19 @@ describe('sessionRefreshMiddleware', () => {
     expect(expired).toHaveBeenCalledOnce()
   })
 
+  it('replays a request at most once', async () => {
+    const fetchSpy = stubFetch({ '/api/v1/auth/refresh': 200, '/api/v1/tracks': 200 })
+    const request = new Request(`${ORIGIN}/api/v1/tracks`)
+    const context = { request, id: '1', schemaPath: '/api/v1/tracks', params: {}, options: {} }
+    await hooks.onRequest(context as never)
+    const answer = () => ({ ...context, response: new Response(null, { status: 401 }) }) as never
+    await hooks.onResponse(answer())
+    fetchSpy.mockClear()
+    const second = await hooks.onResponse(answer())
+    expect(second?.status).toBe(401)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
   it('never refreshes on the auth endpoints themselves', async () => {
     const fetchSpy = stubFetch({})
     const response = await run('/api/v1/auth/login', 401)
