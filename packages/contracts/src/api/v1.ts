@@ -6148,6 +6148,11 @@ export interface components {
       /** @description How the new suggestion should differ, e.g. "shorter" or "no emoji" */
       hint?: string
     }
+    /**
+     * @description Null until drafts are requested
+     * @enum {string}
+     */
+    PromotionGenerationStatus: 'GENERATING' | 'READY' | 'FAILED'
     /** @enum {string} */
     TranslationLanguage: 'uk' | 'pl'
     /**
@@ -6189,11 +6194,8 @@ export interface components {
     StepPostsEntity: {
       /** Format: uuid */
       stepId: string
-      /**
-       * @description Null until drafts are requested
-       * @enum {string|null}
-       */
-      status: 'GENERATING' | 'READY' | 'FAILED' | null
+      /** @description Null until drafts are requested */
+      status: components['schemas']['PromotionGenerationStatus'] | null
       /** @description Message key when FAILED */
       failure: string | null
       posts: components['schemas']['PromotionPostEntity'][]
@@ -10680,9 +10682,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -12152,9 +12152,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -13257,9 +13255,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -16102,9 +16098,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -17215,9 +17209,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
