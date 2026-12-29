@@ -1,5 +1,12 @@
 # @bitrate/mobile
 
+## 2.3.1
+
+### Patch Changes
+
+- Updated dependencies [fef2242]
+  - @bitrate/contracts@4.3.0
+
 ## 2.3.0
 
 ### Minor Changes
