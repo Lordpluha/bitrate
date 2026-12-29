@@ -46,6 +46,9 @@ spec:
           env:
             - name: API_URL
               value: http://api:3000
+            # The landing's status panel probes the artist portal through /api/health.
+            - name: WEB_ARTISTS_URL
+              value: http://web-artists:3002
           ports:
             - containerPort: 3001
           readinessProbe:
