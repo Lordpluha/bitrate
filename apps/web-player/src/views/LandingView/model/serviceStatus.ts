@@ -29,15 +29,38 @@ export const serviceStateFrom = ({
   return error ? 'degraded' : 'checking'
 }
 
-/** What the web player's own `/api/health` route reports about the frontends it can see. */
-export type FrontHealthReport = { webArtists: 'ok' | 'down' }
-
-/** A frontend the footer lists: the web player itself or the artist portal. */
-export type FrontId = 'web' | 'artists'
+/** How a service looked when the web player's server asked it. */
+export type ProbeReport = 'ok' | 'degraded' | 'down'
 
 /**
- * A frontend's state from the web player's health route: the route answering at all means the
- * web player is up; the artist portal is what the web player's server saw when it asked.
+ * What the web player's own `/api/health` route reports about the services it can see. A service
+ * the deployment does not run is absent.
+ */
+export type FrontHealthReport = {
+  webArtists: 'ok' | 'down'
+  supportChat?: ProbeReport
+  notifications?: ProbeReport
+}
+
+/** A service the health route vouches for: the web player itself or one its server asked. */
+export type FrontId = 'web' | 'artists' | 'support' | 'notifications'
+
+/** Where each service the web player's server asked sits in the report. */
+export const REPORT_KEY = {
+  artists: 'webArtists',
+  support: 'supportChat',
+  notifications: 'notifications',
+} as const satisfies Record<Exclude<FrontId, 'web'>, keyof FrontHealthReport>
+
+const PROBE_STATE: Record<ProbeReport, ServiceState> = {
+  ok: 'operational',
+  degraded: 'degraded',
+  down: 'unreachable',
+}
+
+/**
+ * A service's state from the web player's health route: the route answering at all means the web
+ * player is up; the others are what the web player's server saw when it asked.
  */
 export const frontStateFrom = ({
   result,
@@ -50,8 +73,8 @@ export const frontStateFrom = ({
 }): ServiceState => {
   const web = serviceStateFrom(result)
   if (id === 'web' || web !== 'operational') return web
-  if (!report) return 'checking'
-  return report.webArtists === 'ok' ? 'operational' : 'unreachable'
+  const probe = report?.[REPORT_KEY[id]]
+  return probe ? PROBE_STATE[probe] : 'checking'
 }
 
 /** The pill's summary of every service: one failing service degrades it, all failing loses it. */

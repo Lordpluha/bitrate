@@ -46,9 +46,14 @@ spec:
           env:
             - name: API_URL
               value: http://api:3000
-            # The landing's status panel probes the artist portal through /api/health.
+            # The landing's status panel probes these services through /api/health; one without an
+            # address gets no row.
             - name: WEB_ARTISTS_URL
               value: http://web-artists:3002
+            - name: SUPPORT_CHAT_URL
+              value: http://support-chat:8080
+            - name: NOTIFICATIONS_SERVICE_URL
+              value: http://notifications-service:3010
           ports:
             - containerPort: 3001
           readinessProbe:
