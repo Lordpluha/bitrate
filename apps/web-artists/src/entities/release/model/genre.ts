@@ -13,7 +13,7 @@ export const genreOptionSchema = z.object({
 export type GenreOption = z.infer<typeof genreOptionSchema>
 
 /** Why a genre is suggested; the API lists the strongest evidence first. */
-export const genreSuggestionSources = [
+const genreSuggestionSources = [
   'FILE_TAG',
   'RELEASE',
   'ARTIST_HISTORY',

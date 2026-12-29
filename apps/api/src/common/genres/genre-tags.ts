@@ -4,7 +4,7 @@ import { genreSlug, genreSlugCandidates } from './genre-slug'
 const MAX_TAG_LENGTH = 64
 
 /** At most this many genre tags are kept for one file. */
-export const MAX_EMBEDDED_GENRES = 8
+const MAX_EMBEDDED_GENRES = 8
 
 /** Separators taggers use to put several genres into one field ("Electronic; House"). */
 const TAG_SEPARATORS = /[;,|/\\]/
