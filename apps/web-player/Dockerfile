@@ -25,17 +25,10 @@ RUN turbo prune @bitrate/web-player --docker
 # Stage 3: Dependencies
 FROM base AS dependencies
 COPY --from=pruner /app/out/json/ ./
-# pnpm links the svgr bin while installing, so the file it points at has to exist already.
-COPY --from=pruner /app/out/full/packages/svgr/bin ./packages/svgr/bin
 # The root postinstall runs these two; they return early under the SKIP_* flags below, but node
 # still has to find the files. turbo prune does not carry root-level scripts/.
 COPY scripts/setup-graphify.mjs scripts/setup-rtk.mjs ./scripts/
-# npm_token reads the @lordpluha packages: GitHub Packages wants a token even for public ones. The
-# file goes away in the same step, so the token never lands in an image layer.
-RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
-    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
-    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
-    && rm -f ~/.npmrc
+RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
 
 # Stage 4: Development
 FROM base AS development
@@ -43,15 +36,12 @@ FROM base AS development
 COPY --from=dependencies /app/ ./
 
 # Only what `turbo run build --filter=@bitrate/ui-react` touches — its own source plus its
-# workspace deps (tailwind; vite-svgr, which itself depends on svgr) — resolved from src, not
-# dist, per each package's own exports. Kept ahead of the full source copy below so a change to
+# workspace dep (tailwind), resolved from src, not dist, per its own exports. Kept ahead of the full source copy below so a change to
 # this app's own source does not invalidate this layer and force a cold ui-react rebuild.
 # out/json carries no turbo.json; turbo refuses to run without the root one.
 COPY --from=pruner /app/out/full/turbo.json ./
 COPY --from=pruner /app/out/full/packages/ui-react ./packages/ui-react
 COPY --from=pruner /app/out/full/packages/tailwind ./packages/tailwind
-COPY --from=pruner /app/out/full/packages/vite-svgr ./packages/vite-svgr
-COPY --from=pruner /app/out/full/packages/svgr ./packages/svgr
 # CI runs the development image without host build output.
 RUN --mount=type=secret,id=turbo_token,env=TURBO_TOKEN \
     pnpm exec turbo run build --filter=@bitrate/ui-react

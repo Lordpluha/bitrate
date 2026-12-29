@@ -54,7 +54,7 @@ export const InstagramIcon = ({
         style={{
           fill: 'url(#instagram-icon-radial-gradient)',
         }}
-        transform="rotate(180 32 32)"
+        transform="matrix(-1 0 0 -1 64 64)"
       />
       <path
         d="M44 56H20A12 12 0 0 1 8 44V20A12 12 0 0 1 20 8h24a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12M20 12.8a7.21 7.21 0 0 0-7.2 7.2v24a7.21 7.21 0 0 0 7.2 7.2h24a7.21 7.21 0 0 0 7.2-7.2V20a7.21 7.21 0 0 0-7.2-7.2Z"

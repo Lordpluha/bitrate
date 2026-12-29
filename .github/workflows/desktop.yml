@@ -52,7 +52,6 @@ concurrency:
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   # On a pull request the path filter only starts this workflow; this decides whether the app

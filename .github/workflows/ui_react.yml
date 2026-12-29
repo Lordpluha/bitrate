@@ -52,7 +52,6 @@ concurrency:
 # Read-only: the Storybook image is built by storybook.yml, not here.
 permissions:
   contents: read
-  packages: read
 
 jobs:
   ui-react-pr:

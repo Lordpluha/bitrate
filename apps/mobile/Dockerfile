@@ -26,17 +26,10 @@ COPY packages/converter/package.json ./packages/converter/
 COPY packages/ncs-parser/package.json ./packages/ncs-parser/
 COPY packages/player/package.json ./packages/player/
 COPY packages/support-core/package.json ./packages/support-core/
-COPY packages/svgr/package.json ./packages/svgr/
 COPY packages/tailwind/package.json ./packages/tailwind/
 COPY packages/ui-react/package.json ./packages/ui-react/
-COPY packages/vite-svgr/package.json ./packages/vite-svgr/
 COPY turbo.json ./
-# npm_token reads the @lordpluha packages: GitHub Packages wants a token even for public ones. The
-# file goes away in the same step, so the token never lands in an image layer.
-RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
-    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
-    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
-    && rm -f ~/.npmrc
+RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
 
 # Stage 3: Development (Expo Development Server)
 FROM base AS development

@@ -6,20 +6,10 @@
 # and one PR per dependency would bury the board.
 version: 2
 
-# @lordpluha/mfecp-* comes from GitHub Packages, which wants a token. DEPENDABOT_PACKAGES_TOKEN is a Dependabot secret (not an Actions
-# one): a classic token with only `read:packages`.
-registries:
-  github-packages:
-    type: npm-registry
-    url: https://npm.pkg.github.com
-    token: ${{ secrets.DEPENDABOT_PACKAGES_TOKEN }}
-
 updates:
   # A single pnpm-lock.yaml covers every workspace, so one npm entry is enough.
   - package-ecosystem: npm
     directory: "/"
-    registries:
-      - github-packages
     schedule:
       interval: weekly
       day: monday

@@ -23,7 +23,6 @@ jobs:
     name: Apps
     permissions:
       contents: write
-      packages: read
     uses: $/.github/workflows/release_apps_reusable.yml
     with:
       tag: ${{ inputs.tag }}
