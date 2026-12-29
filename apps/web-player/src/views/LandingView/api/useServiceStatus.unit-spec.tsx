@@ -45,7 +45,7 @@ describe('useServiceStatus — API readiness and summary', () => {
     )
   })
 
-  it('lists the API, the web player and the artist portal, all checking at first', () => {
+  it('lists every service, all checking at first', () => {
     useQuery.mockReturnValue(apiPending)
     const { result } = renderStatus()
 
@@ -53,6 +53,8 @@ describe('useServiceStatus — API readiness and summary', () => {
       { id: 'api', state: 'checking' },
       { id: 'web', state: 'checking' },
       { id: 'artists', state: 'checking' },
+      { id: 'support', state: 'checking' },
+      { id: 'notifications', state: 'checking' },
     ])
     expect(result.current.state).toBe('checking')
   })

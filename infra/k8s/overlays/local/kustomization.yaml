@@ -35,7 +35,6 @@ patches:
                 env:
                   - { name: NEXT_PUBLIC_API_URL, value: https://api.bitrate.localhost }
                   - { name: NEXT_PUBLIC_SITE_URL, value: https://bitrate.localhost }
-                  - { name: WEB_ARTISTS_URL, value: http://web-artists:3002 }
       ---
       apiVersion: apps/v1
       kind: Deployment
