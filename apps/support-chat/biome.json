@@ -1,0 +1,11 @@
+{
+  "root": false,
+  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+  "extends": ["../../biome.json"],
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": { "suspicious": { "noUnknownAtRules": "off" } }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

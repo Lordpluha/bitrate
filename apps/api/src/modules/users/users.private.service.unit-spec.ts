@@ -53,6 +53,22 @@ describe('UsersPrivateService', () => {
     expect(result).toBeNull()
   })
 
+  it('getSelfDeletedByEmail should match only accounts their owner deleted, case-insensitively', async () => {
+    const user = buildUser()
+    prisma.user.findFirst.mockResolvedValue(user)
+
+    const result = await service.getSelfDeletedByEmail('User@Example.com')
+
+    expect(prisma.user.findFirst).toHaveBeenCalledWith({
+      where: {
+        email: { equals: 'User@Example.com', mode: 'insensitive' },
+        deletedAt: { not: null },
+        selfDeletedAt: { not: null },
+      },
+    })
+    expect(result).toBe(user)
+  })
+
   it('getByUsername should filter deletedAt', async () => {
     const user = buildUser()
     prisma.user.findFirst.mockResolvedValue(user)

@@ -255,7 +255,12 @@ export class TrackPlaybackService {
         signal: listenerGone.signal,
       }),
     )
-    readable.once('close', () => listenerGone.abort())
+    // `close` fires only after the generator settles, so a held-back wait must be cut on destroy.
+    const destroyGenerator = readable._destroy.bind(readable)
+    readable._destroy = (error, callback) => {
+      listenerGone.abort()
+      destroyGenerator(error, callback)
+    }
     return readable
   }
 }
