@@ -20,6 +20,21 @@ const PopoverTrigger = ({
   return <PopoverPrimitive.Trigger {...props}>{children}</PopoverPrimitive.Trigger>
 }
 
+const PopoverClose = ({
+  asChild = false,
+  children,
+  ...props
+}: ComponentProps<typeof PopoverPrimitive.Close> & { asChild?: boolean }) => {
+  if (asChild) {
+    if (!isValidElement<Record<string, unknown>>(children)) {
+      throw new Error('PopoverClose with asChild requires a single React element')
+    }
+    return <PopoverPrimitive.Close {...props} render={children} />
+  }
+
+  return <PopoverPrimitive.Close {...props}>{children}</PopoverPrimitive.Close>
+}
+
 const PopoverContent = ({
   ref,
   className,
@@ -50,4 +65,4 @@ const PopoverContent = ({
 )
 PopoverContent.displayName = 'PopoverContent'
 
-export { Popover, PopoverContent, PopoverTrigger }
+export { Popover, PopoverClose, PopoverContent, PopoverTrigger }

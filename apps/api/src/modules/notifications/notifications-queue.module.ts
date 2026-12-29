@@ -1,15 +1,12 @@
-import { BullModule } from '@nestjs/bullmq'
 import { Module } from '@nestjs/common'
 import { NotificationsProducer } from './notifications.producer'
-import { NOTIFICATIONS_QUEUE } from './notifications.queue'
 
 /**
- * The notifications queue and its producer only — no consumer, no auth — so the standalone
- * transcode worker can enqueue release notifications without loading the API's graph.
+ * The producer only — no queue, no consumer, no auth — so any process can record notification events
+ * without loading the API's graph. `NotificationsModule` sends them on.
  */
 @Module({
-  imports: [BullModule.registerQueue({ name: NOTIFICATIONS_QUEUE })],
   providers: [NotificationsProducer],
-  exports: [NotificationsProducer, BullModule],
+  exports: [NotificationsProducer],
 })
 export class NotificationsQueueModule {}

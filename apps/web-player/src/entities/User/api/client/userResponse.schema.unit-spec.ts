@@ -60,6 +60,22 @@ describe('publicUserResponseSchema', () => {
       twoFactorEnabled: true,
     })
   })
+
+  it.each([null, undefined, 'signed-out'])(
+    'leaves a cache without a user object (%j) untouched',
+    (current) => {
+      const publicUser = publicUserResponseSchema.parse({
+        avatar: null,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        description: null,
+        id: 'user-1',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        username: 'listener',
+      })
+
+      expect(mergePublicUserIntoAuthUser(current, publicUser)).toBe(current)
+    },
+  )
 })
 
 describe('followingActivityResponseSchema', () => {
@@ -86,5 +102,28 @@ describe('followingActivityResponseSchema', () => {
     expect(activity?.listenedAt).toEqual(new Date('2026-10-14T10:00:00.000Z'))
     expect(activity?.track.title).toBe('Song')
     expect(activity?.user).not.toHaveProperty('email')
+  })
+
+  it("keeps the track's artist name and the listener's public profile", () => {
+    const [activity] = followingActivityResponseSchema.parse([
+      {
+        listenedAt: '2026-10-14T10:00:00.000Z',
+        track: {
+          artist: { username: 'band' },
+          artistId: 'artist-1',
+          cover: null,
+          id: 'track-1',
+          title: 'Song',
+        },
+        user: { avatar: '/a.png', id: 'user-1', username: 'friend' },
+      },
+    ])
+
+    expect(activity?.track.artist).toEqual({ username: 'band' })
+    expect(activity?.user).toEqual({
+      avatar: '/a.png',
+      id: 'user-1',
+      username: 'friend',
+    })
   })
 })

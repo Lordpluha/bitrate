@@ -28,6 +28,12 @@ describe('samplePlay', () => {
     expect(next.last).toEqual(sample(10.25))
   })
 
+  it('counts the longest step that is still heard audio', () => {
+    expect(
+      samplePlay({ play: play(sample(10)), sample: sample(11.5) }).listenedMs,
+    ).toBe(1500)
+  })
+
   it('does not count a seek forward', () => {
     expect(
       samplePlay({ play: play(sample(10)), sample: sample(90) }).listenedMs,

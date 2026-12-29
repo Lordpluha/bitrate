@@ -24,8 +24,6 @@ bitrate/
                       hand-written as Tailwind @theme layers in src/styles/
     player/           Svelte 5 <bitrate-player> custom element — @bitrate/player
     contracts/        OpenAPI TypeScript types
-    vite-svgr/        Vite SVG plugin
-    svgr/             SVG → React converter
     converter/        Media conversion utilities
     ncs-parser/       NCS audio format parser
   infra/
@@ -185,8 +183,8 @@ kustomization. Env files are passed to the tool that reads them (`--env-file`,
 export compose values into `app:dev`, where they beat the apps' own `.env`.
 
 `check-types` runs in `api`, `desktop`, `mobile`, `docs`, `web-player`,
-`web-artists`, `ui-react`, `player`, `contracts`, and `ncs-parser`. The remaining packages
-(`converter`, `svgr`, `vite-svgr`) have no
+`web-artists`, `ui-react`, `player`, `contracts`, and `ncs-parser`. The remaining package
+(`converter`) has no
 `tsconfig.json`, so there is nothing to check — that is deliberate, not a gap to fill.
 `player`'s `check-types` runs `svelte-check`, not `tsc --noEmit` — it is the only workspace
 that needs to type-check `.svelte` files, which plain `tsc` cannot parse.

@@ -1,0 +1,20 @@
+/*
+ * Styles of the chat inside someone else's page. The host supplies the reset, the current theme and
+ * the fonts; this sheet must not change anything outside the chat:
+ *
+ * - design tokens go to a sub-layer of the host's `theme`, so a value the host defines always wins
+ *   and this sheet only fills in tokens the host did not emit;
+ * - scripts/scope-styles.ts limits the utilities to the chat's own elements and removes the
+ *   page-wide rules that come with the token package.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme.support-chat);
+@import "@bitrate/tailwind/themes.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../node_modules/@bitrate/ui-react/src/components/ui/support-chat";
+@source "../node_modules/@bitrate/ui-react/src/components/ui/button";
+@source "../node_modules/@bitrate/ui-react/src/components/ui/empty";
+@source "../node_modules/@bitrate/ui-react/src/components/ui/popover";
+@source "../node_modules/@bitrate/ui-react/src/components/ui/spinner";
+@source "../node_modules/@bitrate/ui-react/src/components/ui/textarea";

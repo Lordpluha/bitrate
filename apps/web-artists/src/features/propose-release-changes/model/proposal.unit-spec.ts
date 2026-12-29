@@ -54,6 +54,14 @@ describe('buildProposal', () => {
     ).toEqual({ ok: false, error: 'releaseChanges.form.titleTooLong' })
   })
 
+  it('accepts a title exactly as long as the API allows', () => {
+    const title = 'x'.repeat(255)
+    expect(buildProposal(current, { title, recordings: {} })).toEqual({
+      ok: true,
+      proposal: { title },
+    })
+  })
+
   it('checks recording titles too', () => {
     expect(
       buildProposal(current, { title: 'First light', recordings: { r1: '' } }),

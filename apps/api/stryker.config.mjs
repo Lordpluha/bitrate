@@ -26,6 +26,10 @@ export default mutationConfig({
           import.meta.dirname,
           '../../packages/support-core/src/index.ts',
         ),
+        '^@bitrate/notification-(client|contracts)$': resolve(
+          import.meta.dirname,
+          '../../packages/notification-$1/src/index.ts',
+        ),
       },
     },
   },

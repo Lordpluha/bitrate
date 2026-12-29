@@ -7,21 +7,29 @@ import {
   type ReleaseChangeRequestDetail,
   type ReleaseChangeRequestRow,
 } from '@domain/release-review'
-import { ActionNotAllowedError, type Page } from '@domain/shared'
+import { ActionNotAllowedError, DEFAULT_PAGE_SIZE, type Page } from '@domain/shared'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { DecideReleaseChangesUseCase } from './release-changes.use-case'
+import {
+  DecideReleaseChangesUseCase,
+  GetReleaseChangeRequestUseCase,
+  ListReleaseChangeRequestsUseCase,
+} from './release-changes.use-case'
 
+const list =
+  vi.fn<(query: ListReleaseChangeRequestsQuery) => Promise<Page<ReleaseChangeRequestRow>>>()
+const openCount = vi.fn<() => Promise<number>>()
+const getById = vi.fn<(id: string) => Promise<ReleaseChangeRequestDetail>>()
 const decide = vi.fn<(input: DecideReleaseChangesRequest) => Promise<ReleaseChangeRequestDetail>>()
 
 class StubChangeRepository extends ReleaseChangeRepository {
-  override list(_query: ListReleaseChangeRequestsQuery): Promise<Page<ReleaseChangeRequestRow>> {
-    throw new Error('not used')
+  override list(query: ListReleaseChangeRequestsQuery): Promise<Page<ReleaseChangeRequestRow>> {
+    return list(query)
   }
   override openCount(): Promise<number> {
-    throw new Error('not used')
+    return openCount()
   }
-  override getById(_id: string): Promise<ReleaseChangeRequestDetail> {
-    throw new Error('not used')
+  override getById(id: string): Promise<ReleaseChangeRequestDetail> {
+    return getById(id)
   }
   override decide(input: DecideReleaseChangesRequest): Promise<ReleaseChangeRequestDetail> {
     return decide(input)
@@ -101,6 +109,18 @@ describe('DecideReleaseChangesUseCase', () => {
     })
   })
 
+  it('sends no comment when none is given', async () => {
+    await useCase.execute({
+      request: request(change('a')),
+      decisions: [{ changeId: 'a', decision: 'APPROVE' }],
+    })
+
+    expect(decide).toHaveBeenCalledWith({
+      id: 'request-1',
+      decisions: [{ changeId: 'a', decision: 'APPROVE' }],
+    })
+  })
+
   it('refuses a rejection without a reason', async () => {
     await expect(
       useCase.execute({
@@ -124,5 +144,36 @@ describe('DecideReleaseChangesUseCase', () => {
     await expect(useCase.execute({ request: request(change('a')), decisions: [] })).rejects.toThrow(
       ActionNotAllowedError,
     )
+  })
+})
+
+describe('release change request reads', () => {
+  beforeEach(() => {
+    TestBed.resetTestingModule()
+    TestBed.configureTestingModule({
+      providers: [{ provide: ReleaseChangeRepository, useClass: StubChangeRepository }],
+    })
+  })
+
+  it('lists one default-sized page of the requested queue', async () => {
+    const page: Page<ReleaseChangeRequestRow> = { items: [], total: 0, page: 2, limit: 20 }
+    list.mockReset().mockResolvedValue(page)
+
+    expect(await TestBed.inject(ListReleaseChangeRequestsUseCase).execute(2, 'CLOSED')).toBe(page)
+    expect(list).toHaveBeenCalledWith({ page: 2, limit: DEFAULT_PAGE_SIZE, status: 'CLOSED' })
+  })
+
+  it('counts the requests still awaiting a decision', async () => {
+    openCount.mockReset().mockResolvedValue(4)
+
+    expect(await TestBed.inject(ListReleaseChangeRequestsUseCase).openCount()).toBe(4)
+  })
+
+  it('returns the request the repository finds by id', async () => {
+    const detail = request(change('a'))
+    getById.mockReset().mockResolvedValue(detail)
+
+    expect(await TestBed.inject(GetReleaseChangeRequestUseCase).execute('request-1')).toBe(detail)
+    expect(getById).toHaveBeenCalledWith('request-1')
   })
 })

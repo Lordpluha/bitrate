@@ -1,0 +1,8 @@
+{
+  /* Used only by `check-types`: reads ui-react's types from source, not from its build. */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "customConditions": ["bitrate-typecheck"]
+  },
+  "references": [{ "path": "../../packages/ui-react/tsconfig.refs.json" }]
+}

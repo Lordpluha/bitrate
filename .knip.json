@@ -40,6 +40,14 @@
       ],
       "ignore": ["env.schema.ts", "src/routeTree.gen.ts"]
     },
+    "apps/support-chat": {
+      "entry": [
+        "src/mfecp/*.expose.ts",
+        "src/styles.css",
+        "src/**/*.unit-spec.{ts,tsx}",
+        "tests/**/*.{ts,tsx}"
+      ]
+    },
     "apps/web-player": {
       "entry": [
         "src/app/**/*.tsx",
@@ -128,6 +136,16 @@
     },
     "packages/support-core": {
       "entry": ["src/index.ts", "src/ai-sdk/index.ts", "src/client/index.ts"]
+    },
+    "apps/notifications-service": {
+      "entry": ["src/main.ts", "src/instrument.ts", "test/**/*.e2e-spec.ts"],
+      "ignoreBinaries": ["psql"]
+    },
+    "packages/notification-contracts": {
+      "entry": ["src/index.ts"]
+    },
+    "packages/notification-client": {
+      "entry": ["src/index.ts"]
     },
     "packages/ncs-parser": {
       "entry": ["src/main.ts", "tests/*.test.ts"]
