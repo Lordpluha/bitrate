@@ -1,5 +1,17 @@
 # @bitrate/web-player
 
+## 1.13.0
+
+### Minor Changes
+
+- f5e1c82: Added the support chat and notifications to the landing's system status panel, and fixed the artist portal showing as unreachable there in production. On phones the panel now has a background and stays on screen.
+
+### Patch Changes
+
+- 2b95429: Updated the microfrontend protocol packages that load the support chat (`@lordpluha/mfecp-*`) to 0.6.0.
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
 ## 1.12.0
 
 ### Minor Changes
