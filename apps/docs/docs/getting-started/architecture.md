@@ -25,8 +25,6 @@ bitrate/
 │   ├── player/           # <bitrate-player> custom element, Svelte 5 (ADR-0039, ADR-0063)
 │   ├── support-core/     # Framework-free support-assistant core (ADR-0074)
 │   ├── contracts/        # OpenAPI TypeScript types (auto-generated from Swagger)
-│   ├── vite-svgr/        # Vite plugin — SVG generation integrated into Vite build
-│   ├── svgr/             # SVG → typed React component converter
 │   ├── converter/        # Media/audio conversion utilities (FFmpeg wrapper)
 │   └── ncs-parser/       # NCS (audio format) parser
 │
@@ -191,23 +189,19 @@ graph TD
     WP --> S
     WA --> S
     UI --> T[packages/tailwind]
-    UI --> VS[packages/vite-svgr]
-    VS --> SV[packages/svgr]
 ```
 
 ### Package Relationships
 
 | Package | Depends On | Used By |
 |---------|-----------|---------|
-| `@bitrate/ui-react` | `@bitrate/tailwind`, `@bitrate/vite-svgr` | web-player, web-artists, desktop |
+| `@bitrate/ui-react` | `@bitrate/tailwind`, [`@lordpluha/vite-svgr`](https://github.com/Lordpluha/svgr) (npm, build-time SVG generation) | web-player, web-artists, desktop |
 | `@bitrate/tailwind` | — | ui-react, web-player, web-artists, admin, desktop |
 | `@bitrate/contracts` | — | web-player, web-artists, admin, mobile, desktop |
 | `@bitrate/player` | `@bitrate/converter` | web-player, web-artists, admin, desktop |
 | `@bitrate/support-core` | — | api, web-player, web-artists |
 | `@bitrate/converter` | — | api, player |
 | `@bitrate/ncs-parser` | — | api |
-| `@bitrate/vite-svgr` | `@bitrate/svgr` | ui-react (build-time SVG generation) |
-| `@bitrate/svgr` | — | vite-svgr |
 
 ## 🎨 Design Token Pipeline
 

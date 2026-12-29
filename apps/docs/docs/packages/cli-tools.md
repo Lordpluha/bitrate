@@ -8,12 +8,13 @@ Custom command-line utilities built for the Bitrate project.
 
 ## 📦 Overview
 
-The project includes several reusable CLI tools built as standalone packages:
+The project uses several reusable CLI tools. The two SVG packages are published on npm from
+[Lordpluha/svgr](https://github.com/Lordpluha/svgr); the converter is a workspace package:
 
 | Package | Command | Purpose |
 |---------|---------|---------|
-| `@bitrate/svgr` | `react-svgr` | SVG → React components |
-| `@bitrate/vite-svgr` | — | Vite plugin: SVG generation in build pipeline |
+| `@lordpluha/svgr` | `react-svgr` | SVG → React components |
+| `@lordpluha/vite-svgr` | — | Vite plugin: SVG generation in build pipeline |
 | `@bitrate/converter` | `media-converter` | Audio/video conversion |
 
 All tools follow the same pattern:
@@ -24,12 +25,12 @@ All tools follow the same pattern:
 
 ## ⚡ vite-svgr
 
-Vite plugin that integrates `@bitrate/svgr` into the Vite build pipeline — no separate pre-build step needed.
+Vite plugin that integrates `@lordpluha/svgr` into the Vite build pipeline — no separate pre-build step needed.
 
 ### Installation
 
 ```bash
-pnpm add @bitrate/vite-svgr
+pnpm add @lordpluha/vite-svgr
 ```
 
 ### Usage
@@ -37,7 +38,7 @@ pnpm add @bitrate/vite-svgr
 Add to `vite.config.ts` **before** other plugins so SVG components are generated before transforms run:
 
 ```typescript
-import { svgrPlugin } from '@bitrate/vite-svgr'
+import { svgrPlugin } from '@lordpluha/vite-svgr'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -46,6 +47,7 @@ export default defineConfig({
       input: './assets/icons',   // supports @scope/pkg/subpath
       output: 'src/icons/svgr',
       variables: ['primaryColor', 'secondaryColor'],
+      format: ['pnpm', 'exec', 'biome', 'check', '--write'],
     }),
     // ... other plugins
   ],
@@ -59,6 +61,7 @@ export default defineConfig({
 | `input` | `string` | SVG source directory (supports `@scope/pkg/subpath`, relative, or absolute paths) | ✅ |
 | `output` | `string` | Output directory for generated React components | ✅ |
 | `variables` | `string[]` | Color variable names for multicolor icons | ❌ |
+| `format` | `string[]` | Command that formats the generated files; the output directory is appended. Without it nothing is formatted | ❌ |
 
 ### Features
 
@@ -75,7 +78,7 @@ Convert SVG files to React components with dynamic color support.
 ### Installation
 
 ```bash
-pnpm add @bitrate/svgr
+pnpm add @lordpluha/svgr
 ```
 
 ### CLI Usage
@@ -100,6 +103,7 @@ react-svgr dev \
 | `--input` | `-i` | Input directory/package | ✅ |
 | `--output` | `-o` | Output directory | ✅ |
 | `--variables` | - | Color variable names | ❌ |
+| `--format` | - | Command that formats the output directory | ❌ |
 
 ### Input
 

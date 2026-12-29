@@ -5,7 +5,9 @@ import type { ChatModelOptions } from './chat-model-options.js'
 import { parseModelId } from './parse-model-id.js'
 import { SupportModelError } from './support-model-error.js'
 import { toAiMessage } from './to-ai-message.js'
+import { toCachedPrompt } from './to-cached-prompt.js'
 import { toProviderOptions } from './to-provider-options.js'
+import { toTokenUsage } from './to-token-usage.js'
 import { toToolSet } from './to-tool-set.js'
 
 /** Wraps an AI SDK language model as a one-step `ChatModel`; the agent runs the tool loop. */
@@ -22,8 +24,7 @@ export function aiSdkChatModel(
     async *step(input: ChatStepInput, signal?: AbortSignal): AsyncIterable<ChatStepEvent> {
       const result = streamText({
         model,
-        system: input.system,
-        messages: input.messages.map(toAiMessage),
+        ...toCachedPrompt(provider, input.system, input.messages.map(toAiMessage)),
         tools: toToolSet(input.tools),
         toolChoice: input.toolChoice,
         stopWhen: isStepCount(1),
@@ -42,13 +43,7 @@ export function aiSdkChatModel(
             call: { id: part.toolCallId, name: part.toolName, input: part.input },
           }
         } else if (part.type === 'finish') {
-          yield {
-            type: 'finish',
-            usage: {
-              inputTokens: part.totalUsage.inputTokens ?? 0,
-              outputTokens: part.totalUsage.outputTokens ?? 0,
-            },
-          }
+          yield { type: 'finish', usage: toTokenUsage(part.totalUsage) }
         } else if (part.type === 'error') {
           throw new SupportModelError(`Model ${id} failed`, { cause: part.error })
         }

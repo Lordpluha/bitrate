@@ -30,3 +30,17 @@ describe('serializeRequest', () => {
     })
   })
 })
+
+describe('serializeRequest without a playback token', () => {
+  it('leaves a request with no url and no query as it was', () => {
+    const request = { method: 'GET' }
+
+    expect(serializeRequest(request)).toEqual({ method: 'GET' })
+  })
+
+  it('keeps a query that carries no token untouched', () => {
+    const logged = serializeRequest({ url: '/api/v1/tracks?page=2', query: { page: '2' } })
+
+    expect(logged).toEqual({ url: '/api/v1/tracks?page=2', query: { page: '2' } })
+  })
+})

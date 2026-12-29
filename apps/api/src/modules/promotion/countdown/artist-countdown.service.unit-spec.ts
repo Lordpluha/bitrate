@@ -85,4 +85,31 @@ describe('ArtistCountdownService', () => {
       }),
     )
   })
+
+  it('selects the fields the tile shows', async () => {
+    prisma.release.findMany.mockResolvedValue([])
+    await service.countdown(ARTIST, NOW)
+    expect(prisma.release.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        select: expect.objectContaining({ id: true, title: true, cover: true, scheduledAt: true }),
+      }),
+    )
+  })
+
+  it('skips releases without a date or without a plan', async () => {
+    prisma.release.findMany.mockResolvedValue([
+      { ...release('undated', SOON, [-14]), scheduledAt: null },
+      { ...release('unplanned', SOON, []), promotionPlans: [] },
+      release('b', LATER, [-60]),
+    ] as never)
+    const { countdown } = await service.countdown(ARTIST, NOW)
+    expect(countdown?.releaseId).toBe('b')
+  })
+
+  it('shows the countdown from the very moment it starts', async () => {
+    const startsNow = new Date(NOW.getTime() + 3 * 86_400_000)
+    prisma.release.findMany.mockResolvedValue([release('a', startsNow, [-3])] as never)
+    const { countdown } = await service.countdown(ARTIST, NOW)
+    expect(countdown?.releaseId).toBe('a')
+  })
 })

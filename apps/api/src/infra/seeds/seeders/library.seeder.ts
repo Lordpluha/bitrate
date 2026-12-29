@@ -90,7 +90,7 @@ export class LibrarySeeder {
     this.logger.log(`✅ Created ${playlists.length} playlists with ${totalTracksAdded} tracks`)
   }
 
-  /** Fills each user's search history and starter notifications. */
+  /** Fills each user's search history. */
   private async createUserActivity(users: { id: string }[]) {
     await this.prisma.searchHistory.createMany({
       data: users.flatMap((user) =>
@@ -100,22 +100,6 @@ export class LibrarySeeder {
           searchedAt: faker.date.recent({ days: 30 }),
         })),
       ),
-    })
-    await this.prisma.notification.createMany({
-      data: users.flatMap((user) => [
-        {
-          userId: user.id,
-          type: 'NEW_RELEASE' as const,
-          title: 'New music is waiting for you',
-          body: 'Open your release feed to discover recently added tracks.',
-        },
-        {
-          userId: user.id,
-          type: 'SYSTEM' as const,
-          title: 'Welcome to Bitrate',
-          readAt: faker.datatype.boolean() ? new Date() : null,
-        },
-      ]),
     })
   }
 

@@ -12,7 +12,11 @@ import { z } from 'zod'
  * The deployment variables keep their shared names (`NEXT_PUBLIC_API_URL`,
  * `NEXT_PUBLIC_SITE_URL`); compose and CI map them to these `VITE_` names at this app's boundary.
  */
-const DEPLOY_ORIGIN_KEYS = ['VITE_API_URL', 'VITE_PLAYER_URL'] as const
+const DEPLOY_ORIGIN_KEYS = [
+  'VITE_API_URL',
+  'VITE_PLAYER_URL',
+  'VITE_SUPPORT_CHAT_URL',
+] as const
 
 /** One of the origins {@link DEPLOY_ORIGIN_KEYS} names. */
 type DeployOriginKey = (typeof DEPLOY_ORIGIN_KEYS)[number]
@@ -43,10 +47,27 @@ const deployOrigin = (key: DeployOriginKey) =>
       { message: `${key} must be an origin without a path, query or hash` },
     )
 
-const deployEnvSchema = z.object({
-  VITE_API_URL: deployOrigin('VITE_API_URL'),
-  VITE_PLAYER_URL: deployOrigin('VITE_PLAYER_URL'),
-})
+const deployEnvSchema = z
+  .object({
+    VITE_API_URL: deployOrigin('VITE_API_URL'),
+    VITE_PLAYER_URL: deployOrigin('VITE_PLAYER_URL'),
+    VITE_SUPPORT_CHAT_ENABLED: z.string().optional(),
+    VITE_SUPPORT_CHAT_URL: z.string().optional(),
+  })
+  .superRefine((environment, context) => {
+    /** Only a build that shows the chat needs its address (ADR-0091). */
+    if (environment.VITE_SUPPORT_CHAT_ENABLED !== 'true') return
+    const result = deployOrigin('VITE_SUPPORT_CHAT_URL').safeParse(
+      environment.VITE_SUPPORT_CHAT_URL,
+    )
+    for (const issue of result.error?.issues ?? []) {
+      context.addIssue({
+        code: 'custom',
+        message: issue.message,
+        path: ['VITE_SUPPORT_CHAT_URL'],
+      })
+    }
+  })
 
 /** The validated build-time origins of a deployable image. */
 export type DeployEnv = z.infer<typeof deployEnvSchema>

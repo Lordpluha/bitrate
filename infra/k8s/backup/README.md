@@ -3,6 +3,7 @@
 | CronJob | Schedule (UTC) | What it does |
 |---|---|---|
 | `backup-postgres` | every 6 h, `:15` | `pg_dump` → encrypted restic repository `r2:<bucket>/postgres`; keeps 4 latest, 7 daily, 4 weekly, 6 monthly |
+| `backup-notifications` | every 6 h, `:45` | the same for the notifications service's database, under the restic tag `postgres-notifications`, and restores each new dump as a check; exists only where that service runs |
 | `backup-audio` | daily 03:45 | `rclone sync` of the SeaweedFS media bucket → `r2:<bucket>/audio/current`; removed objects move to `audio/deleted/<date>/` and expire after 30 days |
 | `backup-verify` | Sundays 05:30 | restores the latest dump into a throwaway Postgres, sanity-checks it, `restic check` on 10% of the data |
 
@@ -57,7 +58,7 @@ With the restic variables from *Check status* exported (`latest` or a snapshot I
 
 ```sh
 POD=postgres-0
-restic -o s3.bucket-lookup=path dump latest /bitrate.dump > bitrate.dump
+restic -o s3.bucket-lookup=path dump --tag postgres latest /bitrate.dump > bitrate.dump
 kubectl -n bitrate cp bitrate.dump $POD:/tmp/bitrate.dump
 kubectl -n bitrate exec $POD -- sh -c \
   'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner --exit-on-error /tmp/bitrate.dump && rm /tmp/bitrate.dump'
@@ -66,6 +67,10 @@ rm bitrate.dump
 ```
 
 The dump file is the database in plain form: delete it from the workstation when done.
+
+For the notifications database the steps are the same, with these differences: scale down
+`notifications-service`, use `restic dump --tag postgres-notifications latest /notifications.dump`
+and the pod `postgres-notifications-0`.
 
 ## Restore audio
 

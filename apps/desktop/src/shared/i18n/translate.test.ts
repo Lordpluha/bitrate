@@ -23,4 +23,20 @@ describe('translate', () => {
   it('leaves unknown placeholders in place', () => {
     expect(translate(english, english, 'common.hello' as MessageKey, {})).toBe('Hello, {name}')
   })
+
+  it('keeps placeholders when no params are given', () => {
+    expect(translate(ukrainian, english, 'common.hello' as MessageKey)).toBe('Привіт, {name}')
+  })
+
+  it('treats a section, not a message, as missing', () => {
+    expect(translate(ukrainian, english, 'common' as MessageKey)).toBe('common')
+  })
+
+  it('does not read characters out of a message string', () => {
+    expect(translate(ukrainian, english, 'common.hello.0' as MessageKey)).toBe('common.hello.0')
+  })
+
+  it('treats a key below a missing section as missing', () => {
+    expect(translate(ukrainian, english, 'nothing.deeper' as MessageKey)).toBe('nothing.deeper')
+  })
 })

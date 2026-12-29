@@ -18,4 +18,12 @@ describe('fetchAllPages', () => {
     expect(await fetchAllPages(fetchPage)).toEqual([])
     expect(fetchPage).toHaveBeenCalledOnce()
   })
+
+  it('stops after 50 pages when the total is never reached', async () => {
+    const fetchPage = vi.fn(async (page: number) => ({ data: [page], total: 1000, page, limit: 1 }))
+    const items = await fetchAllPages(fetchPage)
+    expect(fetchPage).toHaveBeenCalledTimes(50)
+    expect(items).toHaveLength(50)
+    expect(items.at(-1)).toBe(50)
+  })
 })

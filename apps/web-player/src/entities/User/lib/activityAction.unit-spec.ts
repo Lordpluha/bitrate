@@ -26,6 +26,16 @@ describe('getActivityAction', () => {
     ).toBe('played')
   })
 
+  it('says a play exactly five minutes old was played', () => {
+    expect(
+      getActivityAction({
+        listenedAt: new Date('2026-10-19T11:55:00.000Z'),
+        now,
+        t,
+      }),
+    ).toBe('played')
+  })
+
   it('speaks the app locale', () => {
     expect(
       getActivityAction({
