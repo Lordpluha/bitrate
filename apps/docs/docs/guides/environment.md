@@ -132,6 +132,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `SUPPORT_KNOWLEDGE_DIR` | ассистент поддержки | `../docs/docs` | Корень сайта документации: `help/`, `legal/` и остальные публичные страницы. Образ API кладёт его в `/app/apps/api/knowledge` и задаёт переменную сам |
 | `SUPPORT_CHAT_MODEL` | ассистент поддержки | `anthropic:claude-haiku-5-5` | Модель ответов ассистента в формате `provider:model`. Цены моделей для учёта бюджета заданы в `modules/support/chat/model-prices.ts`, неизвестная модель считается по ценам Sonnet 5.5 |
 | `SUPPORT_MONTHLY_BUDGET_USD` | ассистент поддержки | `10` | Месячный бюджет на модели в долларах. Когда он исчерпан, новые диалоги сразу уходят оператору |
+| `RECOMMENDATIONS_ENGINE` | рекомендации | `genre` | Движок персональной ленты и похожих артистов: `genre` или `co-listening` (ADR-0084). Включение в production описано в [runbook](../infrastructure/recommendations-rollout-runbook.md) |
 | `PROMOTION_AI_ENABLED` | AI | `false` | Включает AI-продвижение (ADR-0076). Пока выключено, генерация недоступна, а ключи не нужны |
 | `PROMOTION_MODEL_PLAN` · `_COPY` · `_TRANSLATE` · `_CHECK` | AI | см. `.env.example` | Модель задачи в формате `provider:model`; разрешены только `anthropic` и `mistral` |
 | `PROMOTION_MODEL_*_FALLBACK` | AI | см. `.env.example` | Резервная модель задачи; пустая строка — без резерва. По умолчанию пусто: продвижение работает только на Anthropic |
@@ -393,6 +394,8 @@ SMTP_PORT=587
 HEALTH_CHECK_TIMEOUT_MS=2000
 # development — must be false in production, or the process refuses to start
 DEV_MAIL_LOG_TOKENS=false
+# recommendations (ADR-0084)
+RECOMMENDATIONS_ENGINE=genre
 # AI promotion (ADR-0076) — off until enabled; when on, every task's model must have a key
 PROMOTION_AI_ENABLED=false
 PROMOTION_MODEL_PLAN="anthropic:claude-sonnet-5-5"
