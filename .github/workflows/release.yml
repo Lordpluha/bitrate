@@ -70,7 +70,6 @@ jobs:
     # this chain holds `actions: write`.
     permissions:
       contents: write
-      packages: read
       statuses: write
       pull-requests: write
 

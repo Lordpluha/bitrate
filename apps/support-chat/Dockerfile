@@ -25,17 +25,10 @@ RUN turbo prune @bitrate/support-chat --docker
 # Stage 3: Build
 FROM base AS build
 COPY --from=pruner /app/out/json/ ./
-# pnpm links the svgr bin while installing, so the file it points at has to exist already.
-COPY --from=pruner /app/out/full/packages/svgr/bin ./packages/svgr/bin
 # The root postinstall runs these two; they return early under the SKIP_* flags below, but node
 # still has to find the files. turbo prune does not carry root-level scripts/.
 COPY scripts/setup-graphify.mjs scripts/setup-rtk.mjs ./scripts/
-# npm_token reads the @lordpluha packages: GitHub Packages wants a token even for public ones. The
-# file goes away in the same step, so the token never lands in an image layer.
-RUN --mount=type=secret,id=npm_token,env=NPM_TOKEN \
-    npm config set //npm.pkg.github.com/:_authToken "$NPM_TOKEN" --location=user \
-    && SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile \
-    && rm -f ~/.npmrc
+RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
 COPY --from=pruner /app/out/full/ ./
 # Routed through turbo, not a plain pnpm script, so an unchanged source tree restores dist/
 # from the remote cache instead of rerunning the build. The secret mount is optional

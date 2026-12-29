@@ -227,8 +227,8 @@ The pill blooms into a status panel through an SVG goo filter
 - The panel caps at the viewport height and scrolls inside.
 - Hover opens it with a mouse. A click right after a hover-open keeps it open. Tap toggles it on
   touch.
-- In the web player the panel shows one row, Bitrate, fed by `GET /health/ready` (polled every
-  60 s while the tab is visible), so it has no per-service rows or uptime bars yet. See the
+- In the web player the panel shows one row per service (API, web player, artist portal, support
+  chat, notifications), polled every 60 s while the tab is visible. It has no uptime bars. See the
   [landing spec](../specs/web-player-landing.md).
 
 ### 4.11 Island navigation (mobile)

@@ -200,7 +200,6 @@ jobs:
           cache-to: ${{ inputs.cache-to-registry && format('type=registry,ref={0}/{1}/cache/web-player:buildcache,mode=max,compression=zstd,ignore-error=true', env.REGISTRY, env.IMAGE_PREFIX) || '' }}
           secrets: |
             turbo_token=${{ secrets.turbo-token }}
-            npm_token=${{ github.token }}
             sentry_auth_token=${{ secrets.sentry-auth-token }}
           build-args: |
             API_URL=${{ env.BUILD_API_URL }}

@@ -98,7 +98,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      packages: read
 
     env:
       DATABASE_URL: postgresql://test:test@localhost:5432/notifications

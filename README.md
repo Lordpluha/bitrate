@@ -388,7 +388,7 @@ playing); the web conventions above deliberately do not apply there. See
 | `@bitrate/tailwind` | Hand-written Tailwind v4 theme tokens |
 | `@bitrate/support-core` | Framework-free support-assistant core |
 | `@bitrate/player` | Embeddable audio player custom element |
-| `@bitrate/svgr`, `@bitrate/vite-svgr` | [SVG](https://developer.mozilla.org/docs/Web/SVG) sources compiled to React components at build time with [SVGR](https://react-svgr.com) |
+| `@lordpluha/svgr`, `@lordpluha/vite-svgr` | [SVG](https://developer.mozilla.org/docs/Web/SVG) sources compiled to React components at build time with [SVGR](https://react-svgr.com) |
 | `@bitrate/converter`, `@bitrate/ncs-parser` | Media utilities |
 
 ### Tooling and delivery

@@ -21,7 +21,7 @@ Turborepo + pnpm; workspace names use `@bitrate/`.
 | `apps/mobile` | React Native + Expo app (expo-router, EAS); conventions still evolving |
 | `apps/desktop` | Tauri 2 + own Vite/React renderer; shares only workspace packages, never imports web-player |
 | `packages/support-core` | Framework-free support-assistant core |
-| `packages/converter`, `ncs-parser`, `svgr`, `vite-svgr` | Media and SVG tooling |
+| `packages/converter`, `ncs-parser` | Media tooling |
 | `apps/docs` | Docusaurus site and ADRs |
 
 Read only affected workspaces. Check scope before applying React/FSD/Next.js conventions.

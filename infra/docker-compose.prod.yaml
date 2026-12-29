@@ -486,7 +486,6 @@ services:
       context: ..
       dockerfile: ./apps/web-player/Dockerfile
       target: production
-      secrets: [npm_token]
       args:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
         - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
@@ -505,8 +504,9 @@ services:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       API_URL: ${API_URL:-http://api:3000}
-      # The landing's status panel asks the artist portal through this server (no CORS across hosts).
+      # The landing's status panel asks these through this server (no CORS across hosts).
       WEB_ARTISTS_URL: ${WEB_ARTISTS_URL:-http://web-artists:3002}
+      SUPPORT_CHAT_URL: ${SUPPORT_CHAT_URL:-http://support-chat:8080}
     depends_on:
       - api
     networks:
@@ -525,7 +525,6 @@ services:
       context: ..
       dockerfile: ./apps/web-artists/Dockerfile
       target: production
-      secrets: [npm_token]
       args:
         - VITE_API_URL=${NEXT_PUBLIC_API_URL}
         - VITE_PLAYER_URL=${NEXT_PUBLIC_SITE_URL}
@@ -632,7 +631,6 @@ services:
       context: ..
       dockerfile: ./apps/support-chat/Dockerfile
       target: production
-      secrets: [npm_token]
     container_name: bitrate-support-chat-prod
     restart: always
     networks:
@@ -697,12 +695,6 @@ services:
       - storybook
     networks:
       - bitrate-network
-
-# Only for building images on this machine: a GitHub token with read:packages for the
-# @lordpluha packages.
-secrets:
-  npm_token:
-    environment: GITHUB_PACKAGES_TOKEN
 
 volumes:
   postgres_data:
