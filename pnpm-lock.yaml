@@ -1061,8 +1061,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui-react
       '@lordpluha/mfecp-react':
-        specifier: ^0.5.0
-        version: 0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.6.0
+        version: 0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1077,8 +1077,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/tailwind
       '@lordpluha/mfecp-vite':
-        specifier: ^0.5.0
-        version: 0.5.0(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^0.6.0
+        version: 0.6.0(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))
       '@playwright/test':
         specifier: ^1.64.0
         version: 1.66.1
@@ -1140,8 +1140,8 @@ importers:
         specifier: ^7.0.7
         version: 7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.5.0(typescript@6.0.3))(zod@4.6.7)
       '@lordpluha/mfecp-react':
-        specifier: ^0.5.0
-        version: 0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.6.0
+        version: 0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sentry/tanstackstart-react':
         specifier: ^11.16.0
         version: 11.28.0(react@19.3.1)(rollup@4.64.2)(webpack@5.111.1(@swc/core@1.16.31(@swc/helpers@0.5.24))(@swc/html@1.16.13)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@3.3.5)(uglify-js@3.19.3))
@@ -1255,8 +1255,8 @@ importers:
         specifier: ^7.0.7
         version: 7.0.22(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(joi@17.13.9)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.5.0(typescript@6.0.3))(zod@4.6.7)
       '@lordpluha/mfecp-react':
-        specifier: ^0.5.0
-        version: 0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.6.0
+        version: 0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sentry/nextjs':
         specifier: ^11.5.0
         version: 11.28.0(next@16.5.3(@babel/core@7.29.7(supports-color@11.0.0))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.111.1(@swc/core@1.16.31(@swc/helpers@0.5.24))(@swc/html@1.16.13)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@3.3.5)(uglify-js@3.19.3))
@@ -5988,21 +5988,21 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lordpluha/mfecp-cli@0.5.0':
-    resolution: {integrity: sha512-hmi31C0/EUOQMZsPWAAG9+pKkVT1/LtP4rkarJVLC13+3hsGLke065IKDL07M5+OctvJJSwBO+LJdndvAtl7hg==}
+  '@lordpluha/mfecp-cli@0.6.0':
+    resolution: {integrity: sha512-6MzbTpR1dfFSRhnmLqYP3rGe5hdu8C2H72J9cjj0q4cAO14IW2flxwytVL48dpIbI+vhlMHgPXpwWNZnd7fYUQ==}
     hasBin: true
 
-  '@lordpluha/mfecp-core@0.5.0':
-    resolution: {integrity: sha512-7TJrc5WPxafe6drLxruEiI3GU8ATAQbGiMdPv1MBG00UoLqCjf5mfuxUQ6A8uLGuX+ODJQVHl1kv0v1H2XBdag==}
+  '@lordpluha/mfecp-core@0.6.0':
+    resolution: {integrity: sha512-DW0WCRn0QzXjilAPhuy271YLSYwpIfwwnnmbCDjkXpXgEXqmuiwMoYKrUg4Cc3l6V9tgWsL3WyCM6aaMxRsCpg==}
 
-  '@lordpluha/mfecp-react@0.5.0':
-    resolution: {integrity: sha512-QFbSCrDHY6EtmXN73LDUtsdm9Dwrz7sZVfzljtfhh5SseMMts0ZRLD1ZbmjXFf9N5Xha9Em5PIstbk+7bMVPNA==}
+  '@lordpluha/mfecp-react@0.6.0':
+    resolution: {integrity: sha512-mk9+dAnd31rmy2WGN2un1er8CIkF8nJC/kcgrOJ/YNFPkxabaACgV2bl2kBSKrDwK/3f7JjDTfHzBVfvPDGW3g==}
     peerDependencies:
       react: 19.3.1
       react-dom: 19.3.1
 
-  '@lordpluha/mfecp-vite@0.5.0':
-    resolution: {integrity: sha512-b6owTXgLOa5IyADGYORlUjzgGY5tBwmjKwxIllwpmLcPMp7neNdKUVAqnSK/u+t7wgkxquPbD4vEh2gpH9wLFA==}
+  '@lordpluha/mfecp-vite@0.6.0':
+    resolution: {integrity: sha512-I67fUt4A9aXiJ++0r8eLmowAE5lznMNjiq9jsROyU4FXCPYof4/XGl45g61LqvzMv8/Rw/cIig9RafV5W2BBYA==}
     peerDependencies:
       vite: 8.3.7
 
@@ -27576,23 +27576,23 @@ snapshots:
   '@lmdb/lmdb-win32-x64@3.5.9':
     optional: true
 
-  '@lordpluha/mfecp-cli@0.5.0':
+  '@lordpluha/mfecp-cli@0.6.0':
     dependencies:
-      '@lordpluha/mfecp-core': 0.5.0
+      '@lordpluha/mfecp-core': 0.6.0
       typescript: 6.0.3
 
-  '@lordpluha/mfecp-core@0.5.0': {}
+  '@lordpluha/mfecp-core@0.6.0': {}
 
-  '@lordpluha/mfecp-react@0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lordpluha/mfecp-react@0.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@lordpluha/mfecp-core': 0.5.0
+      '@lordpluha/mfecp-core': 0.6.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@lordpluha/mfecp-vite@0.5.0(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))':
+  '@lordpluha/mfecp-vite@0.6.0(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
-      '@lordpluha/mfecp-cli': 0.5.0
-      '@lordpluha/mfecp-core': 0.5.0
+      '@lordpluha/mfecp-cli': 0.6.0
+      '@lordpluha/mfecp-core': 0.6.0
       vite: 8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1)
 
   '@lordpluha/svgr@0.2.0(supports-color@11.0.0)(typescript@6.0.3)':
