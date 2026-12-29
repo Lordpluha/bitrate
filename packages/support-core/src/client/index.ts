@@ -18,6 +18,7 @@ export {
 export { chatStateFromView } from './chat-state-from-view.js'
 export { failSupportTurn } from './fail-support-turn.js'
 export { startSupportTurn } from './start-support-turn.js'
+export type { SupportChatContract } from './support-chat-contract.js'
 export {
   OPERATOR_POLL_INTERVAL_MS,
   type WatchOperatorRepliesInput,

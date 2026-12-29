@@ -16,6 +16,15 @@ describe('findUpdate', () => {
     expect(findUpdate({ manifest, installed })).toBeNull()
   })
 
+  it('accepts multi-digit major and patch numbers', () => {
+    const release = { ...manifest, version: '10.0.12' }
+    expect(findUpdate({ manifest: release, installed: '9.9.9' })).toEqual(release)
+  })
+
+  it.each(['v3.10.0', '3.10.0-beta.1', '3.10'])('rejects the version %s', (version) => {
+    expect(() => findUpdate({ manifest: { ...manifest, version }, installed: '3.9.2' })).toThrow()
+  })
+
   it('rejects anything that is not a manifest', () => {
     expect(() => findUpdate({ manifest: { message: 'Not Found' }, installed: '3.9.2' })).toThrow()
   })

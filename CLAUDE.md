@@ -12,6 +12,7 @@ Turborepo + pnpm; workspace names use `@bitrate/`.
 | `apps/api` | NestJS, Prisma/PostgreSQL, Redis, BullMQ |
 | `apps/web-player` | Next.js App Router, Feature-Sliced Design |
 | `apps/web-artists` | TanStack Start, Vite + Nitro, FSD; no Next.js APIs |
+| `apps/support-chat` | Support chat microfrontend: Vite + React, loaded at runtime by the web apps through MFECP (ADR-0091) |
 | `apps/admin` | Angular zoneless SPA, spartan-ng, ESLint |
 | `packages/ui-react` | Shared React, Tailwind v4, Base UI; imports tokens from `packages/tailwind` |
 | `packages/tailwind` | Hand-written Tailwind v4 `@theme` tokens (`src/`); CSS only |
@@ -20,7 +21,7 @@ Turborepo + pnpm; workspace names use `@bitrate/`.
 | `apps/mobile` | React Native + Expo app (expo-router, EAS); conventions still evolving |
 | `apps/desktop` | Tauri 2 + own Vite/React renderer; shares only workspace packages, never imports web-player |
 | `packages/support-core` | Framework-free support-assistant core |
-| `packages/converter`, `ncs-parser`, `svgr`, `vite-svgr` | Media and SVG tooling |
+| `packages/converter`, `ncs-parser` | Media tooling |
 | `apps/docs` | Docusaurus site and ADRs |
 
 Read only affected workspaces. Check scope before applying React/FSD/Next.js conventions.

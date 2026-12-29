@@ -1,4 +1,8 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  MutationCache,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -85,5 +89,23 @@ describe('useTasteFeedback', () => {
 
     await waitFor(() => expect(api.PUT).toHaveBeenCalled())
     expect(success).not.toHaveBeenCalled()
+  })
+
+  it('gives the error toast its own message when saving fails', async () => {
+    api.PUT.mockResolvedValue({ response: { ok: false, status: 500 } })
+    const onError = vi.fn()
+    const queryClient = new QueryClient({
+      mutationCache: new MutationCache({ onError }),
+    })
+
+    await send(
+      { feedback: 'notInterested', id: 't1', kind: 'tracks' },
+      queryClient,
+    )
+
+    await waitFor(() => expect(onError).toHaveBeenCalledTimes(1))
+    expect(onError.mock.calls[0]?.[3].meta).toEqual({
+      errorMessage: 'Not saved. Try again in a moment.',
+    })
   })
 })

@@ -27,11 +27,12 @@ const makeContext = (
     method = 'GET',
     headers = {},
     handler = cacheableHandler,
-  }: { method?: string; headers?: HeaderBag; handler?: () => string } = {},
+    statusCode = 200,
+  }: { method?: string; headers?: HeaderBag; handler?: () => string; statusCode?: number } = {},
 ) => {
   const setHeaders: HeaderBag = {}
   const response = {
-    statusCode: 200,
+    statusCode,
     setHeader: (name: string, value: string) => {
       setHeaders[name] = value
     },
@@ -50,16 +51,23 @@ const makeContext = (
   return { context, setHeaders, response }
 }
 
-const run = (
+/** Runs the interceptor over exactly `body`, `undefined` included. */
+const runWithBody = (
   interceptor: HttpCacheInterceptor,
   context: ExecutionContext,
-  body: unknown = { data: [] },
+  body: unknown,
 ) => {
   const next = { handle: () => of(body) } as CallHandler
   return new Promise((resolve) => {
     interceptor.intercept(context, next).subscribe(resolve)
   })
 }
+
+const run = (
+  interceptor: HttpCacheInterceptor,
+  context: ExecutionContext,
+  body: unknown = { data: [] },
+) => runWithBody(interceptor, context, body)
 
 describe('HttpCacheInterceptor', () => {
   let interceptor: HttpCacheInterceptor
@@ -137,5 +145,48 @@ describe('HttpCacheInterceptor', () => {
     await run(interceptor, context)
 
     expect(setHeaders['Cache-Control']).toBeUndefined()
+  })
+
+  it('passes the body through untouched when no handler is resolved', async () => {
+    const { context, setHeaders } = makeContext('/api/v1/artists')
+    const withoutHandler = {
+      ...context,
+      getHandler: () => undefined,
+    } as unknown as ExecutionContext
+
+    const body = await run(interceptor, withoutHandler, { data: [1] })
+
+    expect(body).toEqual({ data: [1] })
+    expect(setHeaders.ETag).toBeUndefined()
+  })
+
+  it('does not cache a non-200 response', async () => {
+    const { context, setHeaders } = makeContext('/api/v1/artists', { statusCode: 201 })
+
+    const body = await run(interceptor, context, { id: 'a1' })
+
+    expect(body).toEqual({ id: 'a1' })
+    expect(setHeaders.ETag).toBeUndefined()
+    expect(setHeaders['Cache-Control']).toBeUndefined()
+  })
+
+  it('does not cache an empty body', async () => {
+    const { context, setHeaders } = makeContext('/api/v1/artists')
+
+    const body = await runWithBody(interceptor, context, undefined)
+
+    expect(body).toBeUndefined()
+    expect(setHeaders.ETag).toBeUndefined()
+  })
+
+  it('returns the body with 200 when If-None-Match does not match', async () => {
+    const { context, response } = makeContext('/api/v1/albums', {
+      headers: { 'if-none-match': '"stale-etag"' },
+    })
+
+    const body = await run(interceptor, context, { data: ['x'] })
+
+    expect(body).toEqual({ data: ['x'] })
+    expect(response.status).not.toHaveBeenCalled()
   })
 })

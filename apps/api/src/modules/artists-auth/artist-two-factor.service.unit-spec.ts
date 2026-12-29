@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { selectTwoFAFields } from '@modules/auth-core'
 import { UnauthorizedException } from '@nestjs/common'
 import type { ConfigService } from '@nestjs/config'
 import type { JwtService } from '@nestjs/jwt'
@@ -48,6 +49,22 @@ describe('ArtistTwoFactorService', () => {
     expect(prisma.artist.update).toHaveBeenCalledWith({
       where: { id: 'artist-1' },
       data: { twoFactorEnabled: true },
+    })
+  })
+
+  it('reads the enrolment state of the requesting artist only', async () => {
+    prisma.artist.findUniqueOrThrow.mockResolvedValue({
+      ...buildArtist({ id: 'artist-1' }),
+      twoFactorEnabled: false,
+      twoFactorSecret: 'SECRET',
+    } as never)
+    jest.mocked(verify).mockResolvedValue({ valid: true } as never)
+
+    await service.enableTwoFactor('artist-1', '123456')
+
+    expect(prisma.artist.findUniqueOrThrow).toHaveBeenCalledWith({
+      where: { id: 'artist-1' },
+      select: selectTwoFAFields,
     })
   })
 

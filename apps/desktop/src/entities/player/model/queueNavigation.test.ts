@@ -27,6 +27,10 @@ describe('queue navigation', () => {
   it('stays at the start going back without repeat', () => {
     expect(previousIndex({ length: 3, index: 0, repeat: 'off' })).toBeNull()
   })
+
+  it('goes back to the track before', () => {
+    expect(previousIndex({ length: 3, index: 2, repeat: 'off' })).toBe(1)
+  })
 })
 
 describe('shuffleOrder', () => {
@@ -34,6 +38,14 @@ describe('shuffleOrder', () => {
     const order = shuffleOrder(5, 3, () => 0.5)
     expect(order[0]).toBe(3)
     expect([...order].sort()).toEqual([0, 1, 2, 3, 4])
+  })
+
+  it('shuffles the remaining tracks with the given random source', () => {
+    expect(shuffleOrder(4, 0, () => 0)).toEqual([0, 2, 3, 1])
+  })
+
+  it('keeps every track in place when each draw picks the last slot', () => {
+    expect(shuffleOrder(4, 0, () => 0.99)).toEqual([0, 1, 2, 3])
   })
 
   it('is empty for an empty queue', () => {

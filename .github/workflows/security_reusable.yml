@@ -178,6 +178,9 @@ jobs:
           - nginx:alpine
           - chrislusf/seaweedfs:4.53
           - cloudflare/cloudflared:latest
+          # infra/k8s/components/notifications
+          - rabbitmq:4.4.2-management-alpine
+          - postgres:16-alpine
           # Production monitoring: the images of infra/k8s/monitoring.
           - grafana/grafana:13.3.2
           - grafana/loki:3.7.11

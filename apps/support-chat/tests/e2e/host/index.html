@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Host page</title>
+    <style>
+      /* The web apps' own layers, with class names the chat uses too but a meaning of the page's. */
+      @layer theme, base, components, utilities;
+      @layer base {
+        button { border: 2px solid rgb(1, 2, 3); }
+      }
+      @layer utilities {
+        .flex { display: inline; }
+        .p-4 { padding: 3px; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="flex p-4" data-testid="host-text">Host text</p>
+    <button data-testid="host-button" type="button">Host button</button>
+    <div id="root"></div>
+    <!-- The page's own chrome over the chat's corner, on the highest layer the web apps give it. -->
+    <div data-testid="host-chrome" style="position: fixed; inset: auto 0 0 50%; height: 90%; z-index: 80"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

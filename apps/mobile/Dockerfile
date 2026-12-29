@@ -18,6 +18,7 @@ COPY apps/admin/package.json ./apps/admin/
 COPY apps/api/package.json ./apps/api/
 COPY apps/desktop/package.json ./apps/desktop/
 COPY apps/docs/package.json ./apps/docs/
+COPY apps/support-chat/package.json ./apps/support-chat/
 COPY apps/web-artists/package.json ./apps/web-artists/
 COPY apps/web-player/package.json ./apps/web-player/
 COPY packages/contracts/package.json ./packages/contracts/
@@ -25,10 +26,8 @@ COPY packages/converter/package.json ./packages/converter/
 COPY packages/ncs-parser/package.json ./packages/ncs-parser/
 COPY packages/player/package.json ./packages/player/
 COPY packages/support-core/package.json ./packages/support-core/
-COPY packages/svgr/package.json ./packages/svgr/
 COPY packages/tailwind/package.json ./packages/tailwind/
 COPY packages/ui-react/package.json ./packages/ui-react/
-COPY packages/vite-svgr/package.json ./packages/vite-svgr/
 COPY turbo.json ./
 RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --frozen-lockfile
 

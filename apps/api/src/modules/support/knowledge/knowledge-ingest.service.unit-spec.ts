@@ -1,4 +1,5 @@
-import { describe, expect, it } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { Logger } from '@nestjs/common'
 import type { KnowledgeConfig } from './knowledge-config'
 import { KnowledgeIngestService } from './knowledge-ingest.service'
 import type { KnowledgeIngestDeps } from './knowledge-ingest-deps'
@@ -58,6 +59,14 @@ function setup(overrides: Partial<KnowledgeIngestDeps> = {}) {
 }
 
 describe('KnowledgeIngestService', () => {
+  beforeEach(() => {
+    jest.spyOn(Logger.prototype, 'log').mockImplementation(() => undefined)
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   it('skips the ingest when Qdrant or the embedding key is not configured', async () => {
     const { service, store } = setup({ config: undefined, store: undefined })
 
@@ -110,5 +119,45 @@ describe('KnowledgeIngestService', () => {
 
     await expect(service.ingest()).rejects.toThrow(/no knowledge sources/)
     expect(store.rebuilt).toEqual([])
+  })
+
+  it('skips the ingest when only Qdrant is configured, without an embedding key', async () => {
+    const { service, embedded } = setup({ config: undefined })
+
+    await expect(service.ingest()).resolves.toEqual({ status: 'skipped-unconfigured' })
+    expect(embedded).toEqual([])
+  })
+
+  it('tells the operator why the ingest was skipped', async () => {
+    const { service } = setup({ config: undefined, store: undefined })
+
+    await service.ingest()
+
+    expect(Logger.prototype.log).toHaveBeenCalledWith(expect.stringContaining('skipped'))
+  })
+
+  it('reports the size of a rebuilt index', async () => {
+    const { service } = setup()
+
+    await service.ingest()
+
+    expect(Logger.prototype.log).toHaveBeenCalledWith(
+      expect.stringContaining('2 sources, 2 chunks'),
+    )
+  })
+
+  it('refuses to rebuild when the model embeds fewer chunks than it was given', async () => {
+    const { service, store } = setup({ embed: async () => [[0.1, 0.2]] })
+
+    await expect(service.ingest()).rejects.toThrow('Embedded 1 of 2 knowledge chunks')
+    expect(store.rebuilt).toEqual([])
+  })
+
+  it('stores an empty vector for a chunk the model left without one', async () => {
+    const { service, store } = setup({ embed: async () => new Array<number[]>(2) })
+
+    await service.ingest()
+
+    expect(store.rebuilt[0]?.points.map((point) => point.vector)).toEqual([[], []])
   })
 })
