@@ -205,7 +205,7 @@ validation fails twice, 503 when no enabled provider is available.
 | AC-13 | No provider package is imported outside the promotion module's model adapter; switching a task's `provider:model` in config needs no code change | Biome rule + unit | Met: Biome import rule and routing unit tests (#588) |
 | AC-14 | Only approved providers (DPA, no training) can be enabled in production configuration, and requests contain no email, listener or payment data | Config validation test; unit test of the context builder | Met: startup validation allows only `anthropic:` and `mistral:` routes (#588); the prompt builders read release and profile fields only (#590, #611) |
 | AC-15 | The listed promotion events are recorded with a schema version | Unit | Met: unit (`PromotionEventsService` callers, #611) |
-| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Pending: the eval waits for the owner to approve its budget |
+| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). The paid run waits for the owner to approve the budget and the bar |
 | AC-17 | Pencil designs cover every listed state on desktop and mobile, using library components only, before UI implementation starts | Design review | Met: #577 and #599 (web-artists), #615 (countdown tile on the player artist page) |
 
 ## Decisions and approval
@@ -258,7 +258,10 @@ and run through `.claude/scripts/run-heavy.py`.
 3. **Eval bake-off.** 15–20 release fixtures (synthetic plus the owner's real releases),
    a runner script outside the production app, and an automatic grader (schema, grounding,
    glossary, length, LLM judge). Run only after the owner approves the budget. The resulting
-   choice of models goes into the config defaults and AC-16.
+   choice of models goes into the config defaults and AC-16. **Runner built**
+   (`apps/api/test/eval/promotion`), the paid run is pending. It compares Anthropic models only:
+   the privacy policy names no other promotion provider, and `gpt-6.1-sol` is not an approved one
+   (ADR-0076). Its fixtures are synthetic; the owner's real releases are not included.
 4. **Pencil designs** in `pencil/web-artist-design*`: profile form, Promotion tab, step and
    post editors, translations, calendar, and every state in AC-17. **Drafted in #577**;
    the countdown tile on the player's artist page was drawn in #615.
