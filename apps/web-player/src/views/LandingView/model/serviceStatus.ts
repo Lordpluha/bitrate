@@ -30,7 +30,7 @@ export const serviceStateFrom = ({
 }
 
 /** How a service looked when the web player's server asked it. */
-export type ProbeReport = 'ok' | 'degraded' | 'down'
+type ProbeReport = 'ok' | 'degraded' | 'down'
 
 /**
  * What the web player's own `/api/health` route reports about the services it can see. A service

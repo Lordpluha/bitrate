@@ -2,7 +2,7 @@
 const PROBE_TIMEOUT_MS = 3000
 
 /** What a probed service looks like from the web player's server. */
-export type ProbeResult = 'ok' | 'degraded' | 'down'
+type ProbeResult = 'ok' | 'degraded' | 'down'
 
 type ProbeServiceInput = {
   /** The service's internal origin; unset where the deployment does not run it. */
