@@ -66,6 +66,9 @@ const EXPECTATIONS: readonly Expectation[] = [
   ['leaves out phone-hidden blocks', 'm-hide', 'max-[820px]:hidden!'],
   ['sets a button column as a row', 'm-row', 'max-[820px]:flex-row!'],
   ['hides the goo blob', 'goo', 'max-[820px]:hidden!'],
+  ['paints the status panel without the blob', 'hpanel', 'max-[820px]:bg-card'],
+  ['frees the status panel from the pill', 'health', 'max-[820px]:static'],
+  ['opens the status panel from the footer', 'footer', 'max-[820px]:relative'],
   ['shrinks the final heading', 'h80', 'max-[820px]:[font-size:32px]!'],
   [
     'drops the cradle on short phones',
