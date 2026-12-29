@@ -28,6 +28,10 @@ const baseEnvSchema = z.object({
   NEXT_PUBLIC_API_URL: optionalUrl,
   NEXT_PUBLIC_SITE_URL: optionalUrl,
 
+  // Support chat microfrontend (ADR-0091)
+  NEXT_PUBLIC_SUPPORT_CHAT_ENABLED: z.string().optional(),
+  NEXT_PUBLIC_SUPPORT_CHAT_URL: optionalUrl,
+
   API_URL: optionalUrl,
 
   // Analytics
@@ -53,6 +57,18 @@ export const envSchema = baseEnvSchema.superRefine((environment, context) => {
         path: [key],
       })
     }
+  }
+
+  if (
+    environment.NEXT_PUBLIC_SUPPORT_CHAT_ENABLED === 'true' &&
+    !environment.NEXT_PUBLIC_SUPPORT_CHAT_URL?.startsWith('https://')
+  ) {
+    context.addIssue({
+      code: 'custom',
+      message:
+        'NEXT_PUBLIC_SUPPORT_CHAT_URL must be an HTTPS URL when the support chat is on',
+      path: ['NEXT_PUBLIC_SUPPORT_CHAT_URL'],
+    })
   }
 
   if (!environment.NEXT_PUBLIC_SITE_URL) {

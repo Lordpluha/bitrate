@@ -1,5 +1,29 @@
 # @bitrate/desktop
 
+## 1.3.1
+
+### Patch Changes
+
+- 6a65106: On Linux the tray menu could open with blank items for as long as the app ran. The app now announces the menu labels again shortly after launch, so a blank menu recovers the next time it is opened.
+- Updated dependencies [fef2242]
+- Updated dependencies [00a7fbf]
+  - @bitrate/contracts@4.3.0
+  - @bitrate/ui-react@1.6.0
+
+## 1.3.0
+
+### Minor Changes
+
+- 7df1135: Desktop releases now cover Intel Macs and Windows on ARM. The macOS `.dmg` and update package are universal (Apple silicon and Intel), and Windows gains a native ARM64 NSIS installer beside the x64 ones; `latest.json` lists `darwin-x86_64` and `windows-aarch64`, and matches each installer by its architecture so the x64 and ARM64 Windows packages never stand in for each other. When the Apple secrets are set, the macOS app is signed with a Developer ID certificate and notarized. On iOS, music now keeps playing when the app goes to the background or the screen locks.
+- fa5f6f4: Added Google and Facebook sign-in to the desktop app and the Android app. The sign-in runs in the system browser and comes back on `bitrate://auth/callback` with a one-time code: the API ends a start made with `client=native` and an S256 PKCE challenge there, keeps the code for a minute as a hash bound to that challenge, and opens the session only when the app posts the code with its verifier to the new `POST /auth/oauth/exchange` — so the cookies land in the app, with 2FA still asked for. Both apps ask for the documents first and say so when a button is used without them. The iOS build does not offer it yet, because App Store rules require Sign in with Apple next to it.
+
+### Patch Changes
+
+- Updated dependencies [3c60cc4]
+- Updated dependencies [d03f3ed]
+  - @bitrate/contracts@4.2.0
+  - @bitrate/ui-react@1.5.0
+
 ## 1.2.0
 
 ### Minor Changes

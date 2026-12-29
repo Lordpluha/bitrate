@@ -15,6 +15,9 @@ describe('release identifiers', () => {
     ['too many digits', '40063813339310'],
     ['letters', '03600029145A'],
     ['separators', '0-36000-29145-2'],
+    ['a leading space', ' 036000291452'],
+    ['14 digits forming a valid GTIN-14', '10036000291459'],
+    ['8 digits forming a valid GTIN-8', '96385074'],
   ])('rejects a barcode with %s', (_reason, upc) => {
     expect(isValidUpc(upc)).toBe(false)
   })
@@ -33,6 +36,10 @@ describe('release identifiers', () => {
     ['a non-numeric year', 'USRC1AB07839'],
     ['misplaced separators', 'USR-C17-607839'],
     ['punctuation in the registrant', 'USR_117607839'],
+    ['a leading character', 'XUSRC17607839'],
+    ['a trailing digit', 'USRC176078390'],
+    ['a leading separator', '-US-RC1-76-07839'],
+    ['a trailing separator', 'US-RC1-76-07839-'],
   ])('rejects an ISRC with %s', (_reason, isrc) => {
     expect(normalizeIsrc(isrc)).toBeNull()
   })

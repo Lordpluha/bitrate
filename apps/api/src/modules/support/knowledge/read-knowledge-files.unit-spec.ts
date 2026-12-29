@@ -59,4 +59,11 @@ describe('readKnowledgeFiles', () => {
       await rm(empty, { recursive: true, force: true })
     }
   })
+
+  it('fails on a read error other than a missing folder', async () => {
+    await rm(join(root, 'help'), { recursive: true, force: true })
+    await put(root, 'help', 'a file where the help folder should be')
+
+    await expect(readKnowledgeFiles(root)).rejects.toMatchObject({ code: 'ENOTDIR' })
+  })
 })

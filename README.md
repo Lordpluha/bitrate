@@ -64,7 +64,7 @@ Everything beyond this page lives at **[docs.bitrate.me](https://docs.bitrate.me
 
 ## Live sites
 
-Six sites on one VPS behind one [nginx](https://nginx.org), all served from images CI builds —
+Seven sites on one VPS behind one [nginx](https://nginx.org), all served from images CI builds —
 see [Deployment](apps/docs/docs/infrastructure/deployment.md). Production metrics and logs are in
 [Grafana](https://grafana.com) at `metrics.bitrate.me`, on a Cloudflare tunnel of its own —
 see [ADR-0082](apps/docs/docs/architecture/0082-production-monitoring.md).
@@ -76,6 +76,7 @@ see [ADR-0082](apps/docs/docs/architecture/0082-production-monitoring.md).
 | API | <https://api.bitrate.me> · [Swagger](https://api.bitrate.me/swagger) |
 | Documentation | <https://docs.bitrate.me> |
 | Component workshop | <https://ui.bitrate.me> |
+| Support chat (loaded by the web apps) | <https://support.bitrate.me> |
 | Admin panel | <https://admin.bitrate.me> (operators only, through Cloudflare Tunnel) |
 | Metrics (Grafana) | <https://metrics.bitrate.me> (operators only, through its own Cloudflare Tunnel and Access) |
 
@@ -387,7 +388,7 @@ playing); the web conventions above deliberately do not apply there. See
 | `@bitrate/tailwind` | Hand-written Tailwind v4 theme tokens |
 | `@bitrate/support-core` | Framework-free support-assistant core |
 | `@bitrate/player` | Embeddable audio player custom element |
-| `@bitrate/svgr`, `@bitrate/vite-svgr` | [SVG](https://developer.mozilla.org/docs/Web/SVG) sources compiled to React components at build time with [SVGR](https://react-svgr.com) |
+| `@lordpluha/svgr`, `@lordpluha/vite-svgr` | [SVG](https://developer.mozilla.org/docs/Web/SVG) sources compiled to React components at build time with [SVGR](https://react-svgr.com) |
 | `@bitrate/converter`, `@bitrate/ncs-parser` | Media utilities |
 
 ### Tooling and delivery
@@ -397,9 +398,9 @@ playing); the web conventions above deliberately do not apply there. See
   [oxlint](https://oxc.rs) JS plugins from `apps/api/oxlint/`; admin, mobile and `packages/player` use ESLint),
   [Lefthook](https://github.com/evilmartians/lefthook) for git hooks,
   [Changesets](https://github.com/changesets/changesets) for versioning.
-- **CI/CD:** [GitHub Actions](https://github.com/features/actions) builds six
-  [Docker](https://www.docker.com) images per release (api, web-player, web-artists, admin, docs,
-  storybook) and pushes them to
+- **CI/CD:** [GitHub Actions](https://github.com/features/actions) builds eight
+  [Docker](https://www.docker.com) images per release (api, web-player, web-artists, support-chat,
+  admin, docs, storybook, notifications-service) and pushes them to
   [GHCR](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry);
   production pulls those images rather than building, behind a required-reviewer gate.
 - **Runtime:** single-node [k3s](https://k3s.io) runs production

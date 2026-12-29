@@ -15,12 +15,25 @@ describe('getApiErrorStatus', () => {
     expect(getApiErrorStatus(error)).toBe(status)
   })
 
-  it.each([null, '429', { statusCode: '429' }, { status: 42 }])(
-    'ignores invalid error status values',
-    (error) => {
-      expect(getApiErrorStatus(error)).toBeUndefined()
-    },
-  )
+  it.each([100, 599])('accepts the boundary status %i', (status) => {
+    expect(getApiErrorStatus({ status })).toBe(status)
+  })
+
+  it('trusts the status of its own request error as is', () => {
+    expect(getApiErrorStatus(new ApiRequestError('Aborted', 0))).toBe(0)
+  })
+
+  it.each([
+    null,
+    '429',
+    { statusCode: '429' },
+    { status: 42 },
+    { status: 99 },
+    { status: 600 },
+    { status: 404.5 },
+  ])('ignores invalid error status values', (error) => {
+    expect(getApiErrorStatus(error)).toBeUndefined()
+  })
 })
 
 describe('shouldRetryApiQuery', () => {

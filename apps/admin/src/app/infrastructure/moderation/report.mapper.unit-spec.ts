@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { ReportDetailDto } from './report.dto'
-import { toReportDetail, toWireModerationEntityType } from './report.mapper'
+import {
+  toModerationReport,
+  toReportDetail,
+  toReportListFilters,
+  toWireModerationEntityType,
+} from './report.mapper'
 
 const baseReport = {
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
@@ -60,5 +65,45 @@ describe('toWireModerationEntityType', () => {
     expect(toWireModerationEntityType('track')).toBe('track')
     expect(toWireModerationEntityType('album')).toBe('album')
     expect(toWireModerationEntityType('user')).toBe('user')
+  })
+})
+
+describe('toModerationReport', () => {
+  it('keeps an unresolved report unresolved', () => {
+    expect(toModerationReport(baseReport).resolvedAt).toBeNull()
+  })
+
+  it('turns the resolution timestamp into a date', () => {
+    const report = toModerationReport({ ...baseReport, resolvedAt: '2026-09-15T08:00:00.000Z' })
+
+    expect(report.resolvedAt).toEqual(new Date('2026-09-15T08:00:00.000Z'))
+  })
+})
+
+describe('toReportDetail subject', () => {
+  it('keeps a live subject without a deletion date', () => {
+    const dto: ReportDetailDto = {
+      ...baseReport,
+      subject: { kind: 'track', id: baseReport.entityId, title: 'Night Drive', deletedAt: null },
+      siblingReports: [],
+    }
+
+    expect(toReportDetail(dto).subject?.deletedAt).toBeNull()
+  })
+})
+
+describe('toReportListFilters', () => {
+  it('sends the status and entity type a filter sets', () => {
+    expect(toReportListFilters({ status: 'REVIEWING', entityType: 'album' })).toMatchObject({
+      status: 'REVIEWING',
+      entityType: 'album',
+    })
+  })
+
+  it('leaves sort and order unset when the filter has no sort', () => {
+    const filters = toReportListFilters({})
+
+    expect(filters['sort']).toBeUndefined()
+    expect(filters['order']).toBeUndefined()
   })
 })

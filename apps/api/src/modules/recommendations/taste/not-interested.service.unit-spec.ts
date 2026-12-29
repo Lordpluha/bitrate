@@ -85,6 +85,7 @@ describe('NotInterestedService', () => {
       take: 20,
       select: { entityType: true, entityId: true, createdAt: true },
     })
+    expect(prisma.notInterested.count).toHaveBeenCalledWith({ where: { userId: USER } })
   })
 
   it('reads the ids a recommendation surface has to leave out', async () => {
@@ -97,6 +98,10 @@ describe('NotInterestedService', () => {
     await expect(service.hiddenIds(USER)).resolves.toEqual({
       trackIds: ['track-1', 'track-2'],
       artistIds: ['artist-1'],
+    })
+    expect(prisma.notInterested.findMany).toHaveBeenCalledWith({
+      where: { userId: USER },
+      select: { entityType: true, entityId: true },
     })
   })
 })
