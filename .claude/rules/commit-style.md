@@ -40,6 +40,7 @@ The app or package name (matches `.cz-config.js`):
 | `api` | `apps/api/` |
 | `web-player` | `apps/web-player/` |
 | `web-artists` | `apps/web-artists/` |
+| `support-chat` | `apps/support-chat/` |
 | `admin` | `apps/admin/` |
 | `desktop` | `apps/desktop/` |
 | `mobile` | `apps/mobile/` |
@@ -50,8 +51,6 @@ The app or package name (matches `.cz-config.js`):
 | `contracts` | `packages/contracts/` |
 | `converter` | `packages/converter/` |
 | `ncs-parser` | `packages/ncs-parser/` |
-| `svgr` | `packages/svgr/` |
-| `vite-svgr` | `packages/vite-svgr/` |
 | `tokens` | `packages/tailwind/` |
 | `design` | `pencil/` design sources (`.pen`, `DESIGN.md`, generated reference images) |
 | `infra` | `infra/`, Docker/compose, deployment config, GitHub Actions workflows (`.github/`) |

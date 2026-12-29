@@ -1,5 +1,5 @@
 import { isAbsolute, resolve } from 'node:path'
-import { svgrPlugin } from '@bitrate/vite-svgr'
+import { svgrPlugin } from '@lordpluha/vite-svgr'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -11,6 +11,7 @@ export default defineConfig({
       input: './assets/icons',
       output: 'src/icons/svgr',
       variables: ['primaryColor', 'secondaryColor'],
+      format: ['pnpm', 'exec', 'biome', 'check', '--write'],
     }),
     react(),
     tailwindcss(),

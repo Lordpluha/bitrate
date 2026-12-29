@@ -82,7 +82,10 @@ export const Provider = ({ children }: PropsWithChildren) => {
           {children}
         </ThemeProvider>
       </I18nProvider>
-      <ReactQueryDevtools initialIsOpen={false} />
+      {/* Beside Next's own indicator: the support chat owns the bottom-right corner. */}
+      <div className="fixed bottom-4 left-16 z-50">
+        <ReactQueryDevtools buttonPosition="relative" initialIsOpen={false} />
+      </div>
     </QueryClientProvider>
   )
 }

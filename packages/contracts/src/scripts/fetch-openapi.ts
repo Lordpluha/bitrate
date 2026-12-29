@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import openapiTS, { astToString } from 'openapi-typescript'
 
 /**
- * One contract per API process (#458): the public API (listeners and artists) and the operator
- * API, each generated from the document its own process serves.
+ * One contract per process (#458, ADR-0085): the public API (listeners and artists), the operator
+ * API and notifications-service, each generated from the document its own process serves.
  */
 const CONTRACTS = [
   {
@@ -14,6 +14,10 @@ const CONTRACTS = [
   {
     output: 'src/api/admin-v1.ts',
     source: process.env.ADMIN_OPENAPI_URL ?? 'http://localhost:3007/swagger/json',
+  },
+  {
+    output: 'src/api/notifications-v1.ts',
+    source: process.env.NOTIFICATIONS_OPENAPI_URL ?? 'http://localhost:3010/swagger/json',
   },
 ] as const
 

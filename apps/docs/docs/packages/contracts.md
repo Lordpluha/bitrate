@@ -11,22 +11,24 @@ sidebar_position: 3
 ```
 packages/contracts/src/
 └── api/
-    └── v1.ts   # Авто-сгенерированные типы (openapi-typescript)
+    ├── v1.ts                 # Публичный API
+    ├── admin-v1.ts           # API операторов
+    └── notifications-v1.ts   # notifications-service (ADR-0090)
 ```
 
-`v1.ts` содержит интерфейсы `paths`, `components`, `operations` — полное дерево всех эндпоинтов API.
+Файлы генерирует openapi-typescript. В каждом интерфейсы `paths`, `components`, `operations`. `ApiPaths` объединяет публичный API и notifications-service: для клиентов это один адрес.
 
 ## Генерация
 
 ```bash
-# API должен быть запущен на localhost:3000
+# Должны быть запущены API (:3000), admin API (:3007) и notifications-service (:3010)
 pnpm --filter @bitrate/contracts gen:api
 ```
 
-Скрипт fetches `http://localhost:3000/swagger/json` и перезаписывает `src/api/v1.ts` через `openapi-typescript`.
+Скрипт читает `/swagger/json` каждого процесса и перезаписывает файлы в `src/api/`.
 
 :::warning
-Не редактируй `v1.ts` вручную — файл будет перезаписан при следующей генерации.
+Не редактируй эти файлы вручную: они будут перезаписаны при следующей генерации.
 :::
 
 ## Использование во фронтенде

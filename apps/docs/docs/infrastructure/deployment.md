@@ -53,6 +53,7 @@ flowchart LR
         nginx -->|"api.bitrate.me"| api["api<br/>3000"]
         nginx -->|"docs.bitrate.me"| docs["docs<br/>8080"]
         nginx -->|"ui.bitrate.me"| storybook["storybook<br/>8080"]
+        nginx -->|"support.bitrate.me"| supportchat["support-chat<br/>8080"]
 
         api --- postgres[("postgres")]
         api --- redis[("redis")]
@@ -282,6 +283,7 @@ renewals:
 sudo apt install -y certbot
 sudo certbot certonly --standalone -d example.com -d www.example.com \
   -d artists.example.com -d api.example.com -d docs.example.com -d ui.example.com \
+  -d support.example.com \
   --agree-tos -m you@example.com
 ```
 
@@ -561,7 +563,8 @@ Then check the result yourself rather than trusting the run's own health job:
 
 ```bash
 for u in https://bitrate.me https://artists.bitrate.me https://api.bitrate.me/api/v1/health \
-         https://docs.bitrate.me https://ui.bitrate.me; do
+         https://docs.bitrate.me https://ui.bitrate.me \
+         https://support.bitrate.me/mfecp/manifest.json; do
   printf '%-44s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' -L "$u")"
 done
 ```
