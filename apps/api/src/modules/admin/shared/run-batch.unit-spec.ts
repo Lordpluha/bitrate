@@ -1,8 +1,12 @@
-import { describe, expect, it, jest } from '@jest/globals'
-import { ConflictException, NotFoundException } from '@nestjs/common'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
+import { ConflictException, Logger, NotFoundException } from '@nestjs/common'
 import { runBatch } from './run-batch'
 
 describe('runBatch', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   it('reports every id as succeeded when all apply calls resolve', async () => {
     const apply = jest.fn<(id: string) => Promise<unknown>>().mockResolvedValue(undefined)
 
@@ -57,6 +61,23 @@ describe('runBatch', () => {
       status: 'failed',
       error: { code: 'INTERNAL_SERVER_ERROR', message: 'Unexpected error' },
     })
+  })
+
+  it('keeps the full unexpected error for operators in the log', async () => {
+    const logError = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined)
+    const error = new Error('connection string postgres://secret')
+
+    await runBatch(['a'], () => Promise.reject(error))
+
+    expect(logError).toHaveBeenCalledWith(expect.any(String), error)
+  })
+
+  it('does not log an expected HTTP failure', async () => {
+    const logError = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined)
+
+    await runBatch(['a'], () => Promise.reject(new NotFoundException('missing')))
+
+    expect(logError).not.toHaveBeenCalled()
   })
 
   it('applies each distinct id once', async () => {

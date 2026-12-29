@@ -1,3 +1,4 @@
+import { API_DOC_DESCRIPTION } from '@common/swagger'
 import { describe, expect, it } from '@jest/globals'
 import { buildSwaggerConfig } from './swagger-config'
 
@@ -33,5 +34,40 @@ describe('buildSwaggerConfig (#458)', () => {
       'http://localhost:3000',
       'https://api.example',
     ])
+  })
+
+  it('describes the public document with the API description and the operator one apart', () => {
+    const publicDescription = buildSwaggerConfig('public', servers).info.description
+    const adminDescription = buildSwaggerConfig('admin', servers).info.description
+
+    expect(publicDescription).toBe(API_DOC_DESCRIPTION)
+    expect(adminDescription).toEqual(expect.any(String))
+    expect(adminDescription).not.toEqual(publicDescription)
+  })
+
+  it('documents Google sign-in as an authorization-code flow on the public API', () => {
+    const oauth2 = buildSwaggerConfig('public', servers).components?.securitySchemes?.oauth2
+
+    expect(oauth2).toEqual({
+      type: 'oauth2',
+      flows: {
+        authorizationCode: {
+          authorizationUrl: '/api/v1/auth/oauth/google',
+          tokenUrl: '/api/v1/auth/oauth/google/callback',
+          scopes: {},
+        },
+      },
+    })
+  })
+
+  it('describes each session cookie scheme by its token kind and audience', () => {
+    const schemes = buildSwaggerConfig('admin', servers).components?.securitySchemes
+
+    expect(schemes?.staff_refresh_token).toEqual({
+      type: 'apiKey',
+      in: 'cookie',
+      name: 'staff_refresh_token',
+      description: expect.stringMatching(/refresh.*staff/),
+    })
   })
 })

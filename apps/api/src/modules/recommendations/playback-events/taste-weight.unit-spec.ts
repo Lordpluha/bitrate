@@ -28,6 +28,10 @@ describe('tasteWeight', () => {
     expect(tasteWeight({ source: 'JAM', queuedByListener: true })).toBe(1)
   })
 
+  it('ignores who queued a play outside a Jam', () => {
+    expect(tasteWeight({ source: 'PLAYLIST', queuedByListener: false })).toBe(1)
+  })
+
   it('down-weights a Jam track someone else queued', () => {
     expect(tasteWeight({ source: 'JAM', queuedByListener: false })).toBe(OTHERS_JAM_PICK_WEIGHT)
     expect(OTHERS_JAM_PICK_WEIGHT).toBeLessThan(1)

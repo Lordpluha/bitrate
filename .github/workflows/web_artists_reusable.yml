@@ -82,6 +82,8 @@ env:
   # so turning it on needs a new image: set the repository variable SUPPORT_CHAT_ENABLED to `true`
   # and rebuild. Off by default; the API also needs ANTHROPIC_API_KEY for the chat to answer.
   BUILD_SUPPORT_CHAT_ENABLED: ${{ vars.SUPPORT_CHAT_ENABLED || 'false' }}
+  # Where the browser loads that chat from (apps/support-chat, ADR-0091).
+  BUILD_SUPPORT_CHAT_URL: ${{ vars.SUPPORT_CHAT_URL || 'https://support.bitrate.me' }}
 
 jobs:
   web-artists-checks:
@@ -179,6 +181,7 @@ jobs:
             VITE_SENTRY_DSN=${{ env.BUILD_VITE_SENTRY_DSN }}
             VITE_SENTRY_ENVIRONMENT=${{ env.BUILD_VITE_SENTRY_ENVIRONMENT }}
             VITE_SUPPORT_CHAT_ENABLED=${{ env.BUILD_SUPPORT_CHAT_ENABLED }}
+            VITE_SUPPORT_CHAT_URL=${{ env.BUILD_SUPPORT_CHAT_URL }}
             SENTRY_RELEASE=${{ github.sha }}
           target: production
 

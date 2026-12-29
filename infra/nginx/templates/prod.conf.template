@@ -17,7 +17,7 @@ server {
     listen 80 default_server;
     # admin.${DOMAIN} is deliberately absent: it is served only through the Cloudflare tunnel
     # (see the operator panel's internal listener below), never from the public ports.
-    server_name ${DOMAIN} www.${DOMAIN} artists.${DOMAIN} api.${DOMAIN} docs.${DOMAIN} ui.${DOMAIN};
+    server_name ${DOMAIN} www.${DOMAIN} artists.${DOMAIN} api.${DOMAIN} docs.${DOMAIN} ui.${DOMAIN} support.${DOMAIN};
 
     # Must stay reachable over plain HTTP — certbot renews through it.
     location /.well-known/acme-challenge/ {
@@ -181,5 +181,27 @@ server {
     add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
     set $static_upstream http://storybook${svc_suffix}:8080;
+    include /etc/nginx/snippets/static-site-routes.conf;
+}
+
+# Support chat microfrontend (apps/support-chat, ADR-0091): static files the web apps load at runtime.
+# Its own container sets CORS and caching.
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name support.${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+    ssl_session_tickets off;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+
+    set $static_upstream http://support-chat${svc_suffix}:8080;
     include /etc/nginx/snippets/static-site-routes.conf;
 }

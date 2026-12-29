@@ -10,7 +10,8 @@
 const LOCAL_DATABASE_HOSTS = new Set([
   'localhost',
   '127.0.0.1',
-  '::1',
+  /** IPv6 loopback — `URL#hostname` keeps the brackets, so a bare `::1` would never match. */
+  '[::1]',
   /** `infra/docker-compose.dev.yaml` service name. */
   'postgres',
   /** `infra/docker-compose.dev.yaml`'s test-database service name. */

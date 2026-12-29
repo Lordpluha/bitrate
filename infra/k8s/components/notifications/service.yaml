@@ -1,0 +1,137 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: notifications-service
+  namespace: bitrate
+spec:
+  selector:
+    app: notifications-service
+  ports:
+    - port: 3010
+---
+# Only what the service needs, never the whole `bitrate-env`: it also holds the API's credentials.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notifications-service
+  namespace: bitrate
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels:
+      app: notifications-service
+  template:
+    metadata:
+      labels:
+        app: notifications-service
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: notifications-service
+          image: bitrate/notifications-service:dev
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: bitrate-env, key: NOTIFICATIONS_POSTGRES_PASSWORD }
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: bitrate-env, key: RABBITMQ_PASSWORD }
+            - name: DATABASE_URL
+              value: postgresql://notifications:$(POSTGRES_PASSWORD)@postgres-notifications:5432/notifications
+            - name: RABBITMQ_URL
+              value: amqp://bitrate:$(RABBITMQ_PASSWORD)@rabbitmq:5672/bitrate
+            # The edge is the one proxy in front.
+            - { name: TRUST_PROXY_HOPS, value: "1" }
+            - name: JWT_SECRET
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: JWT_SECRET } }
+            - name: JWT_ACCESS_EXPIRES_IN
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: JWT_ACCESS_EXPIRES_IN, optional: true } }
+            - name: WEB_HOST
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: WEB_HOST } }
+            - name: USER_WEB_HOST
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: USER_WEB_HOST, optional: true } }
+            - name: METRICS_TOKEN
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: METRICS_TOKEN, optional: true } }
+            - name: SENTRY_DSN
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: NOTIFICATIONS_SENTRY_DSN, optional: true } }
+            - name: SENTRY_ENVIRONMENT
+              valueFrom: { secretKeyRef: { name: bitrate-env, key: SENTRY_ENVIRONMENT, optional: true } }
+          ports:
+            - containerPort: 3010
+          startupProbe:
+            httpGet: { path: /health/live, port: 3010 }
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: { path: /health/ready, port: 3010 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health/live, port: 3010 }
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate-notifications
+  namespace: bitrate
+spec:
+  # Also covers a database that is still starting.
+  backoffLimit: 5
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels: { app: migrate-notifications }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: migrate
+          image: bitrate/notifications-service:dev
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          command: ["pnpm", "run", "db:migration:deploy"]
+          env:
+            - { name: HOME, value: /tmp }
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: bitrate-env, key: NOTIFICATIONS_POSTGRES_PASSWORD }
+            - name: DATABASE_URL
+              value: postgresql://notifications:$(POSTGRES_PASSWORD)@postgres-notifications:5432/notifications
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }
