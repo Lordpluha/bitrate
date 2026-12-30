@@ -53,6 +53,7 @@ describe('SupportTurnService', () => {
     expect(store.log).toEqual(['user:How do I delete my account?', 'complete'])
     expect(store.completed[0]).toEqual({
       assistantText: 'Email us.',
+      outcome: 'answered',
       citations: [{ chunkId: 'a#0', title: 'Delete', url: 'https://x' }],
       state: 'bot',
       usage: { inputTokens: 900, outputTokens: 100 },
@@ -80,7 +81,24 @@ describe('SupportTurnService', () => {
       state: 'waiting_operator',
       ticketReason: 'wants a refund',
       assistantText: 'Passing you to the team.',
+      outcome: 'handed-off',
     })
+  })
+
+  it.each([
+    ['answered without sources', { outcome: 'answered', grounded: false }],
+    ['fell back to a fixed text', { outcome: 'fallback', grounded: false }],
+  ] as const)('marks a reply that %s as a knowledge gap', async (_case, done) => {
+    const { service, store } = setup({
+      responder: scriptedResponder([
+        { type: 'text-delta', text: 'I could not find that.' },
+        { type: 'done', ...done, usage: { inputTokens: 10, outputTokens: 5 } },
+      ]),
+    })
+
+    await collect(service.run(conversation(), 'Where are the lyrics?'))
+
+    expect(store.completed[0]).toMatchObject({ outcome: 'ungrounded' })
   })
 
   it.each([
@@ -93,7 +111,11 @@ describe('SupportTurnService', () => {
 
     expect(events).toContainEqual({ type: 'state', state: 'waiting_operator', reason })
     expect(text(events)).toBe('An operator will reply here.')
-    expect(store.completed[0]).toMatchObject({ state: 'waiting_operator', ticketReason: reason })
+    expect(store.completed[0]).toMatchObject({
+      state: 'waiting_operator',
+      ticketReason: reason,
+      outcome: 'handed-off',
+    })
   })
 
   it('hands off when the conversation used up its token allowance', async () => {
@@ -122,6 +144,23 @@ describe('SupportTurnService', () => {
       ticketReason: 'assistant_failed',
       state: 'waiting_operator',
     })
+  })
+
+  it('stores no outcome when the agent forwarded the message to a person', async () => {
+    const { service, store } = setup({
+      responder: scriptedResponder([
+        {
+          type: 'done',
+          outcome: 'forwarded',
+          grounded: false,
+          usage: { inputTokens: 0, outputTokens: 0 },
+        },
+      ]),
+    })
+
+    await collect(service.run(conversation(), 'Any news?'))
+
+    expect(store.completed[0]).not.toHaveProperty('outcome')
   })
 
   it('only stores the message while an operator owns the conversation', async () => {

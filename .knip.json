@@ -139,7 +139,8 @@
     },
     "apps/notifications-service": {
       "entry": ["src/main.ts", "src/instrument.ts", "test/**/*.e2e-spec.ts"],
-      "ignoreBinaries": ["psql"]
+      "ignoreBinaries": ["psql"],
+      "ignoreDependencies": ["@prisma/client"]
     },
     "packages/notification-contracts": {
       "entry": ["src/index.ts"]
