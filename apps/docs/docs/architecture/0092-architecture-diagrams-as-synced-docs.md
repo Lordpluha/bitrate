@@ -1,6 +1,6 @@
 # ADR-0092: Architecture diagrams are synced with the code
 
-Status: Proposed
+Status: Accepted
 
 Date: 2026-12-28
 
