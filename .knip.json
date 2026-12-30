@@ -142,6 +142,13 @@
       "ignoreBinaries": ["psql"],
       "ignoreDependencies": ["@prisma/client"]
     },
+    "apps/support-service": {
+      "entry": [
+        "src/instrument.ts",
+        "src/knowledge/evaluation/run-knowledge-eval.ts",
+        "test/**/*.e2e-spec.ts"
+      ]
+    },
     "packages/notification-contracts": {
       "entry": ["src/index.ts"]
     },

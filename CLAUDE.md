@@ -10,6 +10,7 @@ Turborepo + pnpm; workspace names use `@bitrate/`.
 | Path | Stack / boundary |
 |---|---|
 | `apps/api` | NestJS, Prisma/PostgreSQL, Redis, BullMQ |
+| `apps/support-service` | NestJS (ESM), own PostgreSQL, RabbitMQ; copy of the API's support module until the switch (ADR-0092) |
 | `apps/web-player` | Next.js App Router, Feature-Sliced Design |
 | `apps/web-artists` | TanStack Start, Vite + Nitro, FSD; no Next.js APIs |
 | `apps/support-chat` | Support chat microfrontend: Vite + React, loaded at runtime by the web apps through MFECP (ADR-0091) |
