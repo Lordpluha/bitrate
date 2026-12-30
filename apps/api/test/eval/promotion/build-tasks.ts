@@ -1,7 +1,6 @@
 import type { GenerationRequest } from '@modules/promotion/ai/generator'
 import {
   buildPlanRequest,
-  dateFacts,
   PLAN_SYSTEM_PROMPT,
   type PlanOutput,
   PlanOutputSchema,
@@ -21,6 +20,7 @@ import {
   type TranslationLanguage,
 } from '@modules/promotion/posts/translation'
 import { z } from 'zod'
+import { ENGLISH_POSTS, type EnglishPost } from './english-posts'
 import type { EvalFixture } from './eval-types'
 
 const EVAL_ARTIST = 'eval'
@@ -61,13 +61,17 @@ export function copyTask({ release, profile }: EvalFixture): GenerationRequest<P
   }
 }
 
-/** One fixed English master per fixture: every model translates the same text. */
-export function englishMaster({ release }: EvalFixture): string {
-  return [
-    `${release.title} by ${release.artistName} is out ${dateFacts(release.scheduledAt)[1]}.`,
-    'I finished it late at night and left the first take in. Save the date and hear it on Bitrate.',
-    '#newmusic #outsoon',
-  ].join('\n')
+/** One fixed English post per fixture: every model translates the same text. */
+export function englishPost({ id }: EvalFixture): EnglishPost {
+  const post = ENGLISH_POSTS[id]
+  if (!post) throw new Error(`Fixture ${id} has no English post to translate`)
+  return post
+}
+
+/** The text sent to the translator, joined as production joins a post and its hashtags. */
+export function englishMaster(fixture: EvalFixture): string {
+  const { text, hashtags } = englishPost(fixture)
+  return `${text}\n\n${hashtags}`
 }
 
 export function translationTask(
@@ -75,6 +79,7 @@ export function translationTask(
   language: TranslationLanguage,
 ): GenerationRequest<{ text: string }> {
   const { release } = fixture
+  const { voiceForm } = englishPost(fixture)
   const source = englishMaster(fixture)
   const terms = glossaryTerms(source, [release.title, ...release.trackTitles, release.artistName])
   return {
@@ -82,7 +87,7 @@ export function translationTask(
     task: 'translate',
     schema: TranslationSchema,
     system: TRANSLATION_SYSTEM_PROMPT,
-    ...buildTranslationRequest(source, language, terms),
+    ...buildTranslationRequest(source, language, terms, voiceForm),
     textOf: (output) => output.text,
     check: (output) => checkTranslation(source, output.text, terms),
   }

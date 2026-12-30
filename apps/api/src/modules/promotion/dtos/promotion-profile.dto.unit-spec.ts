@@ -15,6 +15,12 @@ const issues = (input: unknown) =>
   PromotionProfileSchema.safeParse(input).error?.issues.map((i) => i.message) ?? []
 
 describe('PromotionProfileSchema', () => {
+  it('accepts a known voice form or none, and refuses any other', () => {
+    expect(PromotionProfileSchema.parse(profile).voiceForm).toBeUndefined()
+    expect(issues({ ...profile, voiceForm: 'FEMININE' })).toEqual([])
+    expect(issues({ ...profile, voiceForm: 'OTHER' })).toHaveLength(1)
+  })
+
   it('accepts a complete profile', () => {
     expect(PromotionProfileSchema.safeParse(profile).success).toBe(true)
   })

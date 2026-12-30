@@ -6,9 +6,9 @@ model scores each draft from 1 to 5.
 
 | Set | Plan | Post copy | Translation |
 |---|---|---|---|
-| `current` (production defaults) | Sonnet 5.5 | Sonnet 5.5 | Haiku 5.5 |
+| `current` (production defaults) | Sonnet 5.5 | Sonnet 5.5 | Sonnet 5.5 |
 | `cheaper` | Haiku 5.5 | Haiku 5.5 | Haiku 5.5 |
-| `stronger` | Opus 5.5 | Opus 5.5 | Sonnet 5.5 |
+| `stronger` | Opus 5.5 | Opus 5.5 | Opus 5.5 |
 
 ## Run
 
@@ -36,4 +36,7 @@ counts but is not a provider limit, so also set a spending limit on the key.
   per task. A cheaper model can therefore win one task.
 - **The judge is Opus 5.5,** which also writes the `stronger` drafts and may favour them. Read the
   drafts in the report before changing a default, Ukrainian and Polish above all.
+- **Translations** use a different English post per release (`english-posts.ts`) and the artist's own
+  form (feminine, masculine or neutral). Runs 1 and 2 used one post for all, so their Ukrainian and
+  Polish scores do not compare with later runs.
 - **16 releases are a small sample:** treat a small difference in mean score as a tie.

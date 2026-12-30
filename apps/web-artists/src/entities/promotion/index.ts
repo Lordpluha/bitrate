@@ -28,6 +28,7 @@ export {
   type PromotionTranslation,
   promotionChannels,
   promotionGoals,
+  promotionVoiceForms,
   translationLanguages,
 } from './model/promotion.schema'
 export {
