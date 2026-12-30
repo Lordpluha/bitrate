@@ -6,9 +6,9 @@ const HAIKU = 'anthropic:claude-haiku-5-5'
 
 /** `current` mirrors the defaults in `env.schema.ts`; the others ask if they are worth it. */
 export const CANDIDATES: readonly Candidate[] = [
-  { name: 'current', plan: SONNET, copy: SONNET, translate: HAIKU },
+  { name: 'current', plan: SONNET, copy: SONNET, translate: SONNET },
   { name: 'cheaper', plan: HAIKU, copy: HAIKU, translate: HAIKU },
-  { name: 'stronger', plan: OPUS, copy: OPUS, translate: SONNET },
+  { name: 'stronger', plan: OPUS, copy: OPUS, translate: OPUS },
 ]
 
 /** Scores every candidate. It is also in `stronger`, so read that row's scores with care. */

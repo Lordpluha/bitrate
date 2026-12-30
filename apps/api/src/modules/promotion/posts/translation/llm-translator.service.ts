@@ -17,6 +17,7 @@ export class LlmTranslator implements Translator {
       request.source,
       request.language,
       request.terms,
+      request.voiceForm,
     )
     const result = await this.generator.generate({
       artistId: request.artistId,

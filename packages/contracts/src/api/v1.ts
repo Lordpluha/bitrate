@@ -6038,6 +6038,8 @@ export interface components {
     PromotionGoal: 'STREAMS' | 'FOLLOWERS' | 'BUZZ'
     /** @enum {string} */
     PromotionChannel: 'INSTAGRAM' | 'TIKTOK' | 'TELEGRAM' | 'YOUTUBE_SHORTS'
+    /** @enum {string} */
+    PromotionVoiceForm: 'FEMININE' | 'MASCULINE' | 'NEUTRAL'
     PromotionProfileEntity: {
       goal: components['schemas']['PromotionGoal']
       channels: components['schemas']['PromotionChannel'][]
@@ -6047,6 +6049,7 @@ export interface components {
       audience: string | null
       voiceWords: string[]
       voiceExamples: string[]
+      voiceForm: components['schemas']['PromotionVoiceForm']
       /** Format: date-time */
       updatedAt: string
     }
@@ -6062,6 +6065,11 @@ export interface components {
       voiceWords: string[]
       /** @description Posts the artist wrote */
       voiceExamples: string[]
+      /**
+       * @description How the artist writes about themselves in translations; omitted keeps the saved one
+       * @enum {string}
+       */
+      voiceForm?: 'FEMININE' | 'MASCULINE' | 'NEUTRAL'
     }
     AiAllowanceEntity: {
       /** @description Spent this month, in micro-dollars (US$ 1 = 1,000,000) */

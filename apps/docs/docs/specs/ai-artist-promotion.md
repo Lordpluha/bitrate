@@ -128,7 +128,7 @@ Stored per artist; each field can be overridden for one generation.
   |---|---|---|---|
   | A | Plan generation | Claude Sonnet 5.5 (`claude-sonnet-5-5`); Opus 5.5 if the eval shows a clear gain | Mistral Large 4 |
   | B | Post copy (EN master) | Claude Sonnet 5.5 | Mistral Large 4 |
-  | C | Translation EN→UK/PL | Claude Haiku 5.5 via the `Translator` interface, batch where possible | DeepL adapter behind the same interface |
+  | C | Translation EN→UK/PL | Claude Sonnet 5.5 via the `Translator` interface (Haiku 5.5 until 2026-12-30, see Eval run 2) | DeepL adapter behind the same interface |
   | D | Moderation, validation, classification | Claude Haiku 5.5 | Mistral Small 4 |
 
 - **Providers need a DPA and no training on data**
@@ -225,6 +225,7 @@ Agreed with the product owner in the planning interview (2026-11-10 to 2026-11-1
 | D-5.5 | Monthly AI cost ceiling per artist: $2 Free (hard), $5 Artist (soft) |
 | D-6 | Quotas from day one, before payments exist |
 | D-7 | English master, then translation to target languages (uk, pl; extensible) |
+| D-7.2 | The profile stores how the artist writes about themselves (feminine, masculine or neutral, the default); translations into Ukrainian and Polish follow it. Added on 2026-12-30 after eval run 2 |
 | D-7.1 | Artist edits to a translation are protected; master changes mark them `STALE` |
 | D-8 | Canonical spec is this file; an issue is drafted from it only with the owner's approval |
 | D-9 | Promotion tab in the release workspace plus a Promotion calendar page, as bento tiles |
