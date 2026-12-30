@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       platform:
-        description: Platform filter (all/linux/windows/macos)
+        description: Platform filter (all/linux/windows/macos), or none when the app is not affected
         required: false
         default: all
         type: string
@@ -20,26 +20,30 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      # `none` runs one job that passes at once: a skipped job says neither passed nor failed.
       # Only the requested platforms get a runner. Filtering with step-level `if:` instead still
       # started (and queued) a Windows and a macOS runner on every PR just to skip every step.
       # The same targets as release_apps_reusable.yml: x64 Linux, x64 and cross-compiled ARM64
       # Windows (NSIS only), universal macOS. `windows` builds both Windows architectures.
       matrix:
-        include: ${{ fromJSON(inputs.platform == 'linux' && '[{"os":"ubuntu-latest","platform":"linux","target":"","rust-targets":"","bundles":""}]' || inputs.platform == 'windows' && '[{"os":"windows-latest","platform":"windows","target":"","rust-targets":"","bundles":""},{"os":"windows-latest","platform":"windows-arm64","target":"aarch64-pc-windows-msvc","rust-targets":"aarch64-pc-windows-msvc","bundles":"nsis"}]' || inputs.platform == 'macos' && '[{"os":"macos-latest","platform":"macos","target":"universal-apple-darwin","rust-targets":"aarch64-apple-darwin,x86_64-apple-darwin","bundles":""}]' || '[{"os":"ubuntu-latest","platform":"linux","target":"","rust-targets":"","bundles":""},{"os":"windows-latest","platform":"windows","target":"","rust-targets":"","bundles":""},{"os":"windows-latest","platform":"windows-arm64","target":"aarch64-pc-windows-msvc","rust-targets":"aarch64-pc-windows-msvc","bundles":"nsis"},{"os":"macos-latest","platform":"macos","target":"universal-apple-darwin","rust-targets":"aarch64-apple-darwin,x86_64-apple-darwin","bundles":""}]') }}
+        include: ${{ fromJSON(inputs.platform == 'none' && '[{"os":"ubuntu-latest","platform":"not affected"}]' || inputs.platform == 'linux' && '[{"os":"ubuntu-latest","platform":"linux","target":"","rust-targets":"","bundles":""}]' || inputs.platform == 'windows' && '[{"os":"windows-latest","platform":"windows","target":"","rust-targets":"","bundles":""},{"os":"windows-latest","platform":"windows-arm64","target":"aarch64-pc-windows-msvc","rust-targets":"aarch64-pc-windows-msvc","bundles":"nsis"}]' || inputs.platform == 'macos' && '[{"os":"macos-latest","platform":"macos","target":"universal-apple-darwin","rust-targets":"aarch64-apple-darwin,x86_64-apple-darwin","bundles":""}]' || '[{"os":"ubuntu-latest","platform":"linux","target":"","rust-targets":"","bundles":""},{"os":"windows-latest","platform":"windows","target":"","rust-targets":"","bundles":""},{"os":"windows-latest","platform":"windows-arm64","target":"aarch64-pc-windows-msvc","rust-targets":"aarch64-pc-windows-msvc","bundles":"nsis"},{"os":"macos-latest","platform":"macos","target":"universal-apple-darwin","rust-targets":"aarch64-apple-darwin,x86_64-apple-darwin","bundles":""}]') }}
 
     steps:
       - name: Checkout repository
+        if: ${{ inputs.platform != 'none' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Node.js and pnpm
+        if: ${{ inputs.platform != 'none' }}
         uses: $/.github/actions/setup-node-pnpm
         with:
           install: "false"
 
       # A commit of master: the stable branch is force-pushed, which orphans its commits.
       - name: Setup Rust
+        if: ${{ inputs.platform != 'none' }}
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable
@@ -50,6 +54,7 @@ jobs:
       # since its caches are readable from every branch and PR caches would only crowd the
       # 10 GB repository quota.
       - name: Cache Rust build
+        if: ${{ inputs.platform != 'none' }}
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: apps/desktop/src-tauri -> target
@@ -57,20 +62,23 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/develop' }}
 
       - name: Install Linux system dependencies
-        if: ${{ runner.os == 'Linux' }}
+        if: ${{ inputs.platform != 'none' && runner.os == 'Linux' }}
         timeout-minutes: 15
         uses: $/.github/actions/tauri-linux-deps
 
       - name: Install desktop dependencies
+        if: ${{ inputs.platform != 'none' }}
         run: pnpm install --frozen-lockfile --filter @bitrate/desktop...
 
       # The renderer imports @bitrate/ui-react and @bitrate/player from their built dist.
       - name: Build workspace dependencies
+        if: ${{ inputs.platform != 'none' }}
         # bash on every runner: Windows' default shell would mangle the `^` in the filter.
         shell: bash
         run: pnpm exec turbo run build --filter='@bitrate/desktop^...'
 
       - name: Build desktop app (native)
+        if: ${{ inputs.platform != 'none' }}
         # Compiled into the loopback proxy (src-tauri/src/config.rs); without it the app would
         # call localhost:3000. `vars.DESKTOP_API_URL` overrides it, as ADMIN_API_URL does.
         env:
@@ -85,6 +93,7 @@ jobs:
           pnpm --filter @bitrate/desktop run tauri build ${args[@]+"${args[@]}"}
 
       - name: Upload native artifacts
+        if: ${{ inputs.platform != 'none' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ inputs.artifact-prefix }}-${{ matrix.platform }}
