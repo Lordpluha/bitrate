@@ -1,4 +1,5 @@
 export { DEFAULT_POLICY, type SupportAgentPolicy } from './agent/policy.js'
+export { type RetrievalDeps, searchKnowledge } from './agent/search-knowledge.js'
 export {
   type RespondInput,
   SupportAgent,
