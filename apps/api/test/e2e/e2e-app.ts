@@ -8,6 +8,7 @@ import { StorageModule } from '@infra/storage/storage.module'
 import { AlbumsModule } from '@modules/albums/albums.module'
 import { ArtistsModule } from '@modules/artists/artists.module'
 import { ArtistsAuthModule } from '@modules/artists-auth/artists-auth.module'
+import { DiscoveryModule } from '@modules/discovery/discovery.module'
 import { HistoryModule } from '@modules/history/history.module'
 import { PlaylistsModule } from '@modules/playlists/playlists.module'
 import { SearchModule } from '@modules/search/search.module'
@@ -55,6 +56,7 @@ import { verifyArtistEmail, verifyUserEmail } from '../helpers/db'
     SupportChatModule,
     SupportTelegramModule,
     HistoryModule,
+    DiscoveryModule,
     CacheModule,
     StorageModule,
     ObservabilityModule,
