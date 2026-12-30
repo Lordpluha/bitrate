@@ -12,6 +12,7 @@ infra/k8s/
   overlays/local/   k3d: Traefik on *.bitrate.localhost, SeaweedFS, Mailpit, Secret from .env
   overlays/prod/    k3s: GHCR images, nginx edge (infra/nginx), Cloudflare tunnel, docs, storybook
   components/notifications/     notifications-service, RabbitMQ and their PostgreSQL (ADR-0090)
+  components/support/           support-service and its PostgreSQL (ADR-0092)
   k3d.yaml          the local cluster's definition
 ```
 
@@ -42,7 +43,7 @@ and the web-player and web-artists builds refuse plain-HTTP origins in a deploya
 
 After a rebuild: `task k8s:build && task k8s:restart`. Remove everything: `task k8s:down`.
 Images vanished after the cluster sat stopped (kubelet's image GC on a nearly full disk):
-`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/support-chat:dev bitrate/admin:dev bitrate/notifications-service:dev -c bitrate`.
+`k3d image import -m direct bitrate/api:dev bitrate/web-player:dev bitrate/web-artists:dev bitrate/support-chat:dev bitrate/admin:dev bitrate/notifications-service:dev bitrate/support-service:dev -c bitrate`.
 
 ## Production overlay
 
@@ -82,19 +83,35 @@ kubectl -n bitrate exec rabbitmq-0 -- rabbitmqctl -q -p bitrate list_queues name
 The compose stack (the rollback path) does not run the service: there clients get 404 for
 notifications, and new events wait in the API's `NotificationOutbox` table.
 
-**Alert "Notifications in the DLQ".** An event failed 10 times or did not match its schema. The
-service's logs name the reason (`moved to the DLQ`, `will be retried`), and so does Sentry. Look at
+**Alert "Messages in the DLQ".** The alert names the queue. A message failed 10 times or did not
+match its schema. The service's logs name the reason (`moved to the DLQ`, `will be retried`), and so does Sentry. Look at
 the messages without removing them, fix the cause, deploy, then move them back:
 
 ```sh
-kubectl -n bitrate port-forward rabbitmq-0 15672    # user bitrate; Queues -> notifications_queue.dlq
+kubectl -n bitrate port-forward rabbitmq-0 15672    # user bitrate; Queues -> <queue>.dlq
 ```
 
 There, *Get messages* with *Nack message requeue true* shows them, and *Move messages* to
-`notifications_queue` handles them again; repeats are harmless. Purge the DLQ only if the events may
-be lost.
+the queue without `.dlq` handles them again; repeats are harmless. Purge the DLQ only if the messages
+may be lost. Support queues also drop theirs after 7 days.
 
 **Alert "Notification events not sent".** The API cannot reach the broker. Events wait in the API's `NotificationOutbox` table and go out by themselves.
+
+## Support service
+
+`apps/support-service` with its own PostgreSQL and the broker above (ADR-0092). It needs the secret
+`SUPPORT_POSTGRES_PASSWORD` (`openssl rand -hex 24`, fixed at the first start) and takes an optional
+`SUPPORT_SENTRY_DSN`.
+
+**In production it runs without traffic for now.** The API still answers `/v1/support/*`. The switch
+is adding `services/support.conf` to `infra/nginx/kustomization.yaml` and moving `QDRANT_URL` from
+the API to the service; never give it to both, because they would rebuild one index at once.
+
+The operator API on port 3012 has no sign-in of its own. A NetworkPolicy opens it to `admin-api`
+only; keep it out of every ingress and nginx route.
+
+**Alert "Telegram support replies not sent".** The service cannot reach the broker. Replies wait in
+its `TelegramOutbox` table and go out by themselves.
 
 ## Conventions
 

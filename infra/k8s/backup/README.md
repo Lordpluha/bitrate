@@ -4,6 +4,7 @@
 |---|---|---|
 | `backup-postgres` | every 6 h, `:15` | `pg_dump` → encrypted restic repository `r2:<bucket>/postgres`; keeps 4 latest, 7 daily, 4 weekly, 6 monthly |
 | `backup-notifications` | every 6 h, `:45` | the same for the notifications service's database, under the restic tag `postgres-notifications`, and restores each new dump as a check; exists only where that service runs |
+| `backup-support` | every 6 h from 01:15 | the same for the support service's database, under the tag `postgres-support` |
 | `backup-audio` | daily 03:45 | `rclone sync` of the SeaweedFS media bucket → `r2:<bucket>/audio/current`; removed objects move to `audio/deleted/<date>/` and expire after 30 days |
 | `backup-verify` | Sundays 05:30 | restores the latest dump into a throwaway Postgres, sanity-checks it, `restic check` on 10% of the data |
 
@@ -70,7 +71,8 @@ The dump file is the database in plain form: delete it from the workstation when
 
 For the notifications database the steps are the same, with these differences: scale down
 `notifications-service`, use `restic dump --tag postgres-notifications latest /notifications.dump`
-and the pod `postgres-notifications-0`.
+and the pod `postgres-notifications-0`. For the support database: `support-service`,
+`--tag postgres-support latest /support.dump` and `postgres-support-0`.
 
 ## Restore audio
 

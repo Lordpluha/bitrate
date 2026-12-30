@@ -461,6 +461,8 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           NOTIFICATIONS_SENTRY_DSN: ${{ secrets.NOTIFICATIONS_SENTRY_DSN }}
           NOTIFICATIONS_POSTGRES_PASSWORD: ${{ secrets.NOTIFICATIONS_POSTGRES_PASSWORD }}
+          SUPPORT_POSTGRES_PASSWORD: ${{ secrets.SUPPORT_POSTGRES_PASSWORD }}
+          SUPPORT_SENTRY_DSN: ${{ secrets.SUPPORT_SENTRY_DSN }}
           RABBITMQ_PASSWORD: ${{ secrets.RABBITMQ_PASSWORD }}
           SENTRY_RELEASE: ${{ steps.release-id.outputs.release }}
           SENTRY_ENVIRONMENT: ${{ inputs.environment }}
@@ -506,6 +508,7 @@ jobs:
             TRUST_PROXY_HOPS HEALTH_CHECK_TIMEOUT_MS DEV_MAIL_LOG_TOKENS
             AUDIO_PROCESSING_WORKER_ENABLED RECOMMENDATIONS_ENGINE
             NOTIFICATIONS_POSTGRES_PASSWORD NOTIFICATIONS_SENTRY_DSN RABBITMQ_PASSWORD
+            SUPPORT_POSTGRES_PASSWORD SUPPORT_SENTRY_DSN
             PROMOTION_AI_ENABLED PROMOTION_AI_MONTHLY_LIMIT_USD ANTHROPIC_API_KEY MISTRAL_API_KEY
             OPENAI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET SUPPORT_MONTHLY_BUDGET_USD
             PLAYBACK_KEY_ENCRYPTION_KEY
@@ -579,8 +582,8 @@ jobs:
           if [ -n "${TELEGRAM_WEBHOOK_SECRET:-}" ] && ! printf '%s' "${TELEGRAM_WEBHOOK_SECRET}" | grep -Eq '^[A-Za-z0-9_-]{16,256}$'; then
             bad+=("TELEGRAM_WEBHOOK_SECRET (16-256 characters of A-Z, a-z, 0-9, _ and -)")
           fi
-          # notifications-service (ADR-0085); both passwords end up inside connection URLs.
-          for name in RABBITMQ_PASSWORD NOTIFICATIONS_POSTGRES_PASSWORD; do
+          # The services split out of the API; these passwords end up inside connection URLs.
+          for name in RABBITMQ_PASSWORD NOTIFICATIONS_POSTGRES_PASSWORD SUPPORT_POSTGRES_PASSWORD; do
             printf '%s' "${!name:-}" | grep -Eq '^[A-Za-z0-9]{16,}$' || \
               bad+=("${name} (letters and digits, at least 16: openssl rand -hex 24)")
           done
@@ -856,6 +859,8 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           NOTIFICATIONS_SENTRY_DSN: ${{ secrets.NOTIFICATIONS_SENTRY_DSN }}
           NOTIFICATIONS_POSTGRES_PASSWORD: ${{ secrets.NOTIFICATIONS_POSTGRES_PASSWORD }}
+          SUPPORT_POSTGRES_PASSWORD: ${{ secrets.SUPPORT_POSTGRES_PASSWORD }}
+          SUPPORT_SENTRY_DSN: ${{ secrets.SUPPORT_SENTRY_DSN }}
           RABBITMQ_PASSWORD: ${{ secrets.RABBITMQ_PASSWORD }}
           # Not configuration a human sets anywhere: both are derived per deploy.
           # SENTRY_RELEASE names the released version being started, and
@@ -938,6 +943,10 @@ jobs:
             req NOTIFICATIONS_POSTGRES_PASSWORD
             req RABBITMQ_PASSWORD
             opt NOTIFICATIONS_SENTRY_DSN
+
+            printf '\n# --- Support service (ADR-0092) ---\n'
+            req SUPPORT_POSTGRES_PASSWORD
+            opt SUPPORT_SENTRY_DSN
 
             printf '\n# --- Auth ---\n'
             req JWT_SECRET

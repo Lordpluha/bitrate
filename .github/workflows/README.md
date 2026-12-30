@@ -406,7 +406,7 @@ on the VPS. The develop-branch reference for each:
 |---|---|---|
 | api | `ghcr.io/lordpluha/bitrate/api:develop` | api.yml |
 | notifications-service (k8s only) | `ghcr.io/lordpluha/bitrate/notifications-service:develop` | notifications_service.yml |
-| support-service (not deployed yet) | `ghcr.io/lordpluha/bitrate/support-service:develop` | support_service.yml |
+| support-service (k8s only) | `ghcr.io/lordpluha/bitrate/support-service:develop` | support_service.yml |
 | web-player | `ghcr.io/lordpluha/bitrate/web-player:develop` | web_player.yml |
 | web-artists | `ghcr.io/lordpluha/bitrate/web-artists:develop` | web_artists.yml |
 | admin | `ghcr.io/lordpluha/bitrate/admin:develop` | admin.yml |

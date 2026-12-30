@@ -213,3 +213,20 @@ jobs:
       run-checks: false
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
+
+  support-service:
+    name: support-service
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    uses: $/.github/workflows/support_service_reusable.yml
+    with:
+      push-image: ${{ inputs.push-image }}
+      tags: |
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/support-service:${{ inputs.image-tag }}
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/support-service:${{ github.sha }}
+        ${{ inputs.moving-tag != '' && format('ghcr.io/lordpluha/{0}/support-service:{1}', github.event.repository.name, inputs.moving-tag) || '' }}
+      run-checks: false
+    secrets:
+      turbo-token: ${{ secrets.turbo-token }}

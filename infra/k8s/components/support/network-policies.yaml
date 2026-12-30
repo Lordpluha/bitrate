@@ -1,0 +1,69 @@
+# The operator API on 3012 has no sign-in of its own: only admin-api, which checks the operator, may
+# reach it. 3011 is public.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: support-service-clients
+  namespace: bitrate
+spec:
+  podSelector:
+    matchLabels: { app: support-service }
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - { port: 3011, protocol: TCP }
+    - from:
+        - podSelector:
+            matchLabels: { app: admin-api }
+      ports:
+        - { port: 3012, protocol: TCP }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-support-clients
+  namespace: bitrate
+spec:
+  podSelector:
+    matchLabels: { app: postgres-support }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - { key: app, operator: In, values: [support-service, migrate-support, backup] }
+      ports:
+        - { port: 5432, protocol: TCP }
+---
+# These two add a client to the policies the broker and Qdrant already have.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: rabbitmq-support-service
+  namespace: bitrate
+spec:
+  podSelector:
+    matchLabels: { app: rabbitmq }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: support-service }
+      ports:
+        - { port: 5672, protocol: TCP }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: qdrant-support-service
+  namespace: bitrate
+spec:
+  podSelector:
+    matchLabels: { app: qdrant }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: support-service }
+      ports:
+        - { port: 6333, protocol: TCP }
