@@ -344,3 +344,20 @@ each release translates its own post. All drafts were accepted. **Bold** meets t
   Haiku's neutral translations still showed a gender, none of Sonnet's did.
 - **Post copy is the weak task** in every set, Opus included, so a stronger model does not solve it.
   The judge gives no reasons, so the cause is not known.
+
+## Post prompt check without the API
+
+2026-12-30, after run 3. The post prompt now gets the release type, genres, listeners and goal, and
+asks for one concrete detail and a different angle per channel. No API key was available, so this
+was **not an eval run**: a Claude Code agent on Sonnet wrote all 16 releases in one session with
+the old prompt, another did the same with the new one, and a third agent graded the shuffled pairs
+without knowing which was which. The production checks did not run, and the scores do not count
+towards AC-16.
+
+| Prompt | Mean score | Preferred | Releases with a stock phrase |
+|---|---|---|---|
+| Old | 2.75 | 0 of 16 | 9 |
+| New | 4.00 | 16 of 16 | 0 |
+
+Left to improve: most new posts end on a question, and almost all of them mention the listening
+moment from the profile ("the way home", the same in nearly every fixture).
