@@ -15,7 +15,7 @@ import {
 } from '@modules/promotion/posts/generation'
 import {
   buildTranslationRequest,
-  findMissingTerms,
+  checkTranslation,
   glossaryTerms,
   TRANSLATION_SYSTEM_PROMPT,
   type TranslationLanguage,
@@ -84,6 +84,6 @@ export function translationTask(
     system: TRANSLATION_SYSTEM_PROMPT,
     ...buildTranslationRequest(source, language, terms),
     textOf: (output) => output.text,
-    check: (output) => findMissingTerms(output.text, terms),
+    check: (output) => checkTranslation(source, output.text, terms),
   }
 }

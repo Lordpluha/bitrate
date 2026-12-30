@@ -4,7 +4,7 @@ import { buildTranslationRequest, TRANSLATION_SYSTEM_PROMPT } from './build-tran
 describe('TRANSLATION_SYSTEM_PROMPT', () => {
   it('gives the model one instruction per line', () => {
     const lines = TRANSLATION_SYSTEM_PROMPT.split('\n')
-    expect(lines).toHaveLength(4)
+    expect(lines).toHaveLength(6)
     expect(lines.every((line) => line.trim().length > 0)).toBe(true)
   })
 })
