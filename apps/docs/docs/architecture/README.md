@@ -93,6 +93,9 @@ how to apply it day to day.
 | [0086](./0086-rabbitmq-replaces-bullmq.md) | RabbitMQ 4.4 quorum queues replace BullMQ; at-least-once delivery with outbox and idempotent consumers; schedules on `@nestjs/schedule` + `@nestjs/locks`; support's queues first, the rest queue by queue |
 | [0090](./0090-notifications-service.md) | Notifications as the first extracted service: own database, self-contained events through an outbox in the API, staged production switch |
 | [0091](./0091-support-chat-microfrontend.md) | The support chat as a microfrontend at `support.bitrate.me`, loaded by the web apps at runtime through MFECP |
+| [0092](./0092-architecture-diagrams-as-synced-docs.md) | Architecture diagrams name their source files and last verified commit; `/br-sync-docs` compares and updates them |
+
+The [architecture diagrams](./diagrams/README.md) show the current system by topic.
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.
