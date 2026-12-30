@@ -10,10 +10,12 @@ FROM postgres:16-alpine
 ARG PGVECTOR_VERSION=0.8.7
 ARG PGVECTOR_SHA256=cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85
 
+# apk upgrade takes the security fixes Alpine released after the base image was built.
 # OPTFLAGS="" drops pgvector's default -march=native, so an image built on a CI runner also
 # runs on a host with an older CPU. with_llvm=no skips the JIT bitcode, which would otherwise
 # need the exact clang/llvm version the base image's server was compiled with.
 RUN set -eux; \
+    apk upgrade --no-cache; \
     apk add --no-cache --virtual .pgvector-build build-base; \
     wget -q -O /tmp/pgvector.tar.gz \
       "https://github.com/pgvector/pgvector/archive/refs/tags/v${PGVECTOR_VERSION}.tar.gz"; \

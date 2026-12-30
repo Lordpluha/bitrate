@@ -82,7 +82,7 @@ jobs:
         run: pnpm --filter @bitrate/ui-react run test:unit --coverage --coverage.reporter=lcov
 
       - name: Update coverage badge
-        uses: ./.github/actions/coverage-badge
+        uses: $/.github/actions/coverage-badge
         with:
           lcov: packages/ui-react/coverage/lcov.info
           label: ui-react coverage

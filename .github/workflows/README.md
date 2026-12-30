@@ -376,10 +376,15 @@ launch.
 - security_reusable.yml — one scanner per area, so nothing is reported twice and nothing is
   unowned (the table at the top of the file is the source of truth):
   artifacts (`check:artifacts`), npm deps (`pnpm audit`), Cargo deps + Dockerfile/compose
-  misconfiguration (Trivy fs), secrets (TruffleHog), code (CodeQL TS/JS + Rust), workflows
-  (zizmor), and third-party runtime images (Trivy, schedule only).
+  misconfiguration (Trivy fs), secrets (TruffleHog), code (CodeQL TS/JS + Rust) and workflows
+  (zizmor).
+- scripts/security/check.mjs — the one gate behind them: every finding goes to the job summary,
+  high and critical ones fail the job. A false positive is dismissed in code scanning, an npm
+  advisory without a fix is accepted in `auditConfig` (`pnpm-workspace.yaml`) with its reason.
+- third_party_images.yml — weekly Trivy scan of the images we run but do not build.
 - .github/actions/scan-image — Trivy over the OS packages of an image, called inside the job
-  that built it. **No workflow builds an image just to scan it**, so a pull request builds each
+  that built it. Fails when a high or critical finding has a fixed package; a release only
+  reports. **No workflow builds an image just to scan it**, so a pull request builds each
   image at most once.
 
 ### Monitoring
@@ -388,7 +393,7 @@ launch.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, third_party_images.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 
