@@ -205,7 +205,7 @@ validation fails twice, 503 when no enabled provider is available.
 | AC-13 | No provider package is imported outside the promotion module's model adapter; switching a task's `provider:model` in config needs no code change | Biome rule + unit | Met: Biome import rule and routing unit tests (#588) |
 | AC-14 | Only approved providers (DPA, no training) can be enabled in production configuration, and requests contain no email, listener or payment data | Config validation test; unit test of the context builder | Met: startup validation allows only `anthropic:` and `mistral:` routes (#588); the prompt builders read release and profile fields only (#590, #611) |
 | AC-15 | The listed promotion events are recorded with a schema version | Unit | Met: unit (`PromotionEventsService` callers, #611) |
-| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). Not met: two paid runs on 2026-12-30, no model set reached the mean score, see [Eval run 1](#eval-run-1) and [Eval run 2](#eval-run-2) |
+| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). Partial after three paid runs on 2026-12-30: translations meet the bar, plans (3.81) and post copy (2.88) do not, see [Eval run 3](#eval-run-3) |
 | AC-17 | Pencil designs cover every listed state on desktop and mobile, using library components only, before UI implementation starts | Design review | Met: #577 and #599 (web-artists), #615 (countdown tile on the player artist page) |
 
 ## Decisions and approval
@@ -326,3 +326,21 @@ the change from run 1.
 - **Limit of the translation scores:** all 16 releases share one English text, so they measure one
   first-person sentence many times, not a range of posts.
 - One of Haiku's 16 copy drafts was rejected twice (a release titled "1999").
+
+## Eval run 3
+
+2026-12-30, $2.56 (all three runs: $7.08 of $10). Translations follow the form the artist chose, and
+each release translates its own post. All drafts were accepted. **Bold** meets the bar of 4.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` (Sonnet 5.5 for everything) | 3.81 | 2.88 | **4.19** | **4.38** |
+| `cheaper` (Haiku 5.5) | 2.69 | 2.19 | **4.06** | **4.06** |
+| `stronger` (Opus 5.5) | 3.69 | 2.94 | **4.56** | **4.50** |
+
+- **Translations meet the bar in every set.** The English posts changed too, so the gain over runs 1
+  and 2 is not all due to the new field.
+- **Sonnet and Haiku are close in translation** (0.13 and 0.32 apart). Sonnet stays the default: one of
+  Haiku's neutral translations still showed a gender, none of Sonnet's did.
+- **Post copy is the weak task** in every set, Opus included, so a stronger model does not solve it.
+  The judge gives no reasons, so the cause is not known.
