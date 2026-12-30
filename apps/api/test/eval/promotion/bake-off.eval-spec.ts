@@ -1,14 +1,13 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
 import { createPromotionModels } from '@modules/promotion/ai/generator'
 import { CANDIDATES, JUDGE_MODEL } from './candidates'
 import { candidateTaskCeiling, judgeCeiling } from './estimate-cost'
-import { EVAL_TASKS, type FixtureRun } from './eval-types'
+import { EVAL_TASKS } from './eval-types'
 import { FIXTURES } from './fixtures'
-import { formatReport } from './format-report'
 import { readRunMode } from './read-run-mode'
 import { runFixture } from './run-fixture'
+import { loadRun, saveRun } from './saved-run'
 import { UsageLedger } from './usage-ledger'
 
 const OUT_DIR = join(__dirname, 'results')
@@ -40,18 +39,18 @@ describe('AI promotion bake-off (spec AC-16)', () => {
     'compares the candidates and writes the report',
     async () => {
       if (!mode.paid) return
-      const ledger = new UsageLedger(mode.capMicroUsd)
-      const runs: FixtureRun[] = []
-      const save = (stopped?: string) => {
-        mkdirSync(OUT_DIR, { recursive: true })
-        const report = formatReport({ runs, spentMicroUsd: ledger.spentMicroUsd, stopped })
-        writeFileSync(join(OUT_DIR, 'report.md'), report)
-        writeFileSync(join(OUT_DIR, 'runs.json'), JSON.stringify(runs, null, 2))
-      }
+      const { spentMicroUsd, runs } = loadRun(OUT_DIR)
+      const ledger = new UsageLedger(mode.capMicroUsd, spentMicroUsd)
+      const save = (stopped?: string) =>
+        saveRun(OUT_DIR, { spentMicroUsd: ledger.spentMicroUsd, runs }, stopped)
       try {
         // Fixture by fixture, so a run stopped by its budget still compares every candidate.
         for (const fixture of FIXTURES) {
           for (const candidate of CANDIDATES) {
+            const done = runs.some(
+              (run) => run.fixtureId === fixture.id && run.candidate === candidate.name,
+            )
+            if (done) continue
             const models = createPromotionModels(
               {
                 plan: { primary: candidate.plan },

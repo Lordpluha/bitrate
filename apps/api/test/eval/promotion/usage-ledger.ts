@@ -11,9 +11,12 @@ export class EvalBudgetError extends Error {
 /** Stands in for `AiUsageService`: keeps every call in memory and enforces the spending cap. */
 export class UsageLedger {
   readonly calls: AiCallRecord[] = []
-  spentMicroUsd = 0
 
-  constructor(private readonly capMicroUsd: number) {}
+  /** `spentMicroUsd` starts at what an interrupted run already cost, so the cap covers both. */
+  constructor(
+    private readonly capMicroUsd: number,
+    public spentMicroUsd = 0,
+  ) {}
 
   record(call: AiCallRecord): Promise<number> {
     const cost = costMicroUsd(call.model, call.usage)

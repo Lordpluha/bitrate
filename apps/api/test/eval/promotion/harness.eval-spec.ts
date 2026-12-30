@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
 import type { PromotionModels } from '@modules/promotion/ai/generator'
 import { parseModelRef } from '@modules/promotion/ai/routing'
@@ -8,6 +11,7 @@ import { FIXTURES } from './fixtures'
 import { formatReport } from './format-report'
 import { readRunMode } from './read-run-mode'
 import { runFixture } from './run-fixture'
+import { loadRun, saveRun } from './saved-run'
 import { summariseRuns } from './summarise-runs'
 import { EvalBudgetError, UsageLedger } from './usage-ledger'
 
@@ -93,6 +97,28 @@ describe('eval harness', () => {
 
   it('stops on a provider failure instead of blaming the model', async () => {
     await expect(run([new Error('401')])).rejects.toThrow('No model could serve')
+  })
+
+  it('keeps the drafts when the judge answers unusably twice', async () => {
+    const bad = { plan: 9 }
+    const result = await run([PLAN, COPY, TRANSLATION, TRANSLATION, bad, bad])
+    expect(result.tasks.every((task) => task.accepted)).toBe(true)
+    expect(result.scores).toEqual({ plan: null, copy: null, uk: null, pl: null })
+  })
+
+  it('resumes an interrupted run with its results and spending', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'promotion-eval-'))
+    try {
+      expect(loadRun(dir)).toEqual({ spentMicroUsd: 0, runs: [] })
+      const runs = [await run([PLAN, COPY, TRANSLATION, TRANSLATION, SCORES])]
+      saveRun(dir, { spentMicroUsd: 4_999_999, runs }, 'interrupted')
+      const saved = loadRun(dir)
+      expect(saved).toEqual({ spentMicroUsd: 4_999_999, runs })
+      const ledger = new UsageLedger(5e6, saved.spentMicroUsd)
+      await expect(run([PLAN], ledger)).rejects.toBeInstanceOf(EvalBudgetError)
+    } finally {
+      rmSync(dir, { recursive: true })
+    }
   })
 
   it('makes no call the budget may not cover', async () => {

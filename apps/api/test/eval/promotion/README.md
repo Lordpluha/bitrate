@@ -25,7 +25,9 @@ PROMOTION_EVAL_RUN=yes PROMOTION_EVAL_MAX_USD=<approved budget> ANTHROPIC_API_KE
 ```
 
 Before each task the runner checks that the task's estimated maximum still fits the budget, and
-stops if it does not. The report then says it is incomplete. The estimate assumes generous token
+stops if it does not. The report then says it is incomplete. Run the same command again to
+continue: finished releases and their cost are read from `results/runs.json`. Delete `results/` to
+start over. The estimate assumes generous token
 counts but is not a provider limit, so also set a spending limit on the key.
 
 ## Read the result

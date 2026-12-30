@@ -56,17 +56,25 @@ export async function runFixture(input: RunInput): Promise<FixtureRun> {
 
   const judging = judgeTask(fixture, tasks)
   ledger.assertRoomFor(judgeCeiling(judgeModel, judging.system.length + judging.prompt.length))
-  const { output: judged } = await generator.generate(judging)
-  const accepted = (task: EvalTask) => tasks.some((t) => t.task === task && t.accepted)
+  const judged = await generator
+    .generate(judging)
+    .then(({ output }) => output)
+    .catch((error: unknown) => {
+      // An unreadable verdict leaves the drafts unscored; it must not lose the paid run.
+      if (error instanceof PromotionOutputRejectedError) return null
+      throw error
+    })
+  const scoreOf = (task: EvalTask) =>
+    tasks.some((t) => t.task === task && t.accepted) ? (judged?.[task] ?? null) : null
   return {
     candidate: candidate.name,
     fixtureId: fixture.id,
     tasks,
     scores: {
-      plan: accepted('plan') ? judged.plan : null,
-      copy: accepted('copy') ? judged.copy : null,
-      uk: accepted('uk') ? judged.uk : null,
-      pl: accepted('pl') ? judged.pl : null,
+      plan: scoreOf('plan'),
+      copy: scoreOf('copy'),
+      uk: scoreOf('uk'),
+      pl: scoreOf('pl'),
     },
   }
 }
