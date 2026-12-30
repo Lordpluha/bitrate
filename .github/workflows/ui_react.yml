@@ -16,6 +16,8 @@ on:
       - 'packages/ui-react/**'
       - 'packages/tailwind/**'
       - 'turbo.json'
+      # A Base UI update reaches the components through the lockfile alone.
+      - 'pnpm-lock.yaml'
       - '.github/workflows/ui_react.yml'
       - '.github/workflows/ui_react_reusable.yml'
   workflow_dispatch:
