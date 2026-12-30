@@ -14,6 +14,8 @@ type UngroundedKind =
   | 'achievement'
   /** A glossary term the output dropped or translated (checked by the caller). */
   | 'term'
+  /** A source sentence a translation left in English (checked by the caller). */
+  | 'untranslated'
 
 export interface UngroundedClaim {
   kind: UngroundedKind

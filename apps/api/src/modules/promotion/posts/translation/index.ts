@@ -1,5 +1,5 @@
 export { buildTranslationRequest, TRANSLATION_SYSTEM_PROMPT } from './build-translation-request'
-export { findMissingTerms } from './find-missing-terms'
+export { checkTranslation } from './check-translation'
 export { glossaryTerms } from './glossary-terms'
 export { LlmTranslator } from './llm-translator.service'
 export {

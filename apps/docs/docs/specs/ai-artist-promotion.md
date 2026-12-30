@@ -205,7 +205,7 @@ validation fails twice, 503 when no enabled provider is available.
 | AC-13 | No provider package is imported outside the promotion module's model adapter; switching a task's `provider:model` in config needs no code change | Biome rule + unit | Met: Biome import rule and routing unit tests (#588) |
 | AC-14 | Only approved providers (DPA, no training) can be enabled in production configuration, and requests contain no email, listener or payment data | Config validation test; unit test of the context builder | Met: startup validation allows only `anthropic:` and `mistral:` routes (#588); the prompt builders read release and profile fields only (#590, #611) |
 | AC-15 | The listed promotion events are recorded with a schema version | Unit | Met: unit (`PromotionEventsService` callers, #611) |
-| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Pending: the eval waits for the owner to approve its budget |
+| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). Not met: two paid runs on 2026-12-30, no model set reached the mean score, see [Eval run 1](#eval-run-1) and [Eval run 2](#eval-run-2) |
 | AC-17 | Pencil designs cover every listed state on desktop and mobile, using library components only, before UI implementation starts | Design review | Met: #577 and #599 (web-artists), #615 (countdown tile on the player artist page) |
 
 ## Decisions and approval
@@ -258,7 +258,10 @@ and run through `.claude/scripts/run-heavy.py`.
 3. **Eval bake-off.** 15–20 release fixtures (synthetic plus the owner's real releases),
    a runner script outside the production app, and an automatic grader (schema, grounding,
    glossary, length, LLM judge). Run only after the owner approves the budget. The resulting
-   choice of models goes into the config defaults and AC-16.
+   choice of models goes into the config defaults and AC-16. **Runner built**
+   (`apps/api/test/eval/promotion`), run 1 is recorded under [Eval run 1](#eval-run-1). It compares Anthropic models only:
+   the privacy policy names no other promotion provider, and `gpt-6.1-sol` is not an approved one
+   (ADR-0076). Its fixtures are synthetic; the owner's real releases are not included.
 4. **Pencil designs** in `pencil/web-artist-design*`: profile form, Promotion tab, step and
    post editors, translations, calendar, and every state in AC-17. **Drafted in #577**;
    the countdown tile on the player's artist page was drawn in #615.
@@ -282,3 +285,43 @@ and run through `.claude/scripts/run-heavy.py`.
 
 Dependencies: 1 → 2 → 3 decide the defaults, but steps 4–7 can start against the fake
 provider in parallel with 3. Step 8 needs 4 and 6. Step 9 needs 6.
+
+## Eval run 1
+
+2026-12-30, 16 synthetic releases, $2.13 of the $10 budget. Bar: 95 % accepted and a mean score of 4
+(judge: Opus 5.5, 1 to 5). Every set had 100 % of its drafts accepted; none reached a mean of 4.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` (Sonnet 5.5, Haiku 5.5 for translation) | 3.50 | 2.81 | 3.31 | 3.00 |
+| `cheaper` (Haiku 5.5) | 2.38 | 2.50 | 3.31 | 2.88 |
+| `stronger` (Opus 5.5, Sonnet 5.5 for translation) | 3.25 | 3.13 | 3.50 | 3.13 |
+
+The defaults stay: Haiku is clearly weaker at plans, and Opus is within 0.35 of Sonnet on 16 releases.
+Reading the drafts showed faults in the prompts and checks, fixed after the run:
+
+- Two Polish "translations" came back in English and were accepted.
+- Translations guessed the musician's gender or wrote both forms, and some kept the English "by".
+- Haiku copied the artist's example post into new posts as if it were about the new release.
+- Drafts invented how a release was made or what it is about; one tagged an unreleased track `#OutNow`.
+- After a dropped term, the retry told the model to remove it instead of putting it back.
+
+## Eval run 2
+
+2026-12-30, the same releases after the fixes above, $2.39 (both runs: $4.52 of $10). In brackets:
+the change from run 1.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` | 3.88 (+0.38) | 3.06 (+0.25) | 2.88 (-0.43) | 2.56 (-0.44) |
+| `cheaper` | 2.88 (+0.50) | 2.47 (-0.03) | 2.88 (-0.43) | 2.56 (-0.32) |
+| `stronger` | 3.88 (+0.63) | 2.94 (-0.19) | 3.25 (-0.25) | 3.06 (-0.07) |
+
+- **Plans improved in every set.** Changes in copy are within the noise of 16 releases.
+- **Translations have fewer errors but read worse.** None came back in English, and one of 96 still
+  showed a gender (up to all of them in run 1). Avoiding it pushes the models into stiff passives
+  ("завершено", "ukończono"). Asking the artist which form they use would remove the cause.
+- **Sonnet 5.5 translated better than Haiku 5.5** in both languages and both runs.
+- **Limit of the translation scores:** all 16 releases share one English text, so they measure one
+  first-person sentence many times, not a range of posts.
+- One of Haiku's 16 copy drafts was rejected twice (a release titled "1999").

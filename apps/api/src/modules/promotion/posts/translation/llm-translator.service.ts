@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { z } from 'zod'
 import { PromotionGenerator } from '../../ai/generator'
 import { buildTranslationRequest, TRANSLATION_SYSTEM_PROMPT } from './build-translation-request'
-import { findMissingTerms } from './find-missing-terms'
+import { checkTranslation } from './check-translation'
 import type { TranslationRequest, Translator } from './translator'
 
 const TranslationOutputSchema = z.object({ text: z.string().min(1) })
@@ -26,7 +26,7 @@ export class LlmTranslator implements Translator {
       prompt,
       facts,
       textOf: (output) => output.text,
-      check: (output) => findMissingTerms(output.text, request.terms),
+      check: (output) => checkTranslation(request.source, output.text, request.terms),
     })
     return { text: result.output.text, model: result.model }
   }
