@@ -29,6 +29,12 @@ describe('correctionFor', () => {
     )
   })
 
+  it('asks for English when a draft was in another language', () => {
+    expect(correctionFor([{ kind: 'language', value: 'нова тиха пісня' }])).toBe(
+      '\n\nYour previous answer was not in English: "нова тиха пісня". Write every draft in English.',
+    )
+  })
+
   it('gives each kind its own paragraph', () => {
     const text = correctionFor([
       { kind: 'term', value: 'Bitrate' },

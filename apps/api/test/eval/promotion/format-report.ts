@@ -37,7 +37,7 @@ export function formatReport({ runs, spentMicroUsd, stopped }: ReportInput): str
     `### ${run.fixtureId} · ${run.candidate}`,
     ...run.tasks.map(
       (task) =>
-        `**${task.task}** (score ${run.scores[task.task] ?? 'n/a'})\n\n~~~text\n${task.text || 'REJECTED'}\n~~~`,
+        `**${task.task}** (score ${run.scores[task.task] ?? 'n/a'}) ${run.reasons?.[task.task] ?? ''}\n\n~~~text\n${task.text || 'REJECTED'}\n~~~`,
     ),
   ])
   return [

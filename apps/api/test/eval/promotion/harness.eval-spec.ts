@@ -10,6 +10,7 @@ import type { FixtureRun } from './eval-types'
 import { FIXTURES } from './fixtures'
 import { formatReport } from './format-report'
 import { readRunMode } from './read-run-mode'
+import { readTasks } from './read-tasks'
 import { runFixture } from './run-fixture'
 import { loadRun, saveRun } from './saved-run'
 import { summariseRuns } from './summarise-runs'
@@ -33,7 +34,9 @@ const step = (offsetDays: number, title: string) => ({
 const PLAN = { steps: [step(-7, 'Share a hook'), step(0, 'Tell friends'), step(7, 'Say thanks')] }
 const COPY = { posts: [{ channel: 'INSTAGRAM', text: 'Afterglow is coming.', hashtags: [] }] }
 const TRANSLATION = { text: 'Afterglow, Luma Vale. Bitrate. #newmusic #outsoon' }
+const REASONS = { plan: 'Too many steps.', copy: 'Fine.', uk: 'Stiff.', pl: 'Stiff.' }
 const SCORES = { plan: 4, copy: 5, uk: 4, pl: 3 }
+const VERDICT = { ...SCORES, reasons: REASONS }
 const usage = {
   inputTokens: { total: 1_000, noCache: 1_000, cacheRead: undefined, cacheWrite: undefined },
   outputTokens: { total: 100, text: 100, reasoning: undefined },
@@ -73,22 +76,39 @@ const run = (answers: readonly (object | Error)[], ledger = new UsageLedger(5e6)
 describe('eval harness', () => {
   it('runs every task through the production checks and keeps the judge scores', async () => {
     const ledger = new UsageLedger(5e6)
-    const result = await run([PLAN, COPY, TRANSLATION, TRANSLATION, SCORES], ledger)
+    const result = await run([PLAN, COPY, TRANSLATION, TRANSLATION, VERDICT], ledger)
     expect(result.tasks.every((task) => task.accepted && task.firstTry)).toBe(true)
     expect(result.scores).toEqual(SCORES)
+    expect(result.reasons).toEqual(REASONS)
     expect(ledger.calls).toHaveLength(5)
     expect(ledger.spentMicroUsd).toBeGreaterThan(0)
   })
 
+  it('runs only the tasks asked for and reports only those', async () => {
+    expect(readTasks(undefined)).toHaveLength(4)
+    expect(() => readTasks('copy,posts')).toThrow('posts')
+    const result = await runFixture({
+      candidate,
+      fixture,
+      models: scripted([COPY, VERDICT]),
+      judgeModel: JUDGE_MODEL,
+      ledger: new UsageLedger(5e6),
+      only: readTasks('copy'),
+    })
+    expect(result.tasks.map((task) => task.task)).toEqual(['copy'])
+    expect(result.scores).toEqual({ plan: null, copy: 5, uk: null, pl: null })
+    expect(summariseRuns([result])[0]?.tasks.map((task) => task.task)).toEqual(['copy'])
+  })
+
   it('counts a corrected answer as accepted but not at the first try', async () => {
     const invented = { posts: [{ channel: 'INSTAGRAM', text: 'Over 90,000 fans.', hashtags: [] }] }
-    const result = await run([PLAN, invented, COPY, TRANSLATION, TRANSLATION, SCORES])
+    const result = await run([PLAN, invented, COPY, TRANSLATION, TRANSLATION, VERDICT])
     expect(result.tasks[1]).toMatchObject({ task: 'copy', accepted: true, firstTry: false })
   })
 
   it('records a twice-rejected translation as a failure without a score', async () => {
     const dropped = { text: 'Післясвітіння вже скоро.' }
-    const result = await run([PLAN, COPY, dropped, dropped, TRANSLATION, SCORES])
+    const result = await run([PLAN, COPY, dropped, dropped, TRANSLATION, VERDICT])
     expect(result.tasks[2]).toMatchObject({ task: 'uk', accepted: false, text: '' })
     expect(result.scores.uk).toBeNull()
     const uk = summariseRuns([result])[0]?.tasks.find((task) => task.task === 'uk')
@@ -110,7 +130,7 @@ describe('eval harness', () => {
     const dir = mkdtempSync(join(tmpdir(), 'promotion-eval-'))
     try {
       expect(loadRun(dir)).toEqual({ spentMicroUsd: 0, runs: [] })
-      const runs = [await run([PLAN, COPY, TRANSLATION, TRANSLATION, SCORES])]
+      const runs = [await run([PLAN, COPY, TRANSLATION, TRANSLATION, VERDICT])]
       saveRun(dir, { spentMicroUsd: 4_999_999, runs }, 'interrupted')
       const saved = loadRun(dir)
       expect(saved).toEqual({ spentMicroUsd: 4_999_999, runs })
@@ -128,7 +148,7 @@ describe('eval harness', () => {
   })
 
   it('reports an incomplete run as such', async () => {
-    const runs: FixtureRun[] = [await run([PLAN, COPY, TRANSLATION, TRANSLATION, SCORES])]
+    const runs: FixtureRun[] = [await run([PLAN, COPY, TRANSLATION, TRANSLATION, VERDICT])]
     const report = formatReport({ runs, spentMicroUsd: 10_000, stopped: 'budget' })
     expect(report).toContain('**Incomplete run:** budget')
     expect(report).toContain('| current | plan | 1 | 100% | 100% | 4.00 | 4 |')
