@@ -34,7 +34,7 @@ describe('Select integration', () => {
       </Select>,
     )
     await userEvent.click(screen.getByRole('combobox'))
-    const option = await screen.findByText('Option B')
+    const option = await screen.findByRole('option', { name: 'Option B' })
     await userEvent.click(option)
     await waitFor(() => expect(onValueChange).toHaveBeenCalledWith('b', expect.anything()))
   })
