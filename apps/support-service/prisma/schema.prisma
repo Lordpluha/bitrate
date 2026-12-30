@@ -1,0 +1,159 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Who a support conversation serves: listeners (web-player) or artists (web-artists).
+enum SupportAudience {
+  LISTENER
+  ARTIST
+}
+
+/// The channel a support conversation runs in (ADR-0074).
+enum SupportChannel {
+  WEB
+  TELEGRAM
+  WHATSAPP
+  INSTAGRAM
+}
+
+/// Who answers the conversation now: the assistant, an operator, or nobody (resolved).
+enum SupportConversationState {
+  BOT
+  WAITING_OPERATOR
+  OPERATOR
+  RESOLVED
+}
+
+/// Author of a support message.
+enum SupportMessageRole {
+  USER
+  ASSISTANT
+  OPERATOR
+}
+
+/// How the assistant's reply went, for the knowledge gaps view: `UNGROUNDED` answered without
+/// sources (often "I could not find that"), `HANDED_OFF` passed the user to an operator.
+enum SupportReplyOutcome {
+  ANSWERED
+  UNGROUNDED
+  HANDED_OFF
+}
+
+/// Whether a handed-off conversation still needs an operator.
+enum SupportTicketStatus {
+  OPEN
+  RESOLVED
+}
+
+/// A conversation with the support assistant. Deleted 90 days after its last message
+/// (retention, #567), and with the user's account (`user.purged`). `userId` points at a user in
+/// the API's database, so there is no foreign key (ADR-0085).
+model SupportConversation {
+  id             String                   @id @default(uuid(7)) @db.Uuid
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @default(now()) @updatedAt
+  audience       SupportAudience
+  channel        SupportChannel           @default(WEB)
+  /// `en`, `uk` or `pl`.
+  locale         String                   @db.VarChar(8)
+  state          SupportConversationState @default(BOT)
+  /// sha256 of the guest access token; the token itself is shown to the guest only once.
+  guestTokenHash String?                  @unique
+  userId         String?                  @db.Uuid
+  /// The messenger chat a conversation runs in (Telegram chat id); one conversation per contact.
+  externalId     String?                  @db.VarChar(64)
+  /// Model tokens spent in this conversation, for the per-conversation cap.
+  inputTokens    Int                      @default(0)
+  outputTokens   Int                      @default(0)
+  lastMessageAt  DateTime                 @default(now())
+
+  messages SupportMessage[]
+  ticket   SupportTicket?
+
+  @@unique([channel, externalId])
+  @@index([userId])
+  @@index([lastMessageAt])
+}
+
+model SupportMessage {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  createdAt      DateTime            @default(now())
+  conversationId String              @db.Uuid
+  conversation   SupportConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           SupportMessageRole
+  text           String
+  /// Knowledge sources shown under an assistant answer: `[{ chunkId, title, url? }]`.
+  citations      Json?
+  /// Set on assistant replies written since the knowledge gaps view; null on older ones.
+  outcome        SupportReplyOutcome?
+
+  @@index([conversationId, createdAt])
+  @@index([outcome, createdAt])
+}
+
+/// A conversation handed to an operator. One per conversation; reopened on a new handoff.
+model SupportTicket {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @default(now()) @updatedAt
+  conversationId String              @unique @db.Uuid
+  conversation   SupportConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  /// The assistant's one-sentence summary of what the user needs.
+  reason         String
+  status         SupportTicketStatus @default(OPEN)
+  resolvedAt     DateTime?
+
+  @@index([status, createdAt])
+}
+
+/// Model spend of one calendar month (UTC), in micro-dollars.
+model SupportSpend {
+  /// `2026-12`.
+  month    String @id @db.VarChar(7)
+  microUsd BigInt @default(0)
+}
+
+/// Exclusive right to do something until `expiresAt`: one turn per conversation, one scheduled run.
+model Lease {
+  key       String   @id @db.VarChar(128)
+  owner     String   @db.Uuid
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+/// Messages of one messenger contact in one minute.
+model ContactRate {
+  /// `telegram:<chat id>:<minute>`.
+  key       String   @id @db.VarChar(128)
+  count     Int      @default(1)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+/// A Telegram update whose turn has started. A repeat must not run, or pay for, the model again.
+model HandledTelegramUpdate {
+  updateId  BigInt   @id
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Messages waiting to be published to the broker, written with the change that causes them.
+model TelegramOutbox {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  createdAt   DateTime @default(now())
+  payload     Json
+  attempts    Int      @default(0)
+  availableAt DateTime @default(now())
+
+  @@index([availableAt])
+}

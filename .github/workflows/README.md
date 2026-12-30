@@ -71,6 +71,11 @@ by the Expo workflow action.
 - notifications_service_reusable.yml — Docker build, and beside it lint, types and e2e tests on
   a real RabbitMQ and PostgreSQL.
 
+### Support service
+- support_service.yml — entry workflow for apps/support-service, support-core and the help articles.
+- support_service_reusable.yml — Docker build, and beside it lint, types, unit, Qdrant and e2e
+  tests on a real RabbitMQ and PostgreSQL.
+
 ### Web Player
 - web_player.yml — Web Player pipeline entry workflow.
 - web_player_reusable.yml — Biome, typecheck, Vitest, Playwright E2E, and Docker build.
@@ -388,7 +393,7 @@ launch.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- Entry workflows: admin.yml, api.yml, notifications_service.yml, support_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 
@@ -401,6 +406,7 @@ on the VPS. The develop-branch reference for each:
 |---|---|---|
 | api | `ghcr.io/lordpluha/bitrate/api:develop` | api.yml |
 | notifications-service (k8s only) | `ghcr.io/lordpluha/bitrate/notifications-service:develop` | notifications_service.yml |
+| support-service (not deployed yet) | `ghcr.io/lordpluha/bitrate/support-service:develop` | support_service.yml |
 | web-player | `ghcr.io/lordpluha/bitrate/web-player:develop` | web_player.yml |
 | web-artists | `ghcr.io/lordpluha/bitrate/web-artists:develop` | web_artists.yml |
 | admin | `ghcr.io/lordpluha/bitrate/admin:develop` | admin.yml |

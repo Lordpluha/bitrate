@@ -98,6 +98,26 @@ services:
     networks:
       - bitrate-network
 
+  # Database of apps/support-service (ADR-0092).
+  postgres_support:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: support
+    ports:
+      - "127.0.0.1:${SUPPORT_POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - postgres_support_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d support"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bitrate-network
+
   # Database of the API's test suites (test:db:* scripts, port 5433), kept apart from the dev
   # data above.
   postgres_test:
@@ -799,6 +819,7 @@ volumes:
     driver: local
   postgres_test_data:
   postgres_notifications_data:
+  postgres_support_data:
     driver: local
   redis_data:
     driver: local

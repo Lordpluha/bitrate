@@ -1125,6 +1125,133 @@ importers:
         specifier: ^5.0.3
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3(@noble/hashes@2.4.0))(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))
 
+  apps/support-service:
+    dependencies:
+      '@bitrate/notification-contracts':
+        specifier: workspace:*
+        version: link:../../packages/notification-contracts
+      '@bitrate/support-core':
+        specifier: workspace:*
+        version: link:../../packages/support-core
+      '@nestjs/common':
+        specifier: ^12.0.1
+        version: 12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
+      '@nestjs/config':
+        specifier: ^12.0.1
+        version: 12.1.2(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: ^12.0.1
+        version: 12.7.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
+      '@nestjs/jwt':
+        specifier: ^12.0.2
+        version: 12.0.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))
+      '@nestjs/microservices':
+        specifier: ^12.7.6
+        version: 12.7.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/platform-express@12.7.6)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
+      '@nestjs/platform-express':
+        specifier: ^12.1.2
+        version: 12.7.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(rxjs@7.8.2)(supports-color@11.0.0)
+      '@nestjs/schedule':
+        specifier: ^12.0.5
+        version: 12.0.5(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(supports-color@11.0.0)
+      '@nestjs/swagger':
+        specifier: ^12.0.2
+        version: 12.2.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(supports-color@11.0.0)(typescript@6.0.3)
+      '@nestjs/throttler':
+        specifier: ^6.7.1
+        version: 6.8.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(supports-color@11.0.0)
+      '@prisma/adapter-pg':
+        specifier: ^7.10.0
+        version: 7.10.1
+      '@prisma/client':
+        specifier: ^7.10.0
+        version: 7.10.1(prisma@7.10.1(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(magicast@0.5.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(typescript@6.0.3)
+      '@prometheus-io/client':
+        specifier: ^0.16.1
+        version: 0.16.1
+      '@qdrant/js-client-rest':
+        specifier: ^1.20.0
+        version: 1.21.0(typescript@6.0.3)
+      '@sentry/nestjs':
+        specifier: ^11.5.0
+        version: 11.29.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(rollup@4.64.2)(supports-color@11.0.0)(webpack@5.112.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.13)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3))
+      amqp-connection-manager:
+        specifier: ^5.0.1
+        version: 5.0.1(amqplib@2.4.5)
+      amqplib:
+        specifier: ^2.4.5
+        version: 2.4.5
+      cookie-parser:
+        specifier: ^1.4.7
+        version: 1.4.7
+      helmet:
+        specifier: ^9.0.0
+        version: 9.0.0
+      nestjs-pino:
+        specifier: ^5.3.1
+        version: 5.3.2(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(pino-http@11.0.0)(pino@10.4.0)(rxjs@7.8.2)(supports-color@11.0.0)
+      nestjs-zod:
+        specifier: ^5.6.0
+        version: 5.6.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/swagger@12.2.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(supports-color@11.0.0)(typescript@6.0.3))(rxjs@7.8.2)(zod@4.6.7)
+      prisma:
+        specifier: ^7.10.0
+        version: 7.10.1(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(magicast@0.5.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+      reflect-metadata:
+        specifier: ^0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: ^7.8.1
+        version: 7.8.2
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@biomejs/biome':
+        specifier: 2.6.4
+        version: 2.6.4
+      '@nestjs/cli':
+        specifier: ^12.0.0
+        version: 12.1.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/cli@0.8.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(chokidar@6.0.0)(supports-color@11.0.0))(@swc/core@1.16.32(@swc/helpers@0.5.24))(@types/node@26.6.12)(fork-ts-checker-webpack-plugin@9.1.0(typescript@6.0.3)(webpack@5.112.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.13)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)))(prettier@3.10.3)(tsconfig-paths-webpack-plugin@4.2.0)(webpack@5.112.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.13)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3))
+      '@nestjs/schematics':
+        specifier: ^12.0.0
+        version: 12.1.0(chokidar@6.0.0)(prettier@3.10.3)
+      '@nestjs/testing':
+        specifier: ^12.0.1
+        version: 12.7.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(supports-color@11.0.0)
+      '@types/cookie-parser':
+        specifier: ^1.4.10
+        version: 1.4.10(@types/express@5.0.6)
+      '@types/express':
+        specifier: ^5.0.6
+        version: 5.0.6
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      '@types/supertest':
+        specifier: ^7.2.1
+        version: 7.2.1
+      '@vitest/coverage-v8':
+        specifier: ^5.0.3
+        version: 5.1.2(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/ui@5.1.2)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      oxlint:
+        specifier: ^1.58.0
+        version: 1.100.0(oxlint-tsgolint@7.1.2000)
+      oxlint-tsgolint:
+        specifier: ^7.0.2001
+        version: 7.1.2000
+      supertest:
+        specifier: ^7.3.1
+        version: 7.3.2(supports-color@11.0.0)
+      typescript:
+        specifier: ^6.0.2
+        version: 6.0.3
+      vite:
+        specifier: 8.3.7
+        version: 8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.0.3
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3(@noble/hashes@2.4.0))(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@11.0.0))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.16)(yaml@2.9.1))
+
   apps/web-artists:
     dependencies:
       '@bitrate/player':
@@ -6310,6 +6437,13 @@ packages:
       '@nestjs/core': ^12.0.0
       rxjs: ^7.1.0
 
+  '@nestjs/schedule@12.0.5':
+    resolution: {integrity: sha512-EgcsKCy/DqQyRkDlo8NYYbAKAq9GOIwVMnDhCWyOxvcYcHWJeDmY9FGsjXTpiLlwfHOFvhbudmMHbTWBZkBufQ==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      '@nestjs/common': ^11.0.0 || ^12.0.0
+      '@nestjs/core': ^11.0.0 || ^12.0.0
+
   '@nestjs/schematics@12.1.0':
     resolution: {integrity: sha512-WfR+Cw8oGSpo9NnSmTjqRAq+21GmSzcCo1PzQVtw8YNK1aCARdiw54bYq0S0mUMDSriloftbcBZDulzptpfxoQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
@@ -10359,6 +10493,9 @@ packages:
   '@types/lodash@4.17.25':
     resolution: {integrity: sha512-+K1NIO8I+F9/wNulfVvu23QYd0Pe9/OCqRrim4NoYIf1VoEDL90Ve4ClzpyqBLc7NpGGWRvYNCKZ1BE/Jpf8dQ==}
 
+  '@types/luxon@3.7.6':
+    resolution: {integrity: sha512-6KSjliQAXK8ZLgFQO4B7iE4Rpf/B3rItzCFuXezBY/XIAGxOdLd7vRNK9/StRPwiS/yJsVbB7HKpW46B8tcEuQ==}
+
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
 
@@ -12352,6 +12489,10 @@ packages:
   cron-parser@5.11.0:
     resolution: {integrity: sha512-xdyeE3iQWwgRPaS3DJfVD/ZJ5doAdR6xZ8nSXxwWhfupKAUJ32kJKSYGycYl7BWNWoZUXsXKnizs/GcR2DkHyA==}
     engines: {node: '>=18'}
+
+  cron@4.4.0:
+    resolution: {integrity: sha512-fkdfq+b+AHI4cKdhZlppHveI/mgz2qpiYxcm+t5E5TsxX7QrLS1VE0+7GENEk9z0EeGPcpSciGv6ez24duWhwQ==}
+    engines: {node: '>=18.x'}
 
   croner@10.0.1:
     resolution: {integrity: sha512-ixNtAJndqh173VQ4KodSdJEI6nuioBWI0V1ITNKhZZsO0pEMoDxz539T4FTTbSZ/xIOSuDnzxLVRqBVSvPNE2g==}
@@ -27658,6 +27799,17 @@ snapshots:
       - ioredis
       - supports-color
 
+  '@nestjs/schedule@12.0.5(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(supports-color@11.0.0)':
+    dependencies:
+      '@nestjs/common': 12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
+      '@nestjs/core': 12.7.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
+      cron: 4.4.0
+    transitivePeerDependencies:
+      - '@nestjs/microservices'
+      - '@nestjs/platform-express'
+      - ioredis
+      - supports-color
+
   '@nestjs/schematics@12.1.0(chokidar@5.0.0)(prettier@3.10.3)':
     dependencies:
       '@angular-devkit/core': 22.3.0(chokidar@5.0.0)
@@ -31691,6 +31843,8 @@ snapshots:
 
   '@types/lodash@4.17.25': {}
 
+  '@types/luxon@3.7.6': {}
+
   '@types/mdast@4.0.4':
     dependencies:
       '@types/unist': 3.0.3
@@ -34281,6 +34435,11 @@ snapshots:
 
   cron-parser@5.11.0:
     dependencies:
+      luxon: 3.7.2
+
+  cron@4.4.0:
+    dependencies:
+      '@types/luxon': 3.7.6
       luxon: 3.7.2
 
   croner@10.0.1: {}
@@ -40063,6 +40222,14 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       '@nestjs/swagger': 12.2.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(supports-color@10.2.2)(typescript@6.0.3)
+
+  nestjs-zod@5.6.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/swagger@12.2.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(supports-color@11.0.0)(typescript@6.0.3))(rxjs@7.8.2)(zod@4.6.7):
+    dependencies:
+      '@nestjs/common': 12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
+      rxjs: 7.8.2
+      zod: 4.6.7
+    optionalDependencies:
+      '@nestjs/swagger': 12.2.0(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.7.6)(@nestjs/microservices@12.7.6)(@nestjs/platform-express@12.7.6)(ioredis@6.2.0(supports-color@11.0.0))(reflect-metadata@0.2.2)(supports-color@11.0.0)(typescript@6.0.3)
 
   next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

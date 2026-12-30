@@ -89,6 +89,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 |---|---|---|
 | `apps/api` | Zod, `apps/api/env.schema.ts` — падает на старте | 31 переменная схемы + 3 в обход неё |
 | `apps/notifications-service` | Zod, `src/config/env.schema.ts` — падает на старте | переменные [своего раздела](#appsnotifications-service) |
+| `apps/support-service` | Zod, `src/config/env.schema.ts` — падает на старте | переменные [своего раздела](#appssupport-service) |
 | `apps/web-player` | Zod, `apps/web-player/env.schema.ts` — падает на сборке | 6 переменных схемы + 5 сборочных |
 | `apps/web-artists` | Zod, `apps/web-artists/env.schema.ts` | 3 переменные схемы + 1 в обход неё |
 | `apps/desktop` | нет | только `TAURI_DEV_HOST`, и тот ставит Tauri |
@@ -206,6 +207,24 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `TRUST_PROXY_HOPS` | `0` | Сколько прокси стоит перед сервисом |
 | `METRICS_TOKEN` · `SENTRY_DSN` | нет | Как в API; у сервиса свой проект Sentry |
 
+## `apps/support-service`
+
+В проде пока работает копия поддержки внутри `apps/api`, поэтому там нужны переменные из его раздела.
+
+| Переменная | Обязательна | Описание |
+|---|---|---|
+| `DATABASE_URL` | да | Собственная база сервиса, не база API |
+| `RABBITMQ_URL` | да | Брокер, тот же, что у API, вместе с vhost |
+| `JWT_SECRET` · `JWT_ACCESS_EXPIRES_IN` | да · `5m` | Должны совпадать со значениями API, иначе вошедшие пользователи считаются гостями |
+| `PORT` · `INTERNAL_PORT` | `3011` · `3012` | Публичный порт и порт операторского API. Второй доступен только admin-api, наружу его не открывать |
+| `WEB_HOST` · `USER_WEB_HOST` · `ARTIST_WEB_HOST` | `http://localhost:3001` · нет · `http://localhost:3002` | Origin web-player и web-artists для CORS; `USER_WEB_HOST` важнее `WEB_HOST` |
+| `TRUST_PROXY_HOPS` | `0` | Сколько прокси стоит перед сервисом |
+| `QDRANT_URL` · `QDRANT_API_KEY` · `OPENAI_API_KEY` · `ANTHROPIC_API_KEY` · `SUPPORT_CHAT_MODEL` · `SUPPORT_EMBED_MODEL` | нет | Как в API. Без ассистента каждый диалог сразу передаётся оператору |
+| `SUPPORT_MONTHLY_BUDGET_USD` | `10` | Месячный расход на модель в долларах; дальше диалоги уходят оператору |
+| `SUPPORT_KNOWLEDGE_DIR` | `../docs/docs` | Каталог со статьями `help/` и `legal/`; в образе своя копия |
+| `TELEGRAM_BOT_TOKEN` · `TELEGRAM_WEBHOOK_SECRET` | нет | Как в API |
+| `METRICS_TOKEN` · `SENTRY_DSN` | нет | Как в API |
+
 ## `apps/web-player`
 
 Ни одна переменная не обязательна для обычной сборки. Обязательность включает
@@ -307,7 +326,7 @@ Metro, а не конфигурация приложения.
 | `API_PORT` · `WEB_PORT` · `WEB_ARTISTS_PORT` · `DOCS_PORT` · `DESKTOP_PORT` | dev (Docker) | Проброс портов |
 | `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | dev (Docker) | Сервисы Expo за профилем |
 | `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | dev (Docker) | Порты reverse-proxy |
-| `RABBITMQ_PORT` · `RABBITMQ_UI_PORT` · `NOTIFICATIONS_POSTGRES_PORT` | dev (Docker) | Порты брокера и базы notifications-service |
+| `RABBITMQ_PORT` · `RABBITMQ_UI_PORT` · `NOTIFICATIONS_POSTGRES_PORT` · `SUPPORT_POSTGRES_PORT` | dev (Docker) | Порты брокера и баз notifications-service и support-service |
 | `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` | prod (k8s) | Обязательны. Буквы и цифры, от 16 символов |
 | `NOTIFICATIONS_SENTRY_DSN` | prod (k8s) | `SENTRY_DSN` для notifications-service |
 

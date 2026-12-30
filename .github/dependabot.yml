@@ -120,7 +120,7 @@ updates:
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
       # Prisma 8 drops `prisma generate` and the generated client for `prisma contract emit`;
-      # api and notifications-service need a migration, not a bump.
+      # api, notifications-service and support-service need a migration, not a bump.
       - dependency-name: "prisma"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@prisma/*"
