@@ -6,6 +6,9 @@ Date: 2026-12-21
 
 > Amended by [ADR-0090](./0090-notifications-service.md): notifications was extracted before support,
 > with ESM and Vitest and with its own contract package instead of `packages/events`.
+>
+> Amended by [ADR-0092](./0092-support-service.md): support uses no Redis, and the move to EdDSA is
+> deferred although support is the second service that verifies tokens.
 
 ## Context
 
