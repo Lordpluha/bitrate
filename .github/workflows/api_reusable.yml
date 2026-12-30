@@ -127,8 +127,8 @@ jobs:
             turbo_token=${{ secrets.turbo-token }}
           target: production
 
-      # After the publish, as before: the scan only reports (SARIF), and a Trivy outage must
-      # not hold back an image that passed the smoke test.
+      # After the publish: a new CVE or a Trivy outage turns the job red, but must not hold back
+      # an image that passed the smoke test.
       - name: Scan image
         uses: $/.github/actions/scan-image
         with:
@@ -242,7 +242,7 @@ jobs:
         run: pnpm --filter @bitrate/api run test:cov
 
       - name: Update coverage badge
-        uses: ./.github/actions/coverage-badge
+        uses: $/.github/actions/coverage-badge
         with:
           lcov: apps/api/coverage/lcov.info
           label: api coverage

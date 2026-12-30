@@ -38,8 +38,9 @@ jobs:
         with:
           install: "false"
 
+      # A commit of master: the stable branch is force-pushed, which orphans its commits.
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable
           targets: ${{ matrix.rust-targets }}
