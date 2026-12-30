@@ -205,7 +205,7 @@ validation fails twice, 503 when no enabled provider is available.
 | AC-13 | No provider package is imported outside the promotion module's model adapter; switching a task's `provider:model` in config needs no code change | Biome rule + unit | Met: Biome import rule and routing unit tests (#588) |
 | AC-14 | Only approved providers (DPA, no training) can be enabled in production configuration, and requests contain no email, listener or payment data | Config validation test; unit test of the context builder | Met: startup validation allows only `anthropic:` and `mistral:` routes (#588); the prompt builders read release and profile fields only (#590, #611) |
 | AC-15 | The listed promotion events are recorded with a schema version | Unit | Met: unit (`PromotionEventsService` callers, #611) |
-| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). First paid run 2026-12-30: **bar not met by any model set**, see [Eval run 1](#eval-run-1). Prompts and checks fixed; a second run is pending |
+| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). Not met: two paid runs on 2026-12-30, no model set reached the mean score, see [Eval run 1](#eval-run-1) and [Eval run 2](#eval-run-2) |
 | AC-17 | Pencil designs cover every listed state on desktop and mobile, using library components only, before UI implementation starts | Design review | Met: #577 and #599 (web-artists), #615 (countdown tile on the player artist page) |
 
 ## Decisions and approval
@@ -305,3 +305,23 @@ Reading the drafts showed faults in the prompts and checks, fixed after the run:
 - Haiku copied the artist's example post into new posts as if it were about the new release.
 - Drafts invented how a release was made or what it is about; one tagged an unreleased track `#OutNow`.
 - After a dropped term, the retry told the model to remove it instead of putting it back.
+
+## Eval run 2
+
+2026-12-30, the same releases after the fixes above, $2.39 (both runs: $4.52 of $10). In brackets:
+the change from run 1.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` | 3.88 (+0.38) | 3.06 (+0.25) | 2.88 (-0.43) | 2.56 (-0.44) |
+| `cheaper` | 2.88 (+0.50) | 2.47 (-0.03) | 2.88 (-0.43) | 2.56 (-0.32) |
+| `stronger` | 3.88 (+0.63) | 2.94 (-0.19) | 3.25 (-0.25) | 3.06 (-0.07) |
+
+- **Plans improved in every set.** Changes in copy are within the noise of 16 releases.
+- **Translations have fewer errors but read worse.** None came back in English, and one of 96 still
+  showed a gender (up to all of them in run 1). Avoiding it pushes the models into stiff passives
+  ("завершено", "ukończono"). Asking the artist which form they use would remove the cause.
+- **Sonnet 5.5 translated better than Haiku 5.5** in both languages and both runs.
+- **Limit of the translation scores:** all 16 releases share one English text, so they measure one
+  first-person sentence many times, not a range of posts.
+- One of Haiku's 16 copy drafts was rejected twice (a release titled "1999").
