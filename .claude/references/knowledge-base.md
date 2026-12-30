@@ -89,7 +89,7 @@ what the pipeline may take — bound the run with `--limit` and preview it with 
 | `/br-create-task "<idea>"` | Reads the whole board + repo context, then drafts or restructures one issue that fits the work already planned. Confirms before every mutation. |
 | `/br-implement "<task>"` | Implements in-session, delegates a bounded task when useful, verifies and prepares the PR (confirm before pushing). |
 | `/br-auto` | Unattended: claims issues from the board's `Todo` column into worktrees, runs `br-worker` on each, then owns the PR, board move, and issue comment. |
-| `/br-sync-docs` | Audits scoped changes in-session, optionally delegates a broad audit to `br-librarian`, finds/fixes drift across `.claude/`, `.changeset/`, `apps/docs/`, `PRODUCT.md`, and root onboarding docs. Read-mostly, confirms fixes. |
+| `/br-sync-docs` | Audits scoped changes in-session, optionally delegates a broad audit to `br-librarian`, finds/fixes drift across `.claude/`, the architecture diagrams, `.changeset/`, `apps/docs/`, `PRODUCT.md`, and root onboarding docs. Read-mostly, confirms fixes. |
 
 Ordinary work runs in-session; `/br-auto` retains explicit worker orchestration — see
 [ADR-0040](../../apps/docs/docs/architecture/0040-context-and-delegation-budget.md).
