@@ -11,7 +11,7 @@ import { loadRun, saveRun } from './saved-run'
 import { UsageLedger } from './usage-ledger'
 
 const OUT_DIR = join(__dirname, 'results')
-const PAID_TIMEOUT_MS = 60 * 60_000
+const PAID_TIMEOUT_MS = 3 * 60 * 60_000
 /** What the drafts add to the judge's prompt, for the estimate only. */
 const JUDGE_PROMPT_CHARS = 12_000
 
@@ -63,6 +63,11 @@ describe('AI promotion bake-off (spec AC-16)', () => {
             runs.push(
               await runFixture({ candidate, fixture, models, judgeModel: JUDGE_MODEL, ledger }),
             )
+            // Saved every time: Ctrl+C or a closed terminal must not lose what was paid for.
+            save('still running, or interrupted')
+            const total = FIXTURES.length * CANDIDATES.length
+            const spent = (ledger.spentMicroUsd / 1e6).toFixed(2)
+            process.stdout.write(`${runs.length}/${total} done, $${spent} spent\n`)
           }
         }
       } catch (error: unknown) {
