@@ -28,7 +28,8 @@
     "collapseSidebar": "Collapse sidebar",
     "collapse": "Collapse",
     "releaseChanges": "Release changes",
-    "support": "Support"
+    "support": "Support",
+    "knowledgeGaps": "Knowledge gaps"
   },
   "locale": {
     "ariaLabel": "{{label}}. Activate to switch language."
@@ -489,10 +490,11 @@
       "assistant": "Assistant",
       "operator": "Operator"
     },
+    "handoffQuestion": "Brought in an operator",
     "sources": "Sources",
     "tile": {
       "history": "Conversation",
-      "historyMeta": "Oldest first",
+      "historyMeta": "Replies go to the channel the user wrote from",
       "ticket": "Ticket",
       "ticketMeta": "Why it reached an operator",
       "reason": "Reason",
@@ -509,15 +511,13 @@
       "label": "Your reply",
       "placeholder": "Write to the user…",
       "hint": "{count} / {max}",
+      "keys": "Enter to send · Shift+Enter for a new line",
       "send": "Send reply"
     },
     "action": {
-      "reply": "Reply",
       "resolve": "Resolve"
     },
     "dialog": {
-      "replyTitle": "Reply to the user",
-      "replyDesc": "Sent to the channel the user wrote from. The conversation stays with operators until you resolve it.",
       "resolveTitle": "Resolve this conversation?",
       "resolveDesc": "The ticket closes and the assistant answers the user's next message again. Asking for a person reopens it.",
       "resolveAction": "Resolve conversation"
@@ -1695,6 +1695,36 @@
       "artists": "Open artists",
       "catalog": "Open catalog",
       "audit": "Open audit log"
+    }
+  },
+  "knowledgeGaps": {
+    "eyebrow": "Operations · Support",
+    "title": "Knowledge gaps",
+    "subtitle": "Questions the assistant answered without a help article or passed to a person. Write the missing article so it can answer next time.",
+    "filter": {
+      "outcome": "Type",
+      "locale": "Language"
+    },
+    "locale": {
+      "all": "All languages"
+    },
+    "outcome": {
+      "all": "All types",
+      "ungrounded": "No article found",
+      "handed-off": "Passed to a person"
+    },
+    "noQuestion": "The question is no longer stored",
+    "openConversation": "Open conversation",
+    "empty": {
+      "title": "No gaps yet",
+      "desc": "Questions the assistant could not answer appear here."
+    },
+    "noResults": {
+      "title": "No questions match these filters",
+      "desc": "Try another type, channel, audience or language."
+    },
+    "error": {
+      "load": "Couldn't load the knowledge gaps."
     }
   }
 }

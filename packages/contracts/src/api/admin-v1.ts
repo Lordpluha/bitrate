@@ -853,6 +853,23 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/admin/support/knowledge-gaps': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List questions the assistant answered without sources or handed off, newest first */
+    get: operations['AdminSupportKnowledgeGapsController_list_v1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/v1/admin/staff': {
     parameters: {
       query?: never
@@ -2583,9 +2600,44 @@ export interface components {
       /** Format: date-time */
       createdAt: string
       messages: components['schemas']['SupportMessageEntity'][]
+      /** @description The user messages that brought an operator in, for the inbox to highlight. */
+      handoffQuestionIds: string[]
     }
     ReplySupportConversationDto: {
       text: string
+    }
+    SupportKnowledgeGapEntity: {
+      /**
+       * Format: uuid
+       * @description The assistant reply's id.
+       */
+      id: string
+      /** Format: uuid */
+      conversationId: string
+      /** @description The user message the reply answered; null when it is gone. */
+      question: string | null
+      reply: string
+      /**
+       * @description `ungrounded`: answered without sources; `handed-off`: passed to an operator.
+       * @enum {string}
+       */
+      outcome: 'ungrounded' | 'handed-off'
+      /** @enum {string} */
+      channel: 'web' | 'telegram' | 'whatsapp' | 'instagram'
+      /** @enum {string} */
+      audience: 'listener' | 'artist'
+      /** @enum {string} */
+      locale: 'en' | 'uk' | 'pl'
+      /** @description Whether the conversation is in the operator inbox, which opens only those with a ticket. */
+      inInbox: boolean
+      /** Format: date-time */
+      createdAt: string
+    }
+    PaginatedSupportKnowledgeGapEntity: {
+      data: components['schemas']['SupportKnowledgeGapEntity'][]
+      total: number
+      page: number
+      limit: number
     }
     AdminStaffRoleEntity: {
       /** @description The id value. */
@@ -11416,6 +11468,151 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['SupportInboxConversationEntity']
+        }
+      }
+    }
+  }
+  AdminSupportKnowledgeGapsController_list_v1: {
+    parameters: {
+      query?: {
+        page?: number
+        limit?: number
+        channel?: 'web' | 'telegram' | 'whatsapp' | 'instagram'
+        audience?: 'listener' | 'artist'
+        locale?: 'en' | 'uk' | 'pl'
+        outcome?: 'ungrounded' | 'handed-off'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['PaginatedSupportKnowledgeGapEntity']
+        }
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @example 401 */
+            statusCode?: number
+            /**
+             * @example Invalid or expired token
+             * @enum {string}
+             */
+            message?:
+              | 'Access token required'
+              | 'Refresh token required'
+              | 'Invalid token requirement'
+              | 'Invalid or expired token'
+              | 'Staff not found'
+              | 'Session not found'
+            /** @example Unauthorized */
+            error?: string
+            /** @description Stable machine-readable error code (the message key); omitted while the staff errors are still untranslated literals. */
+            code?: string
+          }
+        }
+      }
+      /** @description Requires the support:read permission */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Method not allowed */
+      405: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Request timeout */
+      408: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Too many requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Internal server error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not implemented */
+      501: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Bad gateway */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Service unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Gateway timeout */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description HTTP version not supported */
+      505: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient storage */
+      507: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Loop detected */
+      508: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['PaginatedSupportKnowledgeGapEntity']
         }
       }
     }
