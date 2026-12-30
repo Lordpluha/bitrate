@@ -1,0 +1,10 @@
+# support-service with its own Postgres (ADR-0092). It uses the broker of components/notifications,
+# so an overlay includes both; see "Support service" in infra/k8s/README.md.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - postgres.yaml
+  - service.yaml
+  - backup.yaml
+  - network-policies.yaml

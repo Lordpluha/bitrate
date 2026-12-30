@@ -398,9 +398,9 @@ playing); the web conventions above deliberately do not apply there. See
   [oxlint](https://oxc.rs) JS plugins from `apps/api/oxlint/`; admin, mobile and `packages/player` use ESLint),
   [Lefthook](https://github.com/evilmartians/lefthook) for git hooks,
   [Changesets](https://github.com/changesets/changesets) for versioning.
-- **CI/CD:** [GitHub Actions](https://github.com/features/actions) builds eight
+- **CI/CD:** [GitHub Actions](https://github.com/features/actions) builds nine
   [Docker](https://www.docker.com) images per release (api, web-player, web-artists, support-chat,
-  admin, docs, storybook, notifications-service) and pushes them to
+  admin, docs, storybook, notifications-service, support-service) and pushes them to
   [GHCR](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry);
   production pulls those images rather than building, behind a required-reviewer gate.
 - **Runtime:** single-node [k3s](https://k3s.io) runs production

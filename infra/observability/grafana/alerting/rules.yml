@@ -101,13 +101,13 @@ groups:
                 label_replace(max(max_over_time(up{job="bitrate-notifications"}[1d])) unless max(up{job="bitrate-notifications"} == 1), "service", "Notifications service", "", "")
                 or label_replace(max(max_over_time(up{job="rabbitmq"}[1d])) unless max(up{job="rabbitmq"} == 1), "service", "RabbitMQ", "", "")
       - uid: notifications-dead-letters
-        title: Notifications in the DLQ
+        title: Messages in the DLQ
         condition: A
         for: 0s
         noDataState: OK
         execErrState: Error
         annotations:
-          summary: "Notification events could not be processed and wait in the DLQ. What to do: infra/k8s/README.md, Notifications service."
+          summary: "Messages could not be processed and wait in {{ $labels.queue }}. What to do: infra/k8s/README.md, Messages in the DLQ."
         data:
           - refId: A
             datasourceUid: prometheus
@@ -116,7 +116,7 @@ groups:
               refId: A
               instant: true
               expr: |
-                sum(rabbitmq_detailed_queue_messages_ready{queue=~".+[.]dlq"}) > 0
+                sum by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~".+[.]dlq"}) > 0
       - uid: notifications-outbox-stuck
         title: Notification events not sent
         condition: A
@@ -134,6 +134,41 @@ groups:
               instant: true
               expr: |
                 max(bitrate_api_notification_outbox_oldest_seconds) > 600
+      - uid: support-down
+        title: Support service down
+        condition: A
+        for: 3m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "{{ $labels.service }} is down."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                # Only what ran in the last day.
+                label_replace(max(max_over_time(up{job="bitrate-support"}[1d])) unless max(up{job="bitrate-support"} == 1), "service", "Support service", "", "")
+      - uid: support-outbox-stuck
+        title: Telegram support replies not sent
+        condition: A
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "The support service has not been able to queue a Telegram reply for 10 minutes. What to do: infra/k8s/README.md, Support service."
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: { from: 600, to: 0 }
+            model:
+              refId: A
+              instant: true
+              expr: |
+                max(bitrate_support_telegram_outbox_oldest_seconds) > 600
       - uid: disk-low
         title: Disk almost full
         condition: A

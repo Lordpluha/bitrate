@@ -20,6 +20,10 @@ spec:
             pathType: Prefix
             backend:
               service: { name: notifications-service, port: { number: 3010 } }
+          - path: /api/v1/support
+            pathType: Prefix
+            backend:
+              service: { name: support-service, port: { number: 3011 } }
           - path: /
             pathType: Prefix
             backend:

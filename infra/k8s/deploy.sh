@@ -25,8 +25,8 @@ IMAGE_TAG="$(env_value IMAGE_TAG)"
 command -v kubectl >/dev/null || { echo "kubectl not found: run infra/k8s/install-k3s.sh first" >&2; exit 1; }
 kubectl get --raw /readyz >/dev/null || { echo "the cluster API is not ready" >&2; exit 1; }
 
-for name in RABBITMQ_PASSWORD NOTIFICATIONS_POSTGRES_PASSWORD; do
-  # Both end up inside connection URLs.
+for name in RABBITMQ_PASSWORD NOTIFICATIONS_POSTGRES_PASSWORD SUPPORT_POSTGRES_PASSWORD; do
+  # All end up inside connection URLs.
   [[ "$(env_value "$name")" =~ ^[A-Za-z0-9]{16,}$ ]] \
     || { echo "$name must be letters and digits, at least 16" >&2; exit 1; }
 done
@@ -58,7 +58,7 @@ fi
 
 echo "== Render at $IMAGE_TAG"
 kubectl kustomize infra/k8s/overlays/prod \
-  | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook|support-chat|notifications-service)):[^[:space:]\"']+#\1:${IMAGE_TAG}#g" \
+  | sed -E "s#(ghcr\.io/lordpluha/bitrate/(api|web-player|web-artists|admin|docs|storybook|support-chat|notifications-service|support-service)):[^[:space:]\"']+#\1:${IMAGE_TAG}#g" \
   > "$WORK/all.yaml"
 # Split by kind: Deployments are the apps, the Job is the migration, the rest is the data layer.
 awk -v data="$WORK/data.yaml" -v migrate="$WORK/migrate.yaml" -v apps="$WORK/apps.yaml" '
@@ -82,6 +82,7 @@ echo "== Data layer"
 kubectl apply -f "$WORK/data.yaml"
 kubectl -n "$NS" rollout status statefulset/postgres --timeout=300s
 kubectl -n "$NS" rollout status statefulset/postgres-notifications --timeout=300s
+kubectl -n "$NS" rollout status statefulset/postgres-support --timeout=300s
 kubectl -n "$NS" rollout status statefulset/rabbitmq --timeout=300s
 
 if [ "$MODE" = "--data" ]; then
@@ -91,7 +92,7 @@ fi
 
 echo "== Migrations"
 # A Job's pod template is immutable: each deploy replaces the previous run.
-jobs=(migrate migrate-notifications)
+jobs=(migrate migrate-notifications migrate-support)
 kubectl -n "$NS" delete job "${jobs[@]}" --ignore-not-found --wait=true
 kubectl apply -f "$WORK/migrate.yaml"
 for job in "${jobs[@]}"; do

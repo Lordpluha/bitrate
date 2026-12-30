@@ -327,8 +327,8 @@ Metro, а не конфигурация приложения.
 | `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | dev (Docker) | Сервисы Expo за профилем |
 | `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | dev (Docker) | Порты reverse-proxy |
 | `RABBITMQ_PORT` · `RABBITMQ_UI_PORT` · `NOTIFICATIONS_POSTGRES_PORT` · `SUPPORT_POSTGRES_PORT` | dev (Docker) | Порты брокера и баз notifications-service и support-service |
-| `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` | prod (k8s) | Обязательны. Буквы и цифры, от 16 символов |
-| `NOTIFICATIONS_SENTRY_DSN` | prod (k8s) | `SENTRY_DSN` для notifications-service |
+| `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` · `SUPPORT_POSTGRES_PASSWORD` | prod (k8s) | Обязательны. Буквы и цифры, от 16 символов |
+| `NOTIFICATIONS_SENTRY_DSN` · `SUPPORT_SENTRY_DSN` | prod (k8s) | `SENTRY_DSN` для notifications-service и support-service |
 
 ## Пустое значение — не то же самое, что отсутствие
 
