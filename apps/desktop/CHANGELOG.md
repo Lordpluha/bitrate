@@ -1,5 +1,13 @@
 # @bitrate/desktop
 
+## 1.3.3
+
+### Patch Changes
+
+- Updated dependencies [3eeeda8]
+- Updated dependencies [3bbb60b]
+  - @bitrate/contracts@4.4.0
+
 ## 1.3.2
 
 ### Patch Changes
