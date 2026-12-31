@@ -8,9 +8,11 @@ import {
 } from '@modules/promotion/plans/generation'
 import {
   buildPostsRequest,
+  findOtherLanguage,
   POSTS_SYSTEM_PROMPT,
   type PostsOutput,
   PostsOutputSchema,
+  postsText,
 } from '@modules/promotion/posts/generation'
 import {
   buildTranslationRequest,
@@ -25,9 +27,6 @@ import type { EvalFixture } from './eval-types'
 
 const EVAL_ARTIST = 'eval'
 const TranslationSchema = z.object({ text: z.string().min(1) })
-
-const postsText = (output: PostsOutput) =>
-  output.posts.map((post) => `${post.text}\n${post.hashtags.join(' ')}`).join('\n')
 
 export function planTask({ release, profile }: EvalFixture): GenerationRequest<PlanOutput> {
   return {
@@ -54,10 +53,11 @@ export function copyTask({ release, profile }: EvalFixture): GenerationRequest<P
         channels: profile.channels,
       },
       release,
-      artist: { name: release.artistName, bio: release.bio },
-      voice: { words: profile.voiceWords, examples: profile.voiceExamples },
+      profile,
     }),
     textOf: postsText,
+    check: (output) =>
+      findOtherLanguage(output, [release.title, release.artistName, ...release.trackTitles]),
   }
 }
 

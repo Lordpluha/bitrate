@@ -33,9 +33,13 @@ export interface TaskResult {
 /** 1 (unusable) to 5 (publish as is); null when the task produced nothing to judge. */
 export type JudgeScores = Record<EvalTask, number | null>
 
+/** Why the judge gave each score, in one sentence; absent from runs before 2026-12-30. */
+export type JudgeReasons = Record<EvalTask, string | null>
+
 export interface FixtureRun {
   candidate: string
   fixtureId: string
   tasks: TaskResult[]
   scores: JudgeScores
+  reasons?: JudgeReasons
 }
