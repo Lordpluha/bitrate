@@ -784,7 +784,10 @@ const catalog = {
   eyebrow: 'OPERATIONS · CATALOG',
   title: 'Catalog',
   sub: 'Every uploaded track and where it is in the processing pipeline.',
-  actions: [{ icon: 'download', label: 'Export CSV' }],
+  actions: [
+    { icon: 'lock', label: 'Encrypt old tracks (140)', dialog: 'reencrypt' },
+    { icon: 'download', label: 'Export CSV' },
+  ],
   kpis: [
     { icon: 'check', tone: 'up', label: 'Ready', value: '1,284', sub: 'Last 24 h' },
     { icon: 'refresh', tone: 'info', label: 'Processing', value: '47', sub: 'Median 3 min' },
@@ -909,6 +912,13 @@ const catalog = {
       titleOne: 'Take down 1 track?',
       actionOne: 'Take down 1 track',
       danger: true,
+    },
+    reencrypt: {
+      tone: 'warning',
+      icon: 'lock',
+      title: 'Encrypt tracks published before encryption?',
+      desc: '140 published tracks are still unencrypted. The oldest go first, and every track keeps playing while it is converted.',
+      action: 'Queue 25 tracks',
     },
   },
   saving: 'Taking down…',
@@ -3045,6 +3055,7 @@ export const STATE_LABEL = {
   new: 'New',
   errors: 'Field errors',
   bulk: 'Confirm bulk action',
+  reencrypt: 'Encrypt old tracks',
   takedown: 'Take down',
   private: 'Make private',
   delete: 'Delete',
@@ -3310,6 +3321,12 @@ export const RESOURCES_UK = {
   'No stuck tracks match “harbor”': 'Жоден завислий трек не відповідає «harbor»',
   'Try another title or artist, or clear the filters.':
     'Спробуйте іншу назву чи артиста або скиньте фільтри.',
+  'Encrypt old tracks (140)': 'Зашифрувати старі треки (140)',
+  'Encrypt tracks published before encryption?':
+    'Зашифрувати треки, опубліковані до появи шифрування?',
+  '140 published tracks are still unencrypted. The oldest go first, and every track keeps playing while it is converted.':
+    'Без шифрування ще 140 опублікованих треків. Спершу обробляються найстаріші, і кожен трек грає під час обробки.',
+  'Queue 25 tracks': 'Поставити в чергу 25 треків',
   'Couldn’t load the catalog': 'Не вдалося завантажити каталог',
   'CATALOG · TRACK': 'КАТАЛОГ · ТРЕК',
   'Outer Loop · from Signal Path · uploaded Oct 20, 04:12':

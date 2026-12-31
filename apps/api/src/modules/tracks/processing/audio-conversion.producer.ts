@@ -24,6 +24,8 @@ export type EnqueueConversionInput = {
   bitrates: string[]
   trigger: TrackProcessingTrigger
   input: ConvertAudioJobInputProbe
+  /** A re-encryption of a published track, written to its own generation folder (#744). */
+  reencrypt?: { generation: string }
 }
 
 /** Builds the job's input probe from a metadata read plus the source file's byte size. */
@@ -58,6 +60,7 @@ export class AudioConversionProducer {
     bitrates,
     trigger,
     input,
+    reencrypt,
   }: EnqueueConversionInput) {
     const jobId = audioConversionJobId(trackId, sourceFileName)
     try {
@@ -72,10 +75,16 @@ export class AudioConversionProducer {
           bitrates,
           trigger,
           input,
+          ...(reencrypt ? { keepPublished: true, generation: reencrypt.generation } : {}),
         },
         { ...AUDIO_PROCESSING_JOB_OPTIONS, jobId },
       )
     } catch (error) {
+      /** A published track still plays its current files; only a new conversion fails the track. */
+      if (reencrypt) {
+        await this.recorder.recordEnqueueFailure({ trackId, sourceFileName, jobId, trigger, error })
+        throw error
+      }
       await this.prisma.track.update({
         where: { id: trackId },
         data: {
@@ -103,5 +112,11 @@ export class AudioConversionProducer {
     if (!existing) return
     if (LIVE_AUDIO_JOB_STATES.has(await existing.getState())) return
     await existing.remove()
+  }
+
+  /** Whether a conversion of this source is still waiting or running. */
+  async hasLiveJob(trackId: string, sourceFileName: string): Promise<boolean> {
+    const existing = await this.audioQueue.getJob(audioConversionJobId(trackId, sourceFileName))
+    return !!existing && LIVE_AUDIO_JOB_STATES.has(await existing.getState())
   }
 }

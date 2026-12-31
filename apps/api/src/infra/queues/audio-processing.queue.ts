@@ -58,6 +58,13 @@ export interface ConvertAudioJob {
   bitrates: string[]
   trigger?: TrackProcessingTrigger
   input?: ConvertAudioJobInputProbe
+  /**
+   * Re-encodes a published track without touching its status (#744): the track stays `READY` and
+   * playable from its current files until the new ones are published, and after a failure.
+   */
+  keepPublished?: boolean
+  /** Salt for a generation folder of its own, so the files being served are not overwritten. */
+  generation?: string
 }
 
 /** A relative object key: no leading slash, no traversal, no backslashes. */
@@ -75,6 +82,11 @@ const convertAudioJobSchema = z.object({
   masterKey: objectKeySchema,
   bitrates: z.array(z.string().regex(/^\d+k$/)).min(1),
   trigger: z.enum(['UPLOAD', 'REPLACE', 'REPROCESS']).optional(),
+  keepPublished: z.boolean().optional(),
+  generation: z
+    .string()
+    .regex(/^[0-9a-f]{8,32}$/)
+    .optional(),
   input: z
     .object({
       bytes: z.number(),

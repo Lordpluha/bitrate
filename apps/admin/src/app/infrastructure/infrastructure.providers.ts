@@ -11,12 +11,12 @@ import { ReleaseChangeRepository, ReleaseReviewRepository } from '@domain/releas
 import { RoleRepository } from '@domain/role'
 import { StaffRepository, StaffSessionRepository } from '@domain/staff'
 import { SupportInboxRepository, SupportKnowledgeGapsRepository } from '@domain/support'
-import { TrackRepository } from '@domain/track'
+import { TrackReencryptionRepository, TrackRepository } from '@domain/track'
 import { UserRepository } from '@domain/user'
 import { HttpAlbumRepository } from './albums'
 import { HttpArtistRepository } from './artists'
 import { HttpAuditRepository } from './audit'
-import { HttpTrackRepository } from './catalog'
+import { HttpTrackReencryptionRepository, HttpTrackRepository } from './catalog'
 import { HttpExportRepository } from './export'
 import { HttpGenreRepository } from './genres'
 import { HttpModerationReportRepository } from './moderation'
@@ -51,6 +51,7 @@ export function provideAdminInfrastructure(): EnvironmentProviders {
     { provide: RoleRepository, useClass: HttpRoleRepository },
     { provide: StaffRepository, useClass: HttpStaffRepository },
     { provide: StaffSessionRepository, useClass: HttpStaffSessionRepository },
+    { provide: TrackReencryptionRepository, useClass: HttpTrackReencryptionRepository },
     { provide: TrackRepository, useClass: HttpTrackRepository },
     { provide: UserRepository, useClass: HttpUserRepository },
   ])

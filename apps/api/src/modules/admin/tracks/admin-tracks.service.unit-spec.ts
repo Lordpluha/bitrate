@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
-import type { TrackIngestService } from '@modules/tracks'
+import type { TrackIngestService, TrackReencryptionService } from '@modules/tracks'
 import type { Prisma } from '@prisma/client'
 import { type PrismaMock, prismaMock, resetPrismaMock } from '@test/mocks'
 import { type DeepMockProxy, mockDeep } from 'jest-mock-extended'
@@ -38,7 +38,7 @@ describe('AdminTracksService', () => {
     prisma.$transaction.mockImplementation(async (callback: unknown) =>
       (callback as (client: Prisma.TransactionClient) => unknown)(transaction),
     )
-    service = new AdminTracksService(prisma, trackUpload)
+    service = new AdminTracksService(prisma, trackUpload, {} as TrackReencryptionService)
   })
 
   describe('findById', () => {

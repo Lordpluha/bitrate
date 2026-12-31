@@ -3,10 +3,11 @@ import type { ConvertAudioJob } from '@infra/queues/audio-processing.queue'
 import type { StorageService } from '@infra/storage/storage.types'
 import type { TrackProcessingStep } from '@prisma/client'
 import type { Job } from 'bullmq'
-import { getAudioGenerationRoot } from '../shared/audio-storage-keys'
+import { generationDeletePrefix, getAudioGenerationRoot } from '../shared/audio-storage-keys'
 import { uploadArtifacts } from './audio-artifact-storage'
 import { generateCmaf } from './audio-encoding'
 import { publishTrackFiles } from './audio-track-publication'
+import { removeReplacedGenerations, servedGenerationRoots } from './generation-cleanup'
 import type { ProcessingAttemptRecorder } from './processing-attempt.recorder'
 
 /** Progress checkpoints; the single CMAF encode is most of the job's work. */
@@ -38,6 +39,10 @@ export type RunConversionPhasesInput = {
   isStillCurrent: (job: Job<ConvertAudioJob>) => Promise<boolean>
   /** `PLAYBACK_KEY_ENCRYPTION_KEY`; unset publishes unencrypted renditions (ADR-0077). */
   keyEncryptionKey?: string
+  /** Salt of the job's own generation folder (#744). */
+  generation?: string
+  /** A re-encryption of a published track: the previous generation is removed once replaced. */
+  keepPublished?: boolean
 }
 
 /** Whether the conversion finished normally or was abandoned for a newer upload. */
@@ -69,12 +74,14 @@ export async function runConversionPhases(
     jobId,
     attempt,
     keyEncryptionKey,
+    generation,
+    keepPublished,
   } = input
   const { bitrates } = job.data
 
   ctx.step = 'CMAF_ENCODE'
   ctx.stepDetail = undefined
-  const generationRoot = getAudioGenerationRoot(trackId, sourceFileName)
+  const generationRoot = getAudioGenerationRoot(trackId, sourceFileName, generation)
   const cmafPackage = await generateCmaf({
     generationRoot,
     inputPath,
@@ -93,13 +100,15 @@ export async function runConversionPhases(
   await job.updateProgress(PROGRESS.uploaded)
 
   if (!(await input.isStillCurrent(job))) {
-    await storage.deletePrefix(generationRoot)
+    await storage.deletePrefix(generationDeletePrefix(generationRoot))
     await recorder.supersede({ trackId, jobId, attempt, step: ctx.step })
     return 'SUPERSEDED'
   }
 
   ctx.step = 'PUBLISH'
+  const previousRoots = keepPublished ? await servedGenerationRoots(prisma, trackId) : []
   await publishTrackFiles({ prisma, trackId, sourceFileName, cmafPackage })
+  await removeReplacedGenerations(storage, previousRoots, generationRoot)
   await job.updateProgress(PROGRESS.done)
 
   return 'PUBLISHED'

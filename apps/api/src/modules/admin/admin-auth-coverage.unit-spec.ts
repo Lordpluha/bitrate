@@ -111,6 +111,8 @@ const ROUTE_PERMISSIONS: Record<string, Permission> = {
   'AdminTracksController.streamAudio': 'tracks:read',
   'AdminTracksController.listProcessingAttempts': 'tracks:read',
   'AdminTracksController.reprocess': 'tracks:reprocess',
+  'AdminTracksController.reencrypt': 'tracks:reprocess',
+  'AdminTracksController.reencryptStatus': 'tracks:reprocess',
   'AdminTracksController.remove': 'tracks:delete',
   'AdminTracksController.takeDownMany': 'tracks:delete',
   'AdminTracksController.restore': 'tracks:restore',
