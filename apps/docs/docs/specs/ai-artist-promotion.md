@@ -190,13 +190,13 @@ validation fails twice, 503 when no enabled provider is available.
 
 | ID | Observable criterion | Verification | Result / limitation |
 |---|---|---|---|
-| AC-1 | An artist with a scheduled release and a profile generates a plan whose steps fall between T−28 and T+28 and render in the Promotion tab | API e2e with a fake provider; UI check | Partial: unit (`GeneratePlanService`, `normaliseSteps`, #590) and the plan board UI (#614). The API e2e with a fake provider is not written yet |
-| AC-2 | Without `scheduledAt`, generation returns 409 and the tab shows the "pick a date" state | API e2e; UI state | Partial: unit (`RequestPlanService`, #590) and the "pick a date" stage state (#614). No API e2e yet |
-| AC-3 | Changing the release date moves every step's absolute date by the same amount | Unit + e2e | Met in unit tests (`plan-dates`, #590): dates are `scheduledAt + offsetDays`, never stored. No e2e yet |
+| AC-1 | An artist with a scheduled release and a profile generates a plan whose steps fall between T−28 and T+28 and render in the Promotion tab | API e2e with a fake provider; UI check | Met: unit (`GeneratePlanService`, `normaliseSteps`, #590), the plan board UI (#614) and the API e2e with a fake provider (`promotion.e2e-spec.ts`) |
+| AC-2 | Without `scheduledAt`, generation returns 409 and the tab shows the "pick a date" state | API e2e; UI state | Met: unit (`RequestPlanService`, #590), the "pick a date" stage state (#614) and the API e2e (`promotion.e2e-spec.ts`) |
+| AC-3 | Changing the release date moves every step's absolute date by the same amount | Unit + e2e | Met: unit (`plan-dates`, #590) and the API e2e (`promotion.e2e-spec.ts`); dates are `scheduledAt + offsetDays`, never stored |
 | AC-4 | Regenerating a plan keeps approved and edited steps and replaces only suggested ones | Unit | Met: unit (`RequestPlanService`, #590) |
 | AC-5 | Output that fails the schema, or states a fact absent from the context, is rejected and regenerated once, then surfaced as a 422 | Unit with fixtures | Met: unit (`PromotionGenerator`, #588). Deviation: generation runs as a job, so a twice-rejected output settles the plan or step as FAILED with `errors.promotion.generation_rejected` instead of answering 422 |
 | AC-6 | A post has one English master per selected channel within that channel's length limit | Unit | Met: unit (posts generation, #592) |
-| AC-7 | A UK/PL translation keeps glossary terms, hashtags, links and placeholders unchanged | Unit with fixtures; eval | Partial: unit with fixtures (glossary, #592). The eval part waits for AC-16 |
+| AC-7 | A UK/PL translation keeps glossary terms, hashtags, links and placeholders unchanged | Unit with fixtures; eval | Met: unit with fixtures (glossary, #592) and [Eval run 3](#eval-run-3), where every translation passed the glossary check |
 | AC-8 | Editing the English master marks translations `STALE` and never overwrites an `EDITED` one | Unit | Met: unit (`post-edits`, #592) |
 | AC-9 | Every AI-generated item shows the "Created with AI" marker, and translations show "Machine translation: please review" | UI tests | Met: UI unit tests `PlanStepRow` and `TranslationEditor` (#614) |
 | AC-10 | The follower notification includes the artist message only when it was approved before release; otherwise it is unchanged | Notifications unit/e2e | Met: API unit `notify-release-published` and `findApprovedFollowerMessage` (#612); the player quotes the message in the notification list (#617) |
