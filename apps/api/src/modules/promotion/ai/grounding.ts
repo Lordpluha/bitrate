@@ -16,6 +16,8 @@ type UngroundedKind =
   | 'term'
   /** A source sentence a translation left in English (checked by the caller). */
   | 'untranslated'
+  /** Words from a draft that is not in English (checked by the caller). */
+  | 'language'
 
 export interface UngroundedClaim {
   kind: UngroundedKind

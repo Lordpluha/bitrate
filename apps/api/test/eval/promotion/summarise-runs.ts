@@ -52,6 +52,6 @@ export function summariseRuns(runs: readonly FixtureRun[]): CandidateSummary[] {
         runs.filter((run) => run.candidate === candidate),
         task,
       ),
-    ),
+    ).filter((summary) => summary.runs > 0),
   }))
 }

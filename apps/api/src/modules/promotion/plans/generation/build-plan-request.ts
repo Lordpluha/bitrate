@@ -1,12 +1,6 @@
-import type { PromotionGoal } from '@prisma/client'
 import { dateFacts } from './date-facts'
+import { GOAL_TEXT } from './goal-text'
 import type { KeptStep, ProfileFacts, ReleaseFacts } from './plan-facts'
-
-const GOAL_TEXT: Record<PromotionGoal, string> = {
-  STREAMS: 'more plays on Bitrate',
-  FOLLOWERS: 'new followers on Bitrate',
-  BUZZ: 'anticipation before the release',
-}
 
 /** The prompt and the grounding facts for one plan generation. */
 export function buildPlanRequest(

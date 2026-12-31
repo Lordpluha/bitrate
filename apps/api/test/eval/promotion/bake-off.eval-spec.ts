@@ -3,9 +3,9 @@ import { describe, expect, it } from '@jest/globals'
 import { createPromotionModels } from '@modules/promotion/ai/generator'
 import { CANDIDATES, JUDGE_MODEL } from './candidates'
 import { candidateTaskCeiling, judgeCeiling } from './estimate-cost'
-import { EVAL_TASKS } from './eval-types'
 import { FIXTURES } from './fixtures'
 import { readRunMode } from './read-run-mode'
+import { readTasks } from './read-tasks'
 import { runFixture } from './run-fixture'
 import { loadRun, saveRun } from './saved-run'
 import { UsageLedger } from './usage-ledger'
@@ -16,6 +16,7 @@ const PAID_TIMEOUT_MS = 3 * 60 * 60_000
 const JUDGE_PROMPT_CHARS = 12_000
 
 const mode = readRunMode(process.env)
+const tasks = readTasks(process.env.PROMOTION_EVAL_TASKS)
 
 describe('AI promotion bake-off (spec AC-16)', () => {
   it('fits a budget of a few dollars', () => {
@@ -24,7 +25,7 @@ describe('AI promotion bake-off (spec AC-16)', () => {
         (sum, fixture) =>
           sum +
           judgeCeiling(JUDGE_MODEL, JUDGE_PROMPT_CHARS) +
-          EVAL_TASKS.reduce((s, task) => s + candidateTaskCeiling(candidate, fixture, task), 0),
+          tasks.reduce((s, task) => s + candidateTaskCeiling(candidate, fixture, task), 0),
         0,
       )
       process.stdout.write(`${candidate.name}: at most $${(ceiling / 1e6).toFixed(2)}\n`)
@@ -61,7 +62,14 @@ describe('AI promotion bake-off (spec AC-16)', () => {
               { anthropicApiKey: mode.apiKey },
             )
             runs.push(
-              await runFixture({ candidate, fixture, models, judgeModel: JUDGE_MODEL, ledger }),
+              await runFixture({
+                candidate,
+                fixture,
+                models,
+                judgeModel: JUDGE_MODEL,
+                ledger,
+                only: tasks,
+              }),
             )
             // Saved every time: Ctrl+C or a closed terminal must not lose what was paid for.
             save('still running, or interrupted')
