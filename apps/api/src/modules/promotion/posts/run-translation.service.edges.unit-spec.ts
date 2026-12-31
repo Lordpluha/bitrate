@@ -67,7 +67,13 @@ describe('RunTranslationService edge cases', () => {
                       select: {
                         title: true,
                         trackDrafts: { where: { deletedAt: null }, select: { title: true } },
-                        owner: { select: { id: true, username: true } },
+                        owner: {
+                          select: {
+                            id: true,
+                            username: true,
+                            promotionProfile: { select: { voiceForm: true } },
+                          },
+                        },
                       },
                     },
                   },

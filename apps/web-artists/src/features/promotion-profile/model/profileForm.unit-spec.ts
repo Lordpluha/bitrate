@@ -14,6 +14,7 @@ const valid = {
   audience: 'Late-night listeners',
   voiceWords: 'calm, direct, warm',
   examples: ['Wrote this one at 3 a.m.', '', ''],
+  voiceForm: 'FEMININE' as const,
 }
 
 const issues = (values: object) => {
@@ -31,6 +32,7 @@ describe('promotion profile form', () => {
       audience: 'Late-night listeners',
       voiceWords: ['calm', 'direct', 'warm'],
       voiceExamples: ['Wrote this one at 3 a.m.'],
+      voiceForm: 'FEMININE',
     })
   })
 
@@ -73,6 +75,7 @@ const saved: PromotionProfile = {
   audience: 'Night owls',
   voiceWords: ['calm', 'warm'],
   voiceExamples: ['First example'],
+  voiceForm: 'MASCULINE',
   updatedAt: '2026-12-01T10:00:00Z',
 }
 
@@ -86,6 +89,7 @@ describe('promotion profile form defaults', () => {
       audience: '',
       voiceWords: '',
       examples: ['', '', ''],
+      voiceForm: 'NEUTRAL',
     })
   })
 
@@ -98,6 +102,7 @@ describe('promotion profile form defaults', () => {
       audience: 'Night owls',
       voiceWords: 'calm, warm',
       examples: ['First example', '', ''],
+      voiceForm: 'MASCULINE',
     })
   })
 })

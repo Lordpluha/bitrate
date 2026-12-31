@@ -7,6 +7,7 @@ export const promotionChannels = [
   'TELEGRAM',
   'YOUTUBE_SHORTS',
 ] as const
+export const promotionVoiceForms = ['FEMININE', 'MASCULINE', 'NEUTRAL'] as const
 export const translationLanguages = ['uk', 'pl'] as const
 
 const dateTime = z.iso.datetime({ offset: true })
@@ -20,6 +21,7 @@ export const promotionProfileSchema = z.object({
   audience: z.string().nullable(),
   voiceWords: z.array(z.string()),
   voiceExamples: z.array(z.string()),
+  voiceForm: z.enum(promotionVoiceForms),
   updatedAt: dateTime,
 })
 export type PromotionProfile = z.infer<typeof promotionProfileSchema>

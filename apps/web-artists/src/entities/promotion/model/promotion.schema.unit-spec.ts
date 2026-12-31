@@ -20,6 +20,7 @@ const profile: PromotionProfile = {
   audience: null,
   voiceWords: ['warm'],
   voiceExamples: ['hello'],
+  voiceForm: 'FEMININE',
   updatedAt: '2026-11-01T10:00:00+02:00',
 }
 

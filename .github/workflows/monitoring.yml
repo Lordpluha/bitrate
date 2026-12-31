@@ -7,15 +7,12 @@ name: "[platform] Release Monitoring"
 on:
   schedule:
     - cron: '*/15 * * * *'
-    # Also checks the dependencies (monitoring_reusable.yml).
-    - cron: '7 */6 * * *'
   push:
     branches: [develop, master]
     paths:
       - '.github/workflows/monitoring.yml'
       - '.github/workflows/monitoring_reusable.yml'
       - '.github/workflows/monitoring_health_reusable.yml'
-      - '.github/workflows/monitoring_dependency_reusable.yml'
       - '.github/workflows/monitoring_ssl_reusable.yml'
   workflow_dispatch:
 

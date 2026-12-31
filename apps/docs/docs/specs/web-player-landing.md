@@ -65,14 +65,26 @@ Spotify.
     scene offer "Create account" (`ROUTES.auth.registration`) and "Log in" (`ROUTES.auth.login`).
   - A signed-in visitor sees "Open web player" (`ROUTES.main`) and "Player preview" instead, and
     no account links.
-- **Service status** (footer pill and panel). It polls `GET {NEXT_PUBLIC_API_URL}/health/ready`
-  every 60 s while the tab is visible:
-  - 200 → "All systems operational".
-  - 503 → "Degraded".
-  - Network error or timeout → "Unreachable".
-  - Before the first answer → "Checking…".
-  - The panel shows one row ("Bitrate") with the state and the time of the last check. There is
-    no service list and no uptime bars.
+- **Service status** (footer pill and panel). Every 60 s while the tab is visible it polls the
+  API's `GET {NEXT_PUBLIC_API_URL}/api/v1/health/ready` and the web player's own `GET /api/health`,
+  whose server probes the other services:
+  - The panel shows one row per service with its state, and the time of the last check. There are
+    no uptime bars.
+
+    | Row | Source | Address |
+    |---|---|---|
+    | API | `/api/v1/health/ready`, asked by the browser | `NEXT_PUBLIC_API_URL` |
+    | Web player | `/api/health` answering at all | same origin |
+    | Artist portal | its home page; any answer below 500 is up | `WEB_ARTISTS_URL` |
+    | Support chat | `/mfecp/manifest.json` | `SUPPORT_CHAT_URL` |
+    | Notifications | `/health/ready` | `NOTIFICATIONS_SERVICE_URL` |
+
+  - Ready → "Operational"; an answer that is not ready (503) → "Degraded"; network error or
+    timeout → "Unreachable"; before the first answer → "Checking". The artist portal has no
+    "Degraded": a server error counts as "Unreachable".
+  - Support chat and notifications get no row where their address is not set.
+  - The pill sums the rows up: all up → "All systems operational", some failing → "Degraded
+    performance", none reachable → "Status unavailable".
 - **Support chat.** The landing has no demo assistant. It renders the app's real support chat
   ([ADR-0074](../architecture/0074-support-assistant-core-and-channels.md)) itself, so on phones
   its button sits above the scene bar and hides on scenes where it would cover a block; the

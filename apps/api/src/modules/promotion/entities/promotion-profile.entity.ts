@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { PROMOTION_CHANNELS, PROMOTION_GOALS } from '../dtos'
+import { PROMOTION_CHANNELS, PROMOTION_GOALS, PROMOTION_VOICE_FORMS } from '../dtos'
 
 export class PromotionProfileEntity {
   @ApiProperty({ enum: PROMOTION_GOALS, enumName: 'PromotionGoal' })
@@ -22,6 +22,9 @@ export class PromotionProfileEntity {
 
   @ApiProperty({ type: String, isArray: true })
   voiceExamples: string[]
+
+  @ApiProperty({ enum: PROMOTION_VOICE_FORMS, enumName: 'PromotionVoiceForm' })
+  voiceForm: string
 
   @ApiProperty({ type: String, format: 'date-time' })
   updatedAt: Date

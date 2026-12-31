@@ -14,6 +14,19 @@ published page outside `help/` and `legal/` is indexed in English for all audien
 with its docs.bitrate.me link. Drafts and the legal drafts stay out. The storage decision
 below is unaffected.
 
+Note (2026-12-10): the decision below says the operator panel can trigger an ingest on
+demand. No such trigger was built. The ingest runs at every API start and then every 15
+minutes (`knowledge-ingest.scheduler.ts`); to refresh the index sooner, restart the API.
+An on-demand trigger is not planned for now (decision D8 in the draft specification
+`apps/docs/docs/specs/support-knowledge.md`, which the docs site does not publish).
+
+Note (2026-12-11): the docs-site pages added on 2026-12-06 are indexed no longer. They are
+developer documentation: the assistant cited internal pages and an outdated specification
+against the help articles. The sources are again only the help articles and the allowlisted
+published legal texts, and the API image copies only those (decision D1 of the same draft
+specification). The help articles now cover the questions the docs pages were meant to
+answer. The storage decision below is unaffected.
+
 ## Context
 
 The support assistant ([ADR-0074](./0074-support-assistant-core-and-channels.md)) answers
