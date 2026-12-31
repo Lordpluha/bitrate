@@ -3013,6 +3013,11 @@ const RESOURCES = {
     "sub": "Every uploaded track and where it is in the processing pipeline.",
     "actions": [
       {
+        "icon": "lock",
+        "label": "Encrypt old tracks (140)",
+        "dialog": "reencrypt"
+      },
+      {
         "icon": "download",
         "label": "Export CSV"
       }
@@ -3311,6 +3316,13 @@ const RESOURCES = {
         "titleOne": "Take down 1 track?",
         "actionOne": "Take down 1 track",
         "danger": true
+      },
+      "reencrypt": {
+        "tone": "warning",
+        "icon": "lock",
+        "title": "Encrypt tracks published before encryption?",
+        "desc": "140 published tracks are still unencrypted. The oldest go first, and every track keeps playing while it is converted.",
+        "action": "Queue 25 tracks"
       }
     },
     "saving": "Taking down…",
@@ -7221,6 +7233,7 @@ const STATE_LABEL = {
   "new": "New",
   "errors": "Field errors",
   "bulk": "Confirm bulk action",
+  "reencrypt": "Encrypt old tracks",
   "takedown": "Take down",
   "private": "Make private",
   "delete": "Delete",
@@ -7456,6 +7469,10 @@ const RESOURCES_UK = {
   "Uploads appear here as artists send them.": "Завантаження з’являтимуться тут, щойно артисти їх надішлють.",
   "No stuck tracks match “harbor”": "Жоден завислий трек не відповідає «harbor»",
   "Try another title or artist, or clear the filters.": "Спробуйте іншу назву чи артиста або скиньте фільтри.",
+  "Encrypt old tracks (140)": "Зашифрувати старі треки (140)",
+  "Encrypt tracks published before encryption?": "Зашифрувати треки, опубліковані до появи шифрування?",
+  "140 published tracks are still unencrypted. The oldest go first, and every track keeps playing while it is converted.": "Без шифрування ще 140 опублікованих треків. Спершу обробляються найстаріші, і кожен трек грає під час обробки.",
+  "Queue 25 tracks": "Поставити в чергу 25 треків",
   "Couldn’t load the catalog": "Не вдалося завантажити каталог",
   "CATALOG · TRACK": "КАТАЛОГ · ТРЕК",
   "Outer Loop · from Signal Path · uploaded Oct 20, 04:12": "Outer Loop · з Signal Path · завантажено 20 жовт., 04:12",
