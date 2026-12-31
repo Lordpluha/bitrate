@@ -218,7 +218,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
         blocks: [
           {
             kind: 'paragraph',
-            text: '**Effective date:** 5 December 2026. **Last updated:** 5 December 2026.',
+            text: '**Effective date:** 30 December 2026. **Last updated:** 30 December 2026.',
           },
           {
             kind: 'paragraph',
@@ -307,7 +307,7 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
                 'Legitimate interest in helping users (6(1)(f)); contract (6(1)(b)) when the question is about your account',
               ],
               [
-                'AI promotion, if you are an artist and it is enabled for you: the promotion profile you fill in (goal, channels, weekly hours, audience countries and description, words and example posts that describe how you write), the plans and post drafts generated for your releases and your edits to them, and a record of each AI request (task, model, tokens, cost, outcome)',
+                'AI promotion, if you are an artist and it is enabled for you: the promotion profile you fill in (goal, channels, weekly hours, audience countries and description, words and example posts that describe how you write, and whether you write about yourself in the feminine, masculine or neutral form), the plans and post drafts generated for your releases and your edits to them, and a record of each AI request (task, model, tokens, cost, outcome)',
                 "Write promotion plans and posts for your releases, and keep AI costs within your plan's limit (section 11)",
                 'Contract (6(1)(b))',
               ],

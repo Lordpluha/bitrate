@@ -17,7 +17,7 @@ development prerequisites are listed separately in [How to develop](../README.md
 |---|---|
 | `/br-create-task "<idea>" [--update NNN] [--epic] [--dry-run]` | Research existing work and draft/update an issue; confirm GitHub mutations |
 | `/br-implement "<task>" [--issue NNN] [--worktree] [--session] [--plan] [--review]` | Implement in-session, verify, and prepare a PR; optional bounded delegation |
-| `/br-sync-docs [path] [--session]` | Scoped docs audit in-session; delegate a broad independent audit when justified |
+| `/br-sync-docs [path] [diagrams] [--session]` | Scoped audit of docs and architecture diagrams in-session, updates after confirmation; delegate a broad independent audit when justified |
 | `/br-auto [--limit N] [--issue NNN] [--dry-run] [--recover-only]` | Explicit unattended issue pipeline with prepared worktrees and workers |
 
 `--session` disables delegation. `--plan` produces a plan without starting implementation;
@@ -39,7 +39,7 @@ Opus/high specialists for complex diagnosis and risk-focused independent review.
 | `br-mobile-developer` | Sonnet | medium | React Native + Expo |
 | `br-desktop-developer` | Sonnet | medium | Tauri + React |
 | `br-tester` | Sonnet | medium | A bounded test task that benefits from isolation |
-| `br-librarian` | Sonnet | medium | Broad independent documentation audit; read-only |
+| `br-librarian` | Sonnet | medium | Broad independent audit of documentation and architecture diagrams; read-only |
 | `br-devops` | Sonnet | medium | Routine CI, infrastructure and release work |
 | `br-worker` | Sonnet | medium | Explicit end-to-end orchestration or `/br-auto` |
 | `br-manager` | Sonnet | medium | Interactive tracker coordination with confirmations |
@@ -102,6 +102,8 @@ without a completed interview and confirmed plan block for interactive planning.
   [hook policy](references/hook-policy.md) owns approval semantics and runtime limits.
 - `scripts/run-heavy.py`: shared-worktree lock, resource preflight and bounded execution.
 - `scripts/verification-evidence.py`: compare declared check inputs, including dirty files.
+- `scripts/diagrams.py`: list architecture diagrams whose sources changed, check them, rebuild the
+  index and the entity diagram (ADR-0092).
 - `scripts/check-instructions.py`: validate metadata, links and representative rule scopes.
 - [Specifications](references/spec-workflow.md) and [execution](references/execution-policy.md):
   canonical requirements, handoffs, evidence and completion.

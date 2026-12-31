@@ -1,3 +1,4 @@
+import type { PromotionVoiceForm } from '@prisma/client'
 import type { TranslationLanguage } from './translation-languages'
 
 export interface TranslationRequest {
@@ -6,6 +7,8 @@ export interface TranslationRequest {
   language: TranslationLanguage
   /** Terms the translation must keep exactly (names, links, hashtags). */
   terms: readonly string[]
+  /** How the artist writes about themselves. */
+  voiceForm: PromotionVoiceForm
 }
 
 /**
