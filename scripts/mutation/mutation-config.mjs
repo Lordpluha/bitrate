@@ -37,6 +37,8 @@ export const mutationConfig = ({ mutate = ['src/**/*.ts'], ignorePatterns = [], 
   concurrency: process.env.CI ? 3 : 2,
   // A mutant that loops forever may also allocate forever; only its own process should die.
   testRunnerNodeArgs: ['--max-old-space-size=3072'],
+  // The first run of a large workspace takes 3 to 5 minutes in CI, and Stryker stops it after 5.
+  dryRunTimeoutMinutes: 15,
   reporters: ['clear-text'],
   clearTextReporter: { logTests: false, reportTests: false },
   incrementalFile: 'reports/mutation/incremental.json',
