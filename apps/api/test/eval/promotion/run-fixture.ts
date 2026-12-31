@@ -6,7 +6,14 @@ import {
 } from '@modules/promotion/ai/generator'
 import { copyTask, planTask, translationTask } from './build-tasks'
 import { candidateTaskCeiling, judgeCeiling } from './estimate-cost'
-import type { Candidate, EvalFixture, EvalTask, FixtureRun, TaskResult } from './eval-types'
+import {
+  type Candidate,
+  EVAL_TASKS,
+  type EvalFixture,
+  type EvalTask,
+  type FixtureRun,
+  type TaskResult,
+} from './eval-types'
 import { judgeTask } from './judge-fixture'
 import type { UsageLedger } from './usage-ledger'
 
@@ -16,6 +23,8 @@ interface RunInput {
   models: PromotionModels
   judgeModel: string
   ledger: UsageLedger
+  /** The tasks to run; the others are left out and get no score. */
+  only?: readonly EvalTask[]
 }
 
 /**
@@ -24,7 +33,7 @@ interface RunInput {
  * is not, so it is thrown and ends the run instead of counting against a model.
  */
 export async function runFixture(input: RunInput): Promise<FixtureRun> {
-  const { candidate, fixture, models, judgeModel, ledger } = input
+  const { candidate, fixture, models, judgeModel, ledger, only = EVAL_TASKS } = input
   const generator = new PromotionGenerator(models, ledger.asUsageService())
 
   const attempt = async <T>(task: EvalTask, request: GenerationRequest<T>): Promise<TaskResult> => {
@@ -47,12 +56,14 @@ export async function runFixture(input: RunInput): Promise<FixtureRun> {
     }
   }
 
-  const tasks = [
-    await attempt('plan', planTask(fixture)),
-    await attempt('copy', copyTask(fixture)),
-    await attempt('uk', translationTask(fixture, 'uk')),
-    await attempt('pl', translationTask(fixture, 'pl')),
-  ]
+  const attempts: Record<EvalTask, () => Promise<TaskResult>> = {
+    plan: () => attempt('plan', planTask(fixture)),
+    copy: () => attempt('copy', copyTask(fixture)),
+    uk: () => attempt('uk', translationTask(fixture, 'uk')),
+    pl: () => attempt('pl', translationTask(fixture, 'pl')),
+  }
+  const tasks: TaskResult[] = []
+  for (const task of only) tasks.push(await attempts[task]())
 
   const judging = judgeTask(fixture, tasks)
   ledger.assertRoomFor(judgeCeiling(judgeModel, judging.system.length + judging.prompt.length))
@@ -76,5 +87,6 @@ export async function runFixture(input: RunInput): Promise<FixtureRun> {
       uk: scoreOf('uk'),
       pl: scoreOf('pl'),
     },
+    ...(judged && { reasons: judged.reasons }),
   }
 }

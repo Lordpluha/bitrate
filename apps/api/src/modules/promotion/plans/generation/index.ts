@@ -8,6 +8,7 @@ export {
   stepText,
 } from './build-step-request'
 export { dateFacts } from './date-facts'
+export { GOAL_TEXT } from './goal-text'
 export { normaliseSteps } from './normalise-steps'
 export { phaseFor } from './phase-for'
 export type { KeptStep, PlanStepRow, ProfileFacts, ReleaseFacts } from './plan-facts'

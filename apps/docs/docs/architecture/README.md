@@ -91,8 +91,13 @@ how to apply it day to day.
 | [0084](./0084-co-listening-item-similarity.md) | Stage-2 recommendations: item-to-item co-listening similarity rebuilt nightly in the API, served from weighted sources behind `RECOMMENDATIONS_ENGINE` |
 | [0085](./0085-independent-services-support-first.md) | Independent services as workspace packages with their own PostgreSQL, events and edge routes; support first, shared HS256 verification for now, operator routes proxied by the operator API |
 | [0086](./0086-rabbitmq-replaces-bullmq.md) | RabbitMQ 4.4 quorum queues replace BullMQ; at-least-once delivery with outbox and idempotent consumers; schedules on `@nestjs/schedule` + `@nestjs/locks`; support's queues first, the rest queue by queue |
+| [0087](./0087-music-video-clips-as-track-attachments.md) | Music video clips are attachments of a track: YouTube links or uploaded CMAF clips, no video product |
+| [0088](./0088-karaoke-audio-variants.md) | Karaoke audio as server-mixed variants (Original / Guide / Instrumental); stems from the artist or ML separation in `apps/ml` |
 | [0090](./0090-notifications-service.md) | Notifications as the first extracted service: own database, self-contained events through an outbox in the API, staged production switch |
 | [0091](./0091-support-chat-microfrontend.md) | The support chat as a microfrontend at `support.bitrate.me`, loaded by the web apps at runtime through MFECP |
+| [0092](./0092-architecture-diagrams-as-synced-docs.md) | Architecture diagrams name their source files and last verified commit; `/br-sync-docs` compares and updates them |
+
+The [architecture diagrams](./diagrams/README.md) show the current system by topic.
 
 Create new records from [`template.md`](./template.md). Accepted decisions are changed by
 a superseding ADR rather than silently rewriting history.

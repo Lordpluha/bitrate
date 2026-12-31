@@ -41,6 +41,7 @@ jobs:
           - grafana/alloy:v1.22.0
           - prom/prometheus:v3.16.0
           - prom/node-exporter:v1.13.1
+          - prom/blackbox-exporter:v0.30.0
           - prometheuscommunity/postgres-exporter:v0.21.1
           - oliver006/redis_exporter:v1.99.0
 

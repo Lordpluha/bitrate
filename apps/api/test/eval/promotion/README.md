@@ -24,6 +24,9 @@ The paid run needs all three values and writes `results/report.md` and `results/
 PROMOTION_EVAL_RUN=yes PROMOTION_EVAL_MAX_USD=<approved budget> ANTHROPIC_API_KEY=<key> pnpm eval:promotion
 ```
 
+Add `PROMOTION_EVAL_TASKS=copy` (any of `plan`, `copy`, `uk`, `pl`, comma-separated) to run and pay
+for those tasks only. The judge explains each score in the report.
+
 Before each task the runner checks that the task's estimated maximum still fits the budget, and
 stops if it does not. The report then says it is incomplete. Run the same command again to
 continue: finished releases and their cost are read from `results/runs.json`. Delete `results/` to

@@ -27,13 +27,20 @@ describe('GeneratePostsService', () => {
       plan: {
         release: {
           title: 'Afterglow',
+          type: 'SINGLE',
+          territories: [],
           scheduledAt: new Date('2026-09-26T18:00:00Z'),
-          trackDrafts: [{ title: 'Afterglow' }],
+          trackDrafts: [{ title: 'Afterglow', genres: [] }],
           owner: {
             id: ARTIST,
             username: 'demo',
             bio: null,
-            promotionProfile: { voiceWords: ['calm'], voiceExamples: [] },
+            promotionProfile: {
+              goal: 'BUZZ',
+              audience: null,
+              voiceWords: ['calm'],
+              voiceExamples: [],
+            },
           },
         },
       },
