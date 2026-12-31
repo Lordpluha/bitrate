@@ -154,3 +154,60 @@ spec:
           resources:
             requests: { cpu: 10m, memory: 24Mi }
             limits: { cpu: 250m, memory: 96Mi }
+---
+# Asks the public sites for a page from inside the server, out through Cloudflare and back. It cannot
+# report the death of this server; monitoring.yml checks from outside for that.
+apiVersion: v1
+kind: Service
+metadata:
+  name: blackbox-exporter
+  namespace: monitoring
+spec:
+  selector:
+    app: blackbox-exporter
+  ports:
+    - port: 9115
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blackbox-exporter
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: blackbox-exporter
+  template:
+    metadata:
+      labels:
+        app: blackbox-exporter
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: blackbox-exporter
+          image: prom/blackbox-exporter:v0.30.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          args: ["--config.file=/etc/blackbox/blackbox.yml"]
+          ports:
+            - containerPort: 9115
+          readinessProbe:
+            httpGet: { path: /-/healthy, port: 9115 }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 10m, memory: 24Mi }
+            limits: { cpu: 250m, memory: 96Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/blackbox, readOnly: true }
+      volumes:
+        - { name: config, configMap: { name: blackbox-config } }

@@ -80,6 +80,7 @@ Grafana provisioning, not built by hand):
 | `node-exporter-full.json` | [grafana.com/dashboards/1860](https://grafana.com/grafana/dashboards/1860/) | `node-exporter` (host-level) |
 | `cadvisor.json` | [grafana.com/dashboards/14282](https://grafana.com/grafana/dashboards/14282/) | `cadvisor` (per-container) |
 | `transcode-pipeline.json` | Written for Bitrate, not vendored | The transcode worker — `bitrate_worker_*` jobs, durations and queue depth |
+| `uptime.json` | Written for Bitrate, not vendored | Availability against the 99.5% target. The public-site panels need `blackbox-exporter`, which only production has, so they are empty in dev |
 
 Every vendored file has its original `${DS_PROMETHEUS}`-style datasource placeholder rewritten to the
 literal string `prometheus` at vendoring time (three different spellings across the five

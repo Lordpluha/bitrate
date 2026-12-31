@@ -107,6 +107,7 @@ export function draftTiles(ui, k) {
         'Rename',
         'Genres',
         'ISRC',
+        'Clips (3)',
         'Remove',
       ]
       return W(

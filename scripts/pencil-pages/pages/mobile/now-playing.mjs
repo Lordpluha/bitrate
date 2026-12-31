@@ -1,4 +1,5 @@
 // Native app: Now playing (full-screen modal) and the not-found screen.
+import { Button } from '../../kit.mjs'
 import { BigCover, Col, EmptyState, IconBtn, R, Row, Tx } from '../../ui.mjs'
 import { AppScreen, ModalScreen, ms } from './shell.mjs'
 
@@ -18,13 +19,15 @@ const meta = () =>
   ])
 const transport = (playIcon) =>
   R('Transport', {}, { playIcon: playIcon ? { icon: playIcon } : undefined })
-const player = ({ seek = R('Seek Bar'), playIcon, error } = {}) => [
+/* Watch clip shows when the track has a clip (ADR-0084); iOS builds can turn clips off */
+const player = ({ seek = R('Seek Bar'), playIcon, error, clip = true } = {}) => [
   top(),
   BigCover('afterglow', 346),
   meta(),
   error && Tx('Error', error, { wrap: true }),
   seek,
   transport(playIcon),
+  clip && Button('Watch clip', 'secondary', { icon: 'clapperboard', width: 'fill_container' }),
 ]
 const buffering = () => R('Seek Bar/Buffering', {}, { label: { content: 'Buffering…' } })
 const modal = (name, opts) => ModalScreen(name, player(opts))
@@ -54,6 +57,7 @@ export const nowPlayingPages = {
           error: 'Slow down a little — playback will resume shortly.',
         }),
       ),
+      ms('No clip, or clips off on iOS', () => modal('No clip', { clip: false })),
       ms('Playback failed', () =>
         modal('Failed', { playIcon: 'rotate-ccw', error: "Couldn't play this track." }),
       ),
