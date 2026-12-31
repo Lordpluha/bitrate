@@ -17,6 +17,7 @@ const REQUEST: TranslationRequest = {
   source: 'Afterglow is out. #afterglow',
   language: 'uk',
   terms: ['Afterglow', '#afterglow'],
+  voiceForm: 'FEMININE',
 }
 
 describe('LlmTranslator', () => {
@@ -48,7 +49,12 @@ describe('LlmTranslator', () => {
 
   it('runs the translate task for the artist with the translation prompt', async () => {
     const request = await sentRequest()
-    const expected = buildTranslationRequest(REQUEST.source, REQUEST.language, REQUEST.terms)
+    const expected = buildTranslationRequest(
+      REQUEST.source,
+      REQUEST.language,
+      REQUEST.terms,
+      REQUEST.voiceForm,
+    )
     expect(request.artistId).toBe(REQUEST.artistId)
     expect(request.task).toBe('translate')
     expect(request.system).toBe(TRANSLATION_SYSTEM_PROMPT)
