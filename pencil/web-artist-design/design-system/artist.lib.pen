@@ -24305,6 +24305,403 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "aaohs8",
+          "name": "Clips",
+          "layout": "vertical",
+          "gap": 24,
+          "width": "fill_container",
+          "children": [
+            {
+              "type": "text",
+              "id": "cbCeIQ",
+              "name": "Clips",
+              "content": "Clips",
+              "fontSize": 26,
+              "fill": "$--artist-foreground",
+              "fontFamily": "$--font-heading",
+              "fontWeight": "600",
+              "letterSpacing": 0
+            },
+            {
+              "type": "text",
+              "id": "ffaVcm",
+              "name": "Music video clips attached t",
+              "content": "Music video clips attached to a recording (ADR-0084): the row of the clips dialog with its status chip and actions, the preview of a checked YouTube link, and the clip card of the public artist page.",
+              "fontSize": 14,
+              "fill": "$--artist-text-secondary",
+              "width": 820,
+              "textGrowth": "fixed-width",
+              "lineHeight": 1.5,
+              "fontFamily": "$--font-sans"
+            },
+            {
+              "type": "frame",
+              "id": "wZfYFX",
+              "name": "Clips Row 1",
+              "gap": 40,
+              "alignItems": "start",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iTwUhA",
+                  "name": "Cell / Clip/Row",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "width": 560,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "CQNf0s",
+                      "name": "Clip/Row",
+                      "content": "Clip/Row",
+                      "fontSize": 12,
+                      "fill": "$--artist-text-secondary",
+                      "fontFamily": "$--font-sans"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ezdqJW",
+                      "name": "Clip/Row",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "width": 560,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "stroke": "$--artist-release-border",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "yJu599",
+                          "name": "Icon / grip-vertical",
+                          "library": "lucide",
+                          "icon": "grip-vertical",
+                          "width": 16,
+                          "height": 16,
+                          "fill": "$--artist-icon"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vXaPRc",
+                          "name": "Poster",
+                          "width": 96,
+                          "height": 54,
+                          "cornerRadius": 8,
+                          "fill": {
+                            "type": "image",
+                            "url": "../../web-player-design/design-system/assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "frame",
+                          "id": "aNwb6I",
+                          "name": "Text",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "iI8zDz",
+                              "name": "OFFICIAL VIDEO",
+                              "content": "OFFICIAL VIDEO",
+                              "fontSize": 10,
+                              "fill": "$--artist-text-secondary",
+                              "fontWeight": "600",
+                              "letterSpacing": 0.6,
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "fztYjZ",
+                              "name": "Night Signal",
+                              "content": "Night Signal",
+                              "fontSize": 13,
+                              "fill": "$--artist-foreground",
+                              "fontWeight": "500",
+                              "width": "fill_container",
+                              "textGrowth": "fixed-width",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "edk5fG",
+                              "name": "Source",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "CbgdAK",
+                                  "name": "Icon / clapperboard",
+                                  "library": "lucide",
+                                  "icon": "clapperboard",
+                                  "width": 12,
+                                  "height": 12,
+                                  "fill": "$--artist-icon"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zLAVEU",
+                                  "name": "Uploaded · 3:51 · 480p, 720p",
+                                  "content": "Uploaded · 3:51 · 480p, 720p",
+                                  "fontSize": 11,
+                                  "fill": "$--artist-text-secondary",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$--font-sans"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fG7cwH",
+                          "name": "Slot",
+                          "layout": "horizontal",
+                          "gap": 6,
+                          "width": "fit_content",
+                          "slot": [],
+                          "children": []
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EDEnS5",
+                          "name": "Slot",
+                          "layout": "horizontal",
+                          "gap": 6,
+                          "width": "fit_content",
+                          "slot": [],
+                          "alignItems": "center",
+                          "children": []
+                        }
+                      ],
+                      "reusable": true
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "laidoB",
+                  "name": "Cell / Clip/Link Preview",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "width": 440,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zQAiLm",
+                      "name": "Clip/Link Preview",
+                      "content": "Clip/Link Preview",
+                      "fontSize": 12,
+                      "fill": "$--artist-text-secondary",
+                      "fontFamily": "$--font-sans"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S7GxZy",
+                      "name": "Clip/Link Preview",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "width": 440,
+                      "padding": 10,
+                      "cornerRadius": 10,
+                      "fill": "$--artist-control-surface",
+                      "stroke": "$--artist-control-border",
+                      "strokeWidth": 1,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "svFemQ",
+                          "name": "Poster",
+                          "width": 112,
+                          "height": 63,
+                          "cornerRadius": 8,
+                          "fill": {
+                            "type": "image",
+                            "url": "../../web-player-design/design-system/assets/hero/luma-vale.png",
+                            "mode": "cover"
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pGDp8f",
+                          "name": "Text",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "n80xjB",
+                              "name": "Night Signal (Official Lyric",
+                              "content": "Night Signal (Official Lyric Video)",
+                              "fontSize": 13,
+                              "fill": "$--artist-foreground",
+                              "fontWeight": "500",
+                              "width": "fill_container",
+                              "textGrowth": "fixed-width",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "gc2ZTc",
+                              "name": "YouTube · Luma Vale · 3:44",
+                              "content": "YouTube · Luma Vale · 3:44",
+                              "fontSize": 11,
+                              "fill": "$--artist-text-secondary",
+                              "width": "fill_container",
+                              "textGrowth": "fixed-width",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "z9ajIc",
+                              "name": "Check",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "XyBtu1",
+                                  "name": "Icon / circle-check",
+                                  "library": "lucide",
+                                  "icon": "circle-check",
+                                  "width": 13,
+                                  "height": 13,
+                                  "fill": "$--artist-status-ready"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "8KZB8Y",
+                                  "name": "Can be embedded on Bitrate",
+                                  "content": "Can be embedded on Bitrate",
+                                  "fontSize": 11,
+                                  "fill": "$--artist-text-secondary",
+                                  "width": "fill_container",
+                                  "textGrowth": "fixed-width",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$--font-sans"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "reusable": true
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qJzWow",
+                  "name": "Cell / Clip/Card",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "width": 248,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EHKln5",
+                      "name": "Clip/Card",
+                      "content": "Clip/Card",
+                      "fontSize": 12,
+                      "fill": "$--artist-text-secondary",
+                      "fontFamily": "$--font-sans"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qJOfw4",
+                      "name": "Clip/Card",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "width": 248,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cxYw7D",
+                          "name": "Poster",
+                          "width": 248,
+                          "height": 140,
+                          "cornerRadius": 8,
+                          "fill": {
+                            "type": "image",
+                            "url": "../../web-player-design/design-system/assets/hero/stage.png",
+                            "mode": "cover"
+                          },
+                          "children": []
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hp5yO9",
+                          "name": "Text",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HsbkCg",
+                              "name": "OFFICIAL VIDEO",
+                              "content": "OFFICIAL VIDEO",
+                              "fontSize": 10,
+                              "fill": "$--artist-text-secondary",
+                              "fontWeight": "600",
+                              "letterSpacing": 0.6,
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "KkLmbN",
+                              "name": "Night Signal",
+                              "content": "Night Signal",
+                              "fontSize": 13,
+                              "fill": "$--artist-foreground",
+                              "fontWeight": "500",
+                              "width": "fill_container",
+                              "textGrowth": "fixed-width",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$--font-sans"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rLtEAj",
+                              "name": "3:51",
+                              "content": "3:51",
+                              "fontSize": 11,
+                              "fill": "$--artist-text-secondary",
+                              "width": "fill_container",
+                              "textGrowth": "fixed-width",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$--font-sans"
+                            }
+                          ]
+                        }
+                      ],
+                      "reusable": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

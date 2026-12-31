@@ -1266,6 +1266,11 @@ or more) as a bearer token; without one set, the endpoint answers 404.
 in the `monitoring` namespace and is deployed after the apps; a failure there is a warning, never a
 failed deploy. Until the settings below exist, that step is skipped.
 
+The **Uptime** dashboard shows the availability of each public site against the 99.5% target. The
+sites are asked for every 30 seconds from the server itself, through Cloudflare. Time without
+measurements counts as downtime, so a server outage lowers the numbers, and so does an outage of
+monitoring alone.
+
 One-time setup:
 
 1. **R2**: create a private bucket `bitrate-logs` and an API token with Object Read & Write on that

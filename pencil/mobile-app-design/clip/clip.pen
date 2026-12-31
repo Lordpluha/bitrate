@@ -1,0 +1,1592 @@
+{
+  "version": "2.20",
+  "imports": {
+    "ds": "../../web-player-design/design-system/bitrate.lib.pen"
+  },
+  "children": [
+    {
+      "type": "frame",
+      "id": "4N3VyK",
+      "name": "Mobile / Clip / Mobile / Dark",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "or9GFH",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "rCBoq6",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "1YgeAK",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "rxGTIb",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "m6IEKU",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "p8R8eI",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "c1rSxR",
+              "ref": "ds:Zun2a6",
+              "name": "Clip/Player Mobile",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "h1o5CQ",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "vfNFed",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "wsJ4q7",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "tZdod5",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kZZuz9",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "k0rESx",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "n6zBeK",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lFkhBm",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "tGFpKr",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "Bitrate"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "mWQbNL",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "LYRIC VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "YouTube"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 0,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays."
+    },
+    {
+      "type": "frame",
+      "id": "6IfUbh",
+      "name": "Mobile / Clip / Mobile / Light",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "KtpJSX",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "Jy51T9",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "tb60Vj",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "9NkeTC",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "agRPkv",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "TWst4i",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "uVfdU8",
+              "ref": "ds:Zun2a6",
+              "name": "Clip/Player Mobile",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "diPi0q",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "vhioIU",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "qoRrNZ",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "LCKwks",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oBlxpc",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "mRZy7U",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "jvIbPS",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "5QCDKl",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "pBkEin",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "Bitrate"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "sxtGwI",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "LYRIC VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "YouTube"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 490,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Light"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays."
+    },
+    {
+      "type": "frame",
+      "id": "y21FeI",
+      "name": "Mobile / Clip / Mobile / Dim",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "Eg3YZ8",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "rbY8jz",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "dnCtTE",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "THdzVV",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "6wv5Kb",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "9piQmv",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "aDJZ0D",
+              "ref": "ds:Zun2a6",
+              "name": "Clip/Player Mobile",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "bJYHM0",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "3uAWAs",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "8a32r3",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "Rpm5Vt",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eyF87O",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "OXlzhw",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "Tsq1eJ",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TUxIh0",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "Bab9Jb",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "Bitrate"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "MGrtiV",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "LYRIC VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "YouTube"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 980,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dim"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays."
+    },
+    {
+      "type": "frame",
+      "id": "bCobIJ",
+      "name": "Mobile / Clip / YouTube · before loading / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "Hl15cs",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "Ez0cTb",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "Q63gHj",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "yh5wgG",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "lf18BQ",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "ECZeoO",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "NJPYqx",
+              "ref": "ds:brGXgl",
+              "name": "Clip/YouTube Facade Mobile",
+              "width": "fill_container",
+              "descendants": {
+                "ds:ALyBtU": {
+                  "content": "Afterglow (Lyrics)"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "uPOGla",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "6pFFeO",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "LYRIC VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "1KFdkF",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow (Lyrics)"
+                },
+                {
+                  "type": "ref",
+                  "id": "YjTfOa",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BMZvsL",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "xnYwdi",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "IE2lgk",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "W0I60R",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "a44ZZb",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "OFFICIAL VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "Bitrate"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "faikcl",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "YouTube"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 1470,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "mq8qIH",
+      "name": "Mobile / Clip / Loading / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "Mo6QT8",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "RsoGU4",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "BGPc1v",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "d3DovW",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "6xeV7z",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "pAYomU",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "OHlzV3",
+              "ref": "ds:7gfoOR",
+              "name": "Clip/Player Loading Mobile",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "RNbOrO",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "Bjf11L",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "EZmjgU",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "lpUYgy",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SIhsmK",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "251QKQ",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "PcNpPg",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "f0e9yL",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "XVRFhs",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "Bitrate"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "WbTyEi",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "LYRIC VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "YouTube"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 1960,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "XcN8Rc",
+      "name": "Mobile / Clip / Ended · resume track / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "dzC5kK",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "oNB1Fn",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "QWSIX5",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "gPZN0p",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "j1C8Jh",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "CVkrtS",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "NxVPyR",
+              "ref": "ds:KUiqSb",
+              "name": "Clip/Ended Mobile",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "Ie6htK",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "GduN80",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "FywwVW",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "CGeEEH",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "xyHR92",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "rdThbk",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "Bitrate"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "qI2lMO",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "LYRIC VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "YouTube"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 2450,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "g5EBid",
+      "name": "Mobile / Clip / Unavailable / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "qs9QKf",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "lDCGv0",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "lHMpXf",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "lsqunO",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "qYGXAG",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "9xGeKS",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "mlm65U",
+              "ref": "ds:O5YNCh",
+              "name": "Clip/Unavailable Mobile",
+              "width": "fill_container",
+              "descendants": {
+                "ds:LWp03U": {
+                  "content": "This clip is unavailable"
+                },
+                "ds:K34koc": {
+                  "content": "It was removed from YouTube or taken down."
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "5AmDip",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "TsakFc",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "ONa9CY",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "95ArNg",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gGFo6T",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "Evalmk",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "BSwKhb",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XO31eT",
+              "name": "Clip List",
+              "layout": "vertical",
+              "gap": 6,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "bL0wUP",
+                  "ref": "ds:OdZWc5",
+                  "name": "Clip/List Row Active",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:597z7f": {
+                      "content": "NOW WATCHING"
+                    },
+                    "ds:8ZgpcM": {
+                      "content": "Afterglow"
+                    },
+                    "ds:aC0K3C": {
+                      "content": "Bitrate"
+                    },
+                    "ds:7OX9K1": {
+                      "icon": "clapperboard"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "ePnt3g",
+                  "ref": "ds:Ytoe1J",
+                  "name": "Clip/List Row",
+                  "width": "fill_container",
+                  "descendants": {
+                    "ds:zjSuHm": {
+                      "content": "LYRIC VIDEO"
+                    },
+                    "ds:KnCbLo": {
+                      "content": "Afterglow (Lyrics)"
+                    },
+                    "ds:Sdmk4g": {
+                      "content": "YouTube"
+                    },
+                    "ds:ZapPj9": {
+                      "icon": "youtube"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 2940,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    },
+    {
+      "type": "frame",
+      "id": "ij19RA",
+      "name": "Mobile / Clip / Playback failed / Mobile",
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "layout": "vertical",
+      "fill": "$ds:--background",
+      "children": [
+        {
+          "type": "ref",
+          "id": "4fKAD4",
+          "ref": "ds:xBZUrc",
+          "name": "Mobile/Status Bar",
+          "width": "fill_container"
+        },
+        {
+          "type": "frame",
+          "id": "Zhxn2E",
+          "name": "Modal",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": [
+            8,
+            22,
+            24,
+            22
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "ZeHvpN",
+              "name": "Top",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "TxK5AW",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "chevron-down"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "U3o3yr",
+                  "ref": "ds:SOt7Oe",
+                  "name": "Text/Body Strong",
+                  "content": "Clip"
+                },
+                {
+                  "type": "ref",
+                  "id": "DwomqR",
+                  "ref": "ds:cS9uPp",
+                  "name": "Button/Icon Ghost",
+                  "descendants": {
+                    "ds:KFmiLY": {
+                      "icon": "flag"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "4t9QqO",
+              "ref": "ds:O5YNCh",
+              "name": "Clip/Unavailable Mobile",
+              "width": "fill_container",
+              "descendants": {
+                "ds:LWp03U": {
+                  "content": "Couldn’t play this clip"
+                },
+                "ds:K34koc": {
+                  "content": "Check your connection and try again."
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "JvyR4D",
+              "name": "Meta",
+              "layout": "vertical",
+              "gap": 4,
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "9cvqRP",
+                  "ref": "ds:yjiPHo",
+                  "name": "Text/Eyebrow",
+                  "content": "OFFICIAL VIDEO"
+                },
+                {
+                  "type": "ref",
+                  "id": "k4tSBP",
+                  "ref": "ds:RoXXJv",
+                  "name": "Text/H2",
+                  "content": "Afterglow"
+                },
+                {
+                  "type": "ref",
+                  "id": "l7moyH",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Nova & the Static"
+                }
+              ]
+            },
+            {
+              "type": "ref",
+              "id": "Gdp9b2",
+              "ref": "ds:Y4ylzP",
+              "name": "Button / Try again",
+              "width": "fill_container",
+              "descendants": {
+                "ds:NVe7y": {
+                  "content": "Try again"
+                },
+                "ds:D3xnv": {
+                  "icon": "rotate-ccw"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "5qFL4t",
+              "name": "Audio Paused",
+              "gap": 12,
+              "alignItems": "center",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "F8x70i",
+                  "ref": "ds:C5Ih8u",
+                  "name": "Text/Muted",
+                  "content": "Afterglow is paused"
+                },
+                {
+                  "type": "ref",
+                  "id": "G8Lbvs",
+                  "ref": "ds:DTwJb",
+                  "name": "Button / Resume track",
+                  "descendants": {
+                    "ds:GyGLK": {
+                      "content": "Resume track"
+                    },
+                    "ds:DsOu2": {
+                      "icon": "play"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "x": 3430,
+      "y": 0,
+      "theme": {
+        "ds:Mode": "Dark"
+      },
+      "context": "app /clip/[id] (modal, opened from Now playing) — Pauses the track and plays the clip with its own sound. Clip sessions are separate from track play sessions; views never count as plays. · no desktop frame: native phone app (apps/mobile) — there is no desktop layout"
+    }
+  ]
+}

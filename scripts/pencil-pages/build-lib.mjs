@@ -32,6 +32,8 @@ import * as contextMenu from './lib/blocks/context-menu.mjs'
 import * as comments from './lib/blocks/comments.mjs'
 import * as taste from './lib/blocks/taste.mjs'
 import * as recommendations from './lib/blocks/recommendations.mjs'
+import * as clipsSurface from './lib/blocks/clips-surface.mjs'
+import * as clipsList from './lib/blocks/clips-list.mjs'
 
 /* registration order decides stable ids and the page layout: append new sections, never reorder */
 const SECTIONS = [
@@ -60,6 +62,8 @@ const SECTIONS = [
   comments,
   taste,
   recommendations,
+  clipsSurface,
+  clipsList,
 ]
 
 const [libF, regF] = process.argv.slice(2)
