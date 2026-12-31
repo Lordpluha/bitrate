@@ -91,7 +91,7 @@ Read only affected workspaces. Check scope before applying React/FSD/Next.js con
 |---|---|
 | `/br-create-task` | Research and draft/update an issue; confirm GitHub mutations |
 | `/br-implement` | Implement, verify and prepare a PR; delegate only when justified |
-| `/br-sync-docs` | Scoped docs audit; librarian for an independent broad audit |
+| `/br-sync-docs` | Scoped docs and architecture-diagram sync; librarian for an independent broad audit |
 | `/br-auto` | Explicit unattended issue pipeline with prepared worktrees/workers |
 
 `.claude/README.md` owns command details and agent roster. `/wayfinder` is user-invoked.
