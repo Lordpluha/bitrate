@@ -1,5 +1,11 @@
 # @bitrate/ui-react
 
+## 1.6.1
+
+### Patch Changes
+
+- cc79f2f: Generated the icons with the published `@lordpluha/vite-svgr` 0.2.0 instead of the workspace packages `@bitrate/svgr` and `@bitrate/vite-svgr`, which were removed. The icons look the same.
+
 ## 1.6.0
 
 ### Minor Changes

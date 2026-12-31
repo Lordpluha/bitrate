@@ -57,7 +57,6 @@ jobs:
   # On a pull request the path filter only starts this workflow; this decides whether the app
   # really changed (not just its docs, Docker files or another app's lockfile entries).
   changes:
-    if: ${{ github.event_name == 'pull_request' }}
     name: Desktop Change Detection
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -76,28 +75,15 @@ jobs:
           app-dir: apps/desktop
           ci-paths: '^\.github/(workflows/desktop|actions/(tauri-linux-deps|app-changed|setup-node-pnpm)/)'
 
-  # Linux only on a PR: it catches Rust and renderer breakage for a fraction of the cost
-  # of three release builds. The full matrix still runs on every push to develop below.
-  desktop-pr-native:
+  # An unaffected pull request gets one job that passes at once instead of a skipped one.
+  desktop:
+    name: desktop
     needs: changes
-    if: ${{ !cancelled() && ((github.event_name == 'pull_request' && needs.changes.outputs.changed == 'true') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'pr')) }}
+    strategy:
+      # One job whose mode follows the event; a hand run picks it.
+      matrix:
+        mode: ["${{ github.event_name == 'pull_request' && 'pr' || github.event_name == 'push' && github.ref_name || inputs.mode }}"]
     uses: $/.github/workflows/desktop_native_reusable.yml
     with:
-      artifact-prefix: desktop-pr
-      # All three OSes in parallel: the slowest one sets the wall time, and with the Rust cache
-      # a Windows/macOS-only breakage is caught on the PR instead of after the merge.
-      platform: ${{ github.event.inputs.platform || 'all' }}
-
-  desktop-develop-native:
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'develop') }}
-    uses: $/.github/workflows/desktop_native_reusable.yml
-    with:
-      artifact-prefix: desktop-develop
-      platform: all
-
-  desktop-master-native:
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'master') }}
-    uses: $/.github/workflows/desktop_native_reusable.yml
-    with:
-      artifact-prefix: desktop-master
-      platform: all
+      artifact-prefix: desktop-${{ matrix.mode }}
+      platform: ${{ needs.changes.outputs.changed != 'true' && 'none' || inputs.platform || 'all' }}

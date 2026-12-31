@@ -70,7 +70,9 @@ describe('SupportTurnService edge cases', () => {
 
     await collect(service.run(conversation(), 'Thanks, solved'))
 
-    expect(store.completed).toStrictEqual([{ citations: [], state: 'resolved', usage: USAGE }])
+    expect(store.completed).toStrictEqual([
+      { outcome: 'answered', citations: [], state: 'resolved', usage: USAGE },
+    ])
   })
 
   it('opens a ticket with a default reason when the assistant gives none', async () => {
@@ -93,6 +95,7 @@ describe('SupportTurnService edge cases', () => {
     expect(store.completed).toStrictEqual([
       {
         assistantText: 'An operator will reply here.',
+        outcome: 'handed-off',
         citations: [],
         state: 'waiting_operator',
         usage: { inputTokens: 0, outputTokens: 0 },

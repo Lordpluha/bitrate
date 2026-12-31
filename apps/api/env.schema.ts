@@ -169,7 +169,7 @@ export const envSchema = z
     PROMOTION_MODEL_PLAN_FALLBACK: z.string().default(''),
     PROMOTION_MODEL_COPY: z.string().default('anthropic:claude-sonnet-5-5'),
     PROMOTION_MODEL_COPY_FALLBACK: z.string().default(''),
-    PROMOTION_MODEL_TRANSLATE: z.string().default('anthropic:claude-haiku-5-5'),
+    PROMOTION_MODEL_TRANSLATE: z.string().default('anthropic:claude-sonnet-5-5'),
     PROMOTION_MODEL_TRANSLATE_FALLBACK: z.string().default(''),
     PROMOTION_MODEL_CHECK: z.string().default('anthropic:claude-haiku-5-5'),
     PROMOTION_MODEL_CHECK_FALLBACK: z.string().default(''),

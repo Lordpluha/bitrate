@@ -66,6 +66,14 @@ export const PHONE: readonly LandingRule[] = [
   ],
   /* the status pill's goo blob is laid out for the desktop footer: on a phone it floats loose */
   ['goo', 'max-[820px]:hidden!'],
+  /* so the panel paints its own surface there, and opens from the footer's edge instead of the
+     pill's, which can sit at the left of its own line */
+  ['health', 'max-[820px]:static'],
+  ['footer', 'max-[820px]:relative'],
+  [
+    'hpanel',
+    'max-[820px]:max-w-[520px] max-[820px]:bg-card max-[820px]:border max-[820px]:border-solid max-[820px]:border-border max-[820px]:rounded-[18px]',
+  ],
   /* the final scene on a short phone: the heading, the button and the footer come first */
   ['h80', 'max-[820px]:[font-size:32px]!'],
   ['#cradleSlot', 'max-[820px]:[@media(max-height:700px)]:hidden!'],

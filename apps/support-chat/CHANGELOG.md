@@ -1,5 +1,13 @@
 # @bitrate/support-chat
 
+## 0.1.1
+
+### Patch Changes
+
+- 2b95429: Updated the microfrontend protocol packages that load the support chat (`@lordpluha/mfecp-*`) to 0.6.0.
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
 ## 0.1.0
 
 ### Minor Changes

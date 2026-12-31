@@ -3,6 +3,7 @@ import {
   type PromotionProfile,
   promotionChannels,
   promotionGoals,
+  promotionVoiceForms,
 } from '@entities/promotion'
 import { messageKey } from '@shared/i18n'
 import { z } from 'zod'
@@ -51,6 +52,7 @@ export const profileFormSchema = z.object({
     { message: messageKey('promotion.profile.voiceWordsError') },
   ),
   examples: z.array(noContacts(500)).length(3),
+  voiceForm: z.enum(promotionVoiceForms),
 })
 
 export type ProfileFormValues = z.infer<typeof profileFormSchema>
@@ -68,6 +70,7 @@ export function profileFormDefaults(
     audience: profile?.audience ?? '',
     voiceWords: profile?.voiceWords.join(', ') ?? '',
     examples: [0, 1, 2].map((index) => examples[index] ?? ''),
+    voiceForm: profile?.voiceForm ?? 'NEUTRAL',
   }
 }
 
@@ -84,5 +87,6 @@ export function toProfileInput(
     voiceExamples: values.examples
       .map((example) => example.trim())
       .filter(Boolean),
+    voiceForm: values.voiceForm,
   }
 }
