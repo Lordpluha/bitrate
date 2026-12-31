@@ -9,7 +9,6 @@ on:
       - '.github/workflows/mobile_reusable.yml'
       - '.github/workflows/mobile_expo_reusable.yml'
       - '.github/workflows/mobile_web_reusable.yml'
-      - '.github/workflows/mobile_eas_reusable.yml'
       - '!apps/mobile/**/*.md'
       - '!apps/mobile/Dockerfile*'
       - '!apps/mobile/docker-compose*'
@@ -21,23 +20,11 @@ on:
       - '.github/workflows/mobile_reusable.yml'
       - '.github/workflows/mobile_expo_reusable.yml'
       - '.github/workflows/mobile_web_reusable.yml'
-      - '.github/workflows/mobile_eas_reusable.yml'
       - '!apps/mobile/**/*.md'
       - '!apps/mobile/Dockerfile*'
       - '!apps/mobile/docker-compose*'
       - 'pnpm-lock.yaml'
-      - '.github/actions/app-changed/**'
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "Run mode"
-        required: true
-        default: pr
-        type: choice
-        options:
-          - pr
-          - develop
-          - master
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -48,86 +35,5 @@ permissions:
   packages: write
 
 jobs:
-  # On a pull request the path filter only starts this workflow; this decides whether the app
-  # really changed (not just its docs, Docker files or another app's lockfile entries).
-  changes:
-    if: ${{ github.event_name == 'pull_request' }}
-    name: Mobile Change Detection
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      changed: ${{ steps.app.outputs.changed }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - id: app
-        uses: $/.github/actions/app-changed
-        with:
-          package: '@bitrate/mobile'
-          app-dir: apps/mobile
-          ci-paths: '^\.github/(workflows/mobile|actions/(app-changed|setup-node-pnpm|setup-docker)/)'
-
-  mobile-pr:
-    needs: changes
-    if: ${{ !cancelled() && ((github.event_name == 'pull_request' && needs.changes.outputs.changed == 'true') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'pr')) }}
+  mobile:
     uses: $/.github/workflows/mobile_reusable.yml
-    secrets:
-      expo-token: ${{ secrets.EXPO_TOKEN }}
-    with:
-      run-expo-check: true
-      expo-image-tag: mobile-expo-pr:${{ github.sha }}
-      expo-container-name: mobile-expo-pr-test
-      run-mobile-web-build: true
-      mobile-web-push: false
-      mobile-web-load: true
-      mobile-web-tags: mobile-web-pr:${{ github.sha }}
-      run-mobile-web-test: true
-      mobile-web-test-image: mobile-web-pr:${{ github.sha }}
-      mobile-web-test-pull: false
-      mobile-web-test-container: mobile-web-pr-test
-      run-eas-android: ${{ github.event_name == 'workflow_dispatch' }}
-      run-eas-ios: ${{ github.event_name == 'workflow_dispatch' }}
-      eas-profile: preview
-      artifact-suffix: pr-manual
-
-  mobile-develop:
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'develop') }}
-    uses: $/.github/workflows/mobile_reusable.yml
-    secrets:
-      expo-token: ${{ secrets.EXPO_TOKEN }}
-    with:
-      run-expo-check: true
-      expo-image-tag: mobile-expo-develop:${{ github.sha }}
-      expo-container-name: mobile-expo-develop-test
-      run-mobile-web-build: true
-      # mobile-web is not deployed anywhere, so it is built and smoke-tested locally and never
-      # published to GHCR.
-      mobile-web-push: false
-      mobile-web-load: true
-      mobile-web-tags: mobile-web-develop:${{ github.sha }}
-      run-mobile-web-test: true
-      mobile-web-test-image: mobile-web-develop:${{ github.sha }}
-      mobile-web-test-pull: false
-      mobile-web-test-container: mobile-web-develop-test
-      run-eas-android: ${{ github.event_name == 'workflow_dispatch' }}
-      run-eas-ios: ${{ github.event_name == 'workflow_dispatch' }}
-      eas-profile: preview
-      artifact-suffix: develop-manual
-
-  mobile-master:
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'master') }}
-    uses: $/.github/workflows/mobile_reusable.yml
-    secrets:
-      expo-token: ${{ secrets.EXPO_TOKEN }}
-    with:
-      run-expo-check: false
-      # Already built and tested on develop; nothing consumes a master mobile-web image.
-      run-mobile-web-build: false
-      run-mobile-web-test: false
-      run-eas-android: ${{ github.event_name == 'workflow_dispatch' }}
-      run-eas-ios: ${{ github.event_name == 'workflow_dispatch' }}
-      eas-profile: production
-      artifact-suffix: master-manual

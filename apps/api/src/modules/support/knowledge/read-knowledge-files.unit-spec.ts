@@ -38,17 +38,19 @@ describe('readKnowledgeFiles', () => {
     ])
   })
 
-  it('reads every other page of the docs root after them as a docs page', async () => {
+  it('ignores the developer pages of the docs root', async () => {
     await put(root, 'architecture/0013-docs-sync.md', 'adr')
+    await put(root, 'specs/account-deletion.md', 'outdated spec')
     await put(root, 'intro.md', 'intro')
 
     const files = await readKnowledgeFiles(root)
 
-    expect(files.filter((file) => file.kind === 'docs')).toEqual([
-      { kind: 'docs', path: 'architecture/0013-docs-sync.md', raw: 'adr' },
-      { kind: 'docs', path: 'intro.md', raw: 'intro' },
+    expect(files.map((file) => `${file.kind}:${file.path}`)).toEqual([
+      'help:all/uk/talk-to-a-person.md',
+      'help:listener/en/delete-account.md',
+      'legal:privacy-policy.md',
+      'legal:terms-of-use.md',
     ])
-    expect(files.at(-1)?.kind).toBe('docs')
   })
 
   it('returns nothing for a directory without knowledge sources', async () => {

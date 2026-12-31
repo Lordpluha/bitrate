@@ -1,0 +1,22 @@
+name: "[platform] Dependency Monitoring"
+
+# Apart from monitoring.yml, whose 15-minute runs would report this job as skipped.
+on:
+  schedule:
+    - cron: '7 */6 * * *'
+  push:
+    branches: [develop, master]
+    paths:
+      - '.github/workflows/monitoring_dependencies.yml'
+      - '.github/workflows/monitoring_dependency_reusable.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  dependencies:
+    uses: $/.github/workflows/monitoring_dependency_reusable.yml
+    with:
+      branch-name: develop

@@ -96,6 +96,13 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       },
       {
         kind: 'link',
+        path: '/support/knowledge-gaps',
+        label: 'nav.knowledgeGaps',
+        icon: 'lucideBookOpen',
+        permission: 'support:read',
+      },
+      {
+        kind: 'link',
         path: '/releases',
         label: 'nav.releases',
         icon: 'lucideClipboardCheck',

@@ -111,17 +111,18 @@ by the Expo workflow action.
 ### Mobile
 - mobile.yml — Mobile pipeline entry workflow.
 - mobile_reusable.yml — Mobile orchestration reusable workflow.
-- mobile_expo_reusable.yml / mobile_web_reusable.yml / mobile_eas_reusable.yml — smaller reusable Mobile blocks.
+- mobile_expo_reusable.yml / mobile_web_reusable.yml — smaller reusable Mobile blocks.
+- mobile_eas.yml — hand-run EAS builds (platform, profile).
 
 ### Desktop
 - desktop.yml — Desktop pipeline entry workflow.
-- desktop_native_reusable.yml — native Tauri build (linux on PRs, all three OSes on develop/master).
+- desktop_native_reusable.yml — native Tauri build on all three OSes.
   There is no desktop Docker image: it never built and nothing deployed it.
 
 ### UI React / Visual Tests
 - ui_react.yml — UI React entry workflow: checks only; the Storybook image is storybook.yml.
-- ui_react_reusable.yml — Biome plus unit, integration, snapshot, and Chromium screenshot
-  projects.
+- ui_react_reusable.yml — Biome, design tokens, unit, integration, snapshot and accessibility.
+- ui_react_screenshots.yml — hand-run Chromium screenshot tests.
 
 ### Player (`<bitrate-player>`)
 - player.yml — checks-only entry workflow for packages/player; it publishes no image. Filtered
@@ -376,19 +377,29 @@ launch.
 - security_reusable.yml — one scanner per area, so nothing is reported twice and nothing is
   unowned (the table at the top of the file is the source of truth):
   artifacts (`check:artifacts`), npm deps (`pnpm audit`), Cargo deps + Dockerfile/compose
-  misconfiguration (Trivy fs), secrets (TruffleHog), code (CodeQL TS/JS + Rust), workflows
-  (zizmor), and third-party runtime images (Trivy, schedule only).
+  misconfiguration (Trivy fs), secrets (TruffleHog), code (CodeQL TS/JS + Rust) and workflows
+  (zizmor).
+- scripts/security/check.mjs — the one gate behind them: every finding goes to the job summary,
+  high and critical ones fail the job. A false positive is dismissed in code scanning, an npm
+  advisory without a fix is accepted in `auditConfig` (`pnpm-workspace.yaml`) with its reason.
+- third_party_images.yml — weekly Trivy scan of the images we run but do not build.
 - .github/actions/scan-image — Trivy over the OS packages of an image, called inside the job
-  that built it. **No workflow builds an image just to scan it**, so a pull request builds each
+  that built it. Fails when a high or critical finding has a fixed package; a release only
+  reports. **No workflow builds an image just to scan it**, so a pull request builds each
   image at most once.
 
 ### Monitoring
-- monitoring.yml — production health and TLS checks every 15 minutes, dependencies every six hours (also on push and workflow_dispatch); the staff Telegram group gets one message when an outage starts and one when it ends.
+- monitoring.yml — production health and TLS checks every 15 minutes (also on push and workflow_dispatch); the staff Telegram group gets one message when an outage starts and one when it ends.
+- monitoring_dependencies.yml — dependency updates every six hours.
 - monitoring_reusable.yml — monitoring orchestration reusable workflow.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- **A check ends green or red, never skipped.** An app's entry workflow has one job whose `mode`
+  follows the event, not a job per mode. A job with nothing to do runs and passes (`Mutate
+  nothing`, `Desktop Native Build (not affected)`). A hand-run-only or schedule-only job gets a
+  workflow of its own. Release and hand-run pipelines may still skip a job on purpose.
+- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, third_party_images.yml, mobile_eas.yml, ui_react_screenshots.yml, monitoring.yml, monitoring_dependencies.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 

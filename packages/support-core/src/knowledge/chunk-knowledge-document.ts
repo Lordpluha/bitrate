@@ -1,5 +1,6 @@
 import { packBlocks } from '../text/pack-blocks.js'
 import { splitByWords } from '../text/split-by-words.js'
+import { toChunkId } from './chunk-id.js'
 import { splitSections } from './split-sections.js'
 import type { KnowledgeChunk, KnowledgeDocument } from './types.js'
 
@@ -30,7 +31,7 @@ export function chunkKnowledgeDocument(
   }
   return texts.map((text, index) => {
     const chunk: KnowledgeChunk = {
-      id: `${doc.audience}/${doc.locale}/${doc.slug}#${index}`,
+      id: toChunkId(doc, index),
       slug: doc.slug,
       title: doc.title,
       audience: doc.audience,

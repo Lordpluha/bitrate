@@ -128,7 +128,7 @@ Stored per artist; each field can be overridden for one generation.
   |---|---|---|---|
   | A | Plan generation | Claude Sonnet 5.5 (`claude-sonnet-5-5`); Opus 5.5 if the eval shows a clear gain | Mistral Large 4 |
   | B | Post copy (EN master) | Claude Sonnet 5.5 | Mistral Large 4 |
-  | C | Translation EN→UK/PL | Claude Haiku 5.5 via the `Translator` interface, batch where possible | DeepL adapter behind the same interface |
+  | C | Translation EN→UK/PL | Claude Sonnet 5.5 via the `Translator` interface (Haiku 5.5 until 2026-12-30, see Eval run 2) | DeepL adapter behind the same interface |
   | D | Moderation, validation, classification | Claude Haiku 5.5 | Mistral Small 4 |
 
 - **Providers need a DPA and no training on data**
@@ -190,13 +190,13 @@ validation fails twice, 503 when no enabled provider is available.
 
 | ID | Observable criterion | Verification | Result / limitation |
 |---|---|---|---|
-| AC-1 | An artist with a scheduled release and a profile generates a plan whose steps fall between T−28 and T+28 and render in the Promotion tab | API e2e with a fake provider; UI check | Partial: unit (`GeneratePlanService`, `normaliseSteps`, #590) and the plan board UI (#614). The API e2e with a fake provider is not written yet |
-| AC-2 | Without `scheduledAt`, generation returns 409 and the tab shows the "pick a date" state | API e2e; UI state | Partial: unit (`RequestPlanService`, #590) and the "pick a date" stage state (#614). No API e2e yet |
-| AC-3 | Changing the release date moves every step's absolute date by the same amount | Unit + e2e | Met in unit tests (`plan-dates`, #590): dates are `scheduledAt + offsetDays`, never stored. No e2e yet |
+| AC-1 | An artist with a scheduled release and a profile generates a plan whose steps fall between T−28 and T+28 and render in the Promotion tab | API e2e with a fake provider; UI check | Met: unit (`GeneratePlanService`, `normaliseSteps`, #590), the plan board UI (#614) and the API e2e with a fake provider (`promotion.e2e-spec.ts`) |
+| AC-2 | Without `scheduledAt`, generation returns 409 and the tab shows the "pick a date" state | API e2e; UI state | Met: unit (`RequestPlanService`, #590), the "pick a date" stage state (#614) and the API e2e (`promotion.e2e-spec.ts`) |
+| AC-3 | Changing the release date moves every step's absolute date by the same amount | Unit + e2e | Met: unit (`plan-dates`, #590) and the API e2e (`promotion.e2e-spec.ts`); dates are `scheduledAt + offsetDays`, never stored |
 | AC-4 | Regenerating a plan keeps approved and edited steps and replaces only suggested ones | Unit | Met: unit (`RequestPlanService`, #590) |
 | AC-5 | Output that fails the schema, or states a fact absent from the context, is rejected and regenerated once, then surfaced as a 422 | Unit with fixtures | Met: unit (`PromotionGenerator`, #588). Deviation: generation runs as a job, so a twice-rejected output settles the plan or step as FAILED with `errors.promotion.generation_rejected` instead of answering 422 |
 | AC-6 | A post has one English master per selected channel within that channel's length limit | Unit | Met: unit (posts generation, #592) |
-| AC-7 | A UK/PL translation keeps glossary terms, hashtags, links and placeholders unchanged | Unit with fixtures; eval | Partial: unit with fixtures (glossary, #592). The eval part waits for AC-16 |
+| AC-7 | A UK/PL translation keeps glossary terms, hashtags, links and placeholders unchanged | Unit with fixtures; eval | Met: unit with fixtures (glossary, #592) and [Eval run 3](#eval-run-3), where every translation passed the glossary check |
 | AC-8 | Editing the English master marks translations `STALE` and never overwrites an `EDITED` one | Unit | Met: unit (`post-edits`, #592) |
 | AC-9 | Every AI-generated item shows the "Created with AI" marker, and translations show "Machine translation: please review" | UI tests | Met: UI unit tests `PlanStepRow` and `TranslationEditor` (#614) |
 | AC-10 | The follower notification includes the artist message only when it was approved before release; otherwise it is unchanged | Notifications unit/e2e | Met: API unit `notify-release-published` and `findApprovedFollowerMessage` (#612); the player quotes the message in the notification list (#617) |
@@ -205,7 +205,7 @@ validation fails twice, 503 when no enabled provider is available.
 | AC-13 | No provider package is imported outside the promotion module's model adapter; switching a task's `provider:model` in config needs no code change | Biome rule + unit | Met: Biome import rule and routing unit tests (#588) |
 | AC-14 | Only approved providers (DPA, no training) can be enabled in production configuration, and requests contain no email, listener or payment data | Config validation test; unit test of the context builder | Met: startup validation allows only `anthropic:` and `mistral:` routes (#588); the prompt builders read release and profile fields only (#590, #611) |
 | AC-15 | The listed promotion events are recorded with a schema version | Unit | Met: unit (`PromotionEventsService` callers, #611) |
-| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Pending: the eval waits for the owner to approve its budget |
+| AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). Partial after three paid runs on 2026-12-30: translations meet the bar, plans (3.81) and post copy (2.88) do not, see [Eval run 3](#eval-run-3) |
 | AC-17 | Pencil designs cover every listed state on desktop and mobile, using library components only, before UI implementation starts | Design review | Met: #577 and #599 (web-artists), #615 (countdown tile on the player artist page) |
 
 ## Decisions and approval
@@ -225,6 +225,7 @@ Agreed with the product owner in the planning interview (2026-11-10 to 2026-11-1
 | D-5.5 | Monthly AI cost ceiling per artist: $2 Free (hard), $5 Artist (soft) |
 | D-6 | Quotas from day one, before payments exist |
 | D-7 | English master, then translation to target languages (uk, pl; extensible) |
+| D-7.2 | The profile stores how the artist writes about themselves (feminine, masculine or neutral, the default); translations into Ukrainian and Polish follow it. Added on 2026-12-30 after eval run 2 |
 | D-7.1 | Artist edits to a translation are protected; master changes mark them `STALE` |
 | D-8 | Canonical spec is this file; an issue is drafted from it only with the owner's approval |
 | D-9 | Promotion tab in the release workspace plus a Promotion calendar page, as bento tiles |
@@ -258,7 +259,10 @@ and run through `.claude/scripts/run-heavy.py`.
 3. **Eval bake-off.** 15–20 release fixtures (synthetic plus the owner's real releases),
    a runner script outside the production app, and an automatic grader (schema, grounding,
    glossary, length, LLM judge). Run only after the owner approves the budget. The resulting
-   choice of models goes into the config defaults and AC-16.
+   choice of models goes into the config defaults and AC-16. **Runner built**
+   (`apps/api/test/eval/promotion`), run 1 is recorded under [Eval run 1](#eval-run-1). It compares Anthropic models only:
+   the privacy policy names no other promotion provider, and `gpt-6.1-sol` is not an approved one
+   (ADR-0076). Its fixtures are synthetic; the owner's real releases are not included.
 4. **Pencil designs** in `pencil/web-artist-design*`: profile form, Promotion tab, step and
    post editors, translations, calendar, and every state in AC-17. **Drafted in #577**;
    the countdown tile on the player's artist page was drawn in #615.
@@ -282,3 +286,78 @@ and run through `.claude/scripts/run-heavy.py`.
 
 Dependencies: 1 → 2 → 3 decide the defaults, but steps 4–7 can start against the fake
 provider in parallel with 3. Step 8 needs 4 and 6. Step 9 needs 6.
+
+## Eval run 1
+
+2026-12-30, 16 synthetic releases, $2.13 of the $10 budget. Bar: 95 % accepted and a mean score of 4
+(judge: Opus 5.5, 1 to 5). Every set had 100 % of its drafts accepted; none reached a mean of 4.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` (Sonnet 5.5, Haiku 5.5 for translation) | 3.50 | 2.81 | 3.31 | 3.00 |
+| `cheaper` (Haiku 5.5) | 2.38 | 2.50 | 3.31 | 2.88 |
+| `stronger` (Opus 5.5, Sonnet 5.5 for translation) | 3.25 | 3.13 | 3.50 | 3.13 |
+
+The defaults stay: Haiku is clearly weaker at plans, and Opus is within 0.35 of Sonnet on 16 releases.
+Reading the drafts showed faults in the prompts and checks, fixed after the run:
+
+- Two Polish "translations" came back in English and were accepted.
+- Translations guessed the musician's gender or wrote both forms, and some kept the English "by".
+- Haiku copied the artist's example post into new posts as if it were about the new release.
+- Drafts invented how a release was made or what it is about; one tagged an unreleased track `#OutNow`.
+- After a dropped term, the retry told the model to remove it instead of putting it back.
+
+## Eval run 2
+
+2026-12-30, the same releases after the fixes above, $2.39 (both runs: $4.52 of $10). In brackets:
+the change from run 1.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` | 3.88 (+0.38) | 3.06 (+0.25) | 2.88 (-0.43) | 2.56 (-0.44) |
+| `cheaper` | 2.88 (+0.50) | 2.47 (-0.03) | 2.88 (-0.43) | 2.56 (-0.32) |
+| `stronger` | 3.88 (+0.63) | 2.94 (-0.19) | 3.25 (-0.25) | 3.06 (-0.07) |
+
+- **Plans improved in every set.** Changes in copy are within the noise of 16 releases.
+- **Translations have fewer errors but read worse.** None came back in English, and one of 96 still
+  showed a gender (up to all of them in run 1). Avoiding it pushes the models into stiff passives
+  ("завершено", "ukończono"). Asking the artist which form they use would remove the cause.
+- **Sonnet 5.5 translated better than Haiku 5.5** in both languages and both runs.
+- **Limit of the translation scores:** all 16 releases share one English text, so they measure one
+  first-person sentence many times, not a range of posts.
+- One of Haiku's 16 copy drafts was rejected twice (a release titled "1999").
+
+## Eval run 3
+
+2026-12-30, $2.56 (all three runs: $7.08 of $10). Translations follow the form the artist chose, and
+each release translates its own post. All drafts were accepted. **Bold** meets the bar of 4.
+
+| Set | Plan | Copy | Ukrainian | Polish |
+|---|---|---|---|---|
+| `current` (Sonnet 5.5 for everything) | 3.81 | 2.88 | **4.19** | **4.38** |
+| `cheaper` (Haiku 5.5) | 2.69 | 2.19 | **4.06** | **4.06** |
+| `stronger` (Opus 5.5) | 3.69 | 2.94 | **4.56** | **4.50** |
+
+- **Translations meet the bar in every set.** The English posts changed too, so the gain over runs 1
+  and 2 is not all due to the new field.
+- **Sonnet and Haiku are close in translation** (0.13 and 0.32 apart). Sonnet stays the default: one of
+  Haiku's neutral translations still showed a gender, none of Sonnet's did.
+- **Post copy is the weak task** in every set, Opus included, so a stronger model does not solve it.
+  The judge gives no reasons, so the cause is not known.
+
+## Post prompt check without the API
+
+2026-12-30, after run 3. The post prompt now gets the release type, genres, listeners and goal, and
+asks for one concrete detail and a different angle per channel. No API key was available, so this
+was **not an eval run**: a Claude Code agent on Sonnet wrote all 16 releases in one session with
+the old prompt, another did the same with the new one, and a third agent graded the shuffled pairs
+without knowing which was which. The production checks did not run, and the scores do not count
+towards AC-16.
+
+| Prompt | Mean score | Preferred | Releases with a stock phrase |
+|---|---|---|---|
+| Old | 2.75 | 0 of 16 | 9 |
+| New | 4.00 | 16 of 16 | 0 |
+
+Left to improve: most new posts end on a question, and almost all of them mention the listening
+moment from the profile ("the way home", the same in nearly every fixture).

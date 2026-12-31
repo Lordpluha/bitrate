@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { probeService } from './probeService'
 
 /** Where the server reaches the artist portal; inside Docker that is the `web-artists` service. */
 const DEFAULT_ARTISTS_URL = 'http://localhost:3002'
@@ -25,11 +26,24 @@ const probeArtists = async () => {
 
 /**
  * Frontend health for the landing's status panel. Answering at all proves the web player is up;
- * the artist portal lives on another origin without CORS, so the server checks it on the page's
- * behalf. nginx answers `/health` itself, which is why this is not that path.
+ * the other services live on other origins, so the server checks them on the page's behalf. The
+ * support chat counts as up when it serves the manifest the web apps load it from. nginx answers
+ * `/health` itself, which is why this is not that path.
  */
-export const GET = async () =>
-  NextResponse.json(
-    { webArtists: await probeArtists() },
+export const GET = async () => {
+  const [webArtists, supportChat, notifications] = await Promise.all([
+    probeArtists(),
+    probeService({
+      origin: process.env.SUPPORT_CHAT_URL,
+      path: '/mfecp/manifest.json',
+    }),
+    probeService({
+      origin: process.env.NOTIFICATIONS_SERVICE_URL,
+      path: '/health/ready',
+    }),
+  ])
+  return NextResponse.json(
+    { webArtists, supportChat, notifications },
     { headers: { 'Cache-Control': 'no-store' } },
   )
+}

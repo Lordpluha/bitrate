@@ -5,8 +5,10 @@ import { useQuery as useAppQuery } from '@tanstack/react-query'
 import { z } from 'zod'
 import {
   type FrontHealthReport,
+  type FrontId,
   frontStateFrom,
   overallState,
+  REPORT_KEY,
   type ServiceState,
   serviceStateFrom,
 } from '../model/serviceStatus'
@@ -15,11 +17,24 @@ const POLL_MS = 60_000
 /** The web player's own health route (a Next.js route handler, not the API). */
 const FRONT_HEALTH_PATH = '/api/health'
 
-const frontHealthSchema = z.object({ webArtists: z.enum(['ok', 'down']) })
+const probeSchema = z.enum(['ok', 'degraded', 'down']).optional()
+const frontHealthSchema = z.object({
+  webArtists: z.enum(['ok', 'down']),
+  supportChat: probeSchema,
+  notifications: probeSchema,
+})
+
+/** The services the health route covers, in the panel's order. */
+const FRONT_IDS: readonly FrontId[] = [
+  'web',
+  'artists',
+  'support',
+  'notifications',
+]
 
 /** One row of the status panel. */
 export type ServiceRow = {
-  id: 'api' | 'web' | 'artists'
+  id: 'api' | FrontId
   state: ServiceState
 }
 
@@ -31,7 +46,8 @@ const fetchFrontHealth = async (): Promise<FrontHealthReport> => {
 
 /**
  * Service status every minute while the tab is visible: API readiness straight from the API,
- * the web player and the artist portal from the web player's own health route.
+ * every other service from the web player's own health route. A service that route leaves out is
+ * not part of this deployment, so it gets no row.
  */
 export const useServiceStatus = (): {
   state: ServiceState
@@ -60,18 +76,12 @@ export const useServiceStatus = (): {
   })
   const rows: ServiceRow[] = [
     { id: 'api', state: serviceStateFrom(api) },
-    {
-      id: 'web',
-      state: frontStateFrom({ result: front, report: front.data, id: 'web' }),
-    },
-    {
-      id: 'artists',
-      state: frontStateFrom({
-        result: front,
-        report: front.data,
-        id: 'artists',
-      }),
-    },
+    ...FRONT_IDS.filter(
+      (id) => id === 'web' || !front.data || front.data[REPORT_KEY[id]],
+    ).map((id) => ({
+      id,
+      state: frontStateFrom({ result: front, report: front.data, id }),
+    })),
   ]
   const checkedAt =
     Math.max(

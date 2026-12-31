@@ -5,10 +5,18 @@ import type {
   TranscriptMessage,
 } from '@bitrate/support-core'
 
+/**
+ * How the assistant's reply went: from sources, without sources, or handed to an operator.
+ * The last two are the knowledge gaps the admin lists.
+ */
+export type ReplyOutcome = 'answered' | 'ungrounded' | 'handed-off'
+
 /** What a finished turn changes. */
 export interface TurnUpdate {
   /** The text the user saw; absent when nothing was said. */
   assistantText?: string
+  /** Stored with `assistantText`. */
+  outcome?: ReplyOutcome
   citations: Citation[]
   state: ConversationState
   usage: TokenUsage

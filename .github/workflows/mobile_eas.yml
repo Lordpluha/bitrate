@@ -1,0 +1,120 @@
+name: "[mobile] EAS Builds"
+
+# Hand-run only, and a workflow of its own: inside mobile.yml it was a skipped check on every
+# pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Platform to build"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - android
+          - ios
+      profile:
+        description: "EAS profile"
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-eas:
+    if: ${{ inputs.platform != 'ios' }}
+    name: Build Android with EAS (manual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      PROFILE: ${{ inputs.profile }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Expo
+        if: env.EXPO_TOKEN != ''
+        uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e # 9.0.3
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ env.EXPO_TOKEN }}
+
+      - name: Setup Node.js and pnpm
+        if: env.EXPO_TOKEN != ''
+        uses: $/.github/actions/setup-node-pnpm
+
+      - name: Build Android APK
+        if: env.EXPO_TOKEN != ''
+        working-directory: apps/mobile
+        run: |
+          eas build --platform android \
+            --profile "$PROFILE" \
+            --non-interactive
+
+      - name: Skip Android EAS build (no token)
+        if: env.EXPO_TOKEN == ''
+        run: echo "EXPO_TOKEN is not set, skipping Android EAS build"
+
+      - name: Download APK
+        if: env.EXPO_TOKEN != '' && success()
+        working-directory: apps/mobile
+        run: |
+          eas build:download --platform android --latest
+
+      - name: Upload APK
+        if: env.EXPO_TOKEN != '' && success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-android-apk-${{ inputs.profile }}
+          path: apps/mobile/*.apk
+          retention-days: 7
+
+  build-ios-eas:
+    if: ${{ inputs.platform != 'android' }}
+    name: Build iOS with EAS (manual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      PROFILE: ${{ inputs.profile }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Expo
+        if: env.EXPO_TOKEN != ''
+        uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e # 9.0.3
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ env.EXPO_TOKEN }}
+
+      - name: Setup Node.js and pnpm
+        if: env.EXPO_TOKEN != ''
+        uses: $/.github/actions/setup-node-pnpm
+
+      - name: Build iOS IPA
+        if: env.EXPO_TOKEN != ''
+        working-directory: apps/mobile
+        run: |
+          eas build --platform ios \
+            --profile "$PROFILE" \
+            --non-interactive
+
+      - name: Skip iOS EAS build (no token)
+        if: env.EXPO_TOKEN == ''
+        run: echo "EXPO_TOKEN is not set, skipping iOS EAS build"

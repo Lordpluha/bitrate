@@ -15,6 +15,7 @@ const SELECT = {
   audience: true,
   voiceWords: true,
   voiceExamples: true,
+  voiceForm: true,
   updatedAt: true,
 }
 
@@ -26,6 +27,7 @@ const input: PromotionProfileInput = {
   audience: 'Indie fans',
   voiceWords: ['warm'],
   voiceExamples: [],
+  voiceForm: 'FEMININE',
 }
 
 const stored = { ...input, updatedAt: new Date('2026-08-01T00:00:00Z') }

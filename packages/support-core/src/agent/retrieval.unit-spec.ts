@@ -34,6 +34,39 @@ describe('SupportAgent knowledge retrieval', () => {
     expect(index.queries[0]).toMatchObject({ audiences: ['listener', 'all'], locale: 'en' })
   })
 
+  it('searches listener and artist articles for a messenger contact, whose role is unknown', async () => {
+    const { agent, index } = setupAgent([searchStep('delete account'), { text: 'Answer.' }])
+
+    const events = await collect(
+      agent.respond({
+        conversation: conversation({ channel: 'telegram' }),
+        message: 'How do I delete my account?',
+      }),
+    )
+
+    expect(index.queries[0]).toMatchObject({ audiences: ['listener', 'artist', 'all'] })
+    const cited = events.flatMap((event) =>
+      event.type === 'citation' ? [event.citation.chunkId] : [],
+    )
+    expect(cited).toEqual(expect.arrayContaining([deleteAccountHit.chunkId, artistHit.chunkId]))
+  })
+
+  it('tells the model which audience each article is for', async () => {
+    const { agent, model } = setupAgent([searchStep('delete account'), { text: 'Answer.' }])
+
+    await collect(
+      agent.respond({ conversation: conversation({ channel: 'telegram' }), message: 'delete?' }),
+    )
+
+    const toolMessage = model.calls[1]?.messages.find((message) => message.role === 'tool')
+    expect(toolMessage?.content).toMatch(
+      /<article [^>]*title="Delete your artist account" audience="artist">/,
+    )
+    expect(toolMessage?.content).toMatch(
+      /<article [^>]*title="Delete your listener account" audience="listener">/,
+    )
+  })
+
   it('tells the model when nothing relevant was found, and cites nothing (AC-2)', async () => {
     const weak: StoredHit = { ...deleteAccountHit, score: 0.1 }
     const { agent, model } = setupAgent(

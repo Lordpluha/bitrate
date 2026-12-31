@@ -1,5 +1,13 @@
 # @bitrate/web-artists
 
+## 1.10.1
+
+### Patch Changes
+
+- 2b95429: Updated the microfrontend protocol packages that load the support chat (`@lordpluha/mfecp-*`) to 0.6.0.
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
 ## 1.10.0
 
 ### Minor Changes

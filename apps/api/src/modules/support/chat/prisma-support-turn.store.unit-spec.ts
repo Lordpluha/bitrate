@@ -112,6 +112,18 @@ describe('PrismaSupportTurnStore', () => {
       })
     })
 
+    it.each([
+      ['answered', 'ANSWERED'],
+      ['ungrounded', 'UNGROUNDED'],
+      ['handed-off', 'HANDED_OFF'],
+    ] as const)('stores a %s reply with its outcome', async (outcome, stored) => {
+      const { store, tx } = setup()
+      await store.completeTurn('c1', update({ assistantText: 'Answer', outcome }))
+      expect(tx.supportMessage.create.mock.calls[0]?.[0]).toStrictEqual({
+        data: { conversationId: 'c1', role: 'ASSISTANT', text: 'Answer', outcome: stored },
+      })
+    })
+
     it('stores no message when nothing was said', async () => {
       const { store, tx } = setup()
       await store.completeTurn('c1', update())

@@ -45,6 +45,15 @@ export const promotionPages = {
   'promotion.profile.examplePlaceholder': 'Wklej post, który napisałeś',
   'promotion.profile.examplesNote':
     'Przykłady pomagają AI pisać jak Ty. Nigdy nie są publikowane.',
+  'promotion.voiceForm.title': 'Jak piszesz o sobie',
+  'promotion.voiceForm.hint': 'Do tłumaczeń postów na ukraiński i polski.',
+  'promotion.voiceForm.feminine': 'Rodzaj żeński',
+  'promotion.voiceForm.feminineHint': 'skończyłam · я закінчила',
+  'promotion.voiceForm.masculine': 'Rodzaj męski',
+  'promotion.voiceForm.masculineHint': 'skończyłem · я закінчив',
+  'promotion.voiceForm.neutral': 'Neutralnie',
+  'promotion.voiceForm.neutralHint':
+    'AI unika form wskazujących płeć. Niektóre zdania mogą brzmieć mniej naturalnie.',
   'promotion.profile.privacyTitle': 'Jak Bitrate z tego korzysta',
   'promotion.profile.privacy':
     'Profil, dane wydania i publiczne bio trafiają do modelu AI, by tworzyć szkice planów i postów. E-mail, słuchacze i płatności nigdy nie są wysyłane.',

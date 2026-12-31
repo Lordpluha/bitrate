@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core'
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  type ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { ActivatedRoute } from '@angular/router'
@@ -8,19 +18,23 @@ import {
   ReplyToSupportConversationUseCase,
   ResolveSupportConversationUseCase,
 } from '@application/support'
-import { canResolve, MAX_SUPPORT_REPLY_CHARS, type SupportConversation } from '@domain/support'
+import {
+  canResolve,
+  MAX_SUPPORT_REPLY_CHARS,
+  type SupportConversation,
+  type SupportMessageRole,
+} from '@domain/support'
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco'
 import { NgIcon, provideIcons } from '@ng-icons/core'
 import { lucideCheck, lucideMessagesSquare, lucideSend, lucideTicket } from '@ng-icons/lucide'
 import { zodErrorMessage, zodValidator } from '@presentation/forms'
 import { KvRow, PageHeader, Skeleton, StateMessage, Tile, TileGrid } from '@presentation/components'
 import { LocaleStore } from '@presentation/navigation'
-import { ElapsedPipe, LocalizedDatePipe } from '@presentation/pipes'
+import { ElapsedPipe, LocalizedDatePipe, MarkdownPipe } from '@presentation/pipes'
 import { createDetailResource } from '@presentation/state'
 import { HlmBadgeImports } from '@spartan-ng/helm/badge'
 import { HlmButtonImports } from '@spartan-ng/helm/button'
 import { HlmDialogImports } from '@spartan-ng/helm/dialog'
-import { HlmLabelImports } from '@spartan-ng/helm/label'
 import {
   AUDIENCE_LABEL,
   CHANNEL_LABEL,
@@ -37,7 +51,23 @@ const ERROR: Record<'load' | 'reply' | 'resolve', string> = {
   resolve: 'supportConversation.error.resolve',
 }
 
-/** One handed-off conversation: its history, the ticket, and the operator's reply (#573). */
+/** How often an open conversation picks up the user's new messages. */
+const REFRESH_MS = 8_000
+
+/** The user's messages on the left, the assistant's and the operator's on the right. */
+const BUBBLE: Record<SupportMessageRole, string> = {
+  user: 'self-start bg-foreground/6',
+  assistant: 'self-end border border-glass-line bg-foreground/3',
+  operator: 'self-end border border-primary/30 bg-primary/10',
+}
+
+/** The user's message that brought an operator in. */
+const HANDOFF_BUBBLE = 'self-start border border-warning/50 bg-warning/10'
+
+/**
+ * One handed-off conversation as a chat: the history scrolls above a reply box, refreshes while
+ * open, and sits next to the ticket (#573).
+ */
 @Component({
   selector: 'app-support-conversation',
   imports: [
@@ -45,9 +75,9 @@ const ERROR: Record<'load' | 'reply' | 'resolve', string> = {
     HlmBadgeImports,
     HlmButtonImports,
     HlmDialogImports,
-    HlmLabelImports,
     KvRow,
     LocalizedDatePipe,
+    MarkdownPipe,
     NgIcon,
     PageHeader,
     ReactiveFormsModule,
@@ -77,6 +107,8 @@ export class SupportConversationPage {
   protected readonly ticketStatusLabel = TICKET_STATUS_LABEL
   protected readonly roleLabel = ROLE_LABEL
   protected readonly replyMax = MAX_SUPPORT_REPLY_CHARS
+  protected readonly bubble = BUBBLE
+  protected readonly handoffBubble = HANDOFF_BUBBLE
 
   private readonly record = createDetailResource({
     load: () => this.getConversation.execute(this.conversationId),
@@ -89,7 +121,6 @@ export class SupportConversationPage {
   protected readonly failure = this.record.failure
   protected readonly pending = signal(false)
   protected readonly confirmingResolve = signal(false)
-  protected readonly replying = signal(false)
 
   protected readonly form = new FormGroup(
     { text: new FormControl('', { nonNullable: true }) },
@@ -105,8 +136,24 @@ export class SupportConversationPage {
     return key === null ? null : this.t(key)
   })
 
+  /** A failed reply shows under the reply box; other failures above the page. */
+  protected readonly replyFailed = computed(() => this.failure() === ERROR.reply)
+  protected readonly pageFailureText = computed(() =>
+    this.replyFailed() ? null : this.failureText(),
+  )
+
+  private readonly thread = viewChild<ElementRef<HTMLElement>>('thread')
+  private readonly messageCount = computed(() => this.conversation()?.messages.length ?? 0)
+
   constructor() {
     void this.record.reload()
+    // A new message scrolls the chat to the bottom; a refresh without one leaves it where it is.
+    afterRenderEffect(() => {
+      const element = this.thread()?.nativeElement
+      if (this.messageCount() > 0 && element) element.scrollTop = element.scrollHeight
+    })
+    const timer = setInterval(() => void this.refresh(), REFRESH_MS)
+    inject(DestroyRef).onDestroy(() => clearInterval(timer))
   }
 
   protected reload(): void {
@@ -145,13 +192,15 @@ export class SupportConversationPage {
         text: this.form.controls.text.value,
       })
       this.form.reset({ text: '' })
-      this.replying.set(false)
       return updated
     })
   }
 
-  protected dismissReply(): void {
-    if (!this.pending()) this.replying.set(false)
+  /** Enter sends, Shift+Enter starts a new line, and Enter that confirms an IME word does neither. */
+  protected sendOnEnter(event: Event): void {
+    if (!(event instanceof KeyboardEvent) || event.shiftKey || event.isComposing) return
+    event.preventDefault()
+    void this.sendReply()
   }
 
   protected dismissResolve(): void {
@@ -163,6 +212,17 @@ export class SupportConversationPage {
     if (!current) return
     await this.run(ERROR.resolve, () => this.resolveConversation.execute(current))
     this.confirmingResolve.set(false)
+  }
+
+  /** Quietly reloads the history; skipped while a reply or resolve is in flight. */
+  private async refresh(): Promise<void> {
+    if (this.pending() || document.hidden || this.conversation() === null) return
+    try {
+      const fresh = await this.getConversation.execute(this.conversationId)
+      if (!this.pending()) this.record.set(fresh)
+    } catch {
+      // The next tick tries again; the page keeps what it shows.
+    }
   }
 
   private async run(errorKey: string, action: () => Promise<SupportConversation>): Promise<void> {
