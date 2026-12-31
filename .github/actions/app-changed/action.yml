@@ -1,7 +1,7 @@
 name: App changed
 description: >-
   Decides whether a pull request really changes one app, for workflows whose builds are too
-  expensive to run on every path-filter hit (native desktop on three OSes, mobile). The workflow's
+  expensive to run on every path-filter hit (native desktop on three OSes). The workflow's
   `paths:` filter only decides that the workflow starts; this decides whether its builds do.
 
   - Files under the app directory count, except docs and the Docker/compose files that the native

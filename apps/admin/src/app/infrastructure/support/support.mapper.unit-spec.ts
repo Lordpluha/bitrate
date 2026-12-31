@@ -4,7 +4,8 @@ import { toSupportConversation, toSupportInboxItem, toSupportListFilters } from 
 import { CONVERSATION_RESPONSE, ITEM_RESPONSE, MESSAGE_RESPONSE } from './support.mapper.fixture'
 
 /** The conversation schema extends the item one, so an empty history parses a plain item. */
-const parseItem = (item: object) => supportConversationDto.parse({ ...item, messages: [] })
+const parseItem = (item: object) =>
+  supportConversationDto.parse({ ...item, messages: [], handoffQuestionIds: [] })
 
 const EXPECTED_MESSAGE = {
   id: MESSAGE_RESPONSE.id,
@@ -63,6 +64,7 @@ describe('toSupportConversation', () => {
 
     expect(conversation).toMatchObject({ id: ITEM_RESPONSE.id, channel: 'telegram' })
     expect(conversation.messages).toEqual([EXPECTED_MESSAGE])
+    expect(conversation.handoffQuestionIds).toEqual([MESSAGE_RESPONSE.id])
   })
 })
 

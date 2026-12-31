@@ -53,6 +53,10 @@ export function profileBlocks(ui) {
           ),
       Field('Second example (optional)', 'Paste another post', 'Textarea'),
       P('Caption', 'Examples help AI write the way you do. They are never published.'),
+      P('Caption', 'How you write about yourself, for Ukrainian and Polish translations:'),
+      Option('Feminine', 'я закінчила · skończyłam', filled),
+      Option('Masculine', 'я закінчив · skończyłem', false),
+      Option('Neutral', 'AI avoids forms that show gender', !filled),
     ]),
   ]
   const privacy = (button = Btn('Save profile', 'Primary', 'check', { width: 'fill_container' })) =>

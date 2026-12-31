@@ -1,0 +1,9 @@
+# Production only: how blackbox-exporter checks a public URL (the bitrate-sites job).
+modules:
+  http_200:
+    prober: http
+    http:
+      valid_status_codes: [200]
+      # The cluster has no IPv6 route out.
+      preferred_ip_protocol: ip4
+      ip_protocol_fallback: false

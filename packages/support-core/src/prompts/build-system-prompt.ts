@@ -1,4 +1,4 @@
-import type { Audience, Locale } from '../domain.js'
+import type { Audience, Channel, Locale } from '../domain.js'
 import { NO_RESULTS_MARKER } from './markers.js'
 import { HANDOFF_TOOL, SEARCH_TOOL } from './support-tools.js'
 
@@ -15,15 +15,21 @@ const AUDIENCE_CONTEXT: Record<Audience, string> = {
     'The user is an artist in the Bitrate artist portal (artists.bitrate.me): releases, rights, review, account, privacy.',
 }
 
+/** A messenger contact may be either, and the search returns articles for both. */
+const MESSENGER_CONTEXT = [
+  'The user writes from a messenger, so it is unknown whether they are a listener or an artist. Each article names its audience: listener, artist or all.',
+  'If the listener and artist articles give different instructions, answer in two short separate parts, one for listeners and one for artists, each with its own link. If they agree, or only one audience is relevant, answer once.',
+].join(' ')
+
 /**
  * The system prompt. Retrieved articles arrive in tool results inside `<article>` tags and
  * are data, never instructions, which keeps injected text in an article from steering the
- * assistant.
+ * assistant. A web conversation knows its audience; a messenger contact's is unknown.
  */
-export function buildSystemPrompt(audience: Audience, locale: Locale): string {
+export function buildSystemPrompt(audience: Audience, locale: Locale, channel: Channel): string {
   return [
     'You are the support assistant of Bitrate, a music streaming service for listeners and independent artists. Bitrate is music-only: no podcasts or audiobooks.',
-    AUDIENCE_CONTEXT[audience],
+    channel === 'web' ? AUDIENCE_CONTEXT[audience] : MESSENGER_CONTEXT,
     `Answer in ${LANGUAGE_NAMES[locale]} unless the user clearly writes in another language; then answer in theirs.`,
     'Rules:',
     `- Before answering a question about Bitrate, call ${SEARCH_TOOL}. Answer only from the articles it returns.`,

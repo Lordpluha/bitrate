@@ -27,6 +27,7 @@ describe('browser Sentry config', () => {
       dsn: SENTRY_TEST_DSN,
       environment: 'staging',
       tracesSampleRate: 1,
+      denyUrls: [/^<obscura:/],
       replaysSessionSampleRate: 0.1,
       replaysOnErrorSampleRate: 1,
       integrations: [replay],

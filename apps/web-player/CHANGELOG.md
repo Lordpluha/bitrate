@@ -1,5 +1,15 @@
 # @bitrate/web-player
 
+## 1.13.1
+
+### Patch Changes
+
+- 2cc0dfa: Errors thrown inside the Obscura headless scraper are no longer reported to Sentry.
+- e4f9cb5: Updated the Privacy Policy (effective 30 December 2026): the promotion profile it describes now includes whether an artist writes about themselves in the feminine, masculine or neutral form. `LEGAL_VERSION` is now `2026-12-30`, so every account accepts the revised documents again at its next sign-in.
+- Updated dependencies [7e99d76]
+- Updated dependencies [ee2cb4f]
+  - @bitrate/support-core@0.5.0
+
 ## 1.13.0
 
 ### Minor Changes

@@ -32,23 +32,11 @@ permissions:
   contents: read
 
 jobs:
-  pull-request:
-    if: github.event_name == 'pull_request'
+  mutation:
     uses: $/.github/workflows/mutation_reusable.yml
     with:
-      mode: lines
-      # The checkout is the merge commit, whose first parent is the base branch.
-      base-ref: HEAD^1
-      timeout-minutes: 60
-      max-parallel: 6
-
-  develop:
-    if: github.event_name != 'pull_request'
-    uses: $/.github/workflows/mutation_reusable.yml
-    with:
-      mode: ${{ github.event_name == 'push' && 'workspace' || 'all' }}
-      base-ref: ${{ github.event.before }}
+      mode: ${{ github.event_name == 'pull_request' && 'lines' || github.event_name == 'push' && 'workspace' || 'all' }}
+      base-ref: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
       workspace: ${{ inputs.workspace || '' }}
-      timeout-minutes: 350
-      # The account runs 20 jobs at once; pull request checks and deploys need the rest.
-      max-parallel: 3
+      timeout-minutes: ${{ github.event_name == 'pull_request' && 60 || 350 }}
+      max-parallel: ${{ github.event_name == 'pull_request' && 6 || 3 }}

@@ -355,7 +355,7 @@ describe('AudioProcessingConsumer', () => {
     await consumer.process(buildJob('convert-audio', jobData))
 
     expect(storage.deletePrefix).toHaveBeenCalledWith(
-      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}$/),
+      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}\/$/),
     )
     expect(prisma.trackFile.upsert).not.toHaveBeenCalled()
     expect(prisma.track.updateMany).not.toHaveBeenCalledWith(
@@ -374,7 +374,7 @@ describe('AudioProcessingConsumer', () => {
     await consumer.process(buildJob('convert-audio', jobData))
 
     expect(storage.deletePrefix).toHaveBeenCalledWith(
-      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}$/),
+      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}\/$/),
     )
     expect(deadLetterQueue.add).not.toHaveBeenCalled()
     expect(recorder.supersede).toHaveBeenCalledWith(
@@ -405,7 +405,7 @@ describe('AudioProcessingConsumer', () => {
       expect.objectContaining({ jobId: 'failed-job-1-5' }),
     )
     expect(storage.deletePrefix).toHaveBeenCalledWith(
-      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}$/),
+      expect.stringMatching(/^tracks\/track-1\/generations\/[a-f0-9]{16}\/$/),
     )
     expect(recorder.finalize).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -551,6 +551,78 @@ describe('AudioProcessingConsumer', () => {
     await consumer.onStalled('job-9')
 
     expect(recorder.markStalledByJob).toHaveBeenCalledWith('job-9')
+  })
+
+  describe('keep-published re-encryption (#744)', () => {
+    const SALT = 'a1b2c3d4e5f60718'
+    const reencryptJob = { ...jobData, trigger: 'REPROCESS', keepPublished: true, generation: SALT }
+    const OLD_ROOT = 'tracks/track-1/generations/0123456789abcdef'
+
+    beforeEach(() => {
+      prisma.trackFile.findMany.mockResolvedValue([
+        { url: `${OLD_ROOT}/cmaf/128.m4a` },
+        { url: `${OLD_ROOT}/cmaf/192.m4a` },
+      ] as never)
+      prisma.releaseTrack.findFirst.mockResolvedValue({ releaseId: 'release-1' } as never)
+    })
+
+    const statusWrites = () =>
+      prisma.track.updateMany.mock.calls
+        .map(([call]) => (call as { data: { processingStatus?: string } }).data.processingStatus)
+        .filter((status) => status !== undefined)
+
+    it('claims only a READY track and never takes it off the catalogue', async () => {
+      await consumer.process(buildJob('convert-audio', reencryptJob))
+
+      const [claim] = prisma.track.updateMany.mock.calls[0] ?? []
+      expect(claim).toMatchObject({
+        where: { id: 'track-1', audioUrl: 'track.mp3', processingStatus: 'READY', deletedAt: null },
+      })
+      expect((claim as { data: object }).data).not.toHaveProperty('processingStatus')
+      expect(statusWrites().every((status) => status === 'READY')).toBe(true)
+    })
+
+    it('writes the new generation beside the served one and removes the old one afterwards', async () => {
+      await consumer.process(buildJob('convert-audio', reencryptJob))
+
+      const uploaded = storage.upload.mock.calls.map(([key]) => String(key))
+      expect(uploaded.every((key) => key.includes(`-${SALT}/cmaf/`))).toBe(true)
+      expect(storage.deletePrefix).toHaveBeenCalledWith(`${OLD_ROOT}/`)
+      expect(storage.deletePrefix).not.toHaveBeenCalledWith(expect.stringContaining(SALT))
+    })
+
+    it('does not report the release again nor notify followers', async () => {
+      await consumer.process(buildJob('convert-audio', reencryptJob))
+
+      expect(releasePublishing.add).not.toHaveBeenCalled()
+      expect(notifications.trackPublished).not.toHaveBeenCalled()
+    })
+
+    it('skips a track that is not READY any more', async () => {
+      prisma.track.updateMany.mockResolvedValueOnce({ count: 0 } as never)
+
+      await consumer.process(buildJob('convert-audio', reencryptJob))
+
+      expect(convertAudioToCmafMock).not.toHaveBeenCalled()
+    })
+
+    it('leaves a permanently failed track READY with its old files and no error text', async () => {
+      const job = buildJob('convert-audio', reencryptJob, {
+        attemptsMade: 5,
+        opts: { attempts: 5 },
+        finishedOn: Date.now(),
+      })
+
+      await consumer.onFailed(job as never, new Error('permanent failure'))
+
+      expect(prisma.track.updateMany).not.toHaveBeenCalled()
+      expect(storage.deletePrefix).toHaveBeenCalledWith(
+        expect.stringMatching(new RegExp(`-${SALT}/$`)),
+      )
+      expect(storage.deletePrefix).not.toHaveBeenCalledWith(`${OLD_ROOT}/`)
+      expect(deadLetterQueue.add).toHaveBeenCalled()
+      expect(releasePublishing.add).not.toHaveBeenCalled()
+    })
   })
 
   describe('content encryption (ADR-0077)', () => {

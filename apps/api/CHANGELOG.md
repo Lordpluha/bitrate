@@ -1,5 +1,29 @@
 # @bitrate/api
 
+## 4.5.0
+
+### Minor Changes
+
+- e4f9cb5: Updated the Privacy Policy (effective 30 December 2026): the promotion profile it describes now includes whether an artist writes about themselves in the feminine, masculine or neutral form. `LEGAL_VERSION` is now `2026-12-30`, so every account accepts the revised documents again at its next sign-in.
+- 3eeeda8: Artists can say in the promotion profile how they write about themselves (feminine, masculine or neutral), and Ukrainian and Polish translations of their posts follow it. These translations now use Claude Sonnet 5.5 by default.
+- 3bbb60b: Tracks published before encryption could be encrypted without taking them off the catalogue:
+  `POST /admin/tracks/reencrypt` queued a batch of them, and each job kept its track `READY`,
+  wrote a generation folder of its own, swapped it in through the usual publish and then removed the
+  old files. A failed re-encryption left the track playing its previous files. Tracks that could not
+  be queued no longer held back the ones behind them, `GET /admin/tracks/reencrypt` counted what was
+  left, and the admin catalog got an "Encrypt old tracks" button for operators with
+  `tracks:reprocess`.
+- 7e99d76: The support assistant answered only from help articles and the published legal texts again. Fourteen new help articles in English, Ukrainian and Polish covered signing up and logging in, passwords and two-factor authentication, the interface language, the player and queue, playlists, pricing, history and recommendations, friends, reporting content, and for artists the profile, uploading, review, publishing and changing a live release. The developer pages of docs.bitrate.me, indexed since the previous change, were dropped from the index and from the API image, because the assistant cited internal and outdated pages over the help articles. `pnpm --filter @bitrate/api support:eval` checked retrieval against a question set in all three languages, and `@bitrate/support-core` exported `searchKnowledge` for it.
+- 07fe3ab: Every support assistant reply stored its outcome: answered from sources, answered without sources, or handed to an operator. The operator API listed the questions the assistant could not answer from the help articles at `GET /v1/admin/support/knowledge-gaps`, newest first, filterable by channel, audience and locale, with the user's question and the assistant's reply.
+
+### Patch Changes
+
+- 0164094: AI promotion no longer accepts a translation left in English. Drafts are asked not to guess the artist's gender, repeat their example posts or invent the story of a release, and a retry now says what was wrong with a translation.
+- 11c2ba5: AI post drafts now read the release's type and genres and the artist's audience and goal, are asked for one concrete detail and a different angle per channel instead of stock phrases, and are sent back when they are not in English.
+- Updated dependencies [7e99d76]
+- Updated dependencies [ee2cb4f]
+  - @bitrate/support-core@0.5.0
+
 ## 4.4.0
 
 ### Minor Changes

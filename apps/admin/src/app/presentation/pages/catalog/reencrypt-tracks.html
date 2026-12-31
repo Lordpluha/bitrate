@@ -1,0 +1,50 @@
+<div class="flex flex-wrap items-center justify-end gap-3">
+  @if (failure(); as key) {
+    <p role="alert" class="text-sm text-error-text">{{ key | transloco }}</p>
+  }
+  @if (result(); as batch) {
+    <p role="status" class="text-sm text-muted-foreground">
+      {{ 'catalog.reencrypt.queued' | transloco: { count: batch.queued } }}
+      @if (batch.skipped > 0) {
+        {{ 'catalog.reencrypt.skipped' | transloco: { count: batch.skipped } }}
+      }
+    </p>
+  }
+  @if (countFailed()) {
+    <p role="alert" class="text-sm text-error-text">
+      {{ 'catalog.reencrypt.error.count' | transloco }}
+    </p>
+    <button hlmBtn variant="ghost" type="button" (click)="count()">
+      {{ 'ui.tryAgain' | transloco }}
+    </button>
+  }
+  @if (remaining(); as count) {
+    <button hlmBtn variant="secondary" type="button" [disabled]="pending()" (click)="ask()">
+      <ng-icon name="lucideLock" aria-hidden="true" />
+      {{ 'catalog.reencrypt.action' | transloco: { count } }}
+    </button>
+  }
+</div>
+
+<hlm-dialog [state]="confirming() ? 'open' : 'closed'" (closed)="dismiss()">
+  <hlm-dialog-content *hlmDialogPortal="let ctx">
+    <hlm-dialog-header>
+      <h2 hlmDialogTitle>{{ 'catalog.reencrypt.dialog.title' | transloco }}</h2>
+      <p hlmDialogDescription>
+        {{ 'catalog.reencrypt.dialog.desc' | transloco: { count: remaining() } }}
+      </p>
+    </hlm-dialog-header>
+    <hlm-dialog-footer>
+      <button hlmBtn variant="ghost" type="button" [disabled]="pending()" (click)="dismiss()">
+        {{ 'ui.cancel' | transloco }}
+      </button>
+      <button hlmBtn type="button" [disabled]="pending()" (click)="confirm()">
+        {{
+          pending()
+            ? ('ui.working' | transloco)
+            : ('catalog.reencrypt.dialog.action' | transloco: { count: batchSize() })
+        }}
+      </button>
+    </hlm-dialog-footer>
+  </hlm-dialog-content>
+</hlm-dialog>

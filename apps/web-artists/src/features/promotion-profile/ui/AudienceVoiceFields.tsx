@@ -5,6 +5,7 @@ import { AudioLines, Clock } from 'lucide-react'
 import { useId } from 'react'
 import type { FieldPath, UseFormReturn } from 'react-hook-form'
 import type { ProfileFormValues } from '../model/profileForm'
+import { VoiceFormField } from './VoiceFormField'
 
 interface AudienceVoiceFieldsProps {
   form: UseFormReturn<ProfileFormValues>
@@ -132,6 +133,7 @@ export function AudienceVoiceFields({
         <p className="artist-release-footnote">
           {t('promotion.profile.examplesNote')}
         </p>
+        <VoiceFormField form={form} />
       </fieldset>
     </>
   )

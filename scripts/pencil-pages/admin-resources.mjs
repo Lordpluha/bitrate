@@ -663,6 +663,47 @@ const releaseReview = {
     },
     {
       w: 4,
+      icon: 'play',
+      title: 'Clips',
+      meta: '3 clips · reviewed with the release',
+      blocks: [
+        {
+          type: 'table',
+          cols: [
+            { l: 'Clip' },
+            { l: 'Recording', w: 160, wide: true },
+            { l: 'Source', w: 130 },
+            { l: 'Length', w: 70 },
+            { l: 'State', w: 120 },
+          ],
+          rows: [
+            [
+              { t: 'Static Lines', s: 'Official video' },
+              'Static Lines',
+              'Upload · 720p',
+              '4:02',
+              { tone: 'up', t: 'Ready' },
+            ],
+            [
+              { t: 'Static Lines (Lyrics)', s: 'Lyric video' },
+              'Static Lines',
+              'YouTube',
+              '3:58',
+              { tone: 'up', t: 'Embeddable' },
+            ],
+            [
+              { t: 'Undertow — Live', s: 'Live' },
+              'Undertow',
+              'Upload',
+              '6:10',
+              { tone: 'warn', t: 'Processing' },
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      w: 4,
       icon: 'users',
       title: 'Contributors',
       meta: 'Splits add up to 100%',
@@ -743,7 +784,10 @@ const catalog = {
   eyebrow: 'OPERATIONS · CATALOG',
   title: 'Catalog',
   sub: 'Every uploaded track and where it is in the processing pipeline.',
-  actions: [{ icon: 'download', label: 'Export CSV' }],
+  actions: [
+    { icon: 'lock', label: 'Encrypt old tracks (140)', dialog: 'reencrypt' },
+    { icon: 'download', label: 'Export CSV' },
+  ],
   kpis: [
     { icon: 'check', tone: 'up', label: 'Ready', value: '1,284', sub: 'Last 24 h' },
     { icon: 'refresh', tone: 'info', label: 'Processing', value: '47', sub: 'Median 3 min' },
@@ -869,6 +913,13 @@ const catalog = {
       actionOne: 'Take down 1 track',
       danger: true,
     },
+    reencrypt: {
+      tone: 'warning',
+      icon: 'lock',
+      title: 'Encrypt tracks published before encryption?',
+      desc: '140 published tracks are still unencrypted. The oldest go first, and every track keeps playing while it is converted.',
+      action: 'Queue 25 tracks',
+    },
   },
   saving: 'Taking down…',
   empty: { title: 'No tracks yet', desc: 'Uploads appear here as artists send them.' },
@@ -980,6 +1031,40 @@ const catalogTrack = {
             ['AAC', '256 kbps', { tone: 'flat', t: 'Waiting' }],
             ['Opus', '160 kbps', { tone: 'flat', t: 'Waiting' }],
             ['FLAC', 'Lossless', { tone: 'flat', t: 'Waiting' }],
+          ],
+        },
+      ],
+    },
+    {
+      w: 4,
+      icon: 'play',
+      title: 'Clips',
+      meta: '2 clips · 1 open report',
+      blocks: [
+        {
+          type: 'table',
+          cols: [
+            { l: 'Clip' },
+            { l: 'Source', w: 130 },
+            { l: 'Views', w: 80, wide: true },
+            { l: 'Reports', w: 80, wide: true },
+            { l: 'State', w: 120 },
+          ],
+          rows: [
+            [
+              { t: 'Late Signal', s: 'Official video' },
+              'Upload · 720p',
+              '1,204',
+              '0',
+              { tone: 'up', t: 'Live' },
+            ],
+            [
+              { t: 'Late Signal (Fan cut)', s: 'Other' },
+              'YouTube',
+              '88 opens',
+              '1',
+              { tone: 'down', t: 'Taken down' },
+            ],
           ],
         },
       ],
@@ -2970,6 +3055,7 @@ export const STATE_LABEL = {
   new: 'New',
   errors: 'Field errors',
   bulk: 'Confirm bulk action',
+  reencrypt: 'Encrypt old tracks',
   takedown: 'Take down',
   private: 'Make private',
   delete: 'Delete',
@@ -3235,6 +3321,12 @@ export const RESOURCES_UK = {
   'No stuck tracks match “harbor”': 'Жоден завислий трек не відповідає «harbor»',
   'Try another title or artist, or clear the filters.':
     'Спробуйте іншу назву чи артиста або скиньте фільтри.',
+  'Encrypt old tracks (140)': 'Зашифрувати старі треки (140)',
+  'Encrypt tracks published before encryption?':
+    'Зашифрувати треки, опубліковані до появи шифрування?',
+  '140 published tracks are still unencrypted. The oldest go first, and every track keeps playing while it is converted.':
+    'Без шифрування ще 140 опублікованих треків. Спершу обробляються найстаріші, і кожен трек грає під час обробки.',
+  'Queue 25 tracks': 'Поставити в чергу 25 треків',
   'Couldn’t load the catalog': 'Не вдалося завантажити каталог',
   'CATALOG · TRACK': 'КАТАЛОГ · ТРЕК',
   'Outer Loop · from Signal Path · uploaded Oct 20, 04:12':

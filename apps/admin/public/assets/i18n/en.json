@@ -28,7 +28,8 @@
     "collapseSidebar": "Collapse sidebar",
     "collapse": "Collapse",
     "releaseChanges": "Release changes",
-    "support": "Support"
+    "support": "Support",
+    "knowledgeGaps": "Knowledge gaps"
   },
   "locale": {
     "ariaLabel": "{{label}}. Activate to switch language."
@@ -382,6 +383,21 @@
       "load": "Couldn’t load the catalog",
       "reprocess": "Couldn’t queue “{title}” for reprocessing.",
       "batch": "Couldn’t take down the selected tracks."
+    },
+    "reencrypt": {
+      "action": "Encrypt old tracks ({count})",
+      "queued": "{count, plural, =0 {No tracks could be queued.} one {# track queued for encryption.} other {# tracks queued for encryption.}}",
+      "skipped": "{count, plural, one {# skipped: it is already converting or its source file can’t be read.} other {# skipped: already converting or the source file can’t be read.}}",
+      "dialog": {
+        "title": "Encrypt tracks published before encryption?",
+        "desc": "{count, plural, one {# published track is still unencrypted.} other {# published tracks are still unencrypted.}} The oldest go first, and every track keeps playing while it is converted.",
+        "action": "{count, plural, one {Queue # track} other {Queue # tracks}}"
+      },
+      "error": {
+        "count": "Couldn’t count unencrypted tracks.",
+        "queue": "Couldn’t queue the tracks. Try again.",
+        "keyMissing": "The server has no encryption key set, so nothing was queued."
+      }
     }
   },
   "report": {
@@ -489,10 +505,11 @@
       "assistant": "Assistant",
       "operator": "Operator"
     },
+    "handoffQuestion": "Brought in an operator",
     "sources": "Sources",
     "tile": {
       "history": "Conversation",
-      "historyMeta": "Oldest first",
+      "historyMeta": "Replies go to the channel the user wrote from",
       "ticket": "Ticket",
       "ticketMeta": "Why it reached an operator",
       "reason": "Reason",
@@ -509,15 +526,13 @@
       "label": "Your reply",
       "placeholder": "Write to the user…",
       "hint": "{count} / {max}",
+      "keys": "Enter to send · Shift+Enter for a new line",
       "send": "Send reply"
     },
     "action": {
-      "reply": "Reply",
       "resolve": "Resolve"
     },
     "dialog": {
-      "replyTitle": "Reply to the user",
-      "replyDesc": "Sent to the channel the user wrote from. The conversation stays with operators until you resolve it.",
       "resolveTitle": "Resolve this conversation?",
       "resolveDesc": "The ticket closes and the assistant answers the user's next message again. Asking for a person reopens it.",
       "resolveAction": "Resolve conversation"
@@ -1695,6 +1710,36 @@
       "artists": "Open artists",
       "catalog": "Open catalog",
       "audit": "Open audit log"
+    }
+  },
+  "knowledgeGaps": {
+    "eyebrow": "Operations · Support",
+    "title": "Knowledge gaps",
+    "subtitle": "Questions the assistant answered without a help article or passed to a person. Write the missing article so it can answer next time.",
+    "filter": {
+      "outcome": "Type",
+      "locale": "Language"
+    },
+    "locale": {
+      "all": "All languages"
+    },
+    "outcome": {
+      "all": "All types",
+      "ungrounded": "No article found",
+      "handed-off": "Passed to a person"
+    },
+    "noQuestion": "The question is no longer stored",
+    "openConversation": "Open conversation",
+    "empty": {
+      "title": "No gaps yet",
+      "desc": "Questions the assistant could not answer appear here."
+    },
+    "noResults": {
+      "title": "No questions match these filters",
+      "desc": "Try another type, channel, audience or language."
+    },
+    "error": {
+      "load": "Couldn't load the knowledge gaps."
     }
   }
 }
