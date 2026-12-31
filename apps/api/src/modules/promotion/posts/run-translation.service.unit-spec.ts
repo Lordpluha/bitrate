@@ -12,11 +12,7 @@ describe('RunTranslationService', () => {
   let translator: { translate: jest.Mock }
   let service: RunTranslationService
 
-  beforeEach(() => {
-    resetPrismaMock()
-    prisma = prismaMock
-    translator = { translate: jest.fn() }
-    service = new RunTranslationService(prisma, translator as unknown as Translator)
+  const storeTranslation = (promotionProfile: { voiceForm: string } | null) =>
     prisma.promotionPostTranslation.findUnique.mockResolvedValue({
       state: 'TRANSLATING',
       language: 'uk',
@@ -29,12 +25,19 @@ describe('RunTranslationService', () => {
             release: {
               title: 'Afterglow',
               trackDrafts: [{ title: 'Afterglow' }],
-              owner: { id: ARTIST, username: 'demo' },
+              owner: { id: ARTIST, username: 'demo', promotionProfile },
             },
           },
         },
       },
     } as never)
+
+  beforeEach(() => {
+    resetPrismaMock()
+    prisma = prismaMock
+    translator = { translate: jest.fn() }
+    service = new RunTranslationService(prisma, translator as unknown as Translator)
+    storeTranslation({ voiceForm: 'FEMININE' })
   })
 
   it('protects names and hashtags and stores a MACHINE translation', async () => {
@@ -48,11 +51,22 @@ describe('RunTranslationService', () => {
       source: 'Afterglow by demo is out on Bitrate.\n\n#afterglow',
       language: 'uk',
       terms: ['Afterglow', 'demo', 'Bitrate', '#afterglow'],
+      voiceForm: 'FEMININE',
     })
     expect(prisma.promotionPostTranslation.updateMany).toHaveBeenCalledWith({
       where: { id: TRANSLATION, state: 'TRANSLATING' },
       data: expect.objectContaining({ state: 'MACHINE', aiGenerated: true }),
     })
+  })
+
+  it('translates without a gender when the artist has no profile', async () => {
+    storeTranslation(null)
+    translator.translate.mockImplementation(() => Promise.resolve({ text: 'Текст', model: 'm' }))
+    prisma.promotionPost.findFirst.mockResolvedValue({ revision: 2 } as never)
+    await service.run(TRANSLATION)
+    expect(translator.translate).toHaveBeenCalledWith(
+      expect.objectContaining({ voiceForm: 'NEUTRAL' }),
+    )
   })
 
   it('stores the result as STALE when the master changed meanwhile', async () => {

@@ -1,0 +1,29 @@
+name: "[ui-react] Screenshot Tests"
+
+# Hand-run only: the tests need committed baselines. A workflow of its own, so the checks of a
+# pull request carry no skipped job for them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshot:
+    name: UI React Screenshot Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js and pnpm
+        uses: $/.github/actions/setup-node-pnpm
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Run screenshot tests
+        run: pnpm --filter @bitrate/ui-react run test:screenshot

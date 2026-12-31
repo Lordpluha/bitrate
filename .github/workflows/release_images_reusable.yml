@@ -72,7 +72,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/api_reusable.yml
     with:
       push-image: ${{ inputs.push-image }}
@@ -91,7 +90,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/web_player_reusable.yml
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
@@ -111,7 +109,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/web_artists_reusable.yml
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
@@ -130,7 +127,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/admin_reusable.yml
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
@@ -149,7 +145,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/docs_reusable.yml
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
@@ -167,7 +162,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/support_chat_reusable.yml
     secrets:
       turbo-token: ${{ secrets.turbo-token }}
@@ -185,7 +179,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/storybook_reusable.yml
     with:
       push-image: ${{ inputs.push-image }}
@@ -202,7 +195,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      security-events: write
     uses: $/.github/workflows/notifications_service_reusable.yml
     with:
       push-image: ${{ inputs.push-image }}

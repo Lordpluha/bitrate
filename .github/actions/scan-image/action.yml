@@ -1,40 +1,40 @@
 name: Scan image
 description: >-
-  Trivy scan of an image already loaded into the local Docker daemon, run in the same job that
-  built it so no image is ever rebuilt just to be scanned. OS packages only: npm dependencies
-  are owned by `pnpm audit` and secrets by TruffleHog in security_reusable.yml, so this does
-  not report them a second time.
+  Trivy scan of an image, run in the job that built it so no image is ever rebuilt just to be
+  scanned. Lists every finding in the job summary and fails when a high or critical one already
+  has a fixed package. Not uploaded to code scanning: an image is scanned only when its app
+  changes, and GitHub turns the Trivy check of every other pull request neutral for that.
 inputs:
   image-ref:
-    description: "Image reference present in the local daemon (build with `load: true`)"
+    description: "Image reference: present in the local daemon, or pullable"
     required: true
   service:
-    description: Service name; keys the code scanning category so each image keeps its own alerts
+    description: Name shown in the summary
     required: true
+  vuln-type:
+    description: >-
+      Our own images: OS packages only, npm dependencies are owned by `pnpm audit`.
+    required: false
+    default: os
 runs:
   using: composite
   steps:
-    - name: Run Trivy on OS packages
+    - name: Run Trivy
       uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
       with:
         scan-type: image
         image-ref: ${{ inputs.image-ref }}
         scanners: vuln
-        vuln-type: os
-        severity: CRITICAL,HIGH
-        format: sarif
-        output: trivy-image-${{ inputs.service }}.sarif
+        vuln-type: ${{ inputs.vuln-type }}
+        format: json
+        output: trivy-image.json
         timeout: 10m
 
-    # A fork PR's token cannot write security events, so the upload is skipped there rather
-    # than failing a build that succeeded.
-    - name: Upload Trivy results to code scanning
-      if: >-
-        always()
-        && hashFiles(format('trivy-image-{0}.sarif', inputs.service)) != ''
-        && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-      uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-      with:
-        sarif_file: trivy-image-${{ inputs.service }}.sarif
-        # The category the old security.yml image job used, so existing alerts carry over.
-        category: .github/workflows/security.yml:docker-security-scan/service:${{ inputs.service }}
+    # A release only reports: the same image was checked on develop, and an advisory published
+    # since then must not hold back a hotfix.
+    - name: Check image vulnerabilities
+      shell: bash
+      env:
+        SERVICE: ${{ inputs.service }}
+        IS_RELEASE: ${{ contains(github.workflow_ref, '/release_') }}
+      run: node scripts/security/check.mjs image "$SERVICE" trivy-image.json || [ "$IS_RELEASE" = true ]

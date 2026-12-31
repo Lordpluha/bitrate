@@ -33,6 +33,7 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand --config ./test/jest-unit.json",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "test:int": "jest --config ./test/jest-int.json",
+    "eval:promotion": "jest --config ./test/jest-eval.json",
     "db:start": "prisma dev",
     "db:migration:reset": "prisma migrate reset --force",
     "test:db:migration:reset": "cross-env DATABASE_URL=postgresql://admin:admin@localhost:5433/bitrate_test SHADOW_DATABASE_URL=postgresql://admin:admin@localhost:5433/bitrate_test_shadow prisma migrate reset --force",

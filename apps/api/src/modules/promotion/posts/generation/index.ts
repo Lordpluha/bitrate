@@ -1,4 +1,6 @@
 export { buildPostsRequest, type PostsContext } from './build-posts-request'
 export { CHANNEL_FORMATS } from './channel-formats'
+export { findOtherLanguage } from './find-other-language'
 export { type PostsOutput, PostsOutputSchema } from './posts-output.schema'
 export { POSTS_SYSTEM_PROMPT } from './posts-system-prompt'
+export { postsText } from './posts-text'
