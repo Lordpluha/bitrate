@@ -34,6 +34,7 @@ const makeServiceMock = () =>
     findProcessingAttempts: jest.fn(),
     reprocess: jest.fn(),
     reencrypt: jest.fn(),
+    reencryptStatus: jest.fn(),
     softDelete: jest.fn(),
     restore: jest.fn(),
   }) as unknown as jest.Mocked<AdminTracksService>
@@ -240,6 +241,13 @@ describe('AdminTracksController (int)', () => {
       expect(service.reencrypt).not.toHaveBeenCalled()
     })
 
+    it('GET /admin/tracks/reencrypt returns 403 — missing tracks:reprocess (#744)', async () => {
+      const res = await request(app.getHttpServer()).get('/admin/tracks/reencrypt')
+
+      expect(res.status).toBe(403)
+      expect(service.reencryptStatus).not.toHaveBeenCalled()
+    })
+
     it('GET /admin/tracks/:id returns 400 for a non-UUID id', async () => {
       const res = await request(app.getHttpServer()).get('/admin/tracks/not-a-uuid')
 
@@ -324,6 +332,15 @@ describe('AdminTracksController (int)', () => {
       )
 
       expect(res.status).toBe(404)
+    })
+
+    it('GET /admin/tracks/reencrypt answers the count, not a track lookup (#744)', async () => {
+      service.reencryptStatus.mockResolvedValue({ remaining: 140 })
+
+      const res = await request(app.getHttpServer()).get('/admin/tracks/reencrypt')
+
+      expect(res.status).toBe(200)
+      expect(res.body).toEqual({ remaining: 140 })
     })
 
     it('POST /admin/tracks/reencrypt queues a default batch of 25 (#744)', async () => {

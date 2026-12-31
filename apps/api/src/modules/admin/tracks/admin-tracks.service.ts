@@ -34,6 +34,11 @@ export class AdminTracksService {
     return this.reencryption.queueBatch({ limit })
   }
 
+  /** How many published tracks are still unencrypted (#744). */
+  async reencryptStatus() {
+    return { remaining: await this.reencryption.countRemaining() }
+  }
+
   /** Flattens a track with the full detail include into the detail response shape. */
   private toDetail(track: TrackWithDetail, openReportCount: number): AdminTrackDetail {
     return {

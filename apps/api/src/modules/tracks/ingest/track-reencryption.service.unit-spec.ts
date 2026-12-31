@@ -68,7 +68,7 @@ describe('TrackReencryptionService (#744)', () => {
           contentKey: null,
           audioFiles: { some: { format: 'cmaf' } },
         }),
-        take: 2,
+        orderBy: { id: 'asc' },
       }),
     )
     const [, payload] = queue.add.mock.calls[0] ?? []
@@ -97,6 +97,59 @@ describe('TrackReencryptionService (#744)', () => {
 
     expect(result).toMatchObject({ queued: 0, skipped: 2 })
     expect(queue.add).not.toHaveBeenCalled()
+  })
+
+  it('reads on past tracks it cannot queue, so they never hold back the ones behind them', async () => {
+    storage.exists.mockImplementation(
+      (async (key: string) => key !== getMasterKey('t1.mp3')) as never,
+    )
+
+    const result = await service.queueBatch({ limit: 1 })
+
+    expect(result).toMatchObject({ queued: 1, skipped: 1 })
+    expect(queue.add.mock.calls.map(([, payload]) => payload.trackId)).toEqual(['t2'])
+  })
+
+  it('continues after the last id when a full page held nothing to queue', async () => {
+    const lost = Array.from({ length: 100 }, (_, index) => track(`lost-${index}`))
+    prisma.track.findMany
+      .mockResolvedValueOnce(lost as never)
+      .mockResolvedValueOnce([track('found')] as never)
+    storage.exists.mockImplementation(
+      (async (key: string) => key === getMasterKey('found.mp3')) as never,
+    )
+
+    const result = await service.queueBatch({ limit: 25 })
+
+    expect(result).toMatchObject({ queued: 1, skipped: 100 })
+    expect(prisma.track.findMany).toHaveBeenCalledTimes(2)
+    expect(prisma.track.findMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ contentKey: null, id: { gt: 'lost-99' } }),
+      }),
+    )
+  })
+
+  it('stops as soon as the limit is queued', async () => {
+    const result = await service.queueBatch({ limit: 1 })
+
+    expect(result).toMatchObject({ queued: 1, skipped: 0 })
+    expect(queue.add).toHaveBeenCalledTimes(1)
+  })
+
+  it('skips a master that cannot be read and still queues the next track', async () => {
+    probeMock.mockRejectedValueOnce(new Error('not an audio file'))
+
+    const result = await service.queueBatch({ limit: 2 })
+
+    expect(result).toMatchObject({ queued: 1, skipped: 1 })
+  })
+
+  it('counts the unencrypted published tracks', async () => {
+    await expect(service.countRemaining()).resolves.toBe(7)
+    expect(prisma.track.count).toHaveBeenCalledWith({
+      where: expect.objectContaining({ processingStatus: 'READY', contentKey: null }),
+    })
   })
 
   it('refuses to run without a key-encryption key, which would publish clear files again', async () => {

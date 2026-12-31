@@ -44,6 +44,7 @@ import {
   ListTrackProcessingAttemptsSwagger,
   ListTracksSwagger,
   ProbeTrackAudioSwagger,
+  ReencryptStatusSwagger,
   ReencryptTracksSwagger,
   ReprocessTrackSwagger,
   RestoreTrackSwagger,
@@ -116,6 +117,14 @@ export class AdminTracksController {
       'tracks',
       await this.trackList.exportCsv(query, staff.id, auditContext),
     )
+  }
+
+  /** Counts the published tracks still without encryption. Declared before `:id`, like the export. */
+  @RequirePermission('tracks:reprocess')
+  @ReencryptStatusSwagger()
+  @Get('reencrypt')
+  reencryptStatus() {
+    return this.tracks.reencryptStatus()
   }
 
   /** Runs the get track operation. */
