@@ -25,6 +25,7 @@ apps/desktop/
     server/               loopback server: renderer assets + API proxy, Host guard
     window/               main window, navigation policy, hide on close
     tray.rs, events.rs    tray menu and the renderer event contract
+    tray/                 Linux workaround for tray labels lost by GNOME
     deep_link/            bitrate:// allowlist and routing
 ```
 

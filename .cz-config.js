@@ -15,6 +15,7 @@ module.exports = {
   scopes: [
     { name: 'web-player' },
     { name: 'web-artists' },
+    { name: 'support-chat' },
     { name: 'mobile' },
     { name: 'api' },
     { name: 'admin' },
@@ -27,8 +28,6 @@ module.exports = {
     { name: 'converter' },
     { name: 'esbuild-bundler' },
     { name: 'ncs-parser' },
-    { name: 'svgr' },
-    { name: 'vite-svgr' },
     { name: 'design' },
     { name: 'lint' },
     { name: 'infra' },

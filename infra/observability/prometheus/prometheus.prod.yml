@@ -39,6 +39,50 @@ scrape_configs:
       - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:9101" }
       - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
 
+  # Both have no pods, and so no targets, until notifications-service is switched on.
+  - job_name: bitrate-notifications
+    metrics_path: /metrics
+    authorization: { credentials_file: /etc/prometheus/secrets/METRICS_TOKEN }
+    kubernetes_sd_configs: *app-pods
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: notifications-service, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:3010" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
+  # Messages per queue; the default /metrics only has totals.
+  - job_name: rabbitmq
+    metrics_path: /metrics/detailed
+    params: { family: [queue_coarse_metrics] }
+    kubernetes_sd_configs: *app-pods
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: rabbitmq, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_ip], target_label: __address__, replacement: "$1:15692" }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: instance }
+
+  # The public addresses, asked for through Cloudflare like a visitor would: the Uptime dashboard.
+  # Keep in step with monitoring_health_reusable.yml. The operator API is missing on purpose: it is
+  # behind Cloudflare Access, so its own job above is the only measure of it.
+  # The Uptime dashboard counts one sample per 30 seconds; change both together.
+  - job_name: bitrate-sites
+    metrics_path: /probe
+    params: { module: [http_200] }
+    scrape_interval: 30s
+    scrape_timeout: 15s
+    static_configs:
+      # Readiness, not liveness: it checks the database, Redis and storage too.
+      - { targets: ["https://api.bitrate.me/api/v1/health/ready"], labels: { service: API } }
+      - { targets: ["https://bitrate.me"], labels: { service: Web player } }
+      - { targets: ["https://artists.bitrate.me"], labels: { service: Artists portal } }
+      - { targets: ["https://docs.bitrate.me"], labels: { service: Documentation } }
+      - { targets: ["https://ui.bitrate.me"], labels: { service: Component workshop } }
+      - { targets: ["https://support.bitrate.me/mfecp/manifest.json"], labels: { service: Support chat } }
+    relabel_configs:
+      - { source_labels: [__address__], target_label: __param_target }
+      - { source_labels: [__param_target], target_label: instance }
+      - { target_label: __address__, replacement: "blackbox-exporter:9115" }
+
   # The extra labels are what the vendored Postgres and Redis dashboards filter by.
   - job_name: postgres
     static_configs:

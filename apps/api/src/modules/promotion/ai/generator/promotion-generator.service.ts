@@ -5,6 +5,7 @@ import { AiUsageService } from '../../usage/ai-usage.service'
 import { findUngroundedClaims, type UngroundedClaim } from '../grounding'
 import type { TokenUsage } from '../pricing'
 import type { ModelRef } from '../routing'
+import { correctionFor } from './correction-for'
 import { PromotionModelUnavailableError, PromotionOutputRejectedError } from './generation-errors'
 import type { GenerationRequest, GenerationResult } from './generation-request'
 import { PROMOTION_MODELS, type PromotionModels } from './promotion-models'
@@ -19,13 +20,6 @@ type Attempt<T> =
   | { kind: 'provider'; usage: TokenUsage; error: unknown }
 
 const NO_USAGE: TokenUsage = { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0 }
-
-const correctionFor = (claims: readonly UngroundedClaim[]) =>
-  claims.length === 0
-    ? ''
-    : `\n\nYour previous answer stated facts that are not in the context: ${claims
-        .map((claim) => `"${claim.value}"`)
-        .join(', ')}. Remove them and use only the context.`
 
 /**
  * Runs one promotion model task (ADR-0076): the configured model, then its fallback when the

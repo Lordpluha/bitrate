@@ -1,0 +1,89 @@
+name: "[support-chat] Checks"
+
+# `master` is deliberately absent from the push trigger. Release builds do not
+# come through here at all: release_publish.yml and release_images.yml call this
+# app's *_reusable.yml directly, alongside the other images, because the production
+# compose file pulls every service at one shared ${IMAGE_TAG} and a path-filtered
+# build would leave a hole in the version tag. See ADR-0029.
+#
+# The `master` mode below is therefore only a hand-run escape hatch for
+# rebuilding this one service's `:master` image. `develop` is unchanged.
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'apps/support-chat/**'
+      - 'packages/support-core/**'
+      - 'packages/ui-react/**'
+      - 'packages/tailwind/**'
+      - 'pnpm-lock.yaml'
+      - 'turbo.json'
+      - '.github/workflows/support_chat.yml'
+      - '.github/workflows/support_chat_reusable.yml'
+  pull_request:
+    branches: [master, develop]
+    paths:
+      - 'apps/support-chat/**'
+      - 'packages/support-core/**'
+      - 'packages/ui-react/**'
+      - 'packages/tailwind/**'
+      - 'pnpm-lock.yaml'
+      - 'turbo.json'
+      - '.github/workflows/support_chat.yml'
+      - '.github/workflows/support_chat_reusable.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        required: true
+        default: pr
+        type: choice
+        options:
+          - pr
+          - develop
+          - master
+      release-tag:
+        description: >-
+          Product version tag (`v1.4.0`) to publish this image under, in addition
+          to :master and :<sha>. Normally left empty: a release publishes all
+          images through release_images_reusable.yml, not through this workflow.
+        required: false
+        default: ''
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # A tag run is a release rebuild, so it must be as uncancellable as a master
+  # run: its image is the one a deploy may already be waiting for.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && github.ref_type != 'tag' }}
+
+# Each job asks for what its reusable workflow needs.
+permissions: {}
+
+jobs:
+  support-chat:
+    name: support-chat
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      # One job whose mode follows the event: a job per mode would leave the other two reported
+      # as skipped on every commit. A hand run picks the mode; `master` rebuilds only this
+      # service's `:master` image, a release goes through release_images_reusable.yml.
+      matrix:
+        mode: ["${{ github.event_name == 'pull_request' && 'pr' || github.event_name == 'push' && github.ref_name || inputs.mode }}"]
+    uses: $/.github/workflows/support_chat_reusable.yml
+    with:
+      push-image: ${{ matrix.mode != 'pr' }}
+      # The moving tag, then the immutable ones; the release tag is the rollback handle. Lines that
+      # do not apply to the mode are empty, and docker/build-push-action drops empty entries.
+      tags: |
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/support-chat:${{ matrix.mode == 'pr' && format('pr-{0}', github.sha) || matrix.mode }}
+        ${{ matrix.mode == 'develop' && format('ghcr.io/lordpluha/{0}/support-chat:{1}', github.event.repository.name, format('develop-{0}', github.sha)) || '' }}
+        ${{ matrix.mode == 'master' && format('ghcr.io/lordpluha/{0}/support-chat:{1}', github.event.repository.name, github.sha) || '' }}
+        ${{ matrix.mode == 'master' && inputs.release-tag != '' && format('ghcr.io/lordpluha/{0}/support-chat:{1}', github.event.repository.name, inputs.release-tag) || '' }}
+      timeout-minutes: 30
+      run-checks: ${{ matrix.mode != 'master' }}
+      cache-to-registry: ${{ matrix.mode != 'pr' }}
+    secrets:
+      turbo-token: ${{ secrets.TURBO_TOKEN }}

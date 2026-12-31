@@ -67,7 +67,7 @@ metadata:
 spec:
   podSelector:
     matchExpressions:
-      - { key: app, operator: In, values: [postgres-exporter, redis-exporter, node-exporter] }
+      - { key: app, operator: In, values: [postgres-exporter, redis-exporter, node-exporter, blackbox-exporter] }
   policyTypes: [Ingress]
   ingress:
     - from:

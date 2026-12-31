@@ -1,0 +1,59 @@
+# support.<domain>: the support chat microfrontend (ADR-0091), static files served by nginx.
+apiVersion: v1
+kind: Service
+metadata:
+  name: support-chat
+  namespace: bitrate
+spec:
+  selector:
+    app: support-chat
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: support-chat
+  namespace: bitrate
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels:
+      app: support-chat
+  template:
+    metadata:
+      labels:
+        app: support-chat
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: support-chat
+          image: bitrate/support-chat:dev
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /mfecp/manifest.json, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: 8080 }
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

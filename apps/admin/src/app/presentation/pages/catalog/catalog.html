@@ -3,6 +3,9 @@
   [title]="'catalog.title' | transloco"
   [subtitle]="'catalog.subtitle' | transloco"
 >
+  @if (canReprocess()) {
+    <app-reencrypt-tracks headerActions />
+  }
   @if (canExport()) {
     <app-export-csv-button headerActions [exporter]="exportCsv" />
   }

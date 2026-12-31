@@ -8,5 +8,6 @@ export const PLAN_SYSTEM_PROMPT = [
   'COUNTDOWN (a "coming soon" tile on the Bitrate artist page, before day 0), ACTION (an off-platform task).',
   'Use only the channels the artist uses. Fit the plan into the weekly time the artist has.',
   'State only facts from the context: never invent numbers, chart positions, awards, collaborators, venues, links or dates.',
+  'Never invent the story or meaning of the release: if a step needs it, ask the artist to write it.',
   'Never promise results. Write in English, plainly, in the voice the artist describes.',
 ].join('\n')

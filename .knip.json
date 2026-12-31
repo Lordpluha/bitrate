@@ -18,6 +18,7 @@
         "src/**/*.spec.ts",
         "src/infra/**/*.ts",
         "test/e2e/**/*.e2e-spec.ts",
+        "test/eval/**/*.eval-spec.ts",
         "test/jest.setup.ts"
       ],
       "ignoreFiles": ["prisma.config.ts"],
@@ -39,6 +40,14 @@
         "tests/support/artist-api.mjs"
       ],
       "ignore": ["env.schema.ts", "src/routeTree.gen.ts"]
+    },
+    "apps/support-chat": {
+      "entry": [
+        "src/mfecp/*.expose.ts",
+        "src/styles.css",
+        "src/**/*.unit-spec.{ts,tsx}",
+        "tests/**/*.{ts,tsx}"
+      ]
     },
     "apps/web-player": {
       "entry": [
@@ -128,6 +137,17 @@
     },
     "packages/support-core": {
       "entry": ["src/index.ts", "src/ai-sdk/index.ts", "src/client/index.ts"]
+    },
+    "apps/notifications-service": {
+      "entry": ["src/main.ts", "src/instrument.ts", "test/**/*.e2e-spec.ts"],
+      "ignoreBinaries": ["psql"],
+      "ignoreDependencies": ["@prisma/client"]
+    },
+    "packages/notification-contracts": {
+      "entry": ["src/index.ts"]
+    },
+    "packages/notification-client": {
+      "entry": ["src/index.ts"]
     },
     "packages/ncs-parser": {
       "entry": ["src/main.ts", "tests/*.test.ts"]

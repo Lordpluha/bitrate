@@ -13,9 +13,13 @@ on:
     branches: [develop]
     paths:
       - 'apps/api/**'
+      # Its routes are part of the contracts checked here.
+      - 'apps/notifications-service/src/*.controller.ts'
       - 'packages/contracts/**'
       - 'packages/converter/**'
       - 'packages/ncs-parser/**'
+      - 'packages/notification-client/**'
+      - 'packages/notification-contracts/**'
       - 'turbo.json'
       # The database image the API tests and migrations run on.
       - 'infra/postgres/**'
@@ -26,9 +30,13 @@ on:
     branches: [master, develop]
     paths:
       - 'apps/api/**'
+      # Its routes are part of the contracts checked here.
+      - 'apps/notifications-service/src/*.controller.ts'
       - 'packages/contracts/**'
       - 'packages/converter/**'
       - 'packages/ncs-parser/**'
+      - 'packages/notification-client/**'
+      - 'packages/notification-contracts/**'
       - 'turbo.json'
       # The database image the API tests and migrations run on.
       - 'infra/postgres/**'
@@ -64,66 +72,30 @@ concurrency:
 permissions:
   contents: read
   packages: write
-  # The image scan inside each build uploads SARIF.
-  security-events: write
 
 jobs:
-  api-pr:
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'pr') }}
+  api:
+    name: api
+    strategy:
+      # One job whose mode follows the event: a job per mode would leave the other two reported
+      # as skipped on every commit. A hand run picks the mode; `master` rebuilds only this
+      # service's `:master` image, a release goes through release_images_reusable.yml.
+      matrix:
+        mode: ["${{ github.event_name == 'pull_request' && 'pr' || github.event_name == 'push' && github.ref_name || inputs.mode }}"]
     uses: $/.github/workflows/api_reusable.yml
     with:
-      push-image: false
-      image-tags: ghcr.io/lordpluha/${{ github.event.repository.name }}/api:pr-${{ github.sha }}
-      timeout-build: 25
-      run-biome: true
-      run-tests: true
-    secrets:
-      turbo-token: ${{ secrets.TURBO_TOKEN }}
-
-  api-develop:
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'develop') }}
-    uses: $/.github/workflows/api_reusable.yml
-    with:
-      push-image: true
+      push-image: ${{ matrix.mode != 'pr' }}
+      # The moving tag, then the immutable ones; the release tag is the rollback handle. Lines that
+      # do not apply to the mode are empty, and docker/build-push-action drops empty entries.
       image-tags: |
-        ghcr.io/lordpluha/${{ github.event.repository.name }}/api:develop
-        ghcr.io/lordpluha/${{ github.event.repository.name }}/api:develop-${{ github.sha }}
+        ghcr.io/lordpluha/${{ github.event.repository.name }}/api:${{ matrix.mode == 'pr' && format('pr-{0}', github.sha) || matrix.mode }}
+        ${{ matrix.mode == 'develop' && format('ghcr.io/lordpluha/{0}/api:{1}', github.event.repository.name, format('develop-{0}', github.sha)) || '' }}
+        ${{ matrix.mode == 'master' && format('ghcr.io/lordpluha/{0}/api:{1}', github.event.repository.name, github.sha) || '' }}
+        ${{ matrix.mode == 'master' && inputs.release-tag != '' && format('ghcr.io/lordpluha/{0}/api:{1}', github.event.repository.name, inputs.release-tag) || '' }}
       timeout-build: 25
-      run-biome: true
-      run-tests: true
-      cache-write: true
+      run-biome: ${{ matrix.mode != 'master' }}
+      run-tests: ${{ matrix.mode != 'master' }}
+      cache-write: ${{ matrix.mode == 'develop' }}
     secrets:
       turbo-token: ${{ secrets.TURBO_TOKEN }}
-      gist-token: ${{ github.ref == 'refs/heads/develop' && secrets.COVERAGE_GIST_TOKEN || '' }}
-
-  api-master:
-    # Release builds are dispatched, never pushed into existence.
-    #
-    # A release does not come through here -- release_publish.yml calls this
-    # app's reusable workflow directly, at the merged tree, together with the
-    # other five. This mode is the hand-run escape hatch for rebuilding just this
-    # service's `:master` image.
-    #
-    # It used to be started by the version commit's push and gated on that
-    # commit's subject, which only worked when a PAT pushed it: GitHub raises no
-    # push event for a GITHUB_TOKEN push. See ADR-0029.
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'master' }}
-    uses: $/.github/workflows/api_reusable.yml
-    with:
-      push-image: true
-      # Three tags, and the third one is the rollback handle:
-      #   :master  -- moving convenience pointer, never a rollback target
-      #   :<sha>   -- immutable, but unreadable and not chronologically sortable
-      #   :v<x.y.z> -- immutable; what IMAGE_TAG is pinned to, and the rollback
-      #                handle. Empty unless release-tag was passed.
-      # The third line evaluates to an empty string on a hand-run master build;
-      # docker/build-push-action drops empty entries from a multiline tag list.
-      image-tags: |
-        ghcr.io/lordpluha/${{ github.event.repository.name }}/api:master
-        ghcr.io/lordpluha/${{ github.event.repository.name }}/api:${{ github.sha }}
-        ${{ inputs.release-tag != '' && format('ghcr.io/lordpluha/{0}/api:{1}', github.event.repository.name, inputs.release-tag) || '' }}
-      timeout-build: 25
-      run-biome: false
-      run-tests: false
-    secrets:
-      turbo-token: ${{ secrets.TURBO_TOKEN }}
+      gist-token: ${{ github.ref == 'refs/heads/develop' && matrix.mode == 'develop' && secrets.COVERAGE_GIST_TOKEN || '' }}

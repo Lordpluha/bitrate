@@ -26,6 +26,11 @@ const SERVICE: Record<
   api: { name: 'status.api', scope: 'status.api_scope' },
   web: { name: 'status.web', scope: 'status.web_scope' },
   artists: { name: 'status.artists', scope: 'status.artists_scope' },
+  support: { name: 'status.support', scope: 'status.support_scope' },
+  notifications: {
+    name: 'status.notifications',
+    scope: 'status.notifications_scope',
+  },
 }
 /* the gooey blob grows out of the pill; a click right after a hover-open keeps it open */
 const HOVER_GRACE_MS = 600

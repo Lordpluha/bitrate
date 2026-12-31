@@ -15,6 +15,10 @@ describe('toPlayerTrack', () => {
     expect(toPlayerTrack(base, artists).artists[0]?.name).toBe('Nova')
   })
 
+  it('credits the artist by id alone when no name is known', () => {
+    expect(toPlayerTrack(base).artists).toEqual([{ id: 'a1', name: '', username: null }])
+  })
+
   it('falls back to the album cover and a zero duration', () => {
     const track = toPlayerTrack({ ...base, duration: null }, new Map(), 'album.webp')
     expect(track.coverUrl).toBe('/api-media/static/albums/covers/album.webp')

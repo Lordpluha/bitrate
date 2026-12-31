@@ -1,5 +1,25 @@
 # @bitrate/ui-react
 
+## 1.6.1
+
+### Patch Changes
+
+- cc79f2f: Generated the icons with the published `@lordpluha/vite-svgr` 0.2.0 instead of the workspace packages `@bitrate/svgr` and `@bitrate/vite-svgr`, which were removed. The icons look the same.
+
+## 1.6.0
+
+### Minor Changes
+
+- 00a7fbf: The support chat became its own app that the web player and the artists portal load at runtime, so a chat change no longer needs both apps released. The Support button in the artist dashboard opened the chat when it was available. The `SupportChat` component accepted a controlled `open` state, and its button and panel stayed above headers, the player, navigation and menus, and `PopoverClose` joined the popover parts.
+
+## 1.5.0
+
+### Minor Changes
+
+- d03f3ed: The landing's demo assistant with canned answers is gone, and the landing now shows the real support chat. On phones its button sits above the scene bar and hides on scenes where it would cover a block, as the demo's did. The app-wide chat button stays off `/`, and scrolling inside the chat no longer changes the landing's scene.
+  
+  The support chat now says "The chat is temporarily unavailable. Try again later." when the support service does not answer: on a 5xx, or when no response arrives while the browser is online. Before, a server error showed "Something went wrong" and an unreachable API showed "You are offline". `failSupportTurn` takes the browser's online state, `SupportChatStatus` and `SupportChatLabels.status` gain `unavailable`, and `SupportChat` takes a `triggerClassName` for its button and marks its panel with `data-support-chat`.
+
 ## 1.4.1
 
 ### Patch Changes

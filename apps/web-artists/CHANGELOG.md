@@ -1,5 +1,40 @@
 # @bitrate/web-artists
 
+## 1.10.1
+
+### Patch Changes
+
+- 2b95429: Updated the microfrontend protocol packages that load the support chat (`@lordpluha/mfecp-*`) to 0.6.0.
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
+## 1.10.0
+
+### Minor Changes
+
+- 00a7fbf: The support chat became its own app that the web player and the artists portal load at runtime, so a chat change no longer needs both apps released. The Support button in the artist dashboard opened the chat when it was available. The `SupportChat` component accepted a controlled `open` state, and its button and panel stayed above headers, the player, navigation and menus, and `PopoverClose` joined the popover parts.
+
+### Patch Changes
+
+- eb60af7: A cover, track or release-change upload rejected as too large showed an unconfirmed-upload warning instead of the "file too large" message.
+- Updated dependencies [00a7fbf]
+- Updated dependencies [9f6138e]
+  - @bitrate/ui-react@1.6.0
+  - @bitrate/support-core@0.4.0
+
+## 1.9.5
+
+### Patch Changes
+
+- d03f3ed: The landing's demo assistant with canned answers is gone, and the landing now shows the real support chat. On phones its button sits above the scene bar and hides on scenes where it would cover a block, as the demo's did. The app-wide chat button stays off `/`, and scrolling inside the chat no longer changes the landing's scene.
+  
+  The support chat now says "The chat is temporarily unavailable. Try again later." when the support service does not answer: on a 5xx, or when no response arrives while the browser is online. Before, a server error showed "Something went wrong" and an unreachable API showed "You are offline". `failSupportTurn` takes the browser's online state, `SupportChatStatus` and `SupportChatLabels.status` gain `unavailable`, and `SupportChat` takes a `triggerClassName` for its button and marks its panel with `data-support-chat`.
+- 4075d01: The social sign-in buttons no longer look broken before the documents are accepted. Google, Facebook and the other live providers stay clickable; used before the consent box is ticked, they stay on the page, show that accepting the documents is required under the box and move focus to it. Ticking the box clears the message and turns the buttons into the sign-in links as before.
+- Updated dependencies [d03f3ed]
+- Updated dependencies [817e4fb]
+  - @bitrate/support-core@0.3.0
+  - @bitrate/ui-react@1.5.0
+
 ## 1.9.4
 
 ### Patch Changes

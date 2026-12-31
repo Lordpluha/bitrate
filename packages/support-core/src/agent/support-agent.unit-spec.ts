@@ -37,6 +37,25 @@ describe('SupportAgent turn', () => {
     })
   })
 
+  it('adds up cache reads and writes over the steps of a turn', async () => {
+    const { agent } = setupAgent([
+      {
+        ...searchStep('delete account'),
+        usage: { inputTokens: 600, outputTokens: 5, cacheWriteTokens: 500 },
+      },
+      { text: 'Email us.', usage: { inputTokens: 900, outputTokens: 9, cacheReadTokens: 500 } },
+    ])
+
+    const events = await collect(
+      agent.respond({ conversation: conversation(), message: 'How do I delete my account?' }),
+    )
+
+    expect(events.at(-1)).toMatchObject({
+      type: 'done',
+      usage: { inputTokens: 1500, outputTokens: 14, cacheReadTokens: 500, cacheWriteTokens: 500 },
+    })
+  })
+
   it('cites each document once, however many of its chunks were found', async () => {
     const secondChunk = { ...deleteAccountHit, chunkId: 'listener/en/delete-account#1' }
     const { agent } = setupAgent(
@@ -152,5 +171,20 @@ describe('SupportAgent turn', () => {
       { role: 'assistant', content: 'Hi, this is the team.' },
       { role: 'user', content: 'x' },
     ])
+  })
+
+  it('asks for one answer per audience in a messenger, where the role is unknown', async () => {
+    const systemPromptFor = async (channel: 'telegram' | 'web') => {
+      const { agent, model } = setupAgent([searchStep('x'), { text: 'Answer.' }])
+      await collect(agent.respond({ conversation: conversation({ channel }), message: 'x' }))
+      return model.calls[0]?.system
+    }
+
+    const [messenger, web] = [await systemPromptFor('telegram'), await systemPromptFor('web')]
+    expect(messenger).toMatch(/listener or an artist/)
+    expect(messenger).toMatch(/separate parts/)
+    expect(messenger).not.toMatch(/The user is a listener/)
+    expect(web).toMatch(/The user is a listener/)
+    expect(web).not.toMatch(/separate parts/)
   })
 })

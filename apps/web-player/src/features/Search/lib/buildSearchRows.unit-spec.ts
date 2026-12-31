@@ -115,3 +115,52 @@ describe('buildSearchRows', () => {
     expect(rows.map((row) => row.kind)).toEqual(['Song', 'Album', 'Playlist'])
   })
 })
+
+describe('song row subtitles', () => {
+  it('shows the artist name when the track has one', () => {
+    const [songRow] = buildSearchRows(input).Songs ?? []
+
+    expect(songRow?.subtitle).toBe('Artist One')
+  })
+
+  it('falls back to a generic label without an artist name', () => {
+    const tracks: BuildSearchRowsInput['tracks'] = [
+      {
+        artistId: 'a1',
+        artistName: null,
+        cover: null,
+        id: 'track-2',
+        rank: 1,
+        title: 'Nameless',
+      },
+    ]
+    const [songRow] = buildSearchRows({ ...input, tracks }).Songs ?? []
+
+    expect(songRow?.subtitle).toBe('Song')
+  })
+})
+
+describe('getAllTabRows limits', () => {
+  it('shows at most four rows of each group', () => {
+    const artists: BuildSearchRowsInput['artists'] = Array.from(
+      { length: 6 },
+      (_, index) => ({
+        avatar: null,
+        bio: null,
+        id: `artist-${index}`,
+        rank: 1,
+        username: `Artist ${index}`,
+      }),
+    )
+    const rows = getAllTabRows(buildSearchRows({ ...input, artists }))
+
+    expect(rows.filter((row) => row.kind === 'Artist')).toHaveLength(4)
+  })
+
+  it('ignores groups that are missing altogether', () => {
+    const [songRow] = buildSearchRows(input).Songs ?? []
+    const rows = getAllTabRows(songRow ? { Songs: [songRow] } : {})
+
+    expect(rows).toEqual([songRow])
+  })
+})

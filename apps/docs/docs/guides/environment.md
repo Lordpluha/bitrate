@@ -88,6 +88,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | Приложение | Валидация | Что читает |
 |---|---|---|
 | `apps/api` | Zod, `apps/api/env.schema.ts` — падает на старте | 31 переменная схемы + 3 в обход неё |
+| `apps/notifications-service` | Zod, `src/config/env.schema.ts` — падает на старте | переменные [своего раздела](#appsnotifications-service) |
 | `apps/web-player` | Zod, `apps/web-player/env.schema.ts` — падает на сборке | 6 переменных схемы + 5 сборочных |
 | `apps/web-artists` | Zod, `apps/web-artists/env.schema.ts` | 3 переменные схемы + 1 в обход неё |
 | `apps/desktop` | нет | только `TAURI_DEV_HOST`, и тот ставит Tauri |
@@ -131,6 +132,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `SUPPORT_KNOWLEDGE_DIR` | ассистент поддержки | `../docs/docs` | Корень сайта документации: `help/`, `legal/` и остальные публичные страницы. Образ API кладёт его в `/app/apps/api/knowledge` и задаёт переменную сам |
 | `SUPPORT_CHAT_MODEL` | ассистент поддержки | `anthropic:claude-haiku-5-5` | Модель ответов ассистента в формате `provider:model`. Цены моделей для учёта бюджета заданы в `modules/support/chat/model-prices.ts`, неизвестная модель считается по ценам Sonnet 5.5 |
 | `SUPPORT_MONTHLY_BUDGET_USD` | ассистент поддержки | `10` | Месячный бюджет на модели в долларах. Когда он исчерпан, новые диалоги сразу уходят оператору |
+| `RECOMMENDATIONS_ENGINE` | рекомендации | `genre` | Движок персональной ленты и похожих артистов: `genre` или `co-listening` (ADR-0084). Включение в production описано в [runbook](../infrastructure/recommendations-rollout-runbook.md) |
 | `PROMOTION_AI_ENABLED` | AI | `false` | Включает AI-продвижение (ADR-0076). Пока выключено, генерация недоступна, а ключи не нужны |
 | `PROMOTION_MODEL_PLAN` · `_COPY` · `_TRANSLATE` · `_CHECK` | AI | см. `.env.example` | Модель задачи в формате `provider:model`; разрешены только `anthropic` и `mistral` |
 | `PROMOTION_MODEL_*_FALLBACK` | AI | см. `.env.example` | Резервная модель задачи; пустая строка — без резерва. По умолчанию пусто: продвижение работает только на Anthropic |
@@ -157,6 +159,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `S3_PUBLIC_URL` | файлы | Публичный origin раздачи файлов |
 | `SMTP_HOST` | почта | SMTP-сервер. Без него письма сброса пароля пишутся в лог |
 | `METRICS_TOKEN` | наблюдаемость | Токен доступа к метрикам, минимум 32 символа |
+| `RABBITMQ_URL` | уведомления | Брокер notifications-service (ADR-0090). Нужен только публичному процессу API. По умолчанию локальный брокер из `infra/docker-compose.dev.yaml`. Пока брокер недоступен, события ждут в базе API |
 | `SENTRY_DSN` | наблюдаемость | DSN проекта API в Sentry. Без него SDK стартует отключённым |
 | `QDRANT_URL` | ассистент поддержки | Qdrant с индексом базы знаний (ADR-0075). Локально `http://localhost:6333` (`task infra:up`), в проде `http://qdrant:6333`. Без него индексация пропускается |
 | `QDRANT_API_KEY` | ассистент поддержки | Ключ Qdrant. Локально не нужен; в prod-compose обязателен, без него стек не поднимется |
@@ -191,6 +194,18 @@ Per-app файлы до контейнера тоже не доходят: ни 
 `instrument.ts` импортируется раньше `ConfigModule`, поэтому читает `process.env` напрямую —
 провалидировать эти две через схему нельзя без переноса инициализации Sentry.
 
+## `apps/notifications-service`
+
+| Переменная | Обязательна | Описание |
+|---|---|---|
+| `DATABASE_URL` | да | Собственная база сервиса, не база API |
+| `RABBITMQ_URL` | да | Брокер, тот же, что у API, вместе с vhost |
+| `JWT_SECRET` · `JWT_ACCESS_EXPIRES_IN` | да · `5m` | Должны совпадать со значениями API, иначе каждый запрос получит 401 |
+| `WEB_HOST` · `USER_WEB_HOST` | `http://localhost:3001` · нет | Origin web-player для CORS; `USER_WEB_HOST` важнее, как в API |
+| `PORT` | `3010` | HTTP-порт |
+| `TRUST_PROXY_HOPS` | `0` | Сколько прокси стоит перед сервисом |
+| `METRICS_TOKEN` · `SENTRY_DSN` | нет | Как в API; у сервиса свой проект Sentry |
+
 ## `apps/web-player`
 
 Ни одна переменная не обязательна для обычной сборки. Обязательность включает
@@ -203,6 +218,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `NEXT_PUBLIC_API_URL` | при деплое | Origin API для браузера |
 | `API_URL` | при деплое | Origin API для SSR. В Docker — внутренний адрес `http://api:3000` |
 | `NEXT_PUBLIC_SITE_URL` | при деплое | Собственный origin. При деплое обязан быть HTTPS, не localhost и без пути |
+| `NEXT_PUBLIC_SUPPORT_CHAT_URL` | при деплое с включённым чатом | Origin чата поддержки `apps/support-chat` (ADR-0091), локально `http://localhost:3011`. Сам чат включает `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED=true` |
 | `NEXT_PUBLIC_SENTRY_DSN` | нет | DSN проекта `player`. Без него SDK стартует отключённым |
 | `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | нет | Окружение событий Sentry |
 
@@ -227,6 +243,7 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `NODE_ENV` | нет, `development` | Next выставляет сам |
 | `NEXT_PUBLIC_API_URL` | нет, `http://localhost:3000` | Origin API |
 | `VITE_PLAYER_URL` | нет, `http://localhost:3001` | Публичный адрес плеера для ссылок на вышедшие альбомы; в compose берётся из `NEXT_PUBLIC_SITE_URL` плеера |
+| `VITE_SUPPORT_CHAT_URL` | при деплое с включённым чатом | Origin чата поддержки `apps/support-chat` (ADR-0091), локально `http://localhost:3011`. Сам чат включает `VITE_SUPPORT_CHAT_ENABLED=true` |
 
 Имена кук сессии портал берёт из `@bitrate/contracts` (`SESSION_COOKIE_NAMES.artist`), а не из
 окружения.
@@ -290,6 +307,9 @@ Metro, а не конфигурация приложения.
 | `API_PORT` · `WEB_PORT` · `WEB_ARTISTS_PORT` · `DOCS_PORT` · `DESKTOP_PORT` | dev (Docker) | Проброс портов |
 | `MOBILE_HOST` · `MOBILE_METRO_PORT` · `MOBILE_METRO_UI_PORT` · `MOBILE_WEB_PORT` · `MOBILE_DEVTOOLS_PORT` | dev (Docker) | Сервисы Expo за профилем |
 | `NGINX_HTTP_PORT` · `NGINX_HTTPS_PORT` | dev (Docker) | Порты reverse-proxy |
+| `RABBITMQ_PORT` · `RABBITMQ_UI_PORT` · `NOTIFICATIONS_POSTGRES_PORT` | dev (Docker) | Порты брокера и базы notifications-service |
+| `RABBITMQ_PASSWORD` · `NOTIFICATIONS_POSTGRES_PASSWORD` | prod (k8s) | Обязательны. Буквы и цифры, от 16 символов |
+| `NOTIFICATIONS_SENTRY_DSN` | prod (k8s) | `SENTRY_DSN` для notifications-service |
 
 ## Пустое значение — не то же самое, что отсутствие
 
@@ -374,13 +394,15 @@ SMTP_PORT=587
 HEALTH_CHECK_TIMEOUT_MS=2000
 # development — must be false in production, or the process refuses to start
 DEV_MAIL_LOG_TOKENS=false
+# recommendations (ADR-0084)
+RECOMMENDATIONS_ENGINE=genre
 # AI promotion (ADR-0076) — off until enabled; when on, every task's model must have a key
 PROMOTION_AI_ENABLED=false
 PROMOTION_MODEL_PLAN="anthropic:claude-sonnet-5-5"
 PROMOTION_MODEL_PLAN_FALLBACK=""
 PROMOTION_MODEL_COPY="anthropic:claude-sonnet-5-5"
 PROMOTION_MODEL_COPY_FALLBACK=""
-PROMOTION_MODEL_TRANSLATE="anthropic:claude-haiku-5-5"
+PROMOTION_MODEL_TRANSLATE="anthropic:claude-sonnet-5-5"
 PROMOTION_MODEL_TRANSLATE_FALLBACK=""
 PROMOTION_MODEL_CHECK="anthropic:claude-haiku-5-5"
 PROMOTION_MODEL_CHECK_FALLBACK=""

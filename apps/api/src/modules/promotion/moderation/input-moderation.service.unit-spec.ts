@@ -44,4 +44,11 @@ describe('InputModerationService', () => {
     answer(false)
     await expect(service.isAllowed(ARTIST, ['something hateful'])).resolves.toBe(false)
   })
+
+  it('offers no model text for grounding, since moderation makes no claims', async () => {
+    answer(true)
+    await service.isAllowed(ARTIST, ['Shorter'])
+    const [request] = generator.generate.mock.calls[0] as [{ textOf: (output: unknown) => unknown }]
+    expect(request.textOf({ allowed: true, category: 'none' })).toBe('')
+  })
 })

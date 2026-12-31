@@ -251,7 +251,8 @@ Delivered by [ADR-0024](../architecture/0024-rebrand-to-bitrate.md).
 Podcasts and audiobooks are out of scope for Bitrate — see
 [ADR-0066](../architecture/0066-music-only-product-boundary.md).
 
-- [ ] Music videos
+- [ ] Music videos — moved forward as clips attached to tracks, see
+  [ADR-0087](../architecture/0087-music-video-clips-as-track-attachments.md)
 - [ ] Radio stations
 
 ### AI & Recommendations
@@ -267,7 +268,7 @@ Podcasts and audiobooks are out of scope for Bitrate — see
 - [ ] Smart speakers (Alexa, Google Assistant)
 
 ### Scale
-- [ ] Microservices migration — deliberately not planned; only the transcode worker is split out (`v0.7.4`), see [Tech roadmap](../strategy/tech-roadmap.md)
+- [ ] Independent services, one at a time: support first ([ADR-0085](../architecture/0085-independent-services-support-first.md)), then notifications; RabbitMQ replaces BullMQ ([ADR-0086](../architecture/0086-rabbitmq-replaces-bullmq.md))
 - [ ] CDN for audio & static assets
 - [ ] Database sharding & read replicas
 - [ ] Auto-scaling (the availability target is 99.5%, [ADR-0081](../architecture/0081-single-node-k3s-production.md))

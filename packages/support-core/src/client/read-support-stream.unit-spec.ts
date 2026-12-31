@@ -54,4 +54,32 @@ describe('readSupportStream', () => {
 
     expect(events).toEqual([{ type: 'error', code: 'stream_failed' }])
   })
+
+  it('keeps a multi-byte character that is split across chunks', async () => {
+    const bytes = new TextEncoder().encode('event: text-delta\ndata: {"text":"café"}\n\n')
+    const cut = bytes.length - 5
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(bytes.slice(0, cut))
+        controller.enqueue(bytes.slice(cut))
+        controller.close()
+      },
+    })
+
+    expect(await collect(stream)).toEqual([{ type: 'text-delta', text: 'café' }])
+  })
+
+  it('reads a frame that follows a blank frame at the start of the stream', async () => {
+    const events = await collect(streamOf('\n\nevent: text-delta\ndata: {"text":"Hi"}\n\n'))
+
+    expect(events).toEqual([{ type: 'text-delta', text: 'Hi' }])
+  })
+
+  it('ignores other fields and joins data lines without their surrounding spaces', async () => {
+    const events = await collect(
+      streamOf('event: text-delta\nretry: 1000\ndata: {"text":"a\ndata:  b"}\n\n'),
+    )
+
+    expect(events).toEqual([{ type: 'text-delta', text: 'ab' }])
+  })
 })

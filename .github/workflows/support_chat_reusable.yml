@@ -1,0 +1,119 @@
+name: "[support-chat] Reusable"
+
+on:
+  workflow_call:
+    inputs:
+      push-image:
+        description: Push docker image
+        required: true
+        type: boolean
+      tags:
+        description: Docker tags (multiline)
+        required: true
+        type: string
+      timeout-minutes:
+        description: Job timeout in minutes
+        required: false
+        default: 30
+        type: number
+      run-checks:
+        description: Run lint, typecheck and unit tests before the docker build
+        required: false
+        default: true
+        type: boolean
+      cache-to-registry:
+        description: Export build cache to GHCR registry
+        required: false
+        default: true
+        type: boolean
+    secrets:
+      turbo-token:
+        description: Turbo remote cache token for the turbo build inside the Dockerfile
+        required: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: lordpluha/${{ github.event.repository.name }}
+
+jobs:
+  support-chat-build:
+    name: Support Chat Build and Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js and pnpm
+        if: ${{ inputs.run-checks }}
+        uses: $/.github/actions/setup-node-pnpm
+
+      - name: Build support chat workspace dependencies
+        if: ${{ inputs.run-checks }}
+        run: pnpm exec turbo run build --filter='@bitrate/support-chat^...'
+
+      - name: Run Biome
+        if: ${{ inputs.run-checks }}
+        run: pnpm exec biome ci apps/support-chat
+
+      - name: Run support chat typecheck
+        if: ${{ inputs.run-checks }}
+        run: pnpm --filter @bitrate/support-chat check-types
+
+      - name: Run support chat unit tests
+        if: ${{ inputs.run-checks }}
+        run: pnpm --filter @bitrate/support-chat test:unit
+
+      # The built chat inside a page of another origin.
+      - name: Run support chat browser tests
+        if: ${{ inputs.run-checks }}
+        run: |
+          pnpm --filter @bitrate/support-chat build
+          pnpm --filter @bitrate/support-chat exec playwright install --with-deps chromium
+          pnpm --filter @bitrate/support-chat test:e2e
+
+      - name: Setup Docker + registries
+        uses: $/.github/actions/setup-docker
+        with:
+          ghcr: "true"
+          ghcr-registry: ${{ env.REGISTRY }}
+          ghcr-username: ${{ github.actor }}
+          ghcr-password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The production target serves the prebuilt bundle from nginx on 8080 and reads no
+      # configuration, so this image carries no build args and is environment-agnostic.
+      - name: Build support chat Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./apps/support-chat/Dockerfile
+          push: ${{ inputs.push-image }}
+          # Loaded as well, so the scan below reads this exact image instead of a rebuild.
+          load: true
+          tags: ${{ inputs.tags }}
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/cache/support-chat:buildcache
+          # Only develop/master export the cache: a PR that writes the shared ref replaces
+          # develop's layers with its own, and a gzip mode=max export cost minutes per run.
+          cache-to: ${{ inputs.cache-to-registry && format('type=registry,ref={0}/{1}/cache/support-chat:buildcache,mode=max,compression=zstd,ignore-error=true', env.REGISTRY, env.IMAGE_PREFIX) || '' }}
+          secrets: |
+            turbo_token=${{ secrets.turbo-token }}
+          target: production
+
+      - name: Resolve image reference for scanning
+        id: scan-ref
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: echo "ref=$(printf '%s\n' "$TAGS" | sed -e 's/^[[:space:]]*//' -e '/^$/d' | head -n1)" >> "$GITHUB_OUTPUT"
+
+      - name: Scan image
+        uses: $/.github/actions/scan-image
+        with:
+          image-ref: ${{ steps.scan-ref.outputs.ref }}
+          service: support-chat

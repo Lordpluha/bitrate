@@ -47,8 +47,6 @@ on:
 permissions:
   contents: read
   packages: write
-  # The image scan uploads its SARIF to code scanning.
-  security-events: write
 
 env:
   REGISTRY: ghcr.io
@@ -127,8 +125,8 @@ jobs:
             turbo_token=${{ secrets.turbo-token }}
           target: production
 
-      # After the publish, as before: the scan only reports (SARIF), and a Trivy outage must
-      # not hold back an image that passed the smoke test.
+      # After the publish: a new CVE or a Trivy outage turns the job red, but must not hold back
+      # an image that passed the smoke test.
       - name: Scan image
         uses: $/.github/actions/scan-image
         with:
@@ -232,6 +230,9 @@ jobs:
       - name: Build support-core
         run: pnpm --filter @bitrate/support-core run build
 
+      - name: Build notification-contracts and notification-client
+        run: pnpm --filter '@bitrate/notification-*' run build
+
       - name: Run converter tests
         run: pnpm --filter @bitrate/converter run test
 
@@ -239,7 +240,7 @@ jobs:
         run: pnpm --filter @bitrate/api run test:cov
 
       - name: Update coverage badge
-        uses: ./.github/actions/coverage-badge
+        uses: $/.github/actions/coverage-badge
         with:
           lcov: apps/api/coverage/lcov.info
           label: api coverage
@@ -285,9 +286,10 @@ jobs:
         if: failure()
         run: docker compose -f infra/docker-compose.dev.yaml -f infra/docker-compose.ci.yaml logs --tail=100 seaweedfs
 
-      # One contract per API process (#458). The public process builds dist with the Swagger
+      # One contract per process (#458, ADR-0090). The public process builds dist with the Swagger
       # plugin; the operator process then runs from that same build, because a second
-      # `nest start` would wipe the shared dist (deleteOutDir) under the first.
+      # `nest start` would wipe the shared dist (deleteOutDir) under the first. notifications-service
+      # serves its document without a broker, so the address of one that is not there is enough.
       - name: Verify generated API contracts
         run: |
           wait_for() {
@@ -300,13 +302,18 @@ jobs:
           }
           pnpm --filter @bitrate/api run start > /tmp/bitrate-api.log 2>&1 &
           API_PID=$!
-          trap 'kill "$API_PID" "${ADMIN_API_PID:-}" 2>/dev/null || true' EXIT
+          trap 'kill "$API_PID" "${ADMIN_API_PID:-}" "${NOTIFICATIONS_PID:-}" 2>/dev/null || true' EXIT
           wait_for http://localhost:3000/swagger/json /tmp/bitrate-api.log
           pnpm --filter @bitrate/api run start:admin:prod > /tmp/bitrate-admin-api.log 2>&1 &
           ADMIN_API_PID=$!
           wait_for http://localhost:3007/swagger/json /tmp/bitrate-admin-api.log
+          pnpm --filter @bitrate/notifications-service run db:gen
+          PORT=3010 RABBITMQ_URL=amqp://localhost:5672 \
+            pnpm --filter @bitrate/notifications-service run start > /tmp/bitrate-notifications.log 2>&1 &
+          NOTIFICATIONS_PID=$!
+          wait_for http://localhost:3010/swagger/json /tmp/bitrate-notifications.log
           pnpm --filter @bitrate/contracts run gen:api
-          git diff --exit-code -- packages/contracts/src/api/v1.ts packages/contracts/src/api/admin-v1.ts
+          git diff --exit-code -- packages/contracts/src/api
 
       - name: Upload API startup log
         if: failure()
@@ -316,6 +323,7 @@ jobs:
           path: |
             /tmp/bitrate-api.log
             /tmp/bitrate-admin-api.log
+            /tmp/bitrate-notifications.log
           if-no-files-found: ignore
 
       # Regenerating the contract needs a running API, so a developer without
@@ -329,4 +337,5 @@ jobs:
           path: |
             packages/contracts/src/api/v1.ts
             packages/contracts/src/api/admin-v1.ts
+            packages/contracts/src/api/notifications-v1.ts
           if-no-files-found: ignore

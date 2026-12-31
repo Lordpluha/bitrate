@@ -61,14 +61,15 @@ by the Expo workflow action.
 - mutation_reusable.yml — plans one job per workspace or shard (`scripts/mutation/plan.mjs`), runs
   Stryker, then `Mutation Score` merges the reports and enforces the 80% minimum.
 
-### SVGR tooling packages
-- tooling_packages.yml — entry workflow for packages/svgr and packages/vite-svgr, path-filtered
-  to those two. They ship no image, but packages/ui-react builds through them.
-- tooling_packages_reusable.yml — Biome on both packages, then both test suites.
-
 ### API
 - api.yml — API pipeline entry workflow.
 - api_reusable.yml — reusable implementation for API jobs.
+
+### Notifications service
+- notifications_service.yml — entry workflow for apps/notifications-service and the two
+  notification packages.
+- notifications_service_reusable.yml — Docker build, and beside it lint, types and e2e tests on
+  a real RabbitMQ and PostgreSQL.
 
 ### Web Player
 - web_player.yml — Web Player pipeline entry workflow.
@@ -110,17 +111,18 @@ by the Expo workflow action.
 ### Mobile
 - mobile.yml — Mobile pipeline entry workflow.
 - mobile_reusable.yml — Mobile orchestration reusable workflow.
-- mobile_expo_reusable.yml / mobile_web_reusable.yml / mobile_eas_reusable.yml — smaller reusable Mobile blocks.
+- mobile_expo_reusable.yml / mobile_web_reusable.yml — smaller reusable Mobile blocks.
+- mobile_eas.yml — hand-run EAS builds (platform, profile).
 
 ### Desktop
 - desktop.yml — Desktop pipeline entry workflow.
-- desktop_native_reusable.yml — native Tauri build (linux on PRs, all three OSes on develop/master).
+- desktop_native_reusable.yml — native Tauri build on all three OSes.
   There is no desktop Docker image: it never built and nothing deployed it.
 
 ### UI React / Visual Tests
 - ui_react.yml — UI React entry workflow: checks only; the Storybook image is storybook.yml.
-- ui_react_reusable.yml — Biome plus unit, integration, snapshot, and Chromium screenshot
-  projects.
+- ui_react_reusable.yml — Biome, design tokens, unit, integration, snapshot and accessibility.
+- ui_react_screenshots.yml — hand-run Chromium screenshot tests.
 
 ### Player (`<bitrate-player>`)
 - player.yml — checks-only entry workflow for packages/player; it publishes no image. Filtered
@@ -375,34 +377,46 @@ launch.
 - security_reusable.yml — one scanner per area, so nothing is reported twice and nothing is
   unowned (the table at the top of the file is the source of truth):
   artifacts (`check:artifacts`), npm deps (`pnpm audit`), Cargo deps + Dockerfile/compose
-  misconfiguration (Trivy fs), secrets (TruffleHog), code (CodeQL TS/JS + Rust), workflows
-  (zizmor), and third-party runtime images (Trivy, schedule only).
+  misconfiguration (Trivy fs), secrets (TruffleHog), code (CodeQL TS/JS + Rust) and workflows
+  (zizmor).
+- scripts/security/check.mjs — the one gate behind them: every finding goes to the job summary,
+  high and critical ones fail the job. A false positive is dismissed in code scanning, an npm
+  advisory without a fix is accepted in `auditConfig` (`pnpm-workspace.yaml`) with its reason.
+- third_party_images.yml — weekly Trivy scan of the images we run but do not build.
 - .github/actions/scan-image — Trivy over the OS packages of an image, called inside the job
-  that built it. **No workflow builds an image just to scan it**, so a pull request builds each
+  that built it. Fails when a high or critical finding has a fixed package; a release only
+  reports. **No workflow builds an image just to scan it**, so a pull request builds each
   image at most once.
 
 ### Monitoring
-- monitoring.yml — production health and TLS checks every 15 minutes, dependencies every six hours (also on push and workflow_dispatch); the staff Telegram group gets one message when an outage starts and one when it ends.
+- monitoring.yml — production health and TLS checks every 15 minutes (also on push and workflow_dispatch); the staff Telegram group gets one message when an outage starts and one when it ends.
+- monitoring_dependencies.yml — dependency updates every six hours.
 - monitoring_reusable.yml — monitoring orchestration reusable workflow.
 - monitoring_health_reusable.yml / monitoring_dependency_reusable.yml / monitoring_ssl_reusable.yml — smaller reusable monitoring blocks.
 
 ## Structure Summary
-- Entry workflows: admin.yml, api.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, monitoring.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
+- **A check ends green or red, never skipped.** An app's entry workflow has one job whose `mode`
+  follows the event, not a job per mode. A job with nothing to do runs and passes (`Mutate
+  nothing`, `Desktop Native Build (not affected)`). A hand-run-only or schedule-only job gets a
+  workflow of its own. Release and hand-run pipelines may still skip a job on purpose.
+- Entry workflows: admin.yml, api.yml, notifications_service.yml, postgres_image.yml, pr_scope.yml, desktop.yml, docs.yml, support_chat.yml, mobile.yml, player.yml, ui_react.yml, web_player.yml, web_artists.yml, security.yml, third_party_images.yml, mobile_eas.yml, ui_react_screenshots.yml, monitoring.yml, monitoring_dependencies.yml, release.yml, release_publish.yml, release_images.yml, deploy.yml.
 - Reusable workflows: all *_reusable.yml files at the top level of .github/workflows.
 - Note: GitHub Actions requires local reusable workflows referenced via uses: $/.github/workflows/... to be stored at the top level of .github/workflows.
 
 ## Published images
 
-The six app services in infra/docker-compose.prod.yaml pull from GHCR rather than building
+The app services pull from GHCR rather than building
 on the VPS. The develop-branch reference for each:
 
 | Service | Image | Built by |
 |---|---|---|
 | api | `ghcr.io/lordpluha/bitrate/api:develop` | api.yml |
+| notifications-service (k8s only) | `ghcr.io/lordpluha/bitrate/notifications-service:develop` | notifications_service.yml |
 | web-player | `ghcr.io/lordpluha/bitrate/web-player:develop` | web_player.yml |
 | web-artists | `ghcr.io/lordpluha/bitrate/web-artists:develop` | web_artists.yml |
 | admin | `ghcr.io/lordpluha/bitrate/admin:develop` | admin.yml |
 | docs | `ghcr.io/lordpluha/bitrate/docs:develop` | docs.yml |
+| support-chat | `ghcr.io/lordpluha/bitrate/support-chat:develop` | support_chat.yml |
 | storybook | `ghcr.io/lordpluha/bitrate/storybook:develop` | storybook.yml |
 
 The database is the one infrastructure image of our own: `ghcr.io/lordpluha/bitrate/postgres`
@@ -452,10 +466,12 @@ The support assistant chat is a build-time switch too. **One** repository variab
 `vars.SUPPORT_CHAT_ENABLED` (default `false`), becomes `NEXT_PUBLIC_SUPPORT_CHAT_ENABLED` in
 web-player and `VITE_SUPPORT_CHAT_ENABLED` in web-artists. To turn the chat on or off, set it and
 rebuild both images through a release; the API also needs `ANTHROPIC_API_KEY` for the chat to
-answer instead of handing every conversation to an operator.
+answer instead of handing every conversation to an operator. The chat itself is a separate image,
+support-chat (ADR-0091); `vars.SUPPORT_CHAT_URL` (default `https://support.bitrate.me`) is where
+both apps load it from.
 
 The image scan runs on exactly the image these build args produced, in the same job, so there is
 no second mapping to keep in sync.
 
-api, docs, and storybook take no environment-specific build args and are the same image in
+api, docs, support-chat, and storybook take no environment-specific build args and are the same image in
 every environment.

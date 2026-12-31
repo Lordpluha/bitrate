@@ -47,3 +47,27 @@ describe('activeLineIndex', () => {
     expect(activeLineIndex(lines, 99)).toBe(2)
   })
 })
+
+describe('parseLyrics edge cases', () => {
+  it('reads timestamps without fractions and counts minutes', () => {
+    expect(parseLyrics('[01:07]  Hello  ').lines).toEqual([{ time: 67, text: 'Hello' }])
+  })
+
+  it('drops header tags from plain lyrics, even indented', () => {
+    expect(parseLyrics('[ar:Nova]\n  [ti:Night Drive]  \nFirst\n[length:3]\nLast').lines).toEqual([
+      { time: null, text: 'First' },
+      { time: null, text: 'Last' },
+    ])
+  })
+
+  it('keeps plain lines that only contain a bracket, trimmed', () => {
+    expect(parseLyrics('[ar:Nova] intro\n  sung [x:y]  ').lines).toEqual([
+      { time: null, text: '[ar:Nova] intro' },
+      { time: null, text: 'sung [x:y]' },
+    ])
+  })
+
+  it('never makes an untimed line active', () => {
+    expect(activeLineIndex(parseLyrics('one\ntwo').lines, 5)).toBe(-1)
+  })
+})

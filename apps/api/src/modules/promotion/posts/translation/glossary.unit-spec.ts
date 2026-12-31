@@ -33,7 +33,7 @@ describe('findMissingTerms', () => {
 
 describe('buildTranslationRequest', () => {
   it('names the language, lists the protected terms and accepts the source as facts', () => {
-    const { prompt, facts } = buildTranslationRequest(source, 'pl', ['Afterglow'])
+    const { prompt, facts } = buildTranslationRequest(source, 'pl', ['Afterglow'], 'NEUTRAL')
     expect(prompt).toContain('Translate into Polish.')
     expect(prompt).toContain('Protected terms: "Afterglow".')
     expect(facts).toEqual([source, 'Afterglow'])

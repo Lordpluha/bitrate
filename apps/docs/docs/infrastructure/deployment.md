@@ -53,6 +53,7 @@ flowchart LR
         nginx -->|"api.bitrate.me"| api["api<br/>3000"]
         nginx -->|"docs.bitrate.me"| docs["docs<br/>8080"]
         nginx -->|"ui.bitrate.me"| storybook["storybook<br/>8080"]
+        nginx -->|"support.bitrate.me"| supportchat["support-chat<br/>8080"]
 
         api --- postgres[("postgres")]
         api --- redis[("redis")]
@@ -162,7 +163,7 @@ GitHub, so editing it by hand on the server works only until the next deploy ove
 | Kind | Stored as | Holds |
 |---|---|---|
 | Secret | **environment** secret | `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET`, `DATABASE_URL`, `SMTP_USER`, `SMTP_PASS`, both OAuth client secrets, `METRICS_TOKEN`, `GRAFANA_ADMIN_PASSWORD`, `GRAFANA_TUNNEL_TOKEN`, `LOGS_S3_ACCESS_KEY`, `LOGS_S3_SECRET_KEY` (monitoring, ADR-0082), `SENTRY_DSN`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (object store: SeaweedFS per ADR-0050, or the R2 application token per ADR-0072), `BACKUP_S3_ACCESS_KEY`, `BACKUP_S3_SECRET_KEY`, `RESTIC_PASSWORD` (off-site backups, ADR-0072), `DEPLOY_SSH_KEY` |
-| Configuration | **environment** variable | hosts, ports, token lifetimes, cookie names, `S3_BUCKET` (optional), `S3_ENDPOINT` and `S3_REGION` (optional; unset keeps the in-stack SeaweedFS, set to the R2 endpoint and `auto` for Cloudflare R2), `BACKUP_S3_ENDPOINT` and `BACKUP_S3_BUCKET` (backups; bucket defaults to `bitrate-backups`), `AUDIO_PROCESSING_WORKER_ENABLED` (optional, `true` or `false`; unset means `true`, see the [worker rollout runbook](./worker-rollout-runbook.md)), both OAuth client ids, `DEPLOY_HOST`, `DEPLOY_USER` |
+| Configuration | **environment** variable | hosts, ports, token lifetimes, cookie names, `S3_BUCKET` (optional), `S3_ENDPOINT` and `S3_REGION` (optional; unset keeps the in-stack SeaweedFS, set to the R2 endpoint and `auto` for Cloudflare R2), `BACKUP_S3_ENDPOINT` and `BACKUP_S3_BUCKET` (backups; bucket defaults to `bitrate-backups`), `AUDIO_PROCESSING_WORKER_ENABLED` (optional, `true` or `false`; unset means `true`, see the [worker rollout runbook](./worker-rollout-runbook.md)), `RECOMMENDATIONS_ENGINE` (optional, `genre` or `co-listening`; unset means `genre`, see the [recommendations rollout runbook](./recommendations-rollout-runbook.md)), both OAuth client ids, `DEPLOY_HOST`, `DEPLOY_USER` |
 
 `NEXT_PUBLIC_*` belong in the variable column on purpose: they are compiled into a client bundle
 that any visitor can read, so storing them as secrets protects nothing and only makes them harder
@@ -282,6 +283,7 @@ renewals:
 sudo apt install -y certbot
 sudo certbot certonly --standalone -d example.com -d www.example.com \
   -d artists.example.com -d api.example.com -d docs.example.com -d ui.example.com \
+  -d support.example.com \
   --agree-tos -m you@example.com
 ```
 
@@ -561,7 +563,8 @@ Then check the result yourself rather than trusting the run's own health job:
 
 ```bash
 for u in https://bitrate.me https://artists.bitrate.me https://api.bitrate.me/api/v1/health \
-         https://docs.bitrate.me https://ui.bitrate.me; do
+         https://docs.bitrate.me https://ui.bitrate.me \
+         https://support.bitrate.me/mfecp/manifest.json; do
   printf '%-44s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' -L "$u")"
 done
 ```
@@ -1262,6 +1265,11 @@ or more) as a bearer token; without one set, the endpoint answers 404.
 30 days in the R2 bucket `bitrate-logs` (Explore → Loki, e.g. `{app="api", level="error"}`). It runs
 in the `monitoring` namespace and is deployed after the apps; a failure there is a warning, never a
 failed deploy. Until the settings below exist, that step is skipped.
+
+The **Uptime** dashboard shows the availability of each public site against the 99.5% target. The
+sites are asked for every 30 seconds from the server itself, through Cloudflare. Time without
+measurements counts as downtime, so a server outage lowers the numbers, and so does an outage of
+monitoring alone.
 
 One-time setup:
 

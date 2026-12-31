@@ -3,6 +3,13 @@ packages:
   - packages/*
 
 nodeLinker: hoisted
+# npmjs.com needs no token. Set here because an older setup mapped the scope to GitHub Packages in
+# ~/.npmrc.
+registries:
+  "@lordpluha": https://registry.npmjs.org
+# Our own releases are used right away, not after pnpm's waiting period for new versions.
+minimumReleaseAgeExclude:
+  - "@lordpluha/*"
 autoInstallPeers: true
 # pnpm 11+ defaults to "install": pnpm exec/run re-installs when node_modules looks stale. The
 # Docker stages copy only part of the workspace on purpose, so that would prune their node_modules.
@@ -19,14 +26,18 @@ overrides:
   "@types/react": "~19.3.0"
   "@types/react-dom": "~19.3.0"
   "esbuild": "0.28.2"
-  "tar": "^7.5.22"
+  # node-pre-gyp asks for tar 7; the extraction fixes exist only in 8.x, its API is unchanged.
+  "tar": "^8.2.1"
   "browserslist": "^4.28.9"
   "fast-uri": "^3.1.7"
   "multer": "^2.5.0"
   "nanoid": "^3.3.18"
   "shell-quote": "^1.9.0"
   "socket.io-parser": "^4.2.7"
-  "svgo": "^3.3.5"
+  "svgo@3": "^3.3.5"
+  # svgo 4.1 (from @lordpluha/svgr) pins older majors; its README asks for these because of DoS fixes.
+  "css-select@6": "^7.0.0"
+  "css-what": "^8.1.0"
   "dompurify": "^3.5.0"
   "http-proxy-middleware": "^2.0.12"
   "mermaid": "^11.17.2"
@@ -63,8 +74,8 @@ overrides:
   "serialize-javascript@6": "^7.1.2"
   "postcss-selector-parser@6": "^7.1.6"
   "katex@<0.18.2": "^0.18.2"
-  "ws@7": "^7.5.14"
-  "ws@8": "^8.23.0"
+  "ws@7": "^7.5.16"
+  "ws@8": "^8.23.4"
   # Security floors for transitive deps (Dependabot alerts, Nov 2026).
   # Angular 22.2.3 pins vite 8.3.0; 8.3.7 fixes the dev-server advisories, including the RCE in GHSA-p4f5-76q4-ffq7.
   "vite@8": "8.3.7"
@@ -74,9 +85,9 @@ overrides:
   "seroval": "^1.6.12"
   "seroval-plugins": "^1.6.12"
   # minimatch/glob fixes exist only in 11.x/14.x; the named-export API consumers use is unchanged.
-  "minimatch@9": "^11.0.7"
-  "minimatch@10": "^11.0.7"
-  "minimatch@11": "^11.0.7"
+  "minimatch@9": "^11.0.25"
+  "minimatch@10": "^11.0.25"
+  "minimatch@11": "^11.0.25"
   "glob@10": "^14.0.4"
   "glob@13": "^14.0.4"
   # Storybook's webpack builder asks for ^6; the path-traversal fix exists only in 7.4.6/8.3.0.
@@ -87,14 +98,27 @@ overrides:
   "@tanstack/react-query-devtools": "5.108.4"
   # mermaid (docs) asks for ~1.52; the template injection fix (GHSA-mc5p-3gj7-h877) is in 1.53.1.
   "es-toolkit": "^1.53.1"
+  "semver@6": "^6.3.2"
+  "semver@7": "^7.8.6"
+  "terser@5": "^5.51.3"
+  "i18next@26": "^26.3.4"
+  "node-forge": "^1.6.0"
+  # Docusaurus and cheerio ask for older majors; the DoS fixes (GHSA-wp8c-jm64-5g84,
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr) exist only in these releases.
+  "parse5": "^8.1.1"
+  # 4.x dropped the node-type helpers cheerio and css-select read from domutils; the patch
+  # re-exports them, so this version moves together with patchedDependencies below.
+  "domutils": "4.1.2"
 
-# Advisories with no patched release anywhere. Both packages run only inside Expo's build
-# tooling (@expo/cli code signing, Metro's file map) for apps/mobile, never in a served runtime.
-# Re-check on every Expo upgrade and drop an entry as soon as a fixed version exists.
+# Advisories with no patched release anywhere, in packages that run only at build time and never
+# in a served runtime: braces in Metro's file map (apps/mobile), html-minifier-terser in the
+# Docusaurus and Storybook builds, where it minifies our own pages into static files.
+# Re-check on every Expo or Docusaurus upgrade; drop an entry as soon as a fixed version exists.
 auditConfig:
   ignoreGhsas:
-    - GHSA-86w9-cpqp-85rv # node-forge <=1.4.0
     - GHSA-vfj7-8cjw-p6xm # braces <=3.0.3
+    - GHSA-8hjf-fpv2-qp3w # html-minifier-terser <=8.0.0, slow on crafted input
+    - GHSA-fqqw-8w82-9whr # html-minifier-terser <=8.0.0, template delimiters
 
 allowBuilds:
   "@compodoc/compodoc": true
@@ -131,4 +155,5 @@ peerDependencyRules:
     "@sentry/nestjs>@nestjs/common": "12"
     "@sentry/nestjs>@nestjs/core": "12"
 patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
   react-native-track-player@4.1.2: patches/react-native-track-player@4.1.2.patch
