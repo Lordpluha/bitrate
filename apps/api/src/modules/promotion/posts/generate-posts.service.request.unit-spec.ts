@@ -48,6 +48,9 @@ describe('GeneratePostsService request and save', () => {
     const lines = prompt.split('\n')
     expect(lines).toContain('Tracks: Afterglow; Night Drive.')
     expect(lines).toContain('Artist: demo. Bio: Played 120 shows.')
+    expect(lines).toContain('Genres: synth pop.')
+    expect(lines).toContain('Goal: new followers on Bitrate.')
+    expect(lines).toContain('Who listens: Night drivers.')
     expect(lines).toContain('Voice: calm.')
     expect(lines).toContain('Example post 1 by the artist: Wrote this at 3 a.m.')
     expect(facts).toContain('Artist: demo. Bio: Played 120 shows.')
@@ -57,6 +60,18 @@ describe('GeneratePostsService request and save', () => {
     const { prompt } = await requestFor(null)
     expect(prompt.split('\n')).toContain('Voice: not described.')
     expect(prompt).not.toContain('Example post')
+    expect(prompt).not.toContain('Goal:')
+  })
+
+  it('sends back a draft that is not in English', async () => {
+    const { check } = await requestFor()
+    const post = (text: string): PostsOutput => ({
+      posts: [{ channel: 'INSTAGRAM', text, hashtags: [] }],
+    })
+    expect(check?.(post('Afterglow вийде цієї весни.'))).toEqual([
+      { kind: 'language', value: 'вийде цієї весни' },
+    ])
+    expect(check?.(OUTPUT)).toEqual([])
   })
 
   it('lets the grounding check read every draft with its hashtags', async () => {

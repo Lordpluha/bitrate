@@ -39,8 +39,6 @@ on:
 permissions:
   contents: read
   packages: write
-  # The image scan uploads its SARIF to code scanning.
-  security-events: write
 
 env:
   REGISTRY: ghcr.io

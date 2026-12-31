@@ -11,6 +11,7 @@ const PROFILE_SELECT = {
   audience: true,
   voiceWords: true,
   voiceExamples: true,
+  voiceForm: true,
   updatedAt: true,
 } as const
 

@@ -4,7 +4,9 @@ import type {
   SupportChannel,
   SupportConversationState,
   SupportMessageRole,
+  SupportReplyOutcome,
 } from '@prisma/client'
+import type { ReplyOutcome } from './support-turn-store'
 
 /*
  * The database stores SCREAMING enum values (repository convention); the support core and the
@@ -47,6 +49,12 @@ export const STATE_FROM_DB: Record<SupportConversationState, ConversationState> 
   WAITING_OPERATOR: 'waiting_operator',
   OPERATOR: 'operator',
   RESOLVED: 'resolved',
+}
+
+export const OUTCOME_TO_DB: Record<ReplyOutcome, SupportReplyOutcome> = {
+  answered: 'ANSWERED',
+  ungrounded: 'UNGROUNDED',
+  'handed-off': 'HANDED_OFF',
 }
 
 export const ROLE_FROM_DB: Record<SupportMessageRole, TranscriptMessage['role']> = {
