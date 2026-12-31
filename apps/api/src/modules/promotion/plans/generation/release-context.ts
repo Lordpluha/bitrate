@@ -1,5 +1,6 @@
 import type { Prisma } from '@prisma/client'
 import type { ReleaseFacts } from './plan-facts'
+import { releaseDateOf } from './release-date'
 
 /**
  * The release fields a plan or step generation reads (spec "Grounding": public release and
@@ -9,6 +10,7 @@ export const RELEASE_CONTEXT_SELECT = {
   title: true,
   type: true,
   scheduledAt: true,
+  publishedAt: true,
   deletedAt: true,
   territories: { select: { countryCode: true } },
   trackDrafts: {
@@ -21,13 +23,16 @@ export const RELEASE_CONTEXT_SELECT = {
 
 export type ReleaseContext = Prisma.ReleaseGetPayload<{ select: typeof RELEASE_CONTEXT_SELECT }>
 
-/** The facts the model may state about a release that has a date. */
-export function toReleaseFacts(release: ReleaseContext, scheduledAt: Date): ReleaseFacts {
+/** The facts the model may state about a release; null when it has no date yet. */
+export function toReleaseFacts(release: ReleaseContext): ReleaseFacts | null {
+  const releaseDate = releaseDateOf(release)
+  if (!releaseDate) return null
   const drafts = release.trackDrafts
   return {
     title: release.title,
     type: release.type,
-    scheduledAt,
+    releaseDate,
+    isOut: release.publishedAt !== null,
     trackTitles: drafts.map((draft) => draft.title),
     genres: [...new Set(drafts.flatMap((d) => d.genres.map((g) => g.genre.name)))],
     territories: release.territories.map((t) => t.countryCode),

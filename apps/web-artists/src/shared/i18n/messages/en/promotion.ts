@@ -5,9 +5,9 @@ export const promotion = {
   'promotion.state.edited': 'Edited',
   'promotion.state.rejected': 'Rejected',
   'promotion.state.done': 'Done',
-  'promotion.phase.pre': 'Before release · 4 weeks',
+  'promotion.phase.pre': 'Before release',
   'promotion.phase.launch': 'Release day',
-  'promotion.phase.post': 'After release · 4 weeks',
+  'promotion.phase.post': 'After release',
   'promotion.kind.post': 'Post',
   'promotion.kind.followerMessage': 'Message to followers',
   'promotion.kind.countdown': 'Countdown on your artist page',
@@ -20,13 +20,15 @@ export const promotion = {
   'promotion.noProfile.description':
     'Tell Bitrate your goal, channels and voice once. Every release plan uses it.',
   'promotion.noProfile.action': 'Set up profile',
-  'promotion.noDate.title': 'Pick a release date first',
+  'promotion.noDate.title': 'Set an upcoming release date',
   'promotion.noDate.description':
-    'A plan is built around the release date: four weeks before it and four weeks after.',
+    'Until the music is out, the plan counts from its release date. Once it is out, you can start a plan any day.',
+  'promotion.noDate.locked':
+    'The date can be changed again once Bitrate approves the release.',
   'promotion.noDate.action': 'Choose release date',
-  'promotion.ready.title': 'Plan the eight weeks around {title}',
+  'promotion.ready.title': 'Plan the promotion of {title}',
   'promotion.ready.description':
-    'AI suggests dated steps and post drafts from your release details and profile. You approve each one.',
+    'AI suggests dated steps, from up to four weeks before the release to four weeks after it. If the music is already out, it plans the next four weeks. You approve each step.',
   'promotion.ready.action': 'Generate promotion plan',
   'promotion.ready.cost': 'Uses a small part of your monthly AI allowance.',
   'promotion.generating.title': 'Generating plan',

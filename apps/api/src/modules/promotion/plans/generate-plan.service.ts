@@ -12,8 +12,9 @@ import {
   buildPlanRequest,
   normaliseSteps,
   PLAN_SYSTEM_PROMPT,
-  PlanOutputSchema,
+  planOutputSchema,
   planText,
+  planWindow,
   RELEASE_CONTEXT_SELECT,
   toReleaseFacts,
 } from './generation'
@@ -45,15 +46,13 @@ export class GeneratePlanService {
     if (plan?.status !== 'GENERATING') return // settled already, or deleted
     const { release } = plan
     const profile = release.owner.promotionProfile
-    if (release.deletedAt || !release.scheduledAt || !profile) {
+    const releaseFacts = toReleaseFacts(release)
+    if (release.deletedAt || !releaseFacts || !profile) {
       await this.fail(planId, PROMOTION_ERRORS.GENERATION_UNAVAILABLE)
       return
     }
-    const { prompt, facts } = buildPlanRequest(
-      toReleaseFacts(release, release.scheduledAt),
-      profile,
-      plan.steps,
-    )
+    const window = planWindow(releaseFacts.releaseDate, new Date())
+    const { prompt, facts } = buildPlanRequest(releaseFacts, profile, plan.steps, window)
     try {
       const artistWrote = [profile.audience, ...profile.voiceExamples]
       if (!(await this.moderation.isAllowed(release.owner.id, artistWrote))) {
@@ -63,13 +62,18 @@ export class GeneratePlanService {
       const result = await this.generator.generate({
         artistId: release.owner.id,
         task: 'plan',
-        schema: PlanOutputSchema,
+        schema: planOutputSchema(window),
         system: PLAN_SYSTEM_PROMPT,
         prompt,
         facts,
         textOf: planText,
       })
-      const rows = normaliseSteps(result.output, profile.channels, plan.steps.length)
+      const rows = normaliseSteps(
+        result.output,
+        profile.channels,
+        plan.steps.length,
+        releaseFacts.isOut,
+      )
       await this.prisma.$transaction([
         this.prisma.promotionPlanStep.createMany({ data: rows.map((row) => ({ ...row, planId })) }),
         this.prisma.promotionPlan.update({

@@ -48,6 +48,7 @@ describe('GeneratePlanService', () => {
         title: 'Afterglow',
         type: 'SINGLE',
         scheduledAt: DATE,
+        publishedAt: null,
         deletedAt: null,
         territories: [{ countryCode: 'UA' }],
         trackDrafts: [{ title: 'Afterglow', genres: [{ genre: { name: 'indie' } }] }],

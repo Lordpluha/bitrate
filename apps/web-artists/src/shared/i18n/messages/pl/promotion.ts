@@ -5,9 +5,9 @@ export const promotion = {
   'promotion.state.edited': 'Edytowane',
   'promotion.state.rejected': 'Odrzucone',
   'promotion.state.done': 'Zrobione',
-  'promotion.phase.pre': 'Przed premierą · 4 tygodnie',
+  'promotion.phase.pre': 'Przed premierą',
   'promotion.phase.launch': 'Dzień premiery',
-  'promotion.phase.post': 'Po premierze · 4 tygodnie',
+  'promotion.phase.post': 'Po premierze',
   'promotion.kind.post': 'Post',
   'promotion.kind.followerMessage': 'Wiadomość do obserwujących',
   'promotion.kind.countdown': 'Odliczanie na stronie artysty',
@@ -20,13 +20,15 @@ export const promotion = {
   'promotion.noProfile.description':
     'Raz podaj Bitrate cel, kanały i swój styl. Każdy plan wydania z tego korzysta.',
   'promotion.noProfile.action': 'Skonfiguruj profil',
-  'promotion.noDate.title': 'Najpierw wybierz datę premiery',
+  'promotion.noDate.title': 'Ustaw przyszłą datę premiery',
   'promotion.noDate.description':
-    'Plan powstaje wokół daty premiery: cztery tygodnie przed nią i cztery po.',
+    'Dopóki muzyka się nie ukaże, plan liczy się od daty premiery. Po premierze możesz zacząć go w dowolnym dniu.',
+  'promotion.noDate.locked':
+    'Datę będzie można zmienić, gdy Bitrate zatwierdzi wydanie.',
   'promotion.noDate.action': 'Wybierz datę premiery',
-  'promotion.ready.title': 'Zaplanuj osiem tygodni wokół „{title}”',
+  'promotion.ready.title': 'Zaplanuj promocję „{title}”',
   'promotion.ready.description':
-    'AI proponuje kroki z datami i szkice postów na podstawie wydania i profilu. Każdy zatwierdzasz sam.',
+    'AI proponuje kroki z datami: od maksymalnie czterech tygodni przed premierą do czterech tygodni po niej. Jeśli muzyka już się ukazała, planuje najbliższe cztery tygodnie. Każdy krok wymaga Twojej zgody.',
   'promotion.ready.action': 'Wygeneruj plan promocji',
   'promotion.ready.cost': 'Zużywa niewielką część miesięcznego limitu AI.',
   'promotion.generating.title': 'Generujemy plan',

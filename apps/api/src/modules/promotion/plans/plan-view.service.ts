@@ -2,7 +2,7 @@ import { PrismaService } from '@infra/prisma/prisma.service'
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { PROMOTION_ERRORS } from '../promotion.errors'
 import { findOwnedRelease } from './find-owned-release'
-import { stepDate } from './generation'
+import { releaseDateOf, stepDate } from './generation'
 
 const STEP_SELECT = {
   id: true,
@@ -25,7 +25,7 @@ export class PlanViewService {
   constructor(private readonly prisma: PrismaService) {}
 
   async view(artistId: string, releaseId: string) {
-    const { scheduledAt } = await findOwnedRelease(this.prisma, artistId, releaseId)
+    const releaseDate = releaseDateOf(await findOwnedRelease(this.prisma, artistId, releaseId))
     const plan = await this.prisma.promotionPlan.findFirst({
       where: { releaseId },
       orderBy: { version: 'desc' },
@@ -41,10 +41,10 @@ export class PlanViewService {
     if (!plan) throw new NotFoundException(PROMOTION_ERRORS.PLAN_NOT_FOUND)
     return {
       ...plan,
-      releaseDate: scheduledAt,
+      releaseDate,
       steps: plan.steps.map((step) => ({
         ...step,
-        dueAt: scheduledAt ? stepDate(scheduledAt, step.offsetDays) : null,
+        dueAt: releaseDate ? stepDate(releaseDate, step.offsetDays) : null,
       })),
     }
   }

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, jest } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ConflictException, NotFoundException } from '@nestjs/common'
 import {
   makeQueueMock,
@@ -18,6 +18,8 @@ const RELEASE = 'b0000000-0000-7000-8000-000000000001'
 const PLAN = 'c0000000-0000-7000-8000-000000000001'
 const NEXT = 'c0000000-0000-7000-8000-000000000002'
 const DATE = new Date('2026-09-26T18:00:00Z')
+const NOW = new Date('2026-09-01T12:00:00Z')
+const PAST = new Date('2026-03-01T12:00:00Z')
 
 describe('RequestPlanService', () => {
   let prisma: PrismaMock
@@ -26,6 +28,7 @@ describe('RequestPlanService', () => {
   let service: RequestPlanService
 
   beforeEach(() => {
+    jest.useFakeTimers({ now: NOW })
     resetPrismaMock()
     prisma = prismaMock
     mockTransaction(prisma)
@@ -40,8 +43,12 @@ describe('RequestPlanService', () => {
     prisma.artistPromotionProfile.findUnique.mockResolvedValue({ artistId: ARTIST } as never)
   })
 
-  const release = (scheduledAt: Date | null = DATE) =>
-    prisma.release.findFirst.mockResolvedValue({ scheduledAt } as never)
+  afterEach(() => {
+    jest.useRealTimers()
+  })
+
+  const release = (scheduledAt: Date | null = DATE, publishedAt: Date | null = null) =>
+    prisma.release.findFirst.mockResolvedValue({ scheduledAt, publishedAt } as never)
   const latest = (plan: { id: string; version: number; status: string } | null) =>
     prisma.promotionPlan.findFirst.mockResolvedValue(plan as never)
 
@@ -55,6 +62,11 @@ describe('RequestPlanService', () => {
 
   it.each([
     ['a release date', () => release(null), PROMOTION_ERRORS.RELEASE_DATE_REQUIRED],
+    [
+      'an upcoming date while unreleased',
+      () => release(PAST),
+      PROMOTION_ERRORS.RELEASE_DATE_REQUIRED,
+    ],
     [
       'a promotion profile',
       () => {

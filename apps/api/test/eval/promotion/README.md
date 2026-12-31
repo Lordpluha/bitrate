@@ -1,6 +1,6 @@
 # AI promotion eval (spec AC-16)
 
-Compares model sets for AI promotion on 16 synthetic releases. It runs the production prompts,
+Compares model sets for AI promotion on 17 synthetic releases. It runs the production prompts,
 schemas, grounding and glossary checks, and the one regeneration production allows, then a judge
 model scores each draft from 1 to 5.
 
@@ -42,4 +42,4 @@ counts but is not a provider limit, so also set a spending limit on the key.
 - **Translations** use a different English post per release (`english-posts.ts`) and the artist's own
   form (feminine, masculine or neutral). Runs 1 and 2 used one post for all, so their Ukrainian and
   Polish scores do not compare with later runs.
-- **16 releases are a small sample:** treat a small difference in mean score as a tie.
+- **17 releases are a small sample:** treat a small difference in mean score as a tie.

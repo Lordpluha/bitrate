@@ -30,6 +30,7 @@ describe('GeneratePostsService', () => {
           type: 'SINGLE',
           territories: [],
           scheduledAt: new Date('2026-09-26T18:00:00Z'),
+          publishedAt: null,
           trackDrafts: [{ title: 'Afterglow', genres: [] }],
           owner: {
             id: ARTIST,

@@ -52,6 +52,7 @@ describe('RegenerateStepService guards', () => {
         release: {
           title: 'Afterglow',
           type: 'SINGLE',
+          publishedAt: null,
           scheduledAt: state.scheduledAt === undefined ? DATE : state.scheduledAt,
           deletedAt: state.deletedAt ?? null,
           territories: [],

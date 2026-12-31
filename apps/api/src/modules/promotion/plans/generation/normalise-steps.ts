@@ -5,17 +5,20 @@ import type { PlanOutput } from './plan-output.schema'
 
 /**
  * Turns model output into step rows: phase from the offset, channels limited to the artist's,
- * one follower message on release day, countdowns only before it, ordered by date.
+ * one follower message on release day, countdowns only before it, ordered by date. Followers are
+ * told once, when a release goes live, so a release that is out gets neither of the two.
  */
 export function normaliseSteps(
   output: PlanOutput,
   channels: readonly PromotionChannel[],
   firstPosition: number,
+  isOut: boolean,
 ): PlanStepRow[] {
   const allowed = new Set(channels)
   let followerMessage = false
   const rows: Omit<PlanStepRow, 'position'>[] = []
   for (const step of output.steps) {
+    if (isOut && (step.kind === 'FOLLOWER_MESSAGE' || step.kind === 'COUNTDOWN')) continue
     if (step.kind === 'FOLLOWER_MESSAGE') {
       if (followerMessage) continue
       followerMessage = true

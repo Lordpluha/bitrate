@@ -30,6 +30,7 @@ export function stepRow(
 ) {
   return {
     postsStatus: overrides.postsStatus ?? 'GENERATING',
+    offsetDays: -21,
     title: 'Announce the date',
     body: 'Tell followers.',
     channels: ['INSTAGRAM'],
@@ -38,6 +39,7 @@ export function stepRow(
         title: 'Afterglow',
         type: 'SINGLE',
         territories: [],
+        publishedAt: null,
         scheduledAt:
           overrides.scheduledAt === undefined
             ? new Date('2026-09-26T18:00:00Z')

@@ -44,6 +44,7 @@ describe('RegenerateStepService', () => {
           title: 'Afterglow',
           type: 'SINGLE',
           scheduledAt: DATE,
+          publishedAt: null,
           deletedAt: null,
           territories: [],
           trackDrafts: [],

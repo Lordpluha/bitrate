@@ -21,7 +21,7 @@ export const promotionErrors = {
     'You have used this month’s AI allowance.',
   'errors.promotion.profile_required': 'Set up your promotion profile first.',
   'errors.promotion.release_date_required':
-    'Pick a release date before generating a plan.',
+    'Set an upcoming release date before generating a plan.',
   'errors.promotion.plan_generating':
     'A plan is already being generated for this release.',
   'errors.promotion.plan_not_found': 'This release has no promotion plan yet.',

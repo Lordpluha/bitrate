@@ -25,6 +25,7 @@ const release = (id: string) => ({
   title: `Release ${id}`,
   cover: null,
   scheduledAt: DATE,
+  publishedAt: null,
   promotionPlans: [{ steps: [step(`${id}-1`, -7)] }],
 })
 
@@ -36,6 +37,13 @@ describe('PromotionCalendarService', () => {
     resetPrismaMock()
     prisma = prismaMock
     service = new PromotionCalendarService(prisma)
+  })
+
+  it('dates the steps of a release published without a planned date', async () => {
+    const published = { ...release('out'), scheduledAt: null, publishedAt: DATE }
+    prisma.release.findMany.mockResolvedValue([published] as never)
+    const [entry] = await service.calendar(ARTIST, FROM, TO)
+    expect(entry?.dueAt.toISOString()).toBe('2026-12-03T18:00:00.000Z')
   })
 
   it('lists the dated steps of each latest plan inside the window, soonest first', async () => {
@@ -54,7 +62,11 @@ describe('PromotionCalendarService', () => {
 
     expect(prisma.release.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { ownerArtistId: ARTIST, deletedAt: null, scheduledAt: { not: null } },
+        where: {
+          ownerArtistId: ARTIST,
+          deletedAt: null,
+          OR: [{ scheduledAt: { not: null } }, { publishedAt: { not: null } }],
+        },
       }),
     )
     expect(entries.map((entry) => [entry.stepId, entry.dueAt.toISOString()])).toEqual([
@@ -98,6 +110,7 @@ describe('PromotionCalendarService', () => {
           title: true,
           cover: true,
           scheduledAt: true,
+          publishedAt: true,
           promotionPlans: expect.objectContaining({
             select: { steps: expect.objectContaining({ orderBy: { position: 'asc' } }) },
           }),

@@ -33,16 +33,17 @@ const PROFILE = {
 }
 
 /**
- * AI promotion end to end (spec AC-1, AC-2, AC-3, AC-12): the HTTP API, the BullMQ job and the
+ * AI promotion end to end (spec AC-1, AC-2, AC-3, AC-12, AC-18): the HTTP API, the BullMQ job and the
  * database, with a fake model in place of every provider.
  */
 describe('AI promotion (e2e)', () => {
   let app: INestApplication
   let prisma: PrismaService
+  let answer = PLAN
   const artists: string[] = []
 
   beforeAll(async () => {
-    const setup = await createPromotionE2eApp(() => PLAN)
+    const setup = await createPromotionE2eApp(() => answer)
     app = setup.app
     prisma = setup.prisma
   })
@@ -53,6 +54,7 @@ describe('AI promotion (e2e)', () => {
     await prisma.artistSession.deleteMany({ where: { artistId: { in: artists } } })
     await prisma.artist.deleteMany({ where: { id: { in: artists } } })
     artists.length = 0
+    answer = PLAN
   })
 
   afterAll(async () => app?.close())
@@ -78,9 +80,13 @@ describe('AI promotion (e2e)', () => {
     return { id, cookies }
   }
 
-  const release = (ownerArtistId: string, scheduledAt: Date | null) =>
+  const release = (
+    ownerArtistId: string,
+    scheduledAt: Date | null,
+    publishedAt: Date | null = null,
+  ) =>
     prisma.release.create({
-      data: { ownerArtistId, title: 'Afterglow', scheduledAt },
+      data: { ownerArtistId, title: 'Afterglow', scheduledAt, publishedAt },
       select: { id: true },
     })
 
@@ -121,6 +127,27 @@ describe('AI promotion (e2e)', () => {
       where: { artistId: id, name: 'promotion.plan.generated' },
     })
     expect(events).toBe(1)
+  })
+
+  it('plans the next four weeks for a release that is already out (AC-18)', async () => {
+    answer = {
+      steps: [
+        STEP(200, 'POST', 'Bring back the opening line'),
+        STEP(214, 'ACTION', 'Ask a friend to share it'),
+        STEP(228, 'POST', 'Ask listeners a question'),
+      ],
+    }
+    const { id, cookies } = await artist()
+    const publishedAt = new Date(Date.now() - 200 * DAY_MS)
+    const { id: releaseId } = await release(id, null, publishedAt)
+    await request(server())
+      .post(`/artists/me/releases/${releaseId}/promotion/plans`)
+      .set('Cookie', cookies)
+      .expect(202)
+    const plan = await settledPlan(cookies, releaseId)
+    expect(plan.status).toBe('READY')
+    expect(plan.releaseDate).toBe(publishedAt.toISOString())
+    expect(Date.parse(plan.steps[0].dueAt)).toBe(publishedAt.getTime() + 200 * DAY_MS)
   })
 
   it('moves every step when the release date moves (AC-3)', async () => {
