@@ -1,5 +1,5 @@
 /** A plan reaches four weeks before the release and four weeks after its later edge (spec D-11). */
-export const PLAN_REACH_DAYS = 28
+const PLAN_REACH_DAYS = 28
 
 const DAY_MS = 86_400_000
 
