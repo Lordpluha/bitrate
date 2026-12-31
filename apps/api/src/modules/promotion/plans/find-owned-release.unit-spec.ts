@@ -11,12 +11,12 @@ describe('findOwnedRelease', () => {
   beforeEach(() => resetPrismaMock())
 
   it("reads the release date of the caller's own undeleted release", async () => {
-    const release = { scheduledAt: new Date('2026-09-26T18:00:00Z') }
+    const release = { scheduledAt: new Date('2026-09-26T18:00:00Z'), publishedAt: null }
     prismaMock.release.findFirst.mockResolvedValue(release as never)
     await expect(findOwnedRelease(prismaMock, ARTIST, RELEASE)).resolves.toBe(release)
     expect(prismaMock.release.findFirst).toHaveBeenCalledWith({
       where: { id: RELEASE, ownerArtistId: ARTIST, deletedAt: null },
-      select: { scheduledAt: true },
+      select: { scheduledAt: true, publishedAt: true },
     })
   })
 

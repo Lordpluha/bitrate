@@ -18,6 +18,7 @@ import {
 
 const STEP_SOURCE_SELECT = {
   postsStatus: true,
+  offsetDays: true,
   title: true,
   body: true,
   channels: true,
@@ -41,10 +42,10 @@ export class GeneratePostsService {
     })
     if (step?.postsStatus !== 'GENERATING') return
     const { release } = step.plan
-    if (!release.scheduledAt) return this.fail(stepId, PROMOTION_ERRORS.GENERATION_UNAVAILABLE)
-    const facts = toReleaseFacts(release, release.scheduledAt)
+    const facts = toReleaseFacts(release)
+    if (!facts) return this.fail(stepId, PROMOTION_ERRORS.GENERATION_UNAVAILABLE)
     const request = buildPostsRequest({
-      step: { title: step.title, body: step.body, channels: step.channels },
+      step,
       release: facts,
       profile: release.owner.promotionProfile,
     })

@@ -24,7 +24,7 @@ export const promotionErrors = {
   'errors.promotion.ai_quota_exceeded': 'Wykorzystano limit AI na ten miesiąc.',
   'errors.promotion.profile_required': 'Najpierw skonfiguruj profil promocji.',
   'errors.promotion.release_date_required':
-    'Wybierz datę premiery przed wygenerowaniem planu.',
+    'Ustaw przyszłą datę premiery przed wygenerowaniem planu.',
   'errors.promotion.plan_generating':
     'Plan dla tego wydania jest już generowany.',
   'errors.promotion.plan_not_found':

@@ -15,7 +15,7 @@ links to a Promotion section that does not exist.
 After this work an artist with a scheduled release can:
 
 1. fill in a short **promotion profile** once (goal, channels, time, audience, voice);
-2. generate an AI **promotion plan** for that release: dated steps from T−28 to T+28 days
+2. generate an AI **promotion plan** for that release: dated steps from T−28 to T+28 days, or the next 28 days when the music is already out
    around the release date;
 3. approve, edit or reject each step; nothing happens without their approval;
 4. get **post drafts** for the steps that are posts, written in English for Instagram,
@@ -65,10 +65,15 @@ Stored per artist; each field can be overridden for one generation.
 
 ### Promotion plan
 
-- Generation requires `Release.scheduledAt`. Without it the tab asks the artist to pick a
-  release date first.
-- A plan contains steps with an **offset in days from the release date** (−28 … +28) and a
-  phase (`PRE`, `LAUNCH`, `POST`). Absolute dates are computed from `scheduledAt`. When the
+- There is one kind of plan, and the artist can start it any day, before or after the release. It
+  starts today, at the earliest at T−28, and ends at T+28 or, once the music is out, 28 days from
+  today. A release that is out gets no `COUNTDOWN` and no `FOLLOWER_MESSAGE`.
+- Music that is not out yet needs an upcoming `Release.scheduledAt`. Without it the tab asks the
+  artist to set one.
+- A plan contains steps with an **offset in days from the release date** (−28 … +28, later
+  days when it starts after the release) and a
+  phase (`PRE`, `LAUNCH`, `POST`). Absolute dates are computed from `scheduledAt`, or from
+  `publishedAt` when the release went out later or had no planned date. When the
   release date changes, every step moves with it.
 - Each step has a kind: `POST`, `FOLLOWER_MESSAGE`, `COUNTDOWN`, or `ACTION` (a manual step
   the artist does off-platform, e.g. "send the track to three local radio hosts").
@@ -191,7 +196,7 @@ validation fails twice, 503 when no enabled provider is available.
 | ID | Observable criterion | Verification | Result / limitation |
 |---|---|---|---|
 | AC-1 | An artist with a scheduled release and a profile generates a plan whose steps fall between T−28 and T+28 and render in the Promotion tab | API e2e with a fake provider; UI check | Met: unit (`GeneratePlanService`, `normaliseSteps`, #590), the plan board UI (#614) and the API e2e with a fake provider (`promotion.e2e-spec.ts`) |
-| AC-2 | Without `scheduledAt`, generation returns 409 and the tab shows the "pick a date" state | API e2e; UI state | Met: unit (`RequestPlanService`, #590), the "pick a date" stage state (#614) and the API e2e (`promotion.e2e-spec.ts`) |
+| AC-2 | An unreleased release without an upcoming `scheduledAt` cannot start a plan: generation returns 409 and the tab shows the "pick a date" state | API e2e; UI state | Met: unit (`RequestPlanService`, #590), the "pick a date" stage state (#614) and the API e2e (`promotion.e2e-spec.ts`) |
 | AC-3 | Changing the release date moves every step's absolute date by the same amount | Unit + e2e | Met: unit (`plan-dates`, #590) and the API e2e (`promotion.e2e-spec.ts`); dates are `scheduledAt + offsetDays`, never stored |
 | AC-4 | Regenerating a plan keeps approved and edited steps and replaces only suggested ones | Unit | Met: unit (`RequestPlanService`, #590) |
 | AC-5 | Output that fails the schema, or states a fact absent from the context, is rejected and regenerated once, then surfaced as a 422 | Unit with fixtures | Met: unit (`PromotionGenerator`, #588). Deviation: generation runs as a job, so a twice-rejected output settles the plan or step as FAILED with `errors.promotion.generation_rejected` instead of answering 422 |
@@ -207,6 +212,7 @@ validation fails twice, 503 when no enabled provider is available.
 | AC-15 | The listed promotion events are recorded with a schema version | Unit | Met: unit (`PromotionEventsService` callers, #611) |
 | AC-16 | Eval: the chosen model meets the agreed bar on 15–20 release fixtures (schema validity, no ungrounded claims, glossary preservation, judge score) | Eval report linked here | Runner ready in `apps/api/test/eval/promotion` (how to run it: its README). Partial after three paid runs on 2026-12-30: translations meet the bar, plans (3.81) and post copy (2.88) do not, see [Eval run 3](#eval-run-3) |
 | AC-17 | Pencil designs cover every listed state on desktop and mobile, using library components only, before UI implementation starts | Design review | Met: #577 and #599 (web-artists), #615 (countdown tile on the player artist page) |
+| AC-18 | A published release, with or without a planned date, generates a plan for the next 28 days with no countdown and no follower message; its posts treat the release as out | Unit; API e2e | Met: unit (`planWindow`, `releaseDateOf`, `normaliseSteps`, `postMoment`) and the API e2e (`promotion.e2e-spec.ts`) |
 
 ## Decisions and approval
 
@@ -230,7 +236,7 @@ Agreed with the product owner in the planning interview (2026-11-10 to 2026-11-1
 | D-8 | Canonical spec is this file; an issue is drafted from it only with the owner's approval |
 | D-9 | Promotion tab in the release workspace plus a Promotion calendar page, as bento tiles |
 | D-10 | Short promotion profile per artist, overridable per generation |
-| D-11 | Steps stored as offsets from the release date; generation requires a date |
+| D-11 | Steps stored as offsets from the release date. One plan starts any day, before or after the release (owner, 2026-12-31): it runs from today, at the earliest T−28, to T+28 or, once the music is out, to 28 days from today. Only unreleased music needs an upcoming date |
 | D-13 | Versioned plans; regeneration keeps approved and edited steps; per-step regeneration with a hint |
 | D-14 | Post formats in v1: Instagram, TikTok, Telegram, YouTube Shorts |
 | D-15 | Internal channels in v1: follower message on the existing release notification, and the countdown tile. Pre-save later |

@@ -13,6 +13,6 @@ export const POSTS_SYSTEM_PROMPT = [
   'End with at most one next step for the reader, one that fits the goal.',
   'If the context gives almost nothing, write one or two plain sentences instead of filling space.',
   'Example posts show the tone only: never reuse their sentences or what they tell.',
-  'Never promise results, and never say or tag that the release is out before its date.',
+  'Never promise results. Write for the day the post goes out: before the release never say or tag that it is out; once it is out, never announce it, count down to it or tag it as new or coming soon.',
   'Write plainly, in the voice the artist describes.',
 ].join('\n')

@@ -40,7 +40,7 @@ describe('RequestPlanService versions', () => {
       new PlanViewService(prisma),
       queue as unknown as Queue,
     )
-    prisma.release.findFirst.mockResolvedValue({ scheduledAt: DATE } as never)
+    prisma.release.findFirst.mockResolvedValue({ scheduledAt: null, publishedAt: DATE } as never)
     prisma.artistPromotionProfile.findUnique.mockResolvedValue({ artistId: ARTIST } as never)
   })
 

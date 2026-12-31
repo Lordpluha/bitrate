@@ -29,7 +29,7 @@ export function planBlocks(ui) {
         ]
   const phases = (m, { suggested = true } = {}) => [
     Tile(
-      'Before release · 4 weeks',
+      'Before release',
       'hourglass',
       [
         step(
@@ -83,7 +83,7 @@ export function planBlocks(ui) {
       { right: [St('Neutral', 'Phase 2', 'flag')] },
     ),
     Tile(
-      'After release · 4 weeks',
+      'After release',
       'trending-up',
       [
         step(
@@ -147,5 +147,5 @@ export function planBlocks(ui) {
       'Nothing is published for you',
       'Every step needs your approval. Bitrate never posts to your social accounts.',
     )
-  return { phases, planIntro, summary, profileCard, usage, promise }
+  return { step, state, actions, phases, planIntro, summary, profileCard, usage, promise }
 }

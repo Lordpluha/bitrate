@@ -107,6 +107,12 @@ export const ENGLISH_POSTS: Readonly<Record<string, EnglishPost>> = {
     'Afterglow has been out for a week. I did not expect so many messages.',
     'I read them on the tram and missed my stop. Where did you hear it first?',
   ),
+  'already-out': post(
+    'NEUTRAL',
+    '#Afterglow #indiepop',
+    'Afterglow has been out since last summer. If you missed it, start with it tonight.',
+    'Which song did you keep on repeat this year?',
+  ),
   instrumental: post(
     'NEUTRAL',
     '#ambient #fieldrecording',

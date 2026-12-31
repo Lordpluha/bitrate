@@ -3,8 +3,9 @@ import {
   buildPlanRequest,
   PLAN_SYSTEM_PROMPT,
   type PlanOutput,
-  PlanOutputSchema,
+  planOutputSchema,
   planText,
+  planWindow,
 } from '@modules/promotion/plans/generation'
 import {
   buildPostsRequest,
@@ -26,20 +27,34 @@ import { ENGLISH_POSTS, type EnglishPost } from './english-posts'
 import type { EvalFixture } from './eval-types'
 
 const EVAL_ARTIST = 'eval'
+/** A fixed today, so every run plans the same days. */
+const EVAL_NOW = new Date('2027-02-01T12:00:00Z')
 const TranslationSchema = z.object({ text: z.string().min(1) })
 
 export function planTask({ release, profile }: EvalFixture): GenerationRequest<PlanOutput> {
+  const window = planWindow(release.releaseDate, EVAL_NOW)
   return {
     artistId: EVAL_ARTIST,
     task: 'plan',
-    schema: PlanOutputSchema,
+    schema: planOutputSchema(window),
     system: PLAN_SYSTEM_PROMPT,
-    ...buildPlanRequest(release, profile, []),
+    ...buildPlanRequest(release, profile, [], window),
     textOf: planText,
   }
 }
 
-/** The same announcement step for every model, so copy is compared on equal input. */
+const ANNOUNCE = {
+  offsetDays: -21,
+  title: 'Announce the release date',
+  body: 'Tell people what is coming and when.',
+}
+const LISTEN_AGAIN = {
+  offsetDays: 210,
+  title: 'Bring people back to the release',
+  body: 'Give people who missed it a reason to listen now.',
+}
+
+/** The same step for every model, so copy is compared on equal input. */
 export function copyTask({ release, profile }: EvalFixture): GenerationRequest<PostsOutput> {
   return {
     artistId: EVAL_ARTIST,
@@ -47,11 +62,7 @@ export function copyTask({ release, profile }: EvalFixture): GenerationRequest<P
     schema: PostsOutputSchema,
     system: POSTS_SYSTEM_PROMPT,
     ...buildPostsRequest({
-      step: {
-        title: 'Announce the release date',
-        body: 'Tell people what is coming and when.',
-        channels: profile.channels,
-      },
+      step: { ...(release.isOut ? LISTEN_AGAIN : ANNOUNCE), channels: profile.channels },
       release,
       profile,
     }),

@@ -24,7 +24,7 @@ export const promotionErrors = {
     'Ви використали ліміт AI на цей місяць.',
   'errors.promotion.profile_required': 'Спершу налаштуйте профіль просування.',
   'errors.promotion.release_date_required':
-    'Оберіть дату релізу перед створенням плану.',
+    'Оберіть майбутню дату релізу перед створенням плану.',
   'errors.promotion.plan_generating': 'План для цього релізу вже створюється.',
   'errors.promotion.plan_not_found':
     'Для цього релізу ще немає плану просування.',

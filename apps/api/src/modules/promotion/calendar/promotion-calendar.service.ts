@@ -1,6 +1,6 @@
 import { PrismaService } from '@infra/prisma/prisma.service'
 import { Injectable } from '@nestjs/common'
-import { stepDate } from '../plans/generation'
+import { releaseDateOf, stepDate } from '../plans/generation'
 
 const STEP_SELECT = {
   id: true,
@@ -24,12 +24,17 @@ export class PromotionCalendarService {
   /** Steps due in `[from, to)`, soonest first. */
   async calendar(artistId: string, from: Date, to: Date) {
     const releases = await this.prisma.release.findMany({
-      where: { ownerArtistId: artistId, deletedAt: null, scheduledAt: { not: null } },
+      where: {
+        ownerArtistId: artistId,
+        deletedAt: null,
+        OR: [{ scheduledAt: { not: null } }, { publishedAt: { not: null } }],
+      },
       select: {
         id: true,
         title: true,
         cover: true,
         scheduledAt: true,
+        publishedAt: true,
         promotionPlans: {
           orderBy: { version: 'desc' },
           take: 1,
@@ -45,15 +50,15 @@ export class PromotionCalendarService {
     })
     return releases
       .flatMap((release) => {
-        const { scheduledAt } = release
-        if (!scheduledAt) return []
+        const releaseDate = releaseDateOf(release)
+        if (!releaseDate) return []
         return (release.promotionPlans[0]?.steps ?? []).map(({ id, ...step }) => ({
           ...step,
           stepId: id,
           releaseId: release.id,
           releaseTitle: release.title,
           cover: release.cover,
-          dueAt: stepDate(scheduledAt, step.offsetDays),
+          dueAt: stepDate(releaseDate, step.offsetDays),
         }))
       })
       .filter((entry) => entry.dueAt >= from && entry.dueAt < to)

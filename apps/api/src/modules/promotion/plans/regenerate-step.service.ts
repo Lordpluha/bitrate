@@ -45,7 +45,8 @@ export class RegenerateStepService {
     if (!step?.regenerating) return // settled already, or deleted
     const { release } = step.plan
     const profile = release.owner.promotionProfile
-    if (release.deletedAt || !release.scheduledAt || !profile) {
+    const facts = toReleaseFacts(release)
+    if (release.deletedAt || !facts || !profile) {
       await this.fail(stepId, PROMOTION_ERRORS.GENERATION_UNAVAILABLE)
       return
     }
@@ -56,7 +57,6 @@ export class RegenerateStepService {
         await this.fail(stepId, PROMOTION_ERRORS.INPUT_REJECTED)
         return
       }
-      const facts = toReleaseFacts(release, release.scheduledAt)
       const request = buildStepRequest(facts, profile, step, hint)
       const { output } = await this.generator.generate({
         artistId,

@@ -18,6 +18,7 @@ import {
   Megaphone,
   TriangleAlert,
 } from 'lucide-react'
+import { canChangeDate, needsReleaseDate } from '../lib/needsReleaseDate'
 import { PlanBoard } from './PlanBoard'
 import { PromotionEmpty } from './PromotionEmpty'
 import { PromotionReady } from './PromotionReady'
@@ -72,21 +73,27 @@ export function PromotionStage({
         title={t('promotion.disabled.title')}
       />
     )
-  if (!release.scheduledAt)
+  if (needsReleaseDate(release, Boolean(plan.data), new Date()))
     return (
       <PromotionEmpty
         action={
-          <Button asChild>
-            <Link
-              params={{ releaseId: release.id }}
-              search={{ step: 'draft' }}
-              to="/dashboard/music/$releaseId"
-            >
-              {t('promotion.noDate.action')}
-            </Link>
-          </Button>
+          canChangeDate(release) && (
+            <Button asChild>
+              <Link
+                params={{ releaseId: release.id }}
+                search={{ step: 'draft' }}
+                to="/dashboard/music/$releaseId"
+              >
+                {t('promotion.noDate.action')}
+              </Link>
+            </Button>
+          )
         }
-        description={t('promotion.noDate.description')}
+        description={t(
+          canChangeDate(release)
+            ? 'promotion.noDate.description'
+            : 'promotion.noDate.locked',
+        )}
         icon={CalendarDays}
         title={t('promotion.noDate.title')}
       />

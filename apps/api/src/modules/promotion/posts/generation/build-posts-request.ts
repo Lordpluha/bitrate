@@ -1,16 +1,28 @@
 import type { PromotionChannel } from '@prisma/client'
-import { dateFacts, GOAL_TEXT, type ProfileFacts, type ReleaseFacts } from '../../plans/generation'
+import {
+  dateFacts,
+  goalText,
+  type ProfileFacts,
+  type ReleaseFacts,
+  releaseLine,
+} from '../../plans/generation'
 import { CHANNEL_FORMATS } from './channel-formats'
+import { postMoment } from './post-moment'
 
 export interface PostsContext {
-  step: { title: string; body: string; channels: readonly PromotionChannel[] }
+  step: {
+    offsetDays: number
+    title: string
+    body: string
+    channels: readonly PromotionChannel[]
+  }
   release: ReleaseFacts
   /** Null when the artist has no promotion profile. */
   profile: ProfileFacts | null
 }
 
-const profileLines = (profile: ProfileFacts | null) => [
-  ...(profile ? [`Goal: ${GOAL_TEXT[profile.goal]}.`] : []),
+const profileLines = (profile: ProfileFacts | null, isOut: boolean) => [
+  ...(profile ? [`Goal: ${goalText(profile.goal, isOut)}.`] : []),
   `Who listens: ${profile?.audience ?? 'not described'}.`,
   `Voice: ${profile?.voiceWords.join(', ') || 'not described'}.`,
   ...(profile?.voiceExamples ?? []).map(
@@ -22,12 +34,13 @@ const profileLines = (profile: ProfileFacts | null) => [
 export function buildPostsRequest(context: PostsContext): { prompt: string; facts: string[] } {
   const { step, release, profile } = context
   const lines = [
-    `Release: "${release.title}" (${release.type.toLowerCase()}), out ${dateFacts(release.scheduledAt)[1]}.`,
+    releaseLine(release),
     `Tracks: ${release.trackTitles.join('; ') || 'not listed'}.`,
     `Genres: ${release.genres.join(', ') || 'not listed'}.`,
     `Artist: ${release.artistName}. ${release.bio ? `Bio: ${release.bio}` : 'No bio.'}`,
     `Plan step: ${step.title}. ${step.body}`,
-    ...profileLines(profile),
+    postMoment(step.offsetDays, release),
+    ...profileLines(profile, release.isOut || step.offsetDays > 0),
     'Write one draft for each channel:',
     ...step.channels.map(
       (channel) =>
@@ -36,8 +49,8 @@ export function buildPostsRequest(context: PostsContext): { prompt: string; fact
   ]
   const facts = [
     ...lines,
-    ...dateFacts(release.scheduledAt),
-    String(release.scheduledAt.getUTCFullYear()),
+    ...dateFacts(release.releaseDate),
+    String(release.releaseDate.getUTCFullYear()),
   ]
   return { prompt: lines.join('\n'), facts }
 }
