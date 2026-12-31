@@ -14,17 +14,15 @@ release notification also need the artist's flag.
 
 ## 1. Before the first artist
 
-1. **Owner decisions still open** (spec, plan step 2):
-   - add Anthropic, PBC (USA, Standard Contractual Clauses) to the privacy policy's processor
-     table (section 6) as the AI promotion processor. The policy has three copies (`apps/docs`
-     and both apps' `src/shared/legal/documents.ts`); change them together and bump the legal
-     version.
+1. **Privacy policy: done.** It names Anthropic, PBC as the AI promotion processor (2026-12-05) and
+   the artist's voice form (2026-12-30).
 
    Promotion runs on Anthropic only: on 2026-12-05 the owner dropped the Mistral fallback, so
    every `PROMOTION_MODEL_*_FALLBACK` defaults to empty and no Mistral key is needed. When
    Anthropic fails, the request fails and the artist retries later.
 2. **Eval** (plan step 3) is optional for an owner-only start but required before beta artists:
-   it decides the model defaults. Its budget needs the owner's approval.
+   it decides the model defaults. After three runs (spec, AC-16) translations meet the bar; plans
+   scored 3.81, and post copy needs a paid run with the new prompt.
 3. Set the production secrets and variables (Settings → Environments → `production`):
 
    | Name | Kind | Value |
