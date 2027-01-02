@@ -36,7 +36,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: seaweedfs
-          image: chrislusf/seaweedfs:4.53
+          image: chrislusf/seaweedfs:4.59
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -115,7 +115,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: init
-          image: chrislusf/seaweedfs:4.53
+          image: chrislusf/seaweedfs:4.59
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
