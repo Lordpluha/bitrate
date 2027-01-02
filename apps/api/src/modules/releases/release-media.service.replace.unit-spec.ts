@@ -100,6 +100,7 @@ describe('ReleaseMediaService.removeTrack', () => {
         audioSizeBytes: null,
         audioSha256: null,
         waveform: [],
+        embeddedGenres: [],
       },
     })
     expect(lockData(tx)).toMatchObject({ accuracyConfirmedAt: null })

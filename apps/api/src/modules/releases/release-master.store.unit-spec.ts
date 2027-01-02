@@ -10,6 +10,7 @@ import { extractWaveform } from './audio-waveform'
 import { RELEASE_ERRORS } from './errors'
 import { storeReleaseMaster } from './release-master'
 import { createUploadDir, diskUpload } from './release-master.fixtures'
+import { readEmbeddedGenres } from './release-master-tags'
 
 type ExecFileCallback = (error: Error | null, result?: { stdout: string; stderr: string }) => void
 type ExecFileMock = (
@@ -30,9 +31,11 @@ jest.mock('@modules/tracks/shared', () => ({
   storeMaster: jest.fn(),
 }))
 jest.mock('./audio-waveform', () => ({ extractWaveform: jest.fn() }))
+jest.mock('./release-master-tags', () => ({ readEmbeddedGenres: jest.fn() }))
 
 const storeMasterMock = jest.mocked(storeMaster)
 const waveformMock = jest.mocked(extractWaveform)
+const embeddedGenresMock = jest.mocked(readEmbeddedGenres)
 
 function probeReturns(stdout: string) {
   execFileMock.mockImplementation((_file, _args, _options, callback) => {
@@ -46,6 +49,7 @@ describe('storeReleaseMaster', () => {
   beforeEach(() => {
     probeReturns('12.6\n')
     waveformMock.mockResolvedValue([0.5, 1])
+    embeddedGenresMock.mockResolvedValue(['House'])
   })
 
   afterEach(() => {
@@ -95,6 +99,7 @@ describe('storeReleaseMaster', () => {
       sha256: createHash('sha256').update('abc').digest('hex'),
       duration: 13,
       waveform: [0.5, 1],
+      embeddedGenres: ['House'],
     })
     const path = join(upload.dir, 'good.wav')
     expect(storeMasterMock).toHaveBeenCalledWith({
@@ -104,6 +109,7 @@ describe('storeReleaseMaster', () => {
       contentType: 'audio/wav',
     })
     expect(waveformMock).toHaveBeenCalledWith(path)
+    expect(embeddedGenresMock).toHaveBeenCalledWith(path)
     expect(execFileMock).toHaveBeenCalledWith(
       'ffprobe',
       ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', path],
