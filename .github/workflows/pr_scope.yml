@@ -9,9 +9,8 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled]
     branches: [develop]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# No concurrency group: opening a pull request with labels starts several runs at once, and the
+# replaced ones would be reported as cancelled. A run takes seconds; the newest one counts.
 
 permissions:
   contents: read

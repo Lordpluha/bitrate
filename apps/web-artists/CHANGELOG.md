@@ -1,5 +1,26 @@
 # @bitrate/web-artists
 
+## 1.11.0
+
+### Minor Changes
+
+- 3eeeda8: Artists can say in the promotion profile how they write about themselves (feminine, masculine or neutral), and Ukrainian and Polish translations of their posts follow it. These translations now use Claude Sonnet 5.5 by default.
+
+### Patch Changes
+
+- e4f9cb5: Updated the Privacy Policy (effective 30 December 2026): the promotion profile it describes now includes whether an artist writes about themselves in the feminine, masculine or neutral form. `LEGAL_VERSION` is now `2026-12-30`, so every account accepts the revised documents again at its next sign-in.
+- Updated dependencies [7e99d76]
+- Updated dependencies [ee2cb4f]
+  - @bitrate/support-core@0.5.0
+
+## 1.10.1
+
+### Patch Changes
+
+- 2b95429: Updated the microfrontend protocol packages that load the support chat (`@lordpluha/mfecp-*`) to 0.6.0.
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
 ## 1.10.0
 
 ### Minor Changes

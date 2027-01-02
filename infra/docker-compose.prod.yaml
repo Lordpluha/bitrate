@@ -98,6 +98,8 @@ x-api-env: &api-env
   # Support bot in Telegram (#574): without both the webhook answers 404.
   TELEGRAM_BOT_TOKEN:
   TELEGRAM_WEBHOOK_SECRET:
+  # Personal feed and related artists (ADR-0084): genre, or co-listening for the stage-2 engine.
+  RECOMMENDATIONS_ENGINE: ${RECOMMENDATIONS_ENGINE:-genre}
   # AI promotion (ADR-0076). Off unless the deploy renders PROMOTION_AI_ENABLED=true; each
   # artist also needs Artist.promotionEnabled. MISTRAL_API_KEY is only needed if a
   # PROMOTION_MODEL_* names a mistral: model; by default there is no fallback.
@@ -504,8 +506,9 @@ services:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       API_URL: ${API_URL:-http://api:3000}
-      # The landing's status panel asks the artist portal through this server (no CORS across hosts).
+      # The landing's status panel asks these through this server (no CORS across hosts).
       WEB_ARTISTS_URL: ${WEB_ARTISTS_URL:-http://web-artists:3002}
+      SUPPORT_CHAT_URL: ${SUPPORT_CHAT_URL:-http://support-chat:8080}
     depends_on:
       - api
     networks:

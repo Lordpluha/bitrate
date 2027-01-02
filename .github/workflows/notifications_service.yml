@@ -30,8 +30,6 @@ concurrency:
 permissions:
   contents: read
   packages: write
-  # The image scan inside the build uploads SARIF.
-  security-events: write
 
 jobs:
   notifications-service:

@@ -37,6 +37,7 @@ export function supportConversation(
     lastMessageAt: answered.createdAt,
     createdAt: asked.createdAt,
     messages: [asked, answered],
+    handoffQuestionIds: [asked.id],
     ...overrides,
   }
 }

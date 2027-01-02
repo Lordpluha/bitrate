@@ -52,6 +52,7 @@ describe('GeneratePlanService guards', () => {
         title: 'Afterglow',
         type: 'SINGLE',
         scheduledAt,
+        publishedAt: null,
         deletedAt,
         territories: [],
         trackDrafts: [],

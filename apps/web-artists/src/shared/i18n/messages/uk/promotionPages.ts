@@ -43,6 +43,15 @@ export const promotionPages = {
   'promotion.profile.examplePlaceholder': 'Вставте допис, який ви написали',
   'promotion.profile.examplesNote':
     'Приклади допомагають AI писати як ви. Вони ніколи не публікуються.',
+  'promotion.voiceForm.title': 'Як ви пишете про себе',
+  'promotion.voiceForm.hint': 'Для перекладу дописів українською та польською.',
+  'promotion.voiceForm.feminine': 'Жіночий рід',
+  'promotion.voiceForm.feminineHint': 'я закінчила · skończyłam',
+  'promotion.voiceForm.masculine': 'Чоловічий рід',
+  'promotion.voiceForm.masculineHint': 'я закінчив · skończyłem',
+  'promotion.voiceForm.neutral': 'Нейтрально',
+  'promotion.voiceForm.neutralHint':
+    'AI уникає форм, що вказують на рід. Деякі речення можуть звучати менш природно.',
   'promotion.profile.privacyTitle': 'Як Bitrate це використовує',
   'promotion.profile.privacy':
     'Профіль, дані релізу та публічне біо надсилаються моделі AI для чернеток планів і дописів. Email, слухачі та платежі не надсилаються ніколи.',

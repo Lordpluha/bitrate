@@ -33,6 +33,7 @@ const profile: PromotionProfile = {
   audience: null,
   voiceWords: ['warm'],
   voiceExamples: [],
+  voiceForm: 'NEUTRAL',
   updatedAt: '2026-10-05T14:50:31.000Z',
 }
 

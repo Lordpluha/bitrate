@@ -6068,6 +6068,8 @@ export interface components {
     PromotionGoal: 'STREAMS' | 'FOLLOWERS' | 'BUZZ'
     /** @enum {string} */
     PromotionChannel: 'INSTAGRAM' | 'TIKTOK' | 'TELEGRAM' | 'YOUTUBE_SHORTS'
+    /** @enum {string} */
+    PromotionVoiceForm: 'FEMININE' | 'MASCULINE' | 'NEUTRAL'
     PromotionProfileEntity: {
       goal: components['schemas']['PromotionGoal']
       channels: components['schemas']['PromotionChannel'][]
@@ -6077,6 +6079,7 @@ export interface components {
       audience: string | null
       voiceWords: string[]
       voiceExamples: string[]
+      voiceForm: components['schemas']['PromotionVoiceForm']
       /** Format: date-time */
       updatedAt: string
     }
@@ -6092,6 +6095,11 @@ export interface components {
       voiceWords: string[]
       /** @description Posts the artist wrote */
       voiceExamples: string[]
+      /**
+       * @description How the artist writes about themselves in translations; omitted keeps the saved one
+       * @enum {string}
+       */
+      voiceForm?: 'FEMININE' | 'MASCULINE' | 'NEUTRAL'
     }
     AiAllowanceEntity: {
       /** @description Spent this month, in micro-dollars (US$ 1 = 1,000,000) */
@@ -6178,6 +6186,11 @@ export interface components {
       /** @description How the new suggestion should differ, e.g. "shorter" or "no emoji" */
       hint?: string
     }
+    /**
+     * @description Null until drafts are requested
+     * @enum {string}
+     */
+    PromotionGenerationStatus: 'GENERATING' | 'READY' | 'FAILED'
     /** @enum {string} */
     TranslationLanguage: 'uk' | 'pl'
     /**
@@ -6219,11 +6232,8 @@ export interface components {
     StepPostsEntity: {
       /** Format: uuid */
       stepId: string
-      /**
-       * @description Null until drafts are requested
-       * @enum {string|null}
-       */
-      status: 'GENERATING' | 'READY' | 'FAILED' | null
+      /** @description Null until drafts are requested */
+      status: components['schemas']['PromotionGenerationStatus'] | null
       /** @description Message key when FAILED */
       failure: string | null
       posts: components['schemas']['PromotionPostEntity'][]
@@ -10710,9 +10720,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -12182,9 +12190,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -13287,9 +13293,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -16132,9 +16136,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }
@@ -17245,9 +17247,7 @@ export interface operations {
         headers: {
           [name: string]: unknown
         }
-        content: {
-          'application/json': Record<string, never>
-        }
+        content?: never
       }
     }
   }

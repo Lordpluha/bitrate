@@ -2,7 +2,7 @@ import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 import { PROMOTION_VALIDATION } from '../promotion.errors'
 import { noContactDetails } from './no-contact-details'
-import { PROMOTION_CHANNELS, PROMOTION_GOALS } from './promotion-enums'
+import { PROMOTION_CHANNELS, PROMOTION_GOALS, PROMOTION_VOICE_FORMS } from './promotion-enums'
 
 export const PromotionProfileSchema = z.strictObject({
   goal: z.enum(PROMOTION_GOALS),
@@ -21,6 +21,12 @@ export const PromotionProfileSchema = z.strictObject({
   audience: noContactDetails(200).nullable(),
   voiceWords: z.array(z.string().trim().min(1).max(30)).max(3),
   voiceExamples: z.array(noContactDetails(500)).max(3).describe('Posts the artist wrote'),
+  voiceForm: z
+    .enum(PROMOTION_VOICE_FORMS)
+    .optional()
+    .describe(
+      'How the artist writes about themselves in translations; omitted keeps the saved one',
+    ),
 })
 export class PromotionProfileDto extends createZodDto(PromotionProfileSchema) {}
 export type PromotionProfileInput = z.infer<typeof PromotionProfileSchema>

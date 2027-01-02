@@ -4,7 +4,8 @@ import { buildPlanRequest } from './build-plan-request'
 const release = {
   title: 'Afterglow',
   type: 'SINGLE',
-  scheduledAt: new Date('2026-09-26T18:00:00Z'),
+  releaseDate: new Date('2026-09-26T18:00:00Z'),
+  isOut: false,
   trackTitles: ['Afterglow'],
   genres: ['indie'],
   territories: ['UA', 'PL'],
@@ -22,11 +23,23 @@ const profile = {
 }
 
 describe('buildPlanRequest', () => {
+  it('gives the allowed days to the model but not as facts it may quote', () => {
+    const { prompt, facts } = buildPlanRequest(release, profile, [], { from: 200, to: 228 })
+    expect(prompt).toContain('Allowed offsetDays: from 200 to 228.')
+    expect(facts.join('\n')).not.toContain('228')
+  })
+
+  it('tells the model when the music is already out', () => {
+    const { prompt } = buildPlanRequest({ ...release, isOut: true }, profile, [])
+    expect(prompt).toContain('already out since Sep 26, 2026.')
+    expect(prompt).toContain('Goal: new attention for music that is already out.')
+  })
+
   it('puts the release, the profile and the kept steps into the prompt', () => {
     const { prompt } = buildPlanRequest(release, profile, [
       { offsetDays: -21, kind: 'POST', title: 'Announce the date' },
     ])
-    expect(prompt).toContain('"Afterglow" (single), out Sep 26, 2026')
+    expect(prompt).toContain('"Afterglow" (single), not out yet, comes out Sep 26, 2026')
     expect(prompt).toContain('Channels the artist uses: INSTAGRAM, TELEGRAM')
     expect(prompt).toContain('Main audience: UA · late-night listeners')
     expect(prompt).toContain('- day -21, POST: Announce the date')

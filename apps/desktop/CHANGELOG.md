@@ -1,5 +1,20 @@
 # @bitrate/desktop
 
+## 1.3.3
+
+### Patch Changes
+
+- Updated dependencies [3eeeda8]
+- Updated dependencies [3bbb60b]
+  - @bitrate/contracts@4.4.0
+
+## 1.3.2
+
+### Patch Changes
+
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
 ## 1.3.1
 
 ### Patch Changes

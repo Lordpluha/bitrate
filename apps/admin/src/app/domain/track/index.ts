@@ -1,3 +1,6 @@
+export * from './encryption-key-missing-error'
 export * from './processing-attempt'
 export * from './track'
+export * from './track-reencryption'
+export * from './track-reencryption.repository'
 export * from './track.repository'

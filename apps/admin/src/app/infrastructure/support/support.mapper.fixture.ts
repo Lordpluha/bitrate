@@ -28,4 +28,8 @@ export const ITEM_RESPONSE = {
   createdAt: '2026-09-01T09:59:00.000Z',
 }
 
-export const CONVERSATION_RESPONSE = { ...ITEM_RESPONSE, messages: [MESSAGE_RESPONSE] }
+export const CONVERSATION_RESPONSE = {
+  ...ITEM_RESPONSE,
+  messages: [MESSAGE_RESPONSE],
+  handoffQuestionIds: [MESSAGE_RESPONSE.id],
+}

@@ -1,5 +1,13 @@
 # @bitrate/mobile
 
+## 2.3.2
+
+### Patch Changes
+
+- Updated dependencies [3eeeda8]
+- Updated dependencies [3bbb60b]
+  - @bitrate/contracts@4.4.0
+
 ## 2.3.1
 
 ### Patch Changes

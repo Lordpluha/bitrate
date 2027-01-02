@@ -5,42 +5,25 @@ import {
   PromotionModelUnavailableError,
   PromotionOutputRejectedError,
 } from '../ai/generator'
+import { RELEASE_CONTEXT_SELECT, toReleaseFacts } from '../plans/generation'
 import { PROMOTION_ERRORS } from '../promotion.errors'
 import {
   buildPostsRequest,
+  findOtherLanguage,
   POSTS_SYSTEM_PROMPT,
   type PostsOutput,
   PostsOutputSchema,
+  postsText,
 } from './generation'
 
 const STEP_SOURCE_SELECT = {
   postsStatus: true,
+  offsetDays: true,
   title: true,
   body: true,
   channels: true,
-  plan: {
-    select: {
-      release: {
-        select: {
-          title: true,
-          scheduledAt: true,
-          trackDrafts: { where: { deletedAt: null }, select: { title: true } },
-          owner: {
-            select: {
-              id: true,
-              username: true,
-              bio: true,
-              promotionProfile: { select: { voiceWords: true, voiceExamples: true } },
-            },
-          },
-        },
-      },
-    },
-  },
+  plan: { select: { release: { select: RELEASE_CONTEXT_SELECT } } },
 } as const
-
-const postsText = (output: PostsOutput) =>
-  output.posts.map((post) => `${post.text}\n${post.hashtags.join(' ')}`).join('\n')
 
 /** Job body: writes one English master per channel and settles the step's drafts. */
 @Injectable()
@@ -59,27 +42,23 @@ export class GeneratePostsService {
     })
     if (step?.postsStatus !== 'GENERATING') return
     const { release } = step.plan
-    if (!release.scheduledAt) return this.fail(stepId, PROMOTION_ERRORS.GENERATION_UNAVAILABLE)
-    const profile = release.owner.promotionProfile
-    const { prompt, facts } = buildPostsRequest({
-      step: { title: step.title, body: step.body, channels: step.channels },
-      release: {
-        title: release.title,
-        scheduledAt: release.scheduledAt,
-        trackTitles: release.trackDrafts.map((draft) => draft.title),
-      },
-      artist: { name: release.owner.username, bio: release.owner.bio },
-      voice: { words: profile?.voiceWords ?? [], examples: profile?.voiceExamples ?? [] },
+    const facts = toReleaseFacts(release)
+    if (!facts) return this.fail(stepId, PROMOTION_ERRORS.GENERATION_UNAVAILABLE)
+    const request = buildPostsRequest({
+      step,
+      release: facts,
+      profile: release.owner.promotionProfile,
     })
+    const names = [facts.title, facts.artistName, ...facts.trackTitles]
     try {
       const { output } = await this.generator.generate({
         artistId: release.owner.id,
         task: 'copy',
         schema: PostsOutputSchema,
         system: POSTS_SYSTEM_PROMPT,
-        prompt,
-        facts,
+        ...request,
         textOf: postsText,
+        check: (output) => findOtherLanguage(output, names),
       })
       await this.save(stepId, step.channels, output)
     } catch (error: unknown) {

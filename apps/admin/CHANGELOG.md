@@ -1,5 +1,18 @@
 # @bitrate/admin
 
+## 0.11.0
+
+### Minor Changes
+
+- 286ccb9: The admin support section got a Knowledge gaps page: the questions the assistant answered without a help article or passed to a person, newest first, with the assistant's reply, filterable by channel, audience and language. Conversations in the operator inbox were linked from it.
+- 3bbb60b: Tracks published before encryption could be encrypted without taking them off the catalogue:
+  `POST /admin/tracks/reencrypt` queued a batch of them, and each job kept its track `READY`,
+  wrote a generation folder of its own, swapped it in through the usual publish and then removed the
+  old files. A failed re-encryption left the track playing its previous files. Tracks that could not
+  be queued no longer held back the ones behind them, `GET /admin/tracks/reencrypt` counted what was
+  left, and the admin catalog got an "Encrypt old tracks" button for operators with
+  `tracks:reprocess`.
+
 ## 0.10.0
 
 ### Minor Changes

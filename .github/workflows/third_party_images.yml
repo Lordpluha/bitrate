@@ -1,0 +1,58 @@
+name: "[security] Third-Party Images"
+
+# Images we run but do not build. Their tags move upstream, so only a schedule can catch a new
+# CVE in them. A workflow of its own: inside security.yml it was a skipped check on every pull
+# request. A red job means a fixed package exists: move the tag to a release that has it.
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Trivy ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep in step with the non-ghcr.io `image:` lines in infra/docker-compose.prod.yaml.
+        # Postgres is ghcr.io now (infra/postgres); postgres_image.yml scans it when it builds.
+        image:
+          - redis:7-alpine
+          - nginx:alpine
+          - chrislusf/seaweedfs:4.53
+          - cloudflare/cloudflared:latest
+          # infra/k8s/components/notifications
+          - rabbitmq:4.4.2-management-alpine
+          - postgres:16-alpine
+          # Production monitoring: the images of infra/k8s/monitoring.
+          - grafana/grafana:13.3.2
+          - grafana/loki:3.7.11
+          - grafana/alloy:v1.22.0
+          - prom/prometheus:v3.16.0
+          - prom/node-exporter:v1.13.1
+          - prom/blackbox-exporter:v0.30.0
+          - prometheuscommunity/postgres-exporter:v0.21.1
+          - oliver006/redis_exporter:v1.99.0
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan image
+        uses: $/.github/actions/scan-image
+        with:
+          image-ref: ${{ matrix.image }}
+          service: ${{ matrix.image }}
+          vuln-type: os,library

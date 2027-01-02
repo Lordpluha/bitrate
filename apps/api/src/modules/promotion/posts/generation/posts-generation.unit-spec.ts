@@ -4,17 +4,31 @@ import { PostsOutputSchema } from './posts-output.schema'
 
 const context = {
   step: {
+    offsetDays: -21,
     title: 'Announce the release date',
     body: 'Tell followers when it comes out.',
     channels: ['INSTAGRAM' as const, 'TIKTOK' as const],
   },
   release: {
     title: 'Afterglow',
-    scheduledAt: new Date('2026-09-26T18:00:00Z'),
+    type: 'SINGLE',
+    releaseDate: new Date('2026-09-26T18:00:00Z'),
+    isOut: false,
     trackTitles: ['Afterglow'],
+    genres: ['synth pop'],
+    territories: [],
+    artistName: 'Demo Artist',
+    bio: 'Played 120 shows.',
   },
-  artist: { name: 'Demo Artist', bio: 'Played 120 shows.' },
-  voice: { words: ['calm'], examples: ['Wrote this at 3 a.m.'] },
+  profile: {
+    goal: 'BUZZ' as const,
+    channels: [],
+    weeklyHours: 2,
+    countries: [],
+    audience: 'Night drivers',
+    voiceWords: ['calm'],
+    voiceExamples: ['Wrote this at 3 a.m.'],
+  },
 }
 
 describe('buildPostsRequest', () => {

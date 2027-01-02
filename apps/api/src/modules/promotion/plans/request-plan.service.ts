@@ -13,6 +13,7 @@ import {
 import { AiQuotaService } from '../usage'
 import { findLatestPlan } from './find-latest-plan'
 import { findOwnedRelease } from './find-owned-release'
+import { canPlan } from './generation'
 import { PlanViewService } from './plan-view.service'
 import { KEPT_STATES } from './step-transitions'
 
@@ -30,12 +31,13 @@ export class RequestPlanService {
   ) {}
 
   /**
-   * The release needs a date, the artist a profile and allowance, and no other version may be
+   * The release must be out or have an upcoming date, the artist needs a profile and allowance, and no other version may be
    * generating. Kept steps are copied into the new version before the job runs.
    */
   async request(artistId: string, releaseId: string) {
     const release = await findOwnedRelease(this.prisma, artistId, releaseId)
-    if (!release.scheduledAt) throw new ConflictException(PROMOTION_ERRORS.RELEASE_DATE_REQUIRED)
+    if (!canPlan(release, new Date()))
+      throw new ConflictException(PROMOTION_ERRORS.RELEASE_DATE_REQUIRED)
     const profile = await this.prisma.artistPromotionProfile.findUnique({
       where: { artistId },
       select: { artistId: true },

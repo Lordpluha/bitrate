@@ -1,5 +1,27 @@
 # @bitrate/web-player
 
+## 1.13.1
+
+### Patch Changes
+
+- 2cc0dfa: Errors thrown inside the Obscura headless scraper are no longer reported to Sentry.
+- e4f9cb5: Updated the Privacy Policy (effective 30 December 2026): the promotion profile it describes now includes whether an artist writes about themselves in the feminine, masculine or neutral form. `LEGAL_VERSION` is now `2026-12-30`, so every account accepts the revised documents again at its next sign-in.
+- Updated dependencies [7e99d76]
+- Updated dependencies [ee2cb4f]
+  - @bitrate/support-core@0.5.0
+
+## 1.13.0
+
+### Minor Changes
+
+- f5e1c82: Added the support chat and notifications to the landing's system status panel, and fixed the artist portal showing as unreachable there in production. On phones the panel now has a background and stays on screen.
+
+### Patch Changes
+
+- 2b95429: Updated the microfrontend protocol packages that load the support chat (`@lordpluha/mfecp-*`) to 0.6.0.
+- Updated dependencies [cc79f2f]
+  - @bitrate/ui-react@1.6.1
+
 ## 1.12.0
 
 ### Minor Changes

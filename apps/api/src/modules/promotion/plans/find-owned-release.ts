@@ -6,7 +6,7 @@ import { NotFoundException } from '@nestjs/common'
 export async function findOwnedRelease(prisma: PrismaService, artistId: string, releaseId: string) {
   const release = await prisma.release.findFirst({
     where: { id: releaseId, ownerArtistId: artistId, deletedAt: null },
-    select: { scheduledAt: true },
+    select: { scheduledAt: true, publishedAt: true },
   })
   if (!release) throw new NotFoundException(RELEASE_ERRORS.NOT_FOUND)
   return release

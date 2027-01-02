@@ -74,6 +74,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button'
 import { HlmTableImports } from '@spartan-ng/helm/table'
 import { PIPELINE_BADGE, PIPELINE_KEY } from './catalog-labels'
 import { CATALOG_STATUSES, catalogQueryCodec } from './catalog.query'
+import { ReencryptTracks } from './reencrypt-tracks'
 
 const RESOURCE_KEY: Record<ResourceStatus, string> = {
   active: 'catalog.resource.active',
@@ -107,6 +108,7 @@ const ERROR: Record<'load' | 'batch', string> = {
     PageHeader,
     Paginator,
     PanelBar,
+    ReencryptTracks,
     RouterLink,
     SearchField,
     SortHeader,

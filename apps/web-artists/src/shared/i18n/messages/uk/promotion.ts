@@ -5,9 +5,9 @@ export const promotion = {
   'promotion.state.edited': 'Змінено вами',
   'promotion.state.rejected': 'Відхилено',
   'promotion.state.done': 'Виконано',
-  'promotion.phase.pre': 'До релізу · 4 тижні',
+  'promotion.phase.pre': 'До релізу',
   'promotion.phase.launch': 'День релізу',
-  'promotion.phase.post': 'Після релізу · 4 тижні',
+  'promotion.phase.post': 'Після релізу',
   'promotion.kind.post': 'Допис',
   'promotion.kind.followerMessage': 'Повідомлення підписникам',
   'promotion.kind.countdown': 'Відлік на сторінці артиста',
@@ -19,13 +19,15 @@ export const promotion = {
   'promotion.noProfile.description':
     'Один раз розкажіть Bitrate про мету, канали та свій стиль. Кожен план релізу використовує це.',
   'promotion.noProfile.action': 'Налаштувати профіль',
-  'promotion.noDate.title': 'Спершу оберіть дату релізу',
+  'promotion.noDate.title': 'Укажіть майбутню дату релізу',
   'promotion.noDate.description':
-    'План будується навколо дати релізу: чотири тижні до неї і чотири після.',
+    'Поки музика не вийшла, план рахується від дати релізу. Після виходу його можна почати будь-якого дня.',
+  'promotion.noDate.locked':
+    'Дату можна буде змінити, коли Bitrate схвалить реліз.',
   'promotion.noDate.action': 'Обрати дату релізу',
-  'promotion.ready.title': 'Сплануйте вісім тижнів навколо «{title}»',
+  'promotion.ready.title': 'Сплануйте просування «{title}»',
   'promotion.ready.description':
-    'AI пропонує кроки з датами та чернетки дописів на основі релізу й профілю. Кожен ви схвалюєте самі.',
+    'AI пропонує кроки з датами: щонайбільше за чотири тижні до релізу і чотири тижні після. Якщо музика вже вийшла, він планує наступні чотири тижні. Кожен крок ви схвалюєте самі.',
   'promotion.ready.action': 'Створити план просування',
   'promotion.ready.cost': 'Використовує невелику частину місячного ліміту AI.',
   'promotion.generating.title': 'Створюємо план',

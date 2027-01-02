@@ -41,7 +41,13 @@ export class RunTranslationService {
                       select: {
                         title: true,
                         trackDrafts: { where: { deletedAt: null }, select: { title: true } },
-                        owner: { select: { id: true, username: true } },
+                        owner: {
+                          select: {
+                            id: true,
+                            username: true,
+                            promotionProfile: { select: { voiceForm: true } },
+                          },
+                        },
                       },
                     },
                   },
@@ -67,6 +73,7 @@ export class RunTranslationService {
         source,
         language: translation.language,
         terms: glossaryTerms(source, names),
+        voiceForm: release.owner.promotionProfile?.voiceForm ?? 'NEUTRAL',
       })
       // If the master changed while translating, the result is already out of date.
       const current = await this.prisma.promotionPost.findFirst({

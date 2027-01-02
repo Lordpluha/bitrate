@@ -28,8 +28,8 @@ describe('PlanViewService', () => {
     service = new PlanViewService(prismaMock)
   })
 
-  const ownedRelease = (scheduledAt: Date | null) =>
-    prismaMock.release.findFirst.mockResolvedValue({ scheduledAt } as never)
+  const ownedRelease = (scheduledAt: Date | null, publishedAt: Date | null = null) =>
+    prismaMock.release.findFirst.mockResolvedValue({ scheduledAt, publishedAt } as never)
 
   it('reads the newest plan version of the release with its ordered steps', async () => {
     ownedRelease(DATE)
@@ -61,6 +61,14 @@ describe('PlanViewService', () => {
       ['step-1', new Date('2026-09-19T18:00:00Z')],
       ['step-2', new Date('2026-09-28T18:00:00Z')],
     ])
+  })
+
+  it('dates steps from publication when the release never had a planned date', async () => {
+    ownedRelease(null, DATE)
+    prismaMock.promotionPlan.findFirst.mockResolvedValue(plan as never)
+    const view = await service.view(ARTIST, RELEASE)
+    expect(view.releaseDate).toEqual(DATE)
+    expect(view.steps[1]?.dueAt).toEqual(new Date('2026-09-28T18:00:00Z'))
   })
 
   it('leaves steps undated while the release has no date', async () => {

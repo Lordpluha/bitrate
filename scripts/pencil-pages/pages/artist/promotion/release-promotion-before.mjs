@@ -39,8 +39,8 @@ export function releasePromotionStatesBefore(ui, frames, kit) {
             meta: { content: 'Demo artist · Single · No release date' },
             status: St('Neutral', 'Draft', 'file-pen'),
             ...next(
-              'Pick a release date',
-              'Promotion is planned around it.',
+              'Set an upcoming release date',
+              'Until the music is out, the plan counts from it.',
               'Choose release date',
               'calendar',
             ),
@@ -48,8 +48,8 @@ export function releasePromotionStatesBefore(ui, frames, kit) {
           draftSteps,
         ),
         Empty(
-          'Pick a release date first',
-          'A plan is built around the release date: four weeks before it and four weeks after.',
+          'Set an upcoming release date',
+          'Until the music is out, the plan counts from its release date. Once it is out, you can start a plan any day.',
           'Choose release date',
           'calendar',
           m,
@@ -77,10 +77,10 @@ export function releasePromotionStatesBefore(ui, frames, kit) {
                 'Promotion plan',
                 'sparkles',
                 [
-                  Tx('H2', 'Plan the eight weeks around Afterglow'),
+                  Tx('H2', 'Plan the promotion of Afterglow'),
                   P(
                     'Muted',
-                    'AI suggests dated steps and post drafts from your release details and profile. You approve each one.',
+                    'AI suggests dated steps, from up to four weeks before the release to four weeks after it. If the music is already out, it plans the next four weeks. You approve each step.',
                   ),
                   Row({ name: 'Action' }, [Btn('Generate promotion plan', 'Primary', 'sparkles')]),
                   Tx('Caption', 'Uses about $0.10 of your monthly AI allowance.'),

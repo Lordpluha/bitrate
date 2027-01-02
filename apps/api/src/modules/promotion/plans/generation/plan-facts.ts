@@ -9,7 +9,9 @@ import type {
 export interface ReleaseFacts {
   title: string
   type: string
-  scheduledAt: Date
+  releaseDate: Date
+  /** Listeners can already play it. */
+  isOut: boolean
   trackTitles: readonly string[]
   genres: readonly string[]
   territories: readonly string[]

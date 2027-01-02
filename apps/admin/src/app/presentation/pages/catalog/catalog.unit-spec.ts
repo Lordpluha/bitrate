@@ -5,14 +5,18 @@ import { provideRouter, Router, type Routes } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
 import { SessionStore } from '@application/session'
 import type { Permission } from '@domain/access'
-import { type Track, TrackRepository } from '@domain/track'
+import { type Track, TrackReencryptionRepository, TrackRepository } from '@domain/track'
 import { ExportRepository } from '@domain/export'
 import { FileSaver } from '@presentation/components'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CatalogPage } from './catalog'
 import { provideTestTransloco } from '@testing/transloco'
 import { StubExportRepository } from '@testing/export'
-import { track as sharedTrack, StubTrackRepository } from '@testing/track'
+import {
+  track as sharedTrack,
+  StubTrackReencryptionRepository,
+  StubTrackRepository,
+} from '@testing/track'
 
 /** A track the transcoder gave up on — what the catalog's failed filter shows. */
 const track = (overrides: Partial<Track> = {}): Track =>
@@ -387,5 +391,46 @@ describe('CatalogPage — figures and states', () => {
     )
     expect(tile('Ready')?.textContent).toContain('—')
     expect(buttonWith('Try again')).toBeDefined()
+  })
+})
+
+describe('CatalogPage — encrypting old tracks', () => {
+  const open = async (permissions: Permission[]) => {
+    const reencryption = new StubTrackReencryptionRepository()
+    reencryption.countRemainingMock.mockResolvedValue(140)
+    tracks = new StubTrackRepository()
+    tracks.listMock.mockResolvedValue({ items: [track()], total: 1, page: 1, limit: 20 })
+    TestBed.resetTestingModule()
+    TestBed.configureTestingModule({
+      providers: [
+        ...provideTestTransloco(),
+        provideZonelessChangeDetection(),
+        provideRouter(routes),
+        provideLocationMocks(),
+        { provide: TrackRepository, useValue: tracks },
+        { provide: TrackReencryptionRepository, useValue: reencryption },
+        { provide: ExportRepository, useValue: new StubExportRepository() },
+      ],
+    })
+    TestBed.inject(SessionStore).set({
+      id: '3f2504e0-4f89-41d3-9a0c-0305e82c3399',
+      email: 'ops@bitrate.me',
+      username: 'ops',
+      roleId: 'c1b1d2e3-4f5a-4b6c-8d7e-9f0a1b2c3d4e',
+      roleName: 'MODERATOR',
+      permissions,
+    })
+    const harness = await RouterTestingHarness.create()
+    await harness.navigateByUrl('/catalog', CatalogPage)
+    await harness.fixture.whenStable()
+    return harness.routeNativeElement?.textContent
+  }
+
+  it('offers the action to an operator with tracks:reprocess', async () => {
+    expect(await open(['tracks:read', 'tracks:reprocess'])).toContain('Encrypt old tracks (140)')
+  })
+
+  it('hides it from everyone else', async () => {
+    expect(await open(['tracks:read'])).not.toContain('Encrypt old tracks')
   })
 })

@@ -11,7 +11,7 @@ The apps hold their own copy in `src/shared/legal/documents.ts`; change all thre
 other legal sources; it says nothing about the policy's status.
 :::
 
-**Effective date:** 5 December 2026. **Last updated:** 5 December 2026.
+**Effective date:** 30 December 2026. **Last updated:** 30 December 2026.
 
 This policy explains what personal data Bitrate collects when you use the listener app at bitrate.me and the artist portal at artists.bitrate.me, why we collect it, who we share it with, how long we keep it and what rights you have.
 
@@ -38,7 +38,7 @@ Bitrate is for people aged **16 or over**. We do not knowingly collect data from
 | Reports you file, and reports filed about you | Moderation and legal compliance | Legal obligation (6(1)(c)); legitimate interest |
 | Records of the Terms of Use and Community Guidelines version you accepted, the Privacy Policy version shown to you, and when | Prove consent and contractual acceptance | Legal obligation; legitimate interest |
 | Support conversations: the messages you send to the support assistant or our team on the website or in Telegram, the channel and your Telegram chat id, your language, and, if you are signed in on the website, the link to your account | Answer your support questions, and hand them to a person when the assistant cannot help (section 11) | Legitimate interest in helping users (6(1)(f)); contract (6(1)(b)) when the question is about your account |
-| AI promotion, if you are an artist and it is enabled for you: the promotion profile you fill in (goal, channels, weekly hours, audience countries and description, words and example posts that describe how you write), the plans and post drafts generated for your releases and your edits to them, and a record of each AI request (task, model, tokens, cost, outcome) | Write promotion plans and posts for your releases, and keep AI costs within your plan's limit (section 11) | Contract (6(1)(b)) |
+| AI promotion, if you are an artist and it is enabled for you: the promotion profile you fill in (goal, channels, weekly hours, audience countries and description, words and example posts that describe how you write, and whether you write about yourself in the feminine, masculine or neutral form), the plans and post drafts generated for your releases and your edits to them, and a record of each AI request (task, model, tokens, cost, outcome) | Write promotion plans and posts for your releases, and keep AI costs within your plan's limit (section 11) | Contract (6(1)(b)) |
 
 Where we rely on legitimate interest you may object (section 9).
 

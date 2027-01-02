@@ -1,28 +1,28 @@
-import type { PromotionGoal } from '@prisma/client'
 import { dateFacts } from './date-facts'
+import { goalText } from './goal-text'
 import type { KeptStep, ProfileFacts, ReleaseFacts } from './plan-facts'
+import type { PlanWindow } from './plan-window'
+import { releaseLine } from './release-line'
 
-const GOAL_TEXT: Record<PromotionGoal, string> = {
-  STREAMS: 'more plays on Bitrate',
-  FOLLOWERS: 'new followers on Bitrate',
-  BUZZ: 'anticipation before the release',
-}
-
-/** The prompt and the grounding facts for one plan generation. */
+/**
+ * The prompt and the grounding facts for one plan generation. The window goes only into the
+ * prompt: its day numbers are not facts the copy may quote.
+ */
 export function buildPlanRequest(
   release: ReleaseFacts,
   profile: ProfileFacts,
   kept: readonly KeptStep[],
+  window?: PlanWindow,
 ): { prompt: string; facts: string[] } {
   const audience = [profile.countries.join(', '), profile.audience].filter(Boolean).join(' · ')
   const lines = [
-    `Release: "${release.title}" (${release.type.toLowerCase()}), out ${dateFacts(release.scheduledAt)[1]}.`,
+    releaseLine(release),
     `Artist: ${release.artistName}.`,
     release.bio ? `Artist bio: ${release.bio}` : 'Artist bio: none.',
     `Tracks: ${release.trackTitles.join('; ') || 'not listed'}.`,
     `Genres: ${release.genres.join(', ') || 'not listed'}.`,
     `Territories: ${release.territories.join(', ') || 'worldwide'}.`,
-    `Goal: ${GOAL_TEXT[profile.goal]}.`,
+    `Goal: ${goalText(profile.goal, release.isOut)}.`,
     `Channels the artist uses: ${profile.channels.join(', ')}.`,
     `Time for promotion: ${profile.weeklyHours} hours a week.`,
     `Main audience: ${audience || 'not described'}.`,
@@ -37,8 +37,9 @@ export function buildPlanRequest(
   }
   const facts = [
     ...lines,
-    ...dateFacts(release.scheduledAt),
-    String(release.scheduledAt.getUTCFullYear()),
+    ...dateFacts(release.releaseDate),
+    String(release.releaseDate.getUTCFullYear()),
   ]
-  return { prompt: lines.join('\n'), facts }
+  const days = window ? [`Allowed offsetDays: from ${window.from} to ${window.to}.`] : []
+  return { prompt: [...lines, ...days].join('\n'), facts }
 }
