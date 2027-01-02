@@ -5758,7 +5758,7 @@ export interface components {
     GenreSuggestionSource: 'FILE_TAG' | 'AUDIO_ANALYSIS' | 'RELEASE' | 'ARTIST_HISTORY'
     GenreSuggestionEntity: {
       genre: components['schemas']['GenreOptionEntity']
-      /** @description FILE_TAG: tagged in the uploaded audio file; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most */
+      /** @description FILE_TAG: tagged in the uploaded audio file; AUDIO_ANALYSIS: heard in the audio by the genre model; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most */
       source: components['schemas']['GenreSuggestionSource']
     }
     DistributionPartnerEntity: {
