@@ -18,14 +18,22 @@ const uses = (counts: Record<string, number>) =>
   Object.entries(counts).map(([genreId, count]) => ({ genreId, _count: { genreId: count } }))
 
 type Counts = Record<string, number>
-type Evidence = { tags?: string[]; chosen?: string[] } & Partial<
+type Evidence = { tags?: string[]; heard?: string[]; chosen?: string[] } & Partial<
   Record<'release' | 'drafts' | 'tracks', Counts>
 >
 
 /** The recording and the genre counts, in query order: this release, other drafts, tracks. */
-function given({ tags = [], chosen = [], release = {}, drafts = {}, tracks = {} }: Evidence) {
+function given({
+  tags = [],
+  heard = [],
+  chosen = [],
+  release = {},
+  drafts = {},
+  tracks = {},
+}: Evidence) {
   prismaMock.artistTrackDraft.findFirst.mockResolvedValue({
     embeddedGenres: tags,
+    detectedGenres: heard,
     genres: chosen.map((genreId) => ({ genreId })),
   } as never)
   prismaMock.genre.findMany.mockResolvedValue(CATALOGUE as never)
@@ -51,6 +59,15 @@ describe('RecordingGenreSuggestionsService.suggest', () => {
       ['house', 'FILE_TAG'],
       ['techno', 'RELEASE'],
       ['trap', 'ARTIST_HISTORY'],
+    ])
+  })
+
+  it('offers what the model heard after the file tags, in catalogue genres', async () => {
+    given({ tags: ['House'], heard: ['House', 'Techno', 'Polka'], release: { pop: 1 } })
+    await expect(suggest()).resolves.toEqual([
+      ['house', 'FILE_TAG'],
+      ['techno', 'AUDIO_ANALYSIS'],
+      ['pop', 'RELEASE'],
     ])
   })
 
@@ -97,7 +114,7 @@ describe('RecordingGenreSuggestionsService.suggest', () => {
         deletedAt: null,
         release: { deletedAt: null },
       },
-      select: { embeddedGenres: true, genres: { select: { genreId: true } } },
+      select: { embeddedGenres: true, detectedGenres: true, genres: { select: { genreId: true } } },
     })
     expect(prismaMock.genre.findMany).toHaveBeenCalledWith({
       select: GENRE_OPTION_SELECT,

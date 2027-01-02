@@ -29,7 +29,7 @@ export class RecordingGenreSuggestionsService {
         deletedAt: null,
         release: { deletedAt: null },
       },
-      select: { embeddedGenres: true, genres: { select: { genreId: true } } },
+      select: { embeddedGenres: true, detectedGenres: true, genres: { select: { genreId: true } } },
     })
     if (!recording) throw new NotFoundException(RELEASE_ERRORS.RECORDING_NOT_FOUND)
 
@@ -44,6 +44,7 @@ export class RecordingGenreSuggestionsService {
     return rankGenreSuggestions(
       [
         { source: 'FILE_TAG', genres: matchGenreTags(recording.embeddedGenres, catalogue) },
+        { source: 'AUDIO_ANALYSIS', genres: matchGenreTags(recording.detectedGenres, catalogue) },
         { source: 'RELEASE', genres: known(onRelease) },
         { source: 'ARTIST_HISTORY', genres: known(history) },
       ],

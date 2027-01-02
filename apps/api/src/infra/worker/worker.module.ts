@@ -3,6 +3,7 @@ import { loggerOptions } from '@infra/observability/logger.config'
 import { PrismaModule } from '@infra/prisma/prisma.module'
 import { bullRootAsyncOptions } from '@infra/queues/bull-root.options'
 import { StorageCoreModule } from '@infra/storage/storage-core.module'
+import { GenreDetectionModule } from '@modules/releases/genre-detection/genre-detection.module'
 import { TranscodeModule } from '@modules/tracks/processing'
 import { BullModule } from '@nestjs/bullmq'
 import { Module } from '@nestjs/common'
@@ -23,6 +24,7 @@ import { WorkerHttpService } from './worker-http.service'
     PrismaModule,
     StorageCoreModule,
     TranscodeModule,
+    GenreDetectionModule,
   ],
   providers: [WorkerHttpService],
 })

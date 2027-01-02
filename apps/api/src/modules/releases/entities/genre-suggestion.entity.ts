@@ -10,7 +10,7 @@ export class GenreSuggestionEntity {
     enum: GENRE_SUGGESTION_SOURCES,
     enumName: 'GenreSuggestionSource',
     description:
-      'FILE_TAG: tagged in the uploaded audio file; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most',
+      'FILE_TAG: tagged in the uploaded audio file; AUDIO_ANALYSIS: heard in the audio by the genre model; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most',
   })
   source: GenreSuggestionSource
 }

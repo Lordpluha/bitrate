@@ -61,6 +61,10 @@ model ArtistTrackDraft {
   waveform         Float[]            @default([])
   /// Genre tags embedded in the uploaded master (ID3/Vorbis), as written; only ever suggested.
   embeddedGenres   String[]           @default([])
+  /// Genres the audio model heard in the uploaded master; offered as genre suggestions.
+  detectedGenres   String[]           @default([])
+  /// When the worker took this master for genre detection; null until then.
+  genresDetectedAt DateTime?
   /// Zero-based order on its release; new recordings go last.
   position         Int                @default(0)
   isDemo           Boolean            @default(false)

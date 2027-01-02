@@ -82,6 +82,9 @@ export function masterColumns(master: StoredMaster) {
     audioSha256: master.sha256,
     waveform: master.waveform,
     embeddedGenres: master.embeddedGenres,
+    // Heard in the previous master; an empty date asks the worker to listen to this one.
+    detectedGenres: [],
+    genresDetectedAt: null,
   } satisfies Prisma.ArtistTrackDraftUpdateManyMutationInput
 }
 

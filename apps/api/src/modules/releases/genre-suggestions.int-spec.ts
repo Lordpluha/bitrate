@@ -56,7 +56,12 @@ describe('Recording genre suggestions (HTTP)', () => {
   beforeEach(() => resetReleaseMocks())
 
   it('ranks file tags, then the release, then the artist history, at most three', async () => {
-    given({ embeddedGenres: ['Future House'], genres: [] }, [techno.id], [], [ambient.id, trap.id])
+    given(
+      { embeddedGenres: ['Future House'], detectedGenres: [], genres: [] },
+      [techno.id],
+      [],
+      [ambient.id, trap.id],
+    )
     const response = await get().expect(200)
     expect(response.headers['cache-control']).toBe('private, no-store')
     expect(response.body).toEqual([
@@ -67,7 +72,11 @@ describe('Recording genre suggestions (HTTP)', () => {
   })
 
   it('leaves out genres the recording already has and lists each genre once', async () => {
-    const recording = { embeddedGenres: ['House', 'Dubstep'], genres: [{ genreId: house.id }] }
+    const recording = {
+      embeddedGenres: ['House', 'Dubstep'],
+      detectedGenres: [],
+      genres: [{ genreId: house.id }],
+    }
     given(recording, [dubstep.id], [dubstep.id, trap.id], [trap.id])
     const response = await get().expect(200)
     expect(response.body).toEqual([
@@ -77,7 +86,7 @@ describe('Recording genre suggestions (HTTP)', () => {
   })
 
   it('suggests nothing for a first recording without tags or history', async () => {
-    given({ embeddedGenres: [], genres: [] }, [], [], [])
+    given({ embeddedGenres: [], detectedGenres: [], genres: [] }, [], [], [])
     await get().expect(200).expect([])
   })
 

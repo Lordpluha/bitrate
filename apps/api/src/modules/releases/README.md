@@ -156,7 +156,9 @@ the `recording_genres` migration and edited by admins. Spec:
 `GET /artists/me/releases/:id/tracks/:trackId/genre-suggestions` suggests up to three
 catalogue genres the recording does not have yet, strongest evidence first: the genre tag
 written into the uploaded master (`FILE_TAG`, read with music-metadata when the master is
-stored and kept raw in `ArtistTrackDraft.embeddedGenres`), the genres of the release's other
+stored and kept raw in `ArtistTrackDraft.embeddedGenres`), what the audio model heard in the
+master (`AUDIO_ANALYSIS`, filled by the transcode worker when `GENRE_DETECTION_ENABLED` is on;
+see `genre-detection/`), the genres of the release's other
 recordings (`RELEASE`), then the artist's most-used genres on other drafts and credited
 tracks (`ARTIST_HISTORY`). Tags match a catalogue genre by slug or name, else by their most
 specific known suffix ("Future House" → House). Nothing is applied; the workspace shows the

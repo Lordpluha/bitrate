@@ -1,10 +1,16 @@
 /**
  * Where a genre suggestion comes from, strongest evidence first:
  * - `FILE_TAG`: the genre tag the artist's tagger wrote into the uploaded master.
+ * - `AUDIO_ANALYSIS`: genres the audio model heard in the uploaded master.
  * - `RELEASE`: genres the artist already chose for other recordings on the same release.
  * - `ARTIST_HISTORY`: genres the artist uses most on other releases and credited tracks.
  */
-export const GENRE_SUGGESTION_SOURCES = ['FILE_TAG', 'RELEASE', 'ARTIST_HISTORY'] as const
+export const GENRE_SUGGESTION_SOURCES = [
+  'FILE_TAG',
+  'AUDIO_ANALYSIS',
+  'RELEASE',
+  'ARTIST_HISTORY',
+] as const
 
 /** One of {@link GENRE_SUGGESTION_SOURCES}. */
 export type GenreSuggestionSource = (typeof GENRE_SUGGESTION_SOURCES)[number]
