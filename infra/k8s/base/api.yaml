@@ -46,6 +46,11 @@ spec:
           envFrom:
             - secretRef:
                 name: bitrate-env
+          env:
+            # Only `worker` transcodes. Unset means enabled, and an encode would share this
+            # container's smaller memory limit with the requests it serves.
+            - name: AUDIO_PROCESSING_WORKER_ENABLED
+              value: "false"
           ports:
             - containerPort: 3000
           readinessProbe:

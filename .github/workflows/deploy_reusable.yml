@@ -906,8 +906,8 @@ jobs:
             req PORT
             opt TRUST_PROXY_HOPS
             opt HEALTH_CHECK_TIMEOUT_MS
-            # Whether the api container also consumes the audio-processing queue. Unset
-            # means the compose default (true); the worker service always consumes.
+            # Whether the api container also consumes the audio-processing queue. Compose only,
+            # where unset means false; on k3s the manifests decide. The worker always consumes.
             opt AUDIO_PROCESSING_WORKER_ENABLED
 
             printf '\n# --- Hosts ---\n'
