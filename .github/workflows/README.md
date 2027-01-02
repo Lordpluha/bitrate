@@ -352,7 +352,7 @@ coupling this chain removed.
 ### Installable apps on the Release page
 
 - release_apps_reusable.yml — builds at the release tag and attaches to its GitHub Release:
-  Tauri installers (x64 AppImage/.deb/.rpm, x64 .msi/.exe, ARM64 .exe, universal .dmg for
+  Tauri installers (x64 and ARM64 AppImage/.deb/.rpm, x64 .msi/.exe, ARM64 .exe, universal .dmg for
   Apple silicon and Intel) and an Android APK built with
   Gradle on the runner. Versions are pinned to the tag (Android `versionCode` = `MMmmpp`).
   Called by release_publish_reusable.yml (`apps` job, parallel to the images, not gating the
