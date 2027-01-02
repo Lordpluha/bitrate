@@ -19,6 +19,10 @@ describe('genreSlug', () => {
     ['R&B', 'r-and-b'],
     ['  Hip Hop!  ', 'hip-hop'],
     ['Électro', 'electro'],
+    ["Rock  'n'  Roll", 'rock-and-roll'],
+    ['Hip -- Hop', 'hip-hop'],
+    ['--Trap--', 'trap'],
+    ['!?', ''],
   ])('slugs %p as %p', (name, slug) => expect(genreSlug(name)).toBe(slug))
 })
 
@@ -30,6 +34,11 @@ describe('splitGenreTags', () => {
       'House',
       'Dubstep',
     ])
+  })
+
+  it('keeps a tag of exactly 64 characters, trimmed of spaces and control characters', () => {
+    const longest = 'x'.repeat(64)
+    expect(splitGenreTags([longest, '  House\u0000 '])).toEqual([longest, 'House'])
   })
 
   it('keeps at most eight tags', () => {
@@ -55,6 +64,16 @@ describe('matchGenreTags', () => {
   it('never turns "and" phrases into a broader genre', () => {
     expect(slugs(['Drum & Bass'])).toEqual(['drum-and-bass'])
     expect(matchGenreTags(['Drum & Bass'], [{ slug: 'bass', name: 'Bass' }])).toEqual([])
+  })
+
+  it('prefers the genre that owns the slug over one that is only named like it', () => {
+    const owner = { slug: 'house', name: 'House Music' }
+    const namesake = { slug: 'classic-house', name: 'House' }
+    expect(matchGenreTags(['House'], [namesake, owner])).toEqual([owner])
+  })
+
+  it('matches nothing for a tag without letters, even against an unnamed genre', () => {
+    expect(matchGenreTags(['!?'], [{ slug: '', name: '' }])).toEqual([])
   })
 
   it('ignores tags the catalogue does not know', () => {
