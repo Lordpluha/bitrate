@@ -161,6 +161,14 @@ export const envSchema = z
      * restart.
      */
     RECOMMENDATIONS_ENGINE: z.enum(['genre', 'co-listening']).default('genre'),
+    /**
+     * Listens to uploaded masters on the transcode worker and suggests genres
+     * (docs/specs/genre-suggestions.md). Off by default: one detection needs up to 750 MB and
+     * 15 seconds of a CPU.
+     */
+    GENRE_DETECTION_ENABLED: booleanFromEnv.default(false),
+    /** ONNX file of the genre model; the API image bakes it in and sets this itself. */
+    GENRE_DETECTION_MODEL_PATH: z.string().min(1).default('models/ast-audioset.onnx'),
     // AI promotion (ADR-0076). Off by default; when on, every task route is checked at startup.
     PROMOTION_AI_ENABLED: booleanFromEnv.default(false),
     MISTRAL_API_KEY: z.string().min(1).optional(),

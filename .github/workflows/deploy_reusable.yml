@@ -423,6 +423,7 @@ jobs:
           HEALTH_CHECK_TIMEOUT_MS: ${{ vars.HEALTH_CHECK_TIMEOUT_MS }}
           AUDIO_PROCESSING_WORKER_ENABLED: ${{ vars.AUDIO_PROCESSING_WORKER_ENABLED }}
           RECOMMENDATIONS_ENGINE: ${{ vars.RECOMMENDATIONS_ENGINE }}
+          GENRE_DETECTION_ENABLED: ${{ vars.GENRE_DETECTION_ENABLED }}
           PROMOTION_AI_ENABLED: ${{ vars.PROMOTION_AI_ENABLED }}
           PROMOTION_AI_MONTHLY_LIMIT_USD: ${{ vars.PROMOTION_AI_MONTHLY_LIMIT_USD }}
           SUPPORT_MONTHLY_BUDGET_USD: ${{ vars.SUPPORT_MONTHLY_BUDGET_USD }}
@@ -504,7 +505,7 @@ jobs:
             BACKUP_S3_ENDPOINT BACKUP_S3_BUCKET BACKUP_S3_ACCESS_KEY BACKUP_S3_SECRET_KEY
             RESTIC_PASSWORD
             TRUST_PROXY_HOPS HEALTH_CHECK_TIMEOUT_MS DEV_MAIL_LOG_TOKENS
-            AUDIO_PROCESSING_WORKER_ENABLED RECOMMENDATIONS_ENGINE
+            AUDIO_PROCESSING_WORKER_ENABLED RECOMMENDATIONS_ENGINE GENRE_DETECTION_ENABLED
             NOTIFICATIONS_POSTGRES_PASSWORD NOTIFICATIONS_SENTRY_DSN RABBITMQ_PASSWORD
             PROMOTION_AI_ENABLED PROMOTION_AI_MONTHLY_LIMIT_USD ANTHROPIC_API_KEY MISTRAL_API_KEY
             OPENAI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET SUPPORT_MONTHLY_BUDGET_USD
@@ -558,6 +559,10 @@ jobs:
           case "${RECOMMENDATIONS_ENGINE:-genre}" in
             genre|co-listening) ;;
             *) bad+=("RECOMMENDATIONS_ENGINE (only genre or co-listening)") ;;
+          esac
+          case "${GENRE_DETECTION_ENABLED:-false}" in
+            true|false) ;;
+            *) bad+=("GENRE_DETECTION_ENABLED (only true or false)") ;;
           esac
           case "${PROMOTION_AI_ENABLED:-false}" in
             true|false) ;;
@@ -818,6 +823,7 @@ jobs:
           HEALTH_CHECK_TIMEOUT_MS: ${{ vars.HEALTH_CHECK_TIMEOUT_MS }}
           AUDIO_PROCESSING_WORKER_ENABLED: ${{ vars.AUDIO_PROCESSING_WORKER_ENABLED }}
           RECOMMENDATIONS_ENGINE: ${{ vars.RECOMMENDATIONS_ENGINE }}
+          GENRE_DETECTION_ENABLED: ${{ vars.GENRE_DETECTION_ENABLED }}
           PROMOTION_AI_ENABLED: ${{ vars.PROMOTION_AI_ENABLED }}
           PROMOTION_AI_MONTHLY_LIMIT_USD: ${{ vars.PROMOTION_AI_MONTHLY_LIMIT_USD }}
           SUPPORT_MONTHLY_BUDGET_USD: ${{ vars.SUPPORT_MONTHLY_BUDGET_USD }}
@@ -960,6 +966,10 @@ jobs:
             printf '\n# --- Recommendations (ADR-0084) ---\n'
             # Unset keeps the genre feed; co-listening turns on the stage-2 engine.
             opt RECOMMENDATIONS_ENGINE
+
+            printf '\n# --- Genre detection ---\n'
+            # Off unless the production variable says true; only the worker reads it.
+            opt GENRE_DETECTION_ENABLED
 
             printf '\n# --- AI promotion (ADR-0076) ---\n'
             # Off unless the production variable says true; artists also need their own flag.

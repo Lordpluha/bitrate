@@ -1,0 +1,43 @@
+/**
+ * Genre tags by output index of the AudioSet model. Only labels that name a genre are listed;
+ * instruments, moods and broad labels ("Independent music") are left out. The tags go through
+ * the same catalogue matcher as file tags, so they are spelled like catalogue genres.
+ */
+export const AUDIOSET_GENRES: Readonly<Record<number, string>> = {
+  36: 'Rap',
+  216: 'Pop',
+  217: 'Hip-Hop',
+  219: 'Rock',
+  220: 'Heavy Metal',
+  221: 'Punk',
+  222: 'Grunge',
+  223: 'Progressive Rock',
+  225: 'Psychedelic Rock',
+  226: 'R&B',
+  227: 'Soul',
+  228: 'Reggae',
+  229: 'Country',
+  232: 'Funk',
+  233: 'Folk',
+  235: 'Jazz',
+  236: 'Disco',
+  237: 'Classical',
+  238: 'Opera',
+  239: 'Electronic',
+  240: 'House',
+  241: 'Techno',
+  242: 'Dubstep',
+  243: 'Drum & Bass',
+  245: 'EDM',
+  246: 'Ambient',
+  247: 'Trance',
+  248: 'Latin',
+  249: 'Salsa',
+  251: 'Blues',
+  252: 'Children',
+  253: 'New Age',
+  257: 'Afrobeats',
+  259: 'Gospel',
+  270: 'Soundtrack',
+  274: 'Dance',
+}

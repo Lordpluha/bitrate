@@ -185,6 +185,8 @@ export class ReleaseMediaService {
           audioSizeBytes: null,
           audioSha256: null,
           waveform: [],
+          embeddedGenres: [],
+          detectedGenres: [],
         },
       })
       return { release: await refreshReleaseType(tx, locked), previousKey: previous }

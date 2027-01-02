@@ -84,6 +84,10 @@ RUN SKIP_GRAPHIFY_INSTALL=1 SKIP_RTK_INSTALL=1 pnpm install --prod --frozen-lock
 # the package's own source has to be in the image too, or every conversion job fails with
 # MODULE_NOT_FOUND. It ships plain .mjs, so there is nothing to build.
 COPY packages/converter/src ./packages/converter/src
+# onnxruntime-web ships 150 MB of browser builds; genre detection loads only the plain WASM one.
+RUN find node_modules/onnxruntime-web/dist -type f \
+      ! -name 'ort.node.min.*js' ! -name 'ort.wasm.min.*js' ! -name 'ort.wasm.bundle.min.mjs' \
+      ! -name 'ort-wasm-simd-threaded.mjs' ! -name 'ort-wasm-simd-threaded.wasm' -delete
 
 # Prisma Client is generated here rather than in the production stage so that stage writes
 # nothing at all: every one of its layers is then a `COPY --chown`, and it needs no
@@ -100,6 +104,9 @@ ENV NODE_ENV=production
 # packages (zlib, musl, ...) in between; upgrading here keeps the scan clean without waiting
 # for a new tag.
 RUN apk upgrade --no-cache
+# The release workspace runs ffmpeg and ffprobe from PATH (duration, waveform, genre detection).
+# The converter's own ffmpeg-static is not on PATH and brings no ffprobe.
+RUN apk add --no-cache ffmpeg
 
 # Created first so the `COPY --chown=` instructions below can resolve the name. Ownership then
 # rides along on each copy instead of being applied afterwards by a `chown -R /app`: a recursive
@@ -109,7 +116,16 @@ RUN apk upgrade --no-cache
 # as root:root and the deleted `chown -R` had been handing it over as a side effect.
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 --ingroup nodejs bitrateapi && \
-    chown bitrateapi:nodejs /app
+    chown bitrateapi:nodejs /app && \
+    mkdir /app/models
+
+# The genre model (docs/specs/genre-suggestions.md): MIT's Audio Spectrogram Transformer, BSD-3,
+# as the 8-bit ONNX export. Pinned by revision and checksum, and early, so its layer stays cached.
+ADD --chown=bitrateapi:nodejs --chmod=444 \
+    --checksum=sha256:807d244b58a30eaa89f0a721fb841619c696857aabe4eac93769bd0b61497f61 \
+    https://huggingface.co/Xenova/ast-finetuned-audioset-10-10-0.4593/resolve/249a1fbf0286b40e7f1ed687a8ae396997bf7dc6/onnx/model_quantized.onnx \
+    /app/models/ast-audioset.onnx
+ENV GENRE_DETECTION_MODEL_PATH=/app/models/ast-audioset.onnx
 
 # node_modules already carries the generated Prisma Client — see the prod-dependencies stage.
 COPY --from=prod-dependencies --chown=bitrateapi:nodejs /app/node_modules ./node_modules
@@ -164,6 +180,11 @@ RUN node --input-type=module -e "await import('@bitrate/converter')"
 # The worker encrypts renditions with Shaka Packager (ADR-0077); its static-pie binary ships in the
 # npm package. Fail the build, not the first encrypted transcode, if it is missing or cannot run.
 RUN node --input-type=module -e "const { packagerPath } = await import('@bitrate/converter/packager-path'); const { execFileSync } = await import('node:child_process'); execFileSync(packagerPath(), ['--version'], { stdio: 'inherit' })"
+# Genre detection end to end: ffmpeg, the WASM runtime left by the trim above and the model.
+RUN ffmpeg -v error -f lavfi -i 'sine=frequency=440:duration=10' /tmp/tone.wav \
+    && node dist/src/modules/releases/genre-detection/classify.process.js \
+         "$GENRE_DETECTION_MODEL_PATH" /tmp/tone.wav 0 \
+    && rm /tmp/tone.wav
 WORKDIR /app
 
 EXPOSE 3000

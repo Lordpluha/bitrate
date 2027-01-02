@@ -138,6 +138,8 @@ allowBuilds:
   "lefthook": true
   "msgpackr-extract": true
   "prisma": true
+  # Its postinstall only warns about version ranges; onnxruntime-web works without it.
+  "protobufjs": false
   "sharp": true
   "unrs-resolver": true
   # Not built under pnpm 10 either; pnpm 12 fails the install unless the choice is explicit.

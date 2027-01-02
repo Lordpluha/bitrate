@@ -19,6 +19,7 @@ const MASTER: StoredMaster = {
   sha256: sha('abc'),
   duration: 1,
   waveform: [],
+  embeddedGenres: [],
 }
 const SCOPE = { ownerArtistId: 'owner-1', releaseId: 'release-1' }
 

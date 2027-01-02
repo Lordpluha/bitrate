@@ -32,6 +32,7 @@ export const STORED_MASTER = {
   sha256: 'a'.repeat(64),
   duration: 3,
   waveform: [0.5],
+  embeddedGenres: ['House'],
 }
 
 /** A media service over a mocked Prisma client, transaction client and storage. */

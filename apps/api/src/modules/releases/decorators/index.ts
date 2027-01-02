@@ -10,6 +10,7 @@ export {
 } from './artist-notifications.swagger'
 export { ArtistSearchSwagger } from './artist-search.swagger'
 export { CreateReleaseSwagger } from './create-release.swagger'
+export { RecordingGenreSuggestionsSwagger } from './genre-suggestions.swagger'
 export { ListReleasesSwagger } from './list-releases.swagger'
 export {
   ListReleaseChangesSwagger,
