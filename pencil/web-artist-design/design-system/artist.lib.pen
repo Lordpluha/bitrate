@@ -21998,6 +21998,63 @@
                       "reusable": true
                     }
                   ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PhqiU",
+                  "name": "Cell / Chip/Suggested",
+                  "width": 220,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cwdsv",
+                      "name": "Chip/Suggested Caption",
+                      "fill": "$--artist-text-secondary",
+                      "content": "Chip/Suggested",
+                      "fontFamily": "$--font-sans",
+                      "fontSize": 12
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bhn7R",
+                      "name": "Chip/Suggested",
+                      "context": "A genre the API suggests; tapping it adds the genre. Code: Button variant=outline size=sm rounded-full with a Plus icon (web-artists GenreSuggestions).",
+                      "reusable": true,
+                      "height": 28,
+                      "cornerRadius": 14,
+                      "stroke": "$--artist-release-border",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        10
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "QDrwk",
+                          "name": "Icon / plus",
+                          "width": 12,
+                          "height": 12,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "$--artist-icon"
+                        },
+                        {
+                          "type": "text",
+                          "id": "BDTw6",
+                          "name": "Suggested Genre",
+                          "fill": "$--artist-foreground",
+                          "content": "House",
+                          "fontFamily": "$--font-sans",
+                          "fontSize": 11
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }

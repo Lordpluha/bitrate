@@ -11,6 +11,7 @@ import { BadRequestException } from '@nestjs/common'
 import { ArtistTrackStatus, type Prisma } from '@prisma/client'
 import { extractWaveform } from './audio-waveform'
 import { RELEASE_ERRORS } from './errors'
+import { readEmbeddedGenres } from './release-master-tags'
 import { RELEASE_AUDIO_EXTENSION_BY_MIME } from './release-media.interceptors'
 
 const execFileAsync = promisify(execFile)
@@ -31,6 +32,8 @@ export interface StoredMaster {
   duration: number | null
   /** Normalised peaks for drawing the waveform; empty when the file could not be decoded. */
   waveform: number[]
+  /** Genre tags written into the file by the artist's tagger; empty when there are none. */
+  embeddedGenres: string[]
 }
 
 /** Moves the temporary upload into private storage; the local file is always removed. */
@@ -45,10 +48,11 @@ export async function storeReleaseMaster(
   try {
     if (!extension) throw new BadRequestException(RELEASE_ERRORS.AUDIO_TYPE_INVALID)
     const key = `release-masters/${ownerArtistId}/${randomUUID()}${extension}`
-    const [duration, waveform, sha256] = await Promise.all([
+    const [duration, waveform, sha256, embeddedGenres] = await Promise.all([
       probeDurationSeconds(path),
       extractWaveform(path),
       hashAudioStream(createReadStream(path)),
+      readEmbeddedGenres(path),
     ])
     await storeMaster({ storage, key, filePath: path, contentType: file.mimetype })
     return {
@@ -59,6 +63,7 @@ export async function storeReleaseMaster(
       sha256,
       duration,
       waveform,
+      embeddedGenres,
     }
   } finally {
     await rm(path, { force: true })
@@ -76,6 +81,7 @@ export function masterColumns(master: StoredMaster) {
     audioSizeBytes: master.sizeBytes,
     audioSha256: master.sha256,
     waveform: master.waveform,
+    embeddedGenres: master.embeddedGenres,
   } satisfies Prisma.ArtistTrackDraftUpdateManyMutationInput
 }
 
