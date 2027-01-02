@@ -125,12 +125,12 @@ describe('TrackGenresDialog', () => {
     it('offers suggested genres with their reason and adds one on tap', async () => {
       suggestions.data = [
         suggest(HOUSE, 'FILE_TAG'),
-        suggest(TECHNO, 'RELEASE'),
+        suggest(TECHNO, 'AUDIO_ANALYSIS'),
       ]
       const onSaved = renderDialog()
       expect(suggestionsFor).toHaveBeenLastCalledWith(RELEASE_ID, TRACK_ID)
       expect(chip('Add House, from the file tags')).toBeEnabled()
-      expect(chip('Add Techno, used on this release')).toBeEnabled()
+      expect(chip('Add Techno, heard in the audio')).toBeEnabled()
       expect(saveButton()).toBeDisabled()
 
       fireEvent.click(chip('Add House, from the file tags'))

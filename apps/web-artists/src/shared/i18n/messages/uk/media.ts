@@ -49,6 +49,7 @@ export const media = {
   'media.genres.suggested': 'Пропозиції',
   'media.genres.suggest': 'Додати {genre}, {source}',
   'media.genres.source.FILE_TAG': 'з тегів файлу',
+  'media.genres.source.AUDIO_ANALYSIS': 'розпізнано в аудіо',
   'media.genres.source.RELEASE': 'уже є в цьому релізі',
   'media.genres.source.ARTIST_HISTORY': 'один із ваших звичних жанрів',
   'media.removeTitle': 'Вилучити трек',

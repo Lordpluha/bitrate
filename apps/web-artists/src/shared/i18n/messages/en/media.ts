@@ -49,6 +49,7 @@ export const media = {
   'media.genres.suggested': 'Suggested',
   'media.genres.suggest': 'Add {genre}, {source}',
   'media.genres.source.FILE_TAG': 'from the file tags',
+  'media.genres.source.AUDIO_ANALYSIS': 'heard in the audio',
   'media.genres.source.RELEASE': 'used on this release',
   'media.genres.source.ARTIST_HISTORY': 'one of your usual genres',
   'media.removeTitle': 'Remove track',

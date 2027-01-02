@@ -15,6 +15,7 @@ export type GenreOption = z.infer<typeof genreOptionSchema>
 /** Why a genre is suggested; the API lists the strongest evidence first. */
 const genreSuggestionSources = [
   'FILE_TAG',
+  'AUDIO_ANALYSIS',
   'RELEASE',
   'ARTIST_HISTORY',
 ] as const satisfies readonly ApiSchemas['GenreSuggestionSource'][]
