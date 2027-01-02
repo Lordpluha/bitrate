@@ -23,10 +23,14 @@ export type EnqueueConversionInput = {
   sourceFileName: string
   bitrates: string[]
   trigger: TrackProcessingTrigger
-  input: ConvertAudioJobInputProbe
+  /** Absent when the caller did not read the master; the worker never needs it. */
+  input?: ConvertAudioJobInputProbe
   /** A re-encryption of a published track, written to its own generation folder (#744). */
   reencrypt?: { generation: string }
 }
+
+/** `live`: still going to run. `failed`: gave up. `none`: finished, or never queued. */
+export type LastConversionStatus = 'live' | 'failed' | 'none'
 
 /** Builds the job's input probe from a metadata read plus the source file's byte size. */
 export function toInputProbe(metadata: AudioMetadata, bytes: number): ConvertAudioJobInputProbe {
@@ -74,7 +78,7 @@ export class AudioConversionProducer {
           masterKey: getMasterKey(sourceFileName),
           bitrates,
           trigger,
-          input,
+          ...(input ? { input } : {}),
           ...(reencrypt ? { keepPublished: true, generation: reencrypt.generation } : {}),
         },
         { ...AUDIO_PROCESSING_JOB_OPTIONS, jobId },
@@ -114,9 +118,12 @@ export class AudioConversionProducer {
     await existing.remove()
   }
 
-  /** Whether a conversion of this source is still waiting or running. */
-  async hasLiveJob(trackId: string, sourceFileName: string): Promise<boolean> {
+  /** Where the last conversion of this source stands; failed jobs are remembered for a week. */
+  async lastJobStatus(trackId: string, sourceFileName: string): Promise<LastConversionStatus> {
     const existing = await this.audioQueue.getJob(audioConversionJobId(trackId, sourceFileName))
-    return !!existing && LIVE_AUDIO_JOB_STATES.has(await existing.getState())
+    if (!existing) return 'none'
+    const state = await existing.getState()
+    if (LIVE_AUDIO_JOB_STATES.has(state)) return 'live'
+    return state === 'failed' ? 'failed' : 'none'
   }
 }

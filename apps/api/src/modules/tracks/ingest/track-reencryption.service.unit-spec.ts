@@ -1,4 +1,4 @@
-import { audioConversionJobId } from '@infra/queues/audio-processing.queue'
+import { audioConversionJobId, parseConvertAudioJob } from '@infra/queues/audio-processing.queue'
 import type { StorageService } from '@infra/storage/storage.types'
 import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { ConflictException } from '@nestjs/common'
@@ -14,15 +14,16 @@ import {
 import type { Queue } from 'bullmq'
 import { AudioConversionProducer } from '../processing/audio-conversion.producer'
 import { getMasterKey } from '../shared/audio-storage-keys'
-import { probeStoredMaster } from '../shared/stored-master-probe'
 import { TrackReencryptionService } from './track-reencryption.service'
 
-jest.mock('../shared/stored-master-probe', () => ({ probeStoredMaster: jest.fn() }))
-
-const probeMock = probeStoredMaster as jest.MockedFunction<typeof probeStoredMaster>
 const KEK = 'e'.repeat(64)
 
-const track = (id: string) => ({ id, artistId: 'artist-1', audioUrl: `${id}.mp3` })
+const track = (id: string) => ({
+  id,
+  artistId: 'artist-1',
+  audioUrl: `${id}.mp3`,
+  audioFiles: [{ bitrate: 192 }, { bitrate: 128 }, { bitrate: 192 }],
+})
 
 describe('TrackReencryptionService (#744)', () => {
   let prisma: PrismaMock
@@ -41,10 +42,6 @@ describe('TrackReencryptionService (#744)', () => {
     storage = makeStorageMock()
     storage.exists.mockResolvedValue(true as never)
     kek = KEK
-    probeMock.mockResolvedValue({
-      metadata: { bitrate: 320, codec: 'mp3', container: 'mpeg', duration: 200 },
-      bytes: 8_000_000,
-    } as never)
     prisma.track.findMany.mockResolvedValue([track('t1'), track('t2')] as never)
     prisma.track.count.mockResolvedValue(7)
     service = new TrackReencryptionService(
@@ -111,7 +108,7 @@ describe('TrackReencryptionService (#744)', () => {
   })
 
   it('continues after the last id when a full page held nothing to queue', async () => {
-    const lost = Array.from({ length: 100 }, (_, index) => track(`lost-${index}`))
+    const lost = Array.from({ length: 25 }, (_, index) => track(`lost-${index}`))
     prisma.track.findMany
       .mockResolvedValueOnce(lost as never)
       .mockResolvedValueOnce([track('found')] as never)
@@ -121,11 +118,11 @@ describe('TrackReencryptionService (#744)', () => {
 
     const result = await service.queueBatch({ limit: 25 })
 
-    expect(result).toMatchObject({ queued: 1, skipped: 100 })
+    expect(result).toMatchObject({ queued: 1, skipped: 25 })
     expect(prisma.track.findMany).toHaveBeenCalledTimes(2)
     expect(prisma.track.findMany).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        where: expect.objectContaining({ contentKey: null, id: { gt: 'lost-99' } }),
+        where: expect.objectContaining({ contentKey: null, id: { gt: 'lost-24' } }),
       }),
     )
   })
@@ -137,12 +134,44 @@ describe('TrackReencryptionService (#744)', () => {
     expect(queue.add).toHaveBeenCalledTimes(1)
   })
 
-  it('skips a master that cannot be read and still queues the next track', async () => {
-    probeMock.mockRejectedValueOnce(new Error('not an audio file'))
+  it('never downloads a master, so the request cannot outlast the proxy timeout', async () => {
+    await service.queueBatch({ limit: 2 })
 
-    const result = await service.queueBatch({ limit: 2 })
+    expect(storage.getObjectStream).not.toHaveBeenCalled()
+  })
 
-    expect(result).toMatchObject({ queued: 1, skipped: 1 })
+  it('keeps the bitrates the track is served in', async () => {
+    await service.queueBatch({ limit: 1 })
+
+    const [, payload] = queue.add.mock.calls[0] ?? []
+    expect(payload.bitrates).toEqual(['128k', '192k'])
+    expect(parseConvertAudioJob(payload).success).toBe(true)
+  })
+
+  describe('when the last conversion of t1 failed', () => {
+    const remove = jest.fn()
+
+    beforeEach(() => {
+      queue.getJob.mockImplementation((async (jobId: string) =>
+        jobId === audioConversionJobId('t1', 't1.mp3')
+          ? { getState: async () => 'failed', remove }
+          : undefined) as never)
+    })
+
+    it('gives the place to a track that has not failed', async () => {
+      const result = await service.queueBatch({ limit: 1 })
+
+      expect(result).toMatchObject({ queued: 1, skipped: 0 })
+      expect(queue.add.mock.calls.map(([, payload]) => payload.trackId)).toEqual(['t2'])
+    })
+
+    it('tries it again, last, when there is room', async () => {
+      const result = await service.queueBatch({ limit: 2 })
+
+      expect(result).toMatchObject({ queued: 2, skipped: 0 })
+      expect(queue.add.mock.calls.map(([, payload]) => payload.trackId)).toEqual(['t2', 't1'])
+      expect(remove).toHaveBeenCalledTimes(1)
+    })
   })
 
   it('counts the unencrypted published tracks', async () => {
