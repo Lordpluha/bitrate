@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 
-Status: Implemented (stage 1); audio analysis is stage 2
+Status: Implemented (stage 1, and stage 2 behind a flag)
 
 ## Problem
 
@@ -23,8 +23,7 @@ browse, charts and recommendations ran on noise in development.
 ## Non-goals
 
 - Applying genres automatically, or changing the submission rule (genres stay required).
-- Audio-content analysis in this stage (see Stage 2).
-- Backfilling suggestions for masters uploaded before this change.
+- Backfilling file tags for masters uploaded before this change.
 - Creating catalogue genres from artist uploads. Only the seed creates genres.
 
 ## Design
@@ -75,12 +74,46 @@ no longer assigns random genres, and artist genres are derived from the real tra
 
 ## Stage 2: audio analysis
 
-A separate worker analyses the stored master and adds an `AUDIO_ANALYSIS` source, ranked
-after `FILE_TAG`. A candidate is a Python worker running Essentia with a Discogs-EffNet style
-model, triggered over BullMQ after the master is stored. It would map the model's styles onto
-catalogue slugs with the same matcher. That means a new service in k3s, about 1–2 GiB of RAM
-and a model download. It ships as its own PR with its own capacity review. The endpoint shape
-and the chips stay the same; only a source value is added.
+Date: 2027-01-02. Off by default behind `GENRE_DETECTION_ENABLED`.
+
+The transcode worker listens to each new master and stores up to three genres in
+`ArtistTrackDraft.detectedGenres`. They become the `AUDIO_ANALYSIS` source, ranked after
+`FILE_TAG`, and go through the same catalogue matcher. Still nothing is chosen for the artist.
+
+**Work list.** The recording's row is the queue. `genresDetectedAt` is empty until the worker
+claims the master, and attaching another master empties it again. An idle worker looks every 15
+seconds, newest first, at draft releases only, so drafts that existed before the switch was
+turned on are covered too. There is no BullMQ queue, because
+[ADR-0086](../architecture/0086-rabbitmq-replaces-bullmq.md) retires it. A failed master is
+logged and not retried: the cost is one suggestion.
+
+**Inference.** A child process decodes three 10-second excerpts (around 20%, 50% and 80% of the
+track), computes Kaldi log-mel features and runs the model with the WASM build of ONNX Runtime;
+the native build does not support Alpine. A genre counts with its best excerpt. The child
+blocks for about 4.5 s per excerpt on one CPU, peaks at 590 MB and returns the memory by
+exiting. It gets `PATH` and nothing else from the worker's environment.
+
+**Model.** MIT's [Audio Spectrogram Transformer](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593)
+(Gong, Chung and Glass, BSD-3-Clause), trained on AudioSet, as the 8-bit ONNX export (91 MB).
+The image downloads it pinned by revision and checksum. For a local run, download the file named
+in `apps/api/Dockerfile` to `apps/api/models/ast-audioset.onnx` and start the worker with the
+flag on.
+
+**Measured.** On 40 NCS tracks and 80 GTZAN clips, a hit means that a suggested genre fits the
+track's label:
+
+| Sample | First genre fits | One of the first two | One of three |
+| --- | --- | --- | --- |
+| NCS (electronic) | 11 of 40 | 20 of 40 | 26 of 40 (65%) |
+| GTZAN (ten broad genres) | 50 of 80 | 65 of 80 | 70 of 80 (88%) |
+
+The samples are small, and the score threshold was lowered after looking at them, so expect
+somewhat less on new music. AudioSet names 36 genres, not Deep House, UK Garage
+or Phonk. That is enough for a hint and not for choosing genres automatically.
+
+**Switching it on.** Make sure the node has about 600 MB of free memory, set the `production`
+environment variable `GENRE_DETECTION_ENABLED` to `true` and deploy. The worker's memory limit
+is 1.5 GiB. To switch it off, remove the variable and deploy; stored genres stay suggested.
 
 ## Acceptance criteria
 
@@ -96,9 +129,12 @@ and the chips stay the same; only a source value is added.
       (`TrackGenresDialog.unit-spec.tsx`).
 - [x] Seeded NCS tracks carry their NCS genre instead of a random one (seeders; checked by
       type check and lint, not by a live seed run).
-- [ ] `packages/contracts/src/api/v1.ts` matches the generated contract in CI (it was spliced
-      from a document built by the releases test app, because generating it needs a running
-      API).
+- [x] `packages/contracts/src/api/v1.ts` matches the generated contract in CI.
+- [x] The worker stores what it heard for the current master only, tries a master once, and does
+      nothing while the flag is off (`genre-detection.service.unit-spec.ts`,
+      `genre-detection.poller.unit-spec.ts`).
+- [x] The features match the reference extractor (`audio-features.unit-spec.ts`), and the image
+      build runs ffmpeg, the runtime and the model together (`apps/api/Dockerfile`).
 - [ ] The release-draft "Track genres" screens show the Suggested row (the library component
       exists; the screens are updated once the document reloads its import).
 
@@ -117,4 +153,9 @@ and the chips stay the same; only a source value is added.
   catalogue, and storing them needs a new table for no gain.
 - Choosing suggested genres automatically. Rejected in chat (2026-12-07): the artist picks;
   suggestions are chips.
-- Audio analysis only. Deferred to stage 2 because of its cost on a single-node cluster.
+- Audio analysis only. Rejected: a tag the artist wrote is stronger evidence than a guess.
+- Essentia's Discogs-EffNet models (400 styles). Rejected: the weights are licensed
+  CC BY-NC-SA 4.0, which excludes commercial use without a separate licence.
+- CLAP (Apache-2.0), which can score any genre name. Rejected after the same measurement: the
+  better of two checkpoints had a fitting genre in its top three for 11 of 40 NCS tracks.
+- A separate Python service. Not needed: the model runs in the worker that already exists.

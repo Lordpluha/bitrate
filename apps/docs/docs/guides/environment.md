@@ -133,6 +133,8 @@ Per-app файлы до контейнера тоже не доходят: ни 
 | `SUPPORT_CHAT_MODEL` | ассистент поддержки | `anthropic:claude-haiku-5-5` | Модель ответов ассистента в формате `provider:model`. Цены моделей для учёта бюджета заданы в `modules/support/chat/model-prices.ts`, неизвестная модель считается по ценам Sonnet 5.5 |
 | `SUPPORT_MONTHLY_BUDGET_USD` | ассистент поддержки | `10` | Месячный бюджет на модели в долларах. Когда он исчерпан, новые диалоги сразу уходят оператору |
 | `RECOMMENDATIONS_ENGINE` | рекомендации | `genre` | Движок персональной ленты и похожих артистов: `genre` или `co-listening` (ADR-0084). Включение в production описано в [runbook](../infrastructure/recommendations-rollout-runbook.md) |
+| `GENRE_DETECTION_ENABLED` | AI | `false` | Transcode worker слушает мастера черновиков и предлагает жанры ([спецификация](../specs/genre-suggestions.md)). На время анализа worker'у нужно до 600 МБ сверх обычного |
+| `GENRE_DETECTION_MODEL_PATH` | AI | `models/ast-audioset.onnx` | ONNX-файл модели жанров. Образ API кладёт его в `/app/models` и задаёт переменную сам; для локального запуска файл скачивают вручную (см. спецификацию) |
 | `PROMOTION_AI_ENABLED` | AI | `false` | Включает AI-продвижение (ADR-0076). Пока выключено, генерация недоступна, а ключи не нужны |
 | `PROMOTION_MODEL_PLAN` · `_COPY` · `_TRANSLATE` · `_CHECK` | AI | см. `.env.example` | Модель задачи в формате `provider:model`; разрешены только `anthropic` и `mistral` |
 | `PROMOTION_MODEL_*_FALLBACK` | AI | см. `.env.example` | Резервная модель задачи; пустая строка — без резерва. По умолчанию пусто: продвижение работает только на Anthropic |
@@ -396,6 +398,8 @@ HEALTH_CHECK_TIMEOUT_MS=2000
 DEV_MAIL_LOG_TOKENS=false
 # recommendations (ADR-0084)
 RECOMMENDATIONS_ENGINE=genre
+GENRE_DETECTION_ENABLED=false
+GENRE_DETECTION_MODEL_PATH=models/ast-audioset.onnx
 # AI promotion (ADR-0076) — off until enabled; when on, every task's model must have a key
 PROMOTION_AI_ENABLED=false
 PROMOTION_MODEL_PLAN="anthropic:claude-sonnet-5-5"
