@@ -88,10 +88,10 @@ mounts no `api_storage`, because audio lives in the object store, and it has its
 healthcheck on an internal port (9101). Killing either container does not affect the other.
 
 Both processes read and write audio in the object store, so a worker that comes up consumes the
-same masters the API wrote. The API still consumes the queue itself, as
-`AUDIO_PROCESSING_WORKER_ENABLED` defaults to `true` on `api`; once the worker is verified, set the
-`production` environment variable `AUDIO_PROCESSING_WORKER_ENABLED=false` and redeploy so only the
-worker consumes. The ordered steps, verification and rollback are in the
+same masters the API wrote. Only the worker consumes the queue: `AUDIO_PROCESSING_WORKER_ENABLED` is
+`false` on `api`, set in the k3s manifests and as the default of the production compose file. The
+code itself defaults to `true`, so a process started without the variable consumes too.
+The ordered steps, verification and rollback are in the
 [worker rollout runbook](./worker-rollout-runbook.md). Read its logs with
 `task prod:worker:logs`. In the dev stack the worker starts with `task dev:up`, and
 `task worker:logs` tails it.
