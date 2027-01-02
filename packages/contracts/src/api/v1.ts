@@ -5752,10 +5752,10 @@ export interface components {
       tasks: components['schemas']['DashboardTasksEntity']
     }
     /**
-     * @description FILE_TAG: tagged in the uploaded audio file; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most
+     * @description FILE_TAG: tagged in the uploaded audio file; AUDIO_ANALYSIS: heard in the audio by the genre model; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most
      * @enum {string}
      */
-    GenreSuggestionSource: 'FILE_TAG' | 'RELEASE' | 'ARTIST_HISTORY'
+    GenreSuggestionSource: 'FILE_TAG' | 'AUDIO_ANALYSIS' | 'RELEASE' | 'ARTIST_HISTORY'
     GenreSuggestionEntity: {
       genre: components['schemas']['GenreOptionEntity']
       /** @description FILE_TAG: tagged in the uploaded audio file; RELEASE: chosen for other recordings on this release; ARTIST_HISTORY: one of the genres the artist uses most */
