@@ -5,8 +5,8 @@ import {
   type OnApplicationBootstrap,
   type OnApplicationShutdown,
 } from '@nestjs/common'
-import type { ConfigService } from '@nestjs/config'
-import type { GenreDetectionService } from './genre-detection.service'
+import { ConfigService } from '@nestjs/config'
+import { GenreDetectionService } from './genre-detection.service'
 
 /** How long an idle worker waits before it looks for new masters again. */
 export const GENRE_DETECTION_INTERVAL_MS = 15_000
