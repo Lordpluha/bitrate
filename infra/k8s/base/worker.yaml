@@ -47,7 +47,8 @@ spec:
             periodSeconds: 30
           resources:
             requests: { cpu: 250m, memory: 512Mi }
-            limits: { cpu: "2", memory: 1Gi }
+            # Genre detection adds a child process of up to 600 Mi while it listens to a master.
+            limits: { cpu: "2", memory: 1536Mi }
           volumeMounts:
             - name: scratch
               mountPath: /app/worker-tmp

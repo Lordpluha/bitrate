@@ -100,6 +100,9 @@ x-api-env: &api-env
   TELEGRAM_WEBHOOK_SECRET:
   # Personal feed and related artists (ADR-0084): genre, or co-listening for the stage-2 engine.
   RECOMMENDATIONS_ENGINE: ${RECOMMENDATIONS_ENGINE:-genre}
+  # Genre suggestions heard by the worker (docs/specs/genre-suggestions.md). The image carries the
+  # model; switching this on costs the worker up to 600 MB while it listens to a master.
+  GENRE_DETECTION_ENABLED: ${GENRE_DETECTION_ENABLED:-false}
   # AI promotion (ADR-0076). Off unless the deploy renders PROMOTION_AI_ENABLED=true; each
   # artist also needs Artist.promotionEnabled. MISTRAL_API_KEY is only needed if a
   # PROMOTION_MODEL_* names a mistral: model; by default there is no fallback.
@@ -434,7 +437,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 1G
+          memory: 1536M
         reservations:
           memory: 512M
 
