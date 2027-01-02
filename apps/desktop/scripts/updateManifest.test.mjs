@@ -11,6 +11,9 @@ const FILES = [
   'Bitrate_3.2.0_amd64.AppImage.sig',
   'Bitrate_3.2.0_amd64.deb.sig',
   'Bitrate-3.2.0-1.x86_64.rpm.sig',
+  'Bitrate_3.2.0_aarch64.AppImage.sig',
+  'Bitrate_3.2.0_arm64.deb.sig',
+  'Bitrate-3.2.0-1.aarch64.rpm.sig',
   'Bitrate_3.2.0_x64-setup.exe.sig',
   'Bitrate_3.2.0_x64_en-US.msi.sig',
   'Bitrate_3.2.0_arm64-setup.exe.sig',
@@ -32,6 +35,10 @@ describe('buildUpdateManifest', () => {
       'darwin-aarch64-app',
       'darwin-x86_64',
       'darwin-x86_64-app',
+      'linux-aarch64',
+      'linux-aarch64-appimage',
+      'linux-aarch64-deb',
+      'linux-aarch64-rpm',
       'linux-x86_64',
       'linux-x86_64-appimage',
       'linux-x86_64-deb',
@@ -54,6 +61,14 @@ describe('buildUpdateManifest', () => {
     expect(platforms['windows-aarch64'].url).toMatch(/_arm64-setup\.exe$/)
   })
 
+  it('keeps each Linux architecture on its own packages', () => {
+    const { platforms } = buildUpdateManifest(input())
+    expect(platforms['linux-x86_64'].url).toMatch(/_amd64\.AppImage$/)
+    expect(platforms['linux-aarch64'].url).toMatch(/_aarch64\.AppImage$/)
+    expect(platforms['linux-aarch64-deb'].url).toMatch(/_arm64\.deb$/)
+    expect(platforms['linux-aarch64-rpm'].url).toMatch(/\.aarch64\.rpm$/)
+  })
+
   it('serves the universal macOS package to Apple silicon and Intel alike', () => {
     const { platforms } = buildUpdateManifest(input())
     expect(platforms['darwin-x86_64']).toEqual(platforms['darwin-aarch64'])
@@ -63,10 +78,13 @@ describe('buildUpdateManifest', () => {
     expect(() => buildUpdateManifest(input(FILES.slice(1)))).toThrow(/AppImage/)
   })
 
-  it('does not let the x64 installer stand in for a missing ARM64 one', () => {
-    const withoutArm = FILES.filter((name) => !name.includes('arm64'))
-    expect(() => buildUpdateManifest(input(withoutArm))).toThrow(/arm64/)
-  })
+  it.each(FILES.filter((name) => /arm64|aarch64/.test(name)))(
+    'does not let an x64 installer stand in for a missing %s',
+    (missing) => {
+      const files = FILES.filter((name) => name !== missing)
+      expect(() => buildUpdateManifest(input(files))).toThrow(/no signed arm64/)
+    },
+  )
 
   it('refuses signatures the app would reject: another version or none', () => {
     expect(() => buildUpdateManifest(input(FILES, '3.1.0'))).toThrow(/3\.2\.0/)

@@ -1,8 +1,9 @@
 /**
  * Each installer's file name and the updater targets it serves. `{os}-{arch}-{installer}` is
  * looked up first; the bare `{os}-{arch}` covers a build that does not know how it was installed.
- * The names carry the architecture, so the x64 and ARM64 Windows installers never stand in for
- * each other. The macOS package is universal: Apple silicon and Intel Macs update from it.
+ * The names carry the architecture, so the x64 and ARM64 installers never stand in for each
+ * other. Linux spells ARM64 `aarch64` in AppImage and .rpm names and `arm64` in .deb ones.
+ * The macOS package is universal: Apple silicon and Intel Macs update from it.
  */
 const INSTALLERS = [
   {
@@ -12,6 +13,13 @@ const INSTALLERS = [
   },
   { label: 'x64 .deb', pattern: /_amd64\.deb$/, targets: ['linux-x86_64-deb'] },
   { label: 'x64 .rpm', pattern: /\.x86_64\.rpm$/, targets: ['linux-x86_64-rpm'] },
+  {
+    label: 'arm64 .AppImage',
+    pattern: /_aarch64\.AppImage$/,
+    targets: ['linux-aarch64-appimage', 'linux-aarch64'],
+  },
+  { label: 'arm64 .deb', pattern: /_arm64\.deb$/, targets: ['linux-aarch64-deb'] },
+  { label: 'arm64 .rpm', pattern: /\.aarch64\.rpm$/, targets: ['linux-aarch64-rpm'] },
   {
     label: 'x64 -setup.exe',
     pattern: /_x64-setup\.exe$/,

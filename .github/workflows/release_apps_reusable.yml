@@ -3,7 +3,7 @@ name: "[release] Installable Apps Reusable"
 # Builds the user-installable apps at a release tag and attaches them to that tag's GitHub
 # Release, so a user can download the new version straight from the Releases page:
 #
-#   desktop  -- Tauri bundles: x64 AppImage/.deb/.rpm (Linux), x64 .msi/.exe and ARM64 .exe
+#   desktop  -- Tauri bundles: x64 and ARM64 AppImage/.deb/.rpm (Linux), x64 .msi/.exe and ARM64 .exe
 #               (Windows), a universal .dmg for Apple silicon and Intel (macOS, signed and
 #               notarized when the Apple secrets are set)
 #   android  -- a release APK, built on the runner with Gradle (no EAS account needed)
@@ -77,6 +77,12 @@ jobs:
         include:
           - os: ubuntu-latest
             platform: linux
+            target: ''
+            rust-targets: ''
+            bundles: ''
+          # Native ARM64 runner: linuxdeploy cannot make an ARM64 AppImage on an x64 host.
+          - os: ubuntu-24.04-arm
+            platform: linux-arm64
             target: ''
             rust-targets: ''
             bundles: ''
