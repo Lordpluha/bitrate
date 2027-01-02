@@ -49,7 +49,7 @@ spec:
         seccompProfile: { type: RuntimeDefault }
       containers:
         - name: alloy
-          image: grafana/alloy:v1.22.0
+          image: grafana/alloy:v1.23.0
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false

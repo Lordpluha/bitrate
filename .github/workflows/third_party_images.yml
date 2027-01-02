@@ -30,20 +30,20 @@ jobs:
         image:
           - redis:7-alpine
           - nginx:alpine
-          - chrislusf/seaweedfs:4.53
+          - chrislusf/seaweedfs:4.59
           - cloudflare/cloudflared:latest
           # infra/k8s/components/notifications
           - rabbitmq:4.4.2-management-alpine
           - postgres:16-alpine
           # Production monitoring: the images of infra/k8s/monitoring.
-          - grafana/grafana:13.3.2
+          - grafana/grafana:13.4.1
           - grafana/loki:3.7.11
-          - grafana/alloy:v1.22.0
-          - prom/prometheus:v3.16.0
+          - grafana/alloy:v1.23.0
+          - prom/prometheus:v3.17.0
           - prom/node-exporter:v1.13.1
           - prom/blackbox-exporter:v0.30.0
           - prometheuscommunity/postgres-exporter:v0.21.1
-          - oliver006/redis_exporter:v1.99.0
+          - oliver006/redis_exporter:v1.101.1
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
